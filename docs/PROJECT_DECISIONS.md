@@ -24,8 +24,8 @@ Date: 2026-12-27. Each significant decision: statement, status, and source. Deci
 | DEC-18 | Production deployment requires explicit owner authorization; Demo/Preview deployment allowed after Phase 13 checks | Accepted (prompt §17, MBS 23). **Owner decision 2026-12-27: auto-production on push must be disabled; manual step pending (see R-05)** | C-09 |
 | DEC-19 | Plan limits (Vercel Hobby, Supabase plan) must be verified before claiming availability, backup or RPO/RTO | **Owner decision (2026-12-27): use FREE plans only (Vercel Hobby, Supabase Free). Do not perform any action that requires a paid subscription.** No availability/backup/RPO/RTO claims. | C-10 |
 | DEC-20 | Standards applicability: 43 items; N/A only with justification and owner confirmation | **Confirmed by owner (2026-12-27: "نعم"), including STD-42** | STD-42 |
-| DEC-21 | Build sequence: body B0–B10 governs; V0–V4 used only as release labels (C-21) | Proposed — owner decision (Phase 4) | MBS_V1.1_PHASE4_CONSOLIDATION_REPORT §4 |
-| DEC-22 | Demo non-commercial status (Vercel Hobby Terms §4; C-19) | Proposed — owner must confirm | Vercel Terms (2026-10-19) |
-| DEC-23 | Location and cadence of self-made database exports (free plan has no automated backups; C-17) | Proposed — owner names the store | Supabase backup docs |
-| DEC-24 | NFR-02 99.5% not claimed on free plans; recorded as target only (C-18) | Proposed — owner confirm | Supabase pricing (no uptime SLA on Free) |
+| DEC-21 | Build sequence: body B0–B10 governs; V0–V4 used only as release labels (C-21) | **Accepted by owner (2026-12-27: "نعم", as recommended)** | MBS_V1.1_PHASE4_CONSOLIDATION_REPORT §4 |
+| DEC-22 | Demo non-commercial status (Vercel Hobby Terms §4; C-19) | **Confirmed by owner (2026-12-27): the Demo is NOT for commercial use** | Vercel Terms (2026-10-19) |
+| DEC-23 | Location and cadence of self-made database exports (free plan has no automated backups; C-17) | **Accepted by owner as recommended: weekly self-export, synthetic data only. Destination store NOT yet named — needed before implementation of the export job** | Supabase backup docs |
+| DEC-24 | NFR-02 99.5% not claimed on free plans; recorded as target only (C-18) | **Accepted by owner (2026-12-27): recorded as target, no availability claim** Supabase pricing (no uptime SLA on Free) |
 | DEC-25 | Verify MFA availability on Supabase Free before relying on it (C-22) | Proposed — verify in Phase 5 | — |

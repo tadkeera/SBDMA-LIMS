@@ -101,6 +101,14 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 - No code, no schema changes, no deployments. No tests executed.
 - Vercel check (read-only, 2026-12-27): production branch still `main`; new production deployment `dpl_6V3d…` created from commit 6ffd796. **R-05 still open.**
 
+## 10d. Owner decisions received (2026-12-27)
+- DEC-21 accepted: build sequence B0–B10; V0–V4 = release labels.
+- DEC-22 confirmed: Demo is NOT commercial (Vercel Hobby use permitted under Terms §4 for this Demo; re-check if use changes).
+- DEC-23 accepted: weekly self-export, synthetic data only. **Destination store not yet named — needed before implementing the export job.**
+- DEC-24 accepted: NFR-02 recorded as target only.
+- Still open: DEC-16 (MFA scope), DEC-25 (verify MFA on Supabase Free), RBAC matrix approval by lab (CON-002), reading of completion package 226–550 and standards body 1083–4326.
+- Vercel R-05: still open. Production branch is `main`; every push to `main` created a production deployment (`dpl_6V3d…` from 6ffd796, `dpl_BkUs…` from cbca48d).
+
 ## 11. Next exact action
 1. Owner reviews Phase 3 docs and answers section 6b items (DEC-02, DEC-20, DEC-19).
 2. Owner approves Phase 3 → Phase 4 begins (requirements/workflow specification).
