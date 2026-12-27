@@ -1,27 +1,23 @@
 import { getLang, t } from "@/lib/lang";
-import { createAdminClient } from "@/lib/supabase/admin";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 async function count(table: string): Promise<number> {
-  const admin = createAdminClient();
-  const { count: n, error } = await admin.from(table).select("id", { count: "exact", head: true });
-  if (error) throw new Error(error.message);
+  const supa = await createSupabaseServerClient();
+  const { count: n } = await supa.from(table).select("id", { count: "exact", head: true });
   return n ?? 0;
 }
 
 export default async function DashboardPage() {
   const lang = await getLang();
   const d = t(lang).dashboard;
-  const admin = createAdminClient();
+  const supa = await createSupabaseServerClient();
 
-  const [samples, requests, products, roles, users, audit] = await Promise.all([
+  const [samples, requests, products] = await Promise.all([
     count("samples"),
     count("test_requests"),
     count("products"),
-    count("roles"),
-    count("users"),
-    count("audit_events"),
   ]);
-  const { data: latest } = await admin
+  const { data: latest } = await supa
     .from("samples")
     .select("sample_no, status, created_at")
     .order("created_at", { ascending: false })
@@ -31,9 +27,6 @@ export default async function DashboardPage() {
     [d.kpiSamples, samples],
     [d.kpiRequests, requests],
     [d.kpiProducts, products],
-    [d.kpiRoles, roles],
-    [d.kpiUsers, users],
-    [d.kpiAudit, audit],
   ];
 
   return (

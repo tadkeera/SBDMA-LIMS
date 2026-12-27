@@ -1,5 +1,4 @@
 import { createSupabaseServerClient } from "./supabase/server";
-import { createAdminClient } from "./supabase/admin";
 
 export type SessionUser = {
   authId: string;
@@ -11,8 +10,10 @@ export type SessionUser = {
 };
 
 /**
- * Resolves the signed-in Supabase Auth user to a row in public.users with roles and permission codes.
- * Returns null when there is no session. Users without a linked row get no roles and no permissions.
+ * Resolves the signed-in user with the USER's own client. RLS applies:
+ * - users: own row only (or every row for SUPER_ADMIN)
+ * - my_roles() / my_permissions(): the caller's own codes only (SECURITY DEFINER, migration 0007)
+ * No service-role key is used anywhere in the web app.
  */
 export async function getSessionUser(): Promise<SessionUser | null> {
   const supa = await createSupabaseServerClient();
@@ -20,9 +21,8 @@ export async function getSessionUser(): Promise<SessionUser | null> {
   const user = data.user;
   if (!user) return null;
 
-  const admin = createAdminClient();
   const email = user.email ?? "";
-  const { data: row } = await admin
+  const { data: row } = await supa
     .from("users")
     .select("id, display_name")
     .eq("auth_user_id", user.id)
@@ -32,39 +32,17 @@ export async function getSessionUser(): Promise<SessionUser | null> {
     return { authId: user.id, email, userId: null, displayName: email, roles: [], permissions: [] };
   }
 
-  const { data: links } = await admin
-    .from("user_roles")
-    .select("roles(code)")
-    .eq("user_id", row.id);
-  const roles = (links ?? [])
-    .map((l: { roles: { code: string } | { code: string }[] | null }) =>
-      Array.isArray(l.roles) ? l.roles[0]?.code : l.roles?.code,
-    )
-    .filter((c): c is string => Boolean(c));
-
-  let permissions: string[] = [];
-  if (roles.length > 0) {
-    const { data: grants } = await admin
-      .from("role_permissions")
-      .select("roles(code), permissions(code)");
-    const set = new Set<string>();
-    for (const g of (grants ?? []) as unknown as {
-      roles: { code: string } | { code: string }[] | null;
-      permissions: { code: string } | { code: string }[] | null;
-    }[]) {
-      const rc = Array.isArray(g.roles) ? g.roles[0]?.code : g.roles?.code;
-      const pc = Array.isArray(g.permissions) ? g.permissions[0]?.code : g.permissions?.code;
-      if (rc && pc && roles.includes(rc)) set.add(pc);
-    }
-    permissions = [...set].sort();
-  }
+  const [{ data: roles }, { data: permissions }] = await Promise.all([
+    supa.rpc("my_roles"),
+    supa.rpc("my_permissions"),
+  ]);
 
   return {
     authId: user.id,
     email,
     userId: row.id,
     displayName: row.display_name ?? email,
-    roles,
-    permissions,
+    roles: ((roles ?? []) as string[]).sort(),
+    permissions: ((permissions ?? []) as string[]).sort(),
   };
 }

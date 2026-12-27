@@ -1,6 +1,6 @@
 import { getLang, t } from "@/lib/lang";
 import { getSessionUser } from "@/lib/session";
-import { createAdminClient } from "@/lib/supabase/admin";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 
 const ACTIONS = ["view", "create", "edit", "assign", "execute", "review", "approve_sign", "export", "admin"] as const;
@@ -31,13 +31,14 @@ export default async function RbacPage() {
   if (!user) redirect("/login");
   const lang = await getLang();
   const d = t(lang);
-  if (!user.permissions.includes("admin")) {
+  // System administration is the Super Administrator role (MBS §15.3). RLS (roles_read_superadmin etc.) enforces it too.
+  if (!user.roles.includes("SUPER_ADMIN")) {
     return <p className="card">{d.rbac.noAccess}</p>;
   }
 
-  const admin = createAdminClient();
-  const { data: rolesData } = await admin.from("roles").select("id, code, name").order("code");
-  const { data: grantsData } = await admin
+  const supa = await createSupabaseServerClient();
+  const { data: rolesData } = await supa.from("roles").select("id, code, name").order("code");
+  const { data: grantsData } = await supa
     .from("role_permissions")
     .select("scope_note, roles(code, name), permissions(code)");
 

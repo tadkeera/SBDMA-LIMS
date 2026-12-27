@@ -1,7 +1,7 @@
+import { redirect } from "next/navigation";
 import { getLang, t } from "@/lib/lang";
 import { getSessionUser } from "@/lib/session";
-import { createAdminClient } from "@/lib/supabase/admin";
-import { redirect } from "next/navigation";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 type Row = {
   sample_no: string;
@@ -23,8 +23,9 @@ export default async function SamplesPage() {
     return <p className="card">{d.common.forbidden}</p>;
   }
 
-  const admin = createAdminClient();
-  const { data, error } = await admin
+  // RLS (samples_read_view) applies: the user's own client returns rows only with the view permission.
+  const supa = await createSupabaseServerClient();
+  const { data, error } = await supa
     .from("samples")
     .select("sample_no, type, status, created_at, test_requests(request_no), products(code)")
     .order("created_at", { ascending: false })

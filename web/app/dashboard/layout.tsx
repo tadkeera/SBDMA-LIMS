@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import LangSwitch from "@/components/LangSwitch";
 import { getSessionUser } from "@/lib/session";
 import { getLang, t } from "@/lib/lang";
-import { NAV } from "@/lib/nav";
+import { NAV, canSee } from "@/lib/nav";
 import { signOut } from "@/lib/actions";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -12,7 +12,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   const lang = await getLang();
   const d = t(lang);
-  const items = NAV.filter((i) => i.perm === null || user.permissions.includes(i.perm));
+  const items = NAV.filter((i) => canSee(i, user));
 
   return (
     <>

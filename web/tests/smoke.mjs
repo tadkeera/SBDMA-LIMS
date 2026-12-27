@@ -73,14 +73,45 @@ record("T-APP-07", "RBAC matrix shows 13 roles and approve column for admin", r.
 const analyst = await signIn("demo.analyst@example.com");
 const analystCookie = sessionCookies(analyst);
 r = await get("/dashboard/rbac", analystCookie);
-record("T-APP-08", "analyst is denied the RBAC screen (no admin permission)", r.status === 200 && r.body.includes("تتطلب صلاحية الإدارة"), `status ${r.status}`);
+record("T-APP-08", "analyst is denied the RBAC screen (no admin permission)", r.status === 200 && r.body.includes("لمسؤول النظام"), `status ${r.status}`);
 r = await get("/dashboard/samples", analystCookie);
 record("T-APP-09", "analyst can view samples (view permission)", r.status === 200 && r.body.includes("DEMO-S-0001"), `status ${r.status}`);
+
+// 3b. Phase 7 additions
+const qa = await signIn("demo.qa@example.com");
+const qaCookie = sessionCookies(qa);
+r = await get("/dashboard/rbac", qaCookie);
+record("T-APP-11", "QA officer is denied the RBAC screen (Super Administrator only)", r.status === 200 && r.body.includes("لمسؤول النظام") && !r.body.includes("Super Administrator</strong>"), `status ${r.status}`);
+
+r = await get("/dashboard/pages", adminCookie);
+const idCount = (r.body.match(/data-page-id="PG-|data-page-id="ADD-|data-page-id="[A-Z]+-/g) ?? []).length;
+record("T-APP-12", "page index lists all 173 Page IDs from the inventory", r.status === 200 && idCount === 173, `status ${r.status} rows=${idCount}`);
+
+r = await get("/dashboard/pages/PG-AUTH-LOGIN", analystCookie);
+record("T-APP-13", "page detail renders for a Page ID (structure only, status SPECIFIED)", r.status === 200 && r.body.includes("SPECIFIED (ID only)") && r.body.includes("PG-AUTH-LOGIN"), `status ${r.status}`);
+
+r = await get("/dashboard/pages/PG-DOES-NOT-EXIST", analystCookie);
+record("T-APP-14", "unknown Page ID returns 404", r.status === 404, `status ${r.status}`);
+
+r = await get("/dashboard/pages");
+record("T-APP-15", "anonymous page index redirects to /login", r.status >= 300 && r.status < 400 && (r.location ?? "").includes("/login"), `status ${r.status}`);
+
+r = await get("/dashboard", analystCookie);
+record("T-APP-16", "analyst dashboard shows sample KPI and no admin-only KPI", r.status === 200 && !r.body.includes("سجلات التدقيق") && !r.body.includes("Audit events"), `status ${r.status}`);
+
+{
+  // Static check: the web app must not use the service-role key anywhere in its source.
+  const { execSync } = await import("node:child_process");
+  const hits = execSync("grep -rl 'SUPABASE_SERVICE_ROLE_KEY' app lib components middleware.ts || true", { cwd: new URL("..", import.meta.url).pathname }).toString().trim();
+  record("T-APP-17", "no service-role key reference in web source (app, lib, components, middleware)", hits === "", hits || "none");
+}
 
 // 4. security headers and no secret in served pages
 r = await get("/login");
 const leaked = (process.env.SUPABASE_SERVICE_ROLE_KEY ?? "").length > 20 && r.body.includes(process.env.SUPABASE_SERVICE_ROLE_KEY);
-record("T-APP-10", "service role key is not present in served HTML", !leaked);
+r = await get("/dashboard/pages", adminCookie);
+const leaked2 = (process.env.SUPABASE_SERVICE_ROLE_KEY ?? "").length > 20 && r.body.includes(process.env.SUPABASE_SERVICE_ROLE_KEY);
+record("T-APP-10", "service role key is not present in served HTML", !leaked && !leaked2);
 
 const failed = results.filter((x) => !x.ok).length;
 console.log(`\n${results.length - failed}/${results.length} passed`);

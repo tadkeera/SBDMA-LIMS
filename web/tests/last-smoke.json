@@ -54,6 +54,48 @@
     "detail": "status 200"
   },
   {
+    "id": "T-APP-11",
+    "desc": "QA officer is denied the RBAC screen (Super Administrator only)",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-12",
+    "desc": "page index lists all 173 Page IDs from the inventory",
+    "ok": true,
+    "detail": "status 200 rows=173"
+  },
+  {
+    "id": "T-APP-13",
+    "desc": "page detail renders for a Page ID (structure only, status SPECIFIED)",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-14",
+    "desc": "unknown Page ID returns 404",
+    "ok": true,
+    "detail": "status 404"
+  },
+  {
+    "id": "T-APP-15",
+    "desc": "anonymous page index redirects to /login",
+    "ok": true,
+    "detail": "status 307"
+  },
+  {
+    "id": "T-APP-16",
+    "desc": "analyst dashboard shows sample KPI and no admin-only KPI",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-17",
+    "desc": "no service-role key reference in web source (app, lib, components, middleware)",
+    "ok": true,
+    "detail": "none"
+  },
+  {
     "id": "T-APP-10",
     "desc": "service role key is not present in served HTML",
     "ok": true,

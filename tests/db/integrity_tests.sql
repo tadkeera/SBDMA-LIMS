@@ -3,7 +3,7 @@
 create or replace function public.run_db_integrity_tests()
 returns table(test_id text, description text, passed boolean, detail text)
 language plpgsql as $$
-declare ok boolean; msg text; n int; v int;
+declare ok boolean; msg text; n int; m int; v int;
 begin
   -- T-DB-01 unique business number (sample_no)
   ok := false;
@@ -69,11 +69,15 @@ begin
   where t.schemaname = 'public' and not c.relrowsecurity;
   return query select 'T-DB-08', 'RLS enabled on all public tables', n = 0, 'tables without RLS=' || n;
 
-  -- T-DB-09 anon and authenticated have no table privileges
-  n := 0;
+  -- T-DB-09 anon has no table privileges; authenticated has SELECT only on the Phase 7 allow-list (migration 0007)
   select count(*) into n from information_schema.table_privileges
-   where table_schema = 'public' and grantee in ('anon', 'authenticated');
-  return query select 'T-DB-09', 'anon / authenticated have no table grants', n = 0, 'grants=' || n;
+   where table_schema = 'public' and grantee = 'anon';
+  select count(*) into m from information_schema.table_privileges
+   where table_schema = 'public' and grantee = 'authenticated'
+     and not (privilege_type = 'SELECT' and table_name in ('users','user_roles','roles','permissions',
+       'role_permissions','samples','test_requests','products'));
+  return query select 'T-DB-09', 'anon has no table grants; authenticated SELECT-only on allow-list', n = 0 and m = 0,
+    'anon=' || n || ' authenticated_outside_allowlist=' || m;
 
   -- T-DB-10 storage bucket is private
   select count(*) into n from storage.buckets where id = 'sbdma-files' and public = false;
@@ -116,17 +120,12 @@ begin
   select count(*) into n from public.roles r where not exists (select 1 from public.role_permissions rp where rp.role_id = r.id);
   return query select 'T-RBAC-06', 'every role has at least one permission', n = 0, 'roles without permission=' || n;
 
-  -- T-SEC-01 authenticated browser role cannot read business tables (deny by default, RLS and grants)
-  ok := false; msg := null;
+  -- T-SEC-01 authenticated role without a session sees no samples (RLS: no session, no rows)
+  perform set_config('request.jwt.claims', '', true);
   set role authenticated;
-  begin
-    perform 1 from public.samples limit 1;
-    msg := 'query succeeded';
-  exception when insufficient_privilege then ok := true; msg := sqlerrm;
-  when others then msg := sqlerrm;
-  end;
+  select count(*) into n from public.samples;
   reset role;
-  return query select 'T-SEC-01', 'authenticated role cannot read samples', ok, msg;
+  return query select 'T-SEC-01', 'authenticated role without a session reads 0 samples', n = 0, 'rows=' || n;
 
   -- T-SEC-02 anon role cannot write roles
   ok := false; msg := null;

@@ -1,0 +1,71 @@
+# Stage Exit Report — Phase 7: Application foundation (web, auth, RBAC policies)
+
+Template: docs/STAGE_EXIT_REPORT_TEMPLATE.md · Date: 2026-12-27 · Operator: build agent, under owner instruction.
+
+1. **Phase / stage:** Roadmap Phase 7 as scoped in DEC-34: application foundation in `web/`, sign-in, session, RTL/LTR, RBAC read policies in the database, app tests, and structure routes for every Page ID in the Page Inventory (MBS build gates B1 and B2, partly).
+2. **Date & operator:** 2026-12-27; agent. Owner instructions this turn: approve DEC-31, DEC-32, the column-type review plan (DEC-33); decide whether Phase 7 continues (agent decided yes, DEC-34); finish the rest of Phase 7.
+3. **Scope delivered:**
+   - **Database (migration 0007, DEC-34/35):** SELECT-only policies for the authenticated role on 8 tables. Helpers `has_perm`, `has_role`, `current_app_user_id`, `my_roles`, `my_permissions` (SECURITY DEFINER). Writes stay denied by default.
+   - **Web app (`web/`):** Next.js 15.5.31, React 19.1.10, `@supabase/ssr` 0.12.7, `@supabase/supabase-js` 2.121.0.
+     - Sign-in and sign-out with Supabase Auth; middleware refreshes the session and protects `/dashboard`.
+     - Arabic default (RTL), English switch (LTR); demo banner on every page.
+     - Dashboard (sample, request and product counts); samples list (read-only); RBAC matrix (Super Administrator only).
+     - Page index: all 173 Page IDs from `docs/PAGE_INVENTORY.md` (`web/lib/page-manifest.json`). Each has a detail route showing it as structure only.
+     - **Service-role key is no longer used by the web app.** All reads go through the signed-in user's client, so RLS applies (T-APP-17).
+   - **Tests:** RLS tests T-RLS-01..11 (`tests/db/rls_tests.sql`), 11/11 PASS. Web smoke T-APP-01..17 (`web/tests/smoke.mjs`), 17/17 PASS. Integrity suite T-DB/T-RBAC/T-SEC, 23/23 PASS.
+4. **Files created / modified:**
+   - supabase/migrations/0007_rls_read_policies.sql (new)
+   - tests/db/rls_tests.sql, tests/db/RLS_RESULTS_2026-12-27.txt (new); tests/db/integrity_tests.sql (T-DB-09 and T-SEC-01 updated, see item 8); tests/db/RESULTS_2026-12-27.txt
+   - web/: package.json, tsconfig.json, next.config.mjs, middleware.ts, lib/*, app/* (login, dashboard, samples, rbac, pages, pages/[id]), components/LangSwitch.tsx, tests/smoke.mjs, tests/last-smoke.json, lib/page-manifest.json. `lib/supabase/admin.ts` deleted.
+   - docs/RBAC_MATRIX.md (role names verified; access decisions added); docs/architecture/COLUMN_REVIEW_PLAN.md (new); docs/PROJECT_DECISIONS.md (DEC-31..36).
+5. **Database changes & migrations:** 0007 applied to the live Demo database and recorded in `supabase_migrations.schema_migrations` (version 202612270007). Rollback: `drop policy` on the 8 policies, `revoke select` on the 8 tables, `drop function` on the 5 helpers. Not run as a test.
+6. **Security:**
+   - anon: no table privileges (T-DB-09, T-RLS-01).
+   - authenticated without a session: 0 rows (T-RLS-02, T-SEC-01).
+   - analyst: samples and own profile only; cannot read the role matrix (T-RLS-03..05).
+   - QA officer: no roles, own profile only (T-RLS-06..07).
+   - Super Administrator: 13 roles and all profiles (T-RLS-08..09).
+   - No write grant for authenticated (T-RLS-10).
+   - Session helpers return only the caller's own codes (T-RLS-11).
+   - Server-side permission checks are kept as a second layer (defence in depth).
+7. **API / integration:** Supabase Auth password sign-in is in use. No custom API routes. No deployment yet.
+8. **Tests executed:**
+   - Integrity: 23/23 PASS (`tests/db/RESULTS_2026-12-27.txt`).
+   - RLS: 11/11 PASS (`tests/db/RLS_RESULTS_2026-12-27.txt`).
+   - Web smoke: 17/17 PASS (`web/tests/last-smoke.json`). Build passes. Type check passes.
+   - **Test changes this turn (disclosed):** T-DB-09 changed from "no table grants" to "anon has none; authenticated has SELECT only on the 8-table allow-list". T-SEC-01 changed from "authenticated is denied" to "authenticated without a session reads 0 rows". Both changes follow the migration 0007 design. The new T-RLS tests cover the same ground at row level.
+   - Not executed: restore test (AT-14); full migration rollback test; accessibility test; performance test (NFR-01); AT-34 portability PoC; write-policy tests (no write policies yet); scope-filter tests (no scope enforcement yet).
+9. **Evidence:** tests/db/RESULTS_2026-12-27.txt; tests/db/RLS_RESULTS_2026-12-27.txt; web/tests/last-smoke.json; docs/RBAC_MATRIX.md; docs/architecture/COLUMN_REVIEW_PLAN.md.
+10. **Known limitations (honest list):**
+    - **Build gate B1 is partly met.** All 173 Page IDs are reachable (T-APP-12), but each is structure only. The atomic per-page specification (fields, validation, states, roles per page) is not written. **GAP-10 stays OPEN.**
+    - **Role-specific dashboards are not built.** The MBS B1 scope says "لوحات الأدوار". The current dashboard is generic, with three counts.
+    - **Design system is minimal.** Plain CSS, no component library, no full accessibility audit (GAP-12 stays OPEN).
+    - **Build gate B2 is partly met.** RBAC read policies and permission tests exist. Settings, audit screens, workflow engine, documents, and notifications are not built. Whether these belong to Phase 7 or to a later phase is an **owner decision (not yet taken)**.
+    - No write policies. No scope enforcement (by department, site or delegation). The read screens do not change data.
+    - The admin permission for DEPT_MANAGER, LAB_DIRECTOR and QA_OFFICER is in the matrix, but the RBAC screen and system tables are Super Administrator only (DEC-35, pending owner confirmation).
+    - Demo passwords are in `/home/user/work/demo_credentials.txt`, outside the repo. Rotate before shared use.
+    - Node 20 is used. The Supabase client warns that Node 20 is deprecated.
+    - Preview server on port 3000 is the Demo app, with synthetic data only.
+    - Supabase plan tier is still not verified via the API (owner says Free).
+11. **Defects:** None open in the code. Defect found and fixed in this phase: the first RBAC screen check used a string count that gave a false failure (test logic, not app logic). The app logic was correct.
+12. **Requirement status:**
+    - FR-045 (users, roles, permissions): PARTIAL. Read side only; no admin screens to change roles.
+    - NFR-04 (security, MFA): PARTIAL. Sign-in is live; MFA is not enabled (DEC-26 cancelled; DEC-16 rule stands).
+    - STD-08 (UI/UX, RTL/LTR): PARTIAL. RTL/LTR switch works; no UI test suite beyond smoke tests.
+    - GAP-10 (atomic page inventory): OPEN.
+    - AT-14 (restore): NOT TESTED.
+13. **Quality gates (MBS §13):**
+    - A Coverage: PASS for the Phase 7 scope in DEC-34.
+    - B Architecture: PASS (no change to the approved architecture; service-role key removed from the app).
+    - C Functional detail: PARTIAL (page specifications pending).
+    - D Verification: PARTIAL. 23 integrity, 11 RLS, 17 smoke tests pass; accessibility, performance, restore and write-policy tests not executed.
+    - E Build authorization: **PENDING.** MBS §20 sign-offs from operations, QA, IT and security have NOT been given.
+14. **Git checkpoint:** commit after this report, see the execution log section 10i. Previous: `5debe90`.
+15. **Deployment state:** Not deployed. Production branch change deferred (DEC-27). Build-skip rule active. Pushes to `main` create production deployments that are cancelled by the interim control.
+16. **Decision: CONDITIONAL PASS (recommended for owner review).** Conditions: (1) per-page specifications (GAP-10) before B1 can pass; (2) role dashboards and the owner decision on the remaining B2 modules; (3) owner confirmation of DEC-35; (4) MBS §20 sign-offs before any build authorization or deployment. The agent does not record the owner's Phase 7 approval.
+17. **Next steps and owner items:**
+    - Owner: approve or reject the Phase 7 scope in DEC-34, and decide where the remaining B1/B2 modules go.
+    - Owner: confirm DEC-35.
+    - Owner or lab: lab confirmation of the derived-role permission rows (DEC-36).
+    - Owner: approve the column review plan execution order (F1 first), and supply lab inputs listed in COLUMN_REVIEW_PLAN §5.
+    - Sign-offs (operations, QA, IT, security) for gate E: not given.

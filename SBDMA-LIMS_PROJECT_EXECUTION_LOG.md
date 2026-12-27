@@ -149,3 +149,12 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 - Demo sign-in accounts created (demo.admin, demo.analyst, demo.qa); passwords stored outside the repo.
 - Phase 7 foundation in web/: login, session, RTL/LTR, dashboard, samples, RBAC screen. Build passes; web smoke 10/10 PASS. Not deployed.
 - Open: column review, DEC-31/32 confirmation, derived-role confirmation, RBAC RLS policies, restore/rollback tests, gate E sign-offs.
+
+## 10i. Owner approvals and Phase 7 completion (2026-12-27)
+- Owner approved: DEC-31 (C-11), DEC-32 (T-RBAC-03 rule), column-type review plan (DEC-33, `docs/architecture/COLUMN_REVIEW_PLAN.md`).
+- Role names verified against MBS §15.3 (13/13) and the Arabic role table. Lab confirmation of derived-role permission rows: OPEN (DEC-36).
+- Phase 7 scope decided (DEC-34): continue. Migration 0007 (SELECT-only RLS, helpers). Web app uses the user's client only; service-role key removed from the app.
+- DEC-35 (Super Administrator only for system tables and RBAC screen): agent decision, pending owner confirmation.
+- Tests: integrity 23/23; RLS 11/11 (`tests/db/rls_tests.sql`); web smoke 17/17. Build and type check pass.
+- Page index: 173 Page IDs reachable as structure-only pages (B1 partial). Per-page specs (GAP-10) and role dashboards still open.
+- Reports: PHASE_6_EXIT_REPORT revision 3; PHASE_7_EXIT_REPORT (Conditional Pass, owner approval pending).
