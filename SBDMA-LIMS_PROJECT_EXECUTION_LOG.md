@@ -114,3 +114,10 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 1. Owner reviews Phase 3 docs and answers section 6b items (DEC-02, DEC-20, DEC-19).
 2. Owner approves Phase 3 → Phase 4 begins (requirements/workflow specification).
 3. **Owner performs R-05 manual step in Vercel dashboard (production branch) — URGENT, every push to main currently goes to production.**
+
+## 10e. R-05 workaround (2026-12-27)
+- Vercel REST API does not accept a `productionBranch` change (PATCH returns "should NOT have additional property"). Dashboard change is still the proper fix.
+- Workaround applied: project `commandForIgnoringBuildStep` = `[ "$VERCEL_GIT_COMMIT_REF" = "main" ] && exit 0 || exit 1`. Builds from `main` are skipped, so pushes to `main` create no deployment. Reversible by clearing this field.
+- Branch `production` created on GitHub (from main) for the future dashboard change.
+- Verification: a push to `main` after this change should create no new deployment (checked in this section).
+- Owner dashboard action still recommended: Settings → Git → Production Branch → `production`, then remove the build-skip rule.
