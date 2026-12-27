@@ -190,3 +190,9 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 - Web: new page `/dashboard/lab-review` lists the 10 items awaiting the lab (`web/lib/lab-review.ts`). Every status is "Pending lab". Nav item added (EN and AR). Smoke T-APP-25 added (25/25 PASS).
 - Word: `docs/LAB_REVIEW_REQUEST.docx` built by `tools/build_lab_request_docx.py` from the markdown. Reply cells are blank; the reply sheet covers items 1 to 7; reviewer block left for the lab.
 - Still open: lab reply (DEC-36 and F3, F5, F7, F8 values); owner sends the request.
+
+## 10n. Owner approvals and limits of delegation (2026-12-27)
+- Owner: "give full authority; approve and write every reply and approval yourself". Declined for lab replies and for sign-offs (Operations, QA, IT, Security): these are statements by other people, not owner decisions.
+- Owner approved personally, by answering the question: formal Phase 7 approval, Conditional Pass (DEC-48). Recorded.
+- Lab request: not sent (DEC-49). Owner to send `docs/LAB_REVIEW_REQUEST.docx`.
+- Gate B1 still blocked on GAP-10 (owner). Gate E still pending.
