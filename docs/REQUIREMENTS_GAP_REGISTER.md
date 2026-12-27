@@ -8,8 +8,8 @@ Date: 2026-12-27. Gaps from Requirements & Architecture Audit V1.0 (GAP-01..16) 
 | --- | --- | --- | --- | --- |
 | GAP-01 | Critical | No full RTM | Created: docs/REQUIREMENTS_TRACEABILITY.md covering FR, BR, NFR, ADD, AT-01..34, pages, modules, roles, entities, planned tests. | Partially closed — rows SPECIFIED; tests NOT EXECUTED; per-row test case authoring pending. |
 | GAP-02 | Critical | Entities for six extensions | Extension entities listed in readiness §5 are mapped in RTM. Missing from the 52-entity list: training/competency, ELN, calculation versions, import batches (C-06, C-07). | OPEN — ERD and DDL in Phase 5/6. |
-| GAP-03 | High | Regulatory library detail | Entities and workflow WF-REG-01 identified; AT-15..17 defined. | OPEN — detailed FS in Phase 5. |
-| GAP-04 | High | AI governance detail | ADD-AI entities, WF-AI-01, AT-18..21, policy events mapped. | OPEN — RAG design in Phase 5/7. |
+| GAP-03 | High | Regulatory library detail | Entities and workflow WF-REG-01 identified; AT-15..17 defined. | Entities in DATA_DICTIONARY §B (5.2). Detailed FS still Phase 7/8. | Phase 5 partly done |
+| GAP-04 | High | AI governance detail | ADD-AI entities, WF-AI-01, AT-18..21, policy events mapped. | RAG and governance design in ARCHITECTURE §11 and ADR-005; provider choice needs security ratification. | Phase 5 partly done |
 | GAP-05 | High | Offline capability matrix | Offline Capability Matrix (readiness §7) reproduced in ADD-OFF / DEC-12. | OPEN — policy approval needed (C-08). |
 | GAP-06 | High | Acceptance tests for extensions | AT-15..AT-34 defined (readiness §8) and mapped. | Partially closed — tests not written or executed. |
 | GAP-07 | High | Standards applicability | docs/STANDARDS_APPLICABILITY_MATRIX.md: STD-01..43 proposed Applicable/Partial/N/A with evidence. | Partially closed — owner must confirm (STD-42). |
@@ -18,10 +18,10 @@ Date: 2026-12-27. Gaps from Requirements & Architecture Audit V1.0 (GAP-01..16) 
 | GAP-10 | Medium | Page inventory not atomic | docs/PAGE_INVENTORY.md draft: 170+ Page IDs with route, module, status. Roles, states and actions pending. | OPEN — full atomic inventory in Phase 7. |
 | GAP-11 | Medium | Workflow specs missing for some modules | WF-COC-01, WF-REG-01, WF-AI-01, WF-OFF-01, WF-VAL-01, WF-RES-01 from readiness §6 mapped. Documents, calibration, stock, training, stability and change workflows still to specify. | OPEN — Phase 5. |
 | GAP-12 | Medium | UX/Theme/AJAX acceptance | Mapped to STD-07/08/09 and NFR-08..10 with UI test IDs. | OPEN — UI tests Phase 7/11. |
-| GAP-13 | Medium | Portability unproven | AT-34 and ARCH-01 planned; Portability Matrix in Phase 5 (ADR). | OPEN — PoC in Phase 5/12. |
+| GAP-13 | Medium | Portability unproven | AT-34 and ARCH-01 planned; Portability Matrix in Phase 5 (ADR). | Design: PORTABILITY_MATRIX.md. Proof: AT-34 PoC NOT EXECUTED (Phase 12). | Design done; proof open |
 | GAP-14 | Medium | Standards count conflict | Recorded as C-01; 43 numbered items adopted. | Closed by decision proposal — owner confirm. |
 | GAP-15 | Medium | RBAC matrix | Role list (MBS 15.3) and permissions referenced by FR-045; full matrix (view/create/edit/delete/assign/review/approve/export/admin) pending. | OPEN — Phase 5 RBAC matrix. |
-| GAP-16 | Medium | Data dictionary not physical | Entity names listed; field-level dictionary pending. | OPEN — Phase 5. |
+| GAP-16 | Medium | Data dictionary not physical | Entity names listed; field-level dictionary pending. | Key-field dictionary for 52 core + 33 extension entities: DATA_DICTIONARY.md. Column types and indexes still Phase 6. | Partly closed |
 
 ## 2. Conflicts and open decisions (C-xx)
 
@@ -34,8 +34,8 @@ Rule (MBS §5, SRS §4): conflicts are recorded with both statements, the source
 | C-03 | Reference systems set | Prompt LIMS lists 5 systems (LabWare, SampleManager, LabVantage, STARLIMS, Sapio); MBS benchmarks LabWare, SampleManager, LabVantage, SENAITE (+OpenLab). | Add STARLIMS and Sapio to reference register as functional context only. | Proposed (GAP-09) | Phase 3 |
 | C-04 | Entity count vs table | MBS states 52 entities; several rows group multiple tables (roles/permissions, deviations/capa, reagents/lots). | Normalize to separate tables in Data Dictionary; keep original group names in RTM. | Proposed (GAP-16) | Phase 5 |
 | C-05 | Quality module missing | CAPA, Deviations, Change Control, Internal Audits are in the mandatory roadmap and Page Inventory (QLT) but no numbered module in 24-module catalog. | Place under M06 (OOS & Quality) as extended scope; keep IDs; owner to confirm module boundary. | OPEN | Owner (DEC-15) |
-| C-06 | Training & competency entities | FR-014 and BR-01 require analyst qualification and method authorization; no such entity in the 52-entity list. | Add training/competency tables in Phase 5 ERD extension. | OPEN (GAP-02) | Phase 5 |
-| C-07 | ELN entities | FR-040 (ELN/LES) requires templates/steps/entries; no ELN table in 52-entity list. | Add ELN tables in Phase 5 ERD extension. | OPEN (GAP-02) | Phase 5 |
+| C-06 | Training & competency entities | FR-014 and BR-01 require analyst qualification and method authorization; no such entity in the 52-entity list. | Proposed in DATA_DICTIONARY §C (training_courses, training_records, method_authorizations); awaiting ERD review. | OPEN until review | Phase 5 review |
+| C-07 | ELN entities | FR-040 (ELN/LES) requires templates/steps/entries; no ELN table in 52-entity list. | Proposed in DATA_DICTIONARY §C (eln_templates, eln_entries, eln_entry_steps); awaiting ERD review. | OPEN until review (GAP-02) | Phase 5 review |
 | C-08 | Offline priority | FR-049 is P2, but MBS 15.5 and ADD-OFF require Queue/idempotency/conflict detection; Offline is named as a Demo capability (MBS 3). | Implement minimal Demo Offline (queue, idempotency, conflict view) with prohibited list; full scope later. | OPEN | Owner confirm (DEC-12) |
 | C-09 | Production scope vs Demo | Mandatory prompt asks for production deployment (Phase 15); MBS says Demo is not regulatory approval and production is a separate gate. | Phase 13: Preview + Demo deployment. Production only after owner authorization and Gate D. | Proposed | Owner (DEC-18) |
 | C-10 | Supabase/Vercel plan limits | Vercel project is on Hobby plan; Supabase plan not confirmed. Requirements (backup, PITR, SLA NFR-02) may exceed plan capability. | Verify plan limits before claiming NFR-02/RPO/RTO; record as risk. | OPEN | Owner (DEC-19) |

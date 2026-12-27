@@ -7,8 +7,8 @@ Status values: **Applicable**, **Partial** (applies with stated limit), **N/A-Ju
 | STD ID | Standard | Status | Justification / how applied | Evidence artifact |
 |---|---|---|---|---|
 | STD-01 | تحليل المشروع والتخطيط | Applicable | RTM, gap register, register CSV, roadmap phases | docs/REQUIREMENTS_TRACEABILITY.md; docs/MBS_V1.1_MASTER_REGISTER.csv |
-| STD-02 | المعمارية البرمجية | Applicable | Modular monolith + adapter layer (MBS §9, §12) | ADR-001..010 (Phase 5) |
-| STD-03 | هيكلة الملفات والمجلدات | Applicable | Repo structure, tools/ and docs/ separated | repo tree + lint (Phase 5) |
+| STD-02 | المعمارية البرمجية | Applicable | Modular monolith + adapter layer (MBS §9, §12) | docs/architecture/ADR.md; ARCHITECTURE.md |
+| STD-03 | هيكلة الملفات والمجلدات | Applicable | Repo structure, tools/ and docs/ separated | repo tree (docs/architecture, tools, docs/stage-reports); lint not yet set up |
 | STD-04 | فصل لوحات التحكم | Applicable | Separate panels per role family (Admin, Lab, Quality, Auditor) | PAGE_INVENTORY routes + RBAC tests |
 | STD-05 | إدارة المستخدمين والأدوار والصلاحيات | Applicable | FR-045, BR-10/11, AT-13/33, RBAC baseline approved (DEC, Phase 4) | RBAC tests (Phase 8+) |
 | STD-06 | الشركات والفروع Multi-Tenancy | Partial | Demo = one organization; site/department scoping only (FR-046, ADR-009). No SaaS multi-tenancy in scope. | ADR-009 |
@@ -35,7 +35,7 @@ Status values: **Applicable**, **Partial** (applies with stated limit), **N/A-Ju
 | STD-27 | الاختبارات وضمان الجودة | Applicable | Only executed tests reported; NOT EXECUTED otherwise | test reports with IDs (DEC-17) |
 | STD-28 | معالجة الأخطاء والحالات الاستثنائية | Applicable | loading/empty/error/unauthorized/offline states per page | UI and API error tests |
 | STD-29 | الخصوصية وإدارة دورة حياة البيانات | Applicable | Synthetic Demo data only (DEC-07, DEC-11); retention policy to be owner-approved | privacy checklist |
-| STD-30 | قابلية التوسع والتطوير | Applicable | Modular monolith; migration path to Stage B | ADR, portability PoC (AT-34) |
+| STD-30 | قابلية التوسع والتطوير | Applicable | Modular monolith; migration path to Stage B | docs/architecture/PORTABILITY_MATRIX.md; AT-34 PoC NOT EXECUTED |
 | STD-31 | الممارسات البرمجية الممنوعة | Applicable | No secrets in repo/logs; no fake test claims; no silent overrides | secret scan per phase; code review |
 | STD-32 | حقوق التطوير والملكية | Applicable | Third-party licences tracked; SENAITE (GPL-2.0) used for concepts only (Phase 3) | docs/SENAITE_REFERENCE_ANALYSIS.md |
 | STD-33 | آلية العمل والتنفيذ | Applicable | Irreversible or data-affecting decisions go to the owner first | decision log |

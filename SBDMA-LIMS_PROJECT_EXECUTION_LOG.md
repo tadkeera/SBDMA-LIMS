@@ -121,3 +121,10 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 - Branch `production` created on GitHub (from main) for the future dashboard change.
 - Verification: a push to `main` after this change should create no new deployment (checked in this section).
 - Owner dashboard action still recommended: Settings → Git → Production Branch → `production`, then remove the build-skip rule.
+
+
+## 10f. Phase 5 — Technical architecture (2026-12-27)
+- Written: docs/architecture/ARCHITECTURE.md, ADR.md (ADR-001..010), DATA_DICTIONARY.md, ERD.md, PORTABILITY_MATRIX.md. Exit report: docs/stage-reports/PHASE_5_EXIT_REPORT.md.
+- Result: CONDITIONAL PASS. Gate B PARTIAL (ERD review and ratification pending). Gate E PENDING (sign-offs not given).
+- Tests: none executed in this phase; AT-34 NOT EXECUTED.
+- Owner items still open: Supabase TOTP MFA (owner account only), R-05 dashboard change, sign-offs and ADR ratification.
