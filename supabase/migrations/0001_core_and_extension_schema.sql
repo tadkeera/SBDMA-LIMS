@@ -88,6 +88,7 @@ create table if not exists "permissions" (
 -- MBS §10 (grouped row): روابط الصلاحيات
 create table if not exists "user_roles" (
   "id" uuid primary key default gen_random_uuid(),
+  "user_id" uuid,
   "role_id" uuid,
   "scope_type" text,
   "scope_id" text,
@@ -101,6 +102,7 @@ create table if not exists "user_roles" (
 -- MBS §10 (grouped row): روابط الصلاحيات
 create table if not exists "role_permissions" (
   "id" uuid primary key default gen_random_uuid(),
+  "role_id" uuid,
   "permission_id" uuid,
   "created_at" timestamptz not null default now(),
   "created_by" uuid,
@@ -469,6 +471,7 @@ create table if not exists "investigation_actions" (
 -- MBS §10 (grouped row): الانحرافات وCAPA
 create table if not exists "deviations" (
   "id" uuid primary key default gen_random_uuid(),
+  "quality_event_id" uuid,
   "description" text,
   "severity" text,
   "status" text,
@@ -482,6 +485,7 @@ create table if not exists "deviations" (
 -- MBS §10 (grouped row): الانحرافات وCAPA
 create table if not exists "capa_actions" (
   "id" uuid primary key default gen_random_uuid(),
+  "deviation_id" uuid,
   "action" text,
   "owner_id" uuid,
   "due_date" date,
@@ -553,6 +557,7 @@ create table if not exists "reagents" (
 -- MBS §10 (grouped row): الكواشف ودفعاتها
 create table if not exists "reagent_lots" (
   "id" uuid primary key default gen_random_uuid(),
+  "reagent_id" uuid,
   "lot_no" text,
   "opened_at" timestamptz,
   "expiry_at" timestamptz,
@@ -580,6 +585,7 @@ create table if not exists "reference_standards" (
 -- MBS §10 (grouped row): المواد القياسية ودفعاتها
 create table if not exists "standard_lots" (
   "id" uuid primary key default gen_random_uuid(),
+  "standard_id" uuid,
   "lot_no" text,
   "valid_until" date,
   "coa_document_id" uuid,
@@ -834,7 +840,7 @@ create table if not exists "units_of_measure" (
 create table if not exists "custody_events" (
   "id" uuid primary key default gen_random_uuid(),
   "sample_id" uuid,
-  "aliquot_id_nullable" text,
+  "aliquot_id" uuid,
   "event_type" text,
   "from_user_id" uuid,
   "to_user_id" uuid,
@@ -860,7 +866,7 @@ create table if not exists "custody_acknowledgements" (
   "actor_user_id" uuid,
   "action" text,
   "acknowledged_at" timestamptz,
-  "signature_record_id_nullable" text,
+  "signature_record_id" uuid,
   "created_at" timestamptz not null default now(),
   "created_by" uuid,
   "updated_at" timestamptz not null default now(),
@@ -943,8 +949,8 @@ create table if not exists "regulatory_spec_links" (
   "id" uuid primary key default gen_random_uuid(),
   "reference_id" uuid,
   "test_method_version_id" uuid,
-  "product_id_nullable" text,
-  "specification_id_nullable" text,
+  "product_id" uuid,
+  "specification_id" uuid,
   "approval_status" text,
   "approved_by" text,
   "approved_at" timestamptz,
@@ -1295,11 +1301,11 @@ create table if not exists "change_controls" (
 create table if not exists "validation_deviations" (
   "id" uuid primary key default gen_random_uuid(),
   "project_id" uuid,
-  "test_id_nullable" text,
+  "test_id" uuid,
   "description" text,
   "severity" text,
   "disposition" text,
-  "capa_id_nullable" text,
+  "capa_id" uuid,
   "created_at" timestamptz not null default now(),
   "created_by" uuid,
   "updated_at" timestamptz not null default now(),
@@ -1387,6 +1393,7 @@ create table if not exists "training_courses" (
 -- DEC-29: Training record (C-06, FR-014)
 create table if not exists "training_records" (
   "id" uuid primary key default gen_random_uuid(),
+  "user_id" uuid,
   "course_id" uuid,
   "completed_at" timestamptz,
   "expires_at" timestamptz,
@@ -1402,6 +1409,7 @@ create table if not exists "training_records" (
 -- DEC-29: Analyst authorization for a method version (C-06, BR-01)
 create table if not exists "method_authorizations" (
   "id" uuid primary key default gen_random_uuid(),
+  "user_id" uuid,
   "method_version_id" uuid,
   "valid_from" date,
   "valid_to" date,
@@ -1431,6 +1439,7 @@ create table if not exists "eln_templates" (
 -- DEC-29: ELN entry (C-07)
 create table if not exists "eln_entries" (
   "id" uuid primary key default gen_random_uuid(),
+  "template_id" uuid,
   "sample_id" uuid,
   "author_id" uuid,
   "status" text,
@@ -1445,6 +1454,7 @@ create table if not exists "eln_entries" (
 -- DEC-29: ELN entry step (C-07)
 create table if not exists "eln_entry_steps" (
   "id" uuid primary key default gen_random_uuid(),
+  "entry_id" uuid,
   "step_no" integer,
   "content" text,
   "recorded_at" timestamptz,
@@ -1459,7 +1469,9 @@ create table if not exists "eln_entry_steps" (
 alter table "sites" add constraint "sites_organization_id_fkey" foreign key ("organization_id") references "organizations"("id") on delete restrict;
 alter table "departments" add constraint "departments_site_id_fkey" foreign key ("site_id") references "sites"("id") on delete restrict;
 alter table "departments" add constraint "departments_manager_id_fkey" foreign key ("manager_id") references "users"("id") on delete restrict;
+alter table "user_roles" add constraint "user_roles_user_id_fkey" foreign key ("user_id") references "users"("id") on delete restrict;
 alter table "user_roles" add constraint "user_roles_role_id_fkey" foreign key ("role_id") references "roles"("id") on delete restrict;
+alter table "role_permissions" add constraint "role_permissions_role_id_fkey" foreign key ("role_id") references "roles"("id") on delete restrict;
 alter table "role_permissions" add constraint "role_permissions_permission_id_fkey" foreign key ("permission_id") references "permissions"("id") on delete restrict;
 alter table "test_requests" add constraint "test_requests_requester_id_fkey" foreign key ("requester_id") references "requesters"("id") on delete restrict;
 alter table "samples" add constraint "samples_request_id_fkey" foreign key ("request_id") references "test_requests"("id") on delete restrict;
@@ -1496,11 +1508,15 @@ alter table "quality_events" add constraint "quality_events_assignment_id_fkey" 
 alter table "oos_cases" add constraint "oos_cases_quality_event_id_fkey" foreign key ("quality_event_id") references "quality_events"("id") on delete restrict;
 alter table "oos_cases" add constraint "oos_cases_result_id_fkey" foreign key ("result_id") references "test_results"("id") on delete restrict;
 alter table "investigation_actions" add constraint "investigation_actions_oos_id_fkey" foreign key ("oos_id") references "oos_cases"("id") on delete restrict;
+alter table "deviations" add constraint "deviations_quality_event_id_fkey" foreign key ("quality_event_id") references "quality_events"("id") on delete restrict;
+alter table "capa_actions" add constraint "capa_actions_deviation_id_fkey" foreign key ("deviation_id") references "deviations"("id") on delete restrict;
 alter table "capa_actions" add constraint "capa_actions_owner_id_fkey" foreign key ("owner_id") references "users"("id") on delete restrict;
 alter table "instruments" add constraint "instruments_department_id_fkey" foreign key ("department_id") references "departments"("id") on delete restrict;
 alter table "instrument_calibrations" add constraint "instrument_calibrations_instrument_id_fkey" foreign key ("instrument_id") references "instruments"("id") on delete restrict;
 alter table "instrument_calibrations" add constraint "instrument_calibrations_certificate_file_id_fkey" foreign key ("certificate_file_id") references "documents"("id") on delete restrict;
 alter table "instrument_maintenance" add constraint "instrument_maintenance_instrument_id_fkey" foreign key ("instrument_id") references "instruments"("id") on delete restrict;
+alter table "reagent_lots" add constraint "reagent_lots_reagent_id_fkey" foreign key ("reagent_id") references "reagents"("id") on delete restrict;
+alter table "standard_lots" add constraint "standard_lots_standard_id_fkey" foreign key ("standard_id") references "reference_standards"("id") on delete restrict;
 alter table "standard_lots" add constraint "standard_lots_coa_document_id_fkey" foreign key ("coa_document_id") references "documents"("id") on delete restrict;
 alter table "column_usage_events" add constraint "column_usage_events_column_id_fkey" foreign key ("column_id") references "chromatography_columns"("id") on delete restrict;
 alter table "column_usage_events" add constraint "column_usage_events_instrument_id_fkey" foreign key ("instrument_id") references "instruments"("id") on delete restrict;
@@ -1519,16 +1535,20 @@ alter table "certificate_versions" add constraint "certificate_versions_file_id_
 alter table "notifications" add constraint "notifications_recipient_id_fkey" foreign key ("recipient_id") references "users"("id") on delete restrict;
 alter table "locations" add constraint "locations_site_id_fkey" foreign key ("site_id") references "sites"("id") on delete restrict;
 alter table "custody_events" add constraint "custody_events_sample_id_fkey" foreign key ("sample_id") references "samples"("id") on delete restrict;
+alter table "custody_events" add constraint "custody_events_aliquot_id_fkey" foreign key ("aliquot_id") references "sample_aliquots"("id") on delete restrict;
 alter table "custody_events" add constraint "custody_events_from_user_id_fkey" foreign key ("from_user_id") references "users"("id") on delete restrict;
 alter table "custody_events" add constraint "custody_events_to_user_id_fkey" foreign key ("to_user_id") references "users"("id") on delete restrict;
 alter table "custody_events" add constraint "custody_events_from_location_id_fkey" foreign key ("from_location_id") references "locations"("id") on delete restrict;
 alter table "custody_events" add constraint "custody_events_to_location_id_fkey" foreign key ("to_location_id") references "locations"("id") on delete restrict;
 alter table "custody_acknowledgements" add constraint "custody_acknowledgements_event_id_fkey" foreign key ("event_id") references "custody_events"("id") on delete restrict;
 alter table "custody_acknowledgements" add constraint "custody_acknowledgements_actor_user_id_fkey" foreign key ("actor_user_id") references "users"("id") on delete restrict;
+alter table "custody_acknowledgements" add constraint "custody_acknowledgements_signature_record_id_fkey" foreign key ("signature_record_id") references "electronic_signatures"("id") on delete restrict;
 alter table "regulatory_editions" add constraint "regulatory_editions_source_id_fkey" foreign key ("source_id") references "ai_sources"("id") on delete restrict;
 alter table "regulatory_references" add constraint "regulatory_references_edition_id_fkey" foreign key ("edition_id") references "regulatory_editions"("id") on delete restrict;
 alter table "regulatory_spec_links" add constraint "regulatory_spec_links_reference_id_fkey" foreign key ("reference_id") references "regulatory_references"("id") on delete restrict;
 alter table "regulatory_spec_links" add constraint "regulatory_spec_links_test_method_version_id_fkey" foreign key ("test_method_version_id") references "method_versions"("id") on delete restrict;
+alter table "regulatory_spec_links" add constraint "regulatory_spec_links_product_id_fkey" foreign key ("product_id") references "products"("id") on delete restrict;
+alter table "regulatory_spec_links" add constraint "regulatory_spec_links_specification_id_fkey" foreign key ("specification_id") references "specifications"("id") on delete restrict;
 alter table "regulatory_change_reviews" add constraint "regulatory_change_reviews_edition_id_fkey" foreign key ("edition_id") references "regulatory_editions"("id") on delete restrict;
 alter table "regulatory_change_reviews" add constraint "regulatory_change_reviews_reviewer_id_fkey" foreign key ("reviewer_id") references "users"("id") on delete restrict;
 alter table "ai_sources" add constraint "ai_sources_document_id_fkey" foreign key ("document_id") references "documents"("id") on delete restrict;
@@ -1558,10 +1578,16 @@ alter table "validation_trace_links" add constraint "validation_trace_links_requ
 alter table "validation_trace_links" add constraint "validation_trace_links_test_id_fkey" foreign key ("test_id") references "test_definitions"("id") on delete restrict;
 alter table "validation_trace_links" add constraint "validation_trace_links_evidence_id_fkey" foreign key ("evidence_id") references "validation_evidence"("id") on delete restrict;
 alter table "validation_deviations" add constraint "validation_deviations_project_id_fkey" foreign key ("project_id") references "validation_projects"("id") on delete restrict;
+alter table "validation_deviations" add constraint "validation_deviations_test_id_fkey" foreign key ("test_id") references "test_definitions"("id") on delete restrict;
+alter table "validation_deviations" add constraint "validation_deviations_capa_id_fkey" foreign key ("capa_id") references "capa_actions"("id") on delete restrict;
 alter table "analyst_capacity_snapshots" add constraint "analyst_capacity_snapshots_analyst_id_fkey" foreign key ("analyst_id") references "users"("id") on delete restrict;
 alter table "bottleneck_observations" add constraint "bottleneck_observations_workflow_id_fkey" foreign key ("workflow_id") references "workflow_definitions"("id") on delete restrict;
+alter table "training_records" add constraint "training_records_user_id_fkey" foreign key ("user_id") references "users"("id") on delete restrict;
 alter table "training_records" add constraint "training_records_course_id_fkey" foreign key ("course_id") references "training_courses"("id") on delete restrict;
 alter table "training_records" add constraint "training_records_evidence_document_id_fkey" foreign key ("evidence_document_id") references "documents"("id") on delete restrict;
+alter table "method_authorizations" add constraint "method_authorizations_user_id_fkey" foreign key ("user_id") references "users"("id") on delete restrict;
 alter table "method_authorizations" add constraint "method_authorizations_method_version_id_fkey" foreign key ("method_version_id") references "method_versions"("id") on delete restrict;
+alter table "eln_entries" add constraint "eln_entries_template_id_fkey" foreign key ("template_id") references "eln_templates"("id") on delete restrict;
 alter table "eln_entries" add constraint "eln_entries_sample_id_fkey" foreign key ("sample_id") references "samples"("id") on delete restrict;
 alter table "eln_entries" add constraint "eln_entries_author_id_fkey" foreign key ("author_id") references "users"("id") on delete restrict;
+alter table "eln_entry_steps" add constraint "eln_entry_steps_entry_id_fkey" foreign key ("entry_id") references "eln_entries"("id") on delete restrict;

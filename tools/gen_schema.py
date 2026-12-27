@@ -105,7 +105,7 @@ ALIAS = {"spec_version_id": "specification_versions", "specification_id": "speci
          "request_id": "test_requests", "method_id": "test_methods", "template_id": "eln_templates",
          "entry_id": "eln_entries", "author_id": "users", "course_id": "training_courses",
          "evidence_document_id": "documents", "source_id": "ai_sources", "model_id": "ai_model_registry",
-         "auth_event_id": "audit_events"}
+         "auth_event_id": "audit_events", "signature_record_id": "electronic_signatures", "capa_id": "capa_actions"}
 # Known duplicate concept: core chain_of_custody_events (MBS §10) and extension custody_events (Readiness §5.1), see C-11.
 # identity_provider_id is an external identifier, stored as text
 TEXT_TOKENS = {"identity_provider_id", "source_version_id", "skill_id", "control_lot_id", "protocol_id", "condition_id",
@@ -137,7 +137,7 @@ def expand(token):
     return [t] if t else []
 
 def tokens(fields):
-    fields = re.sub(r"\b(PK|FK|UNIQUE|unique)\b", "", fields)
+    fields = re.sub(r"\b(PK|FK|UNIQUE|unique|nullable)\b", "", fields, flags=re.I)
     parts = re.split(r"[،,;]", fields)
     out = []
     for p in parts:
@@ -182,11 +182,12 @@ def ctype(col):
     return "text"
 
 UNIQ_BY_TABLE = {}
-def make_entity(name, fields_raw, purpose, source):
+def make_entity(name, fields_raw, purpose, source, has_pk=True):
     UNIQ_BY_TABLE[name] = set(re.findall(r"([a-z_]+)\s+UNIQUE", fields_raw))
     cols = tokens(fields_raw)
-    # the first listed field of every source row is the entity's own primary key -> surrogate id
-    if cols and cols[0].endswith("_id"):
+    # the first listed field is the entity's own primary key ONLY when the source marks it (PK) or the row
+    # is an extension row (all extension rows list their key first). Grouped and approved rows list a foreign key first.
+    if has_pk and cols and cols[0].endswith("_id"):
         cols = cols[1:]
     # avoid clashes with the standard columns added to every table
     cols = ["version_label" if c == "version" else c for c in cols]
@@ -203,17 +204,18 @@ for raw, purpose, fields in core:
     if len(names) > 1:
         for n in names:
             if n in GROUP_OVERRIDE:
-                ENTITIES.append(make_entity(n, GROUP_OVERRIDE[n], purpose, "MBS §10 (grouped row)"))
+                ENTITIES.append(make_entity(n, GROUP_OVERRIDE[n], purpose, "MBS §10 (grouped row)", has_pk=False))
             else:
-                ENTITIES.append(make_entity(n, fields, purpose, "MBS §10 (grouped row)"))
+                ENTITIES.append(make_entity(n, fields, purpose, "MBS §10 (grouped row)", has_pk=("PK" in fields)))
     else:
         name = names[0]
         if name in GROUP_OVERRIDE:
-            fields = GROUP_OVERRIDE[name]
-        ENTITIES.append(make_entity(name, fields, purpose, "MBS §10"))
+            ENTITIES.append(make_entity(name, GROUP_OVERRIDE[name], purpose, "MBS §10", has_pk=False))
+        else:
+            ENTITIES.append(make_entity(name, fields, purpose, "MBS §10", has_pk=("PK" in fields)))
 
 for raw, fields, notes, sect in ext:
-    ENTITIES.append(make_entity(raw.strip(), fields, notes, "Readiness " + sect))
+    ENTITIES.append(make_entity(raw.strip(), fields, notes, "Readiness " + sect, has_pk=True))
 
 # approved C-06 / C-07 entities (DEC-29)
 APPROVED = [
@@ -225,7 +227,7 @@ APPROVED = [
     ("eln_entry_steps", "entry_id, step_no, content, recorded_at", "ELN entry step (C-07)", "DEC-29"),
 ]
 for n, f, p, s in APPROVED:
-    ENTITIES.append(make_entity(n, f, p, s))
+    ENTITIES.append(make_entity(n, f, p, s, has_pk=(n in ("training_courses", "eln_templates"))))
 
 # dedupe by name (keep first)
 seen = set(); E = []

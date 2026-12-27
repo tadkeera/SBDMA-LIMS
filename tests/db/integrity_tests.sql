@@ -86,6 +86,60 @@ begin
                     where c.table_schema = 'public' and c.table_name = t.table_name and c.constraint_type = 'PRIMARY KEY');
   return query select 'T-DB-11', 'every public table has a primary key', n = 0, 'without PK=' || n;
 
+
+  -- T-DB-13 C-11: chain_of_custody_events is a view over custody_events (DEC-31)
+  select count(*) into n from information_schema.views where table_schema = 'public' and table_name = 'chain_of_custody_events';
+  return query select 'T-DB-13', 'chain_of_custody_events is a view (C-11 resolved)', n = 1, 'views=' || n;
+
+  -- T-RBAC-01..06 approved RBAC baseline (DEC: RBAC approved; MBS §10 matrix + role table)
+  select count(*) into n from public.roles;
+  return query select 'T-RBAC-01', '13 roles present', n = 13, 'roles=' || n;
+  select count(*) into n from public.permissions;
+  return query select 'T-RBAC-02', '9 permission actions present', n = 9, 'permissions=' || n;
+  -- T-RBAC-03 separation of duties: an admin right never comes with an UNCONDITIONAL approval right.
+  -- Matrix rule (MBS §10): approval for managers and admins only under a separate, scoped delegation.
+  select count(*) into n from (
+    select rp.role_id from public.role_permissions rp join public.permissions p on p.id = rp.permission_id
+    group by rp.role_id having bool_or(p.code = 'admin')
+       and bool_or(p.code = 'approve_sign' and coalesce(rp.scope_note, '') not ilike '%delegat%')) x;
+  return query select 'T-RBAC-03', 'admin + approval only with delegation (separation of duties)', n = 0, 'unconditional violations=' || n;
+  -- T-RBAC-07 every approve_sign grant is conditional on a delegation
+  select count(*) into n from public.role_permissions rp join public.permissions p on p.id = rp.permission_id
+   where p.code = 'approve_sign' and coalesce(rp.scope_note, '') not ilike '%delegat%';
+  return query select 'T-RBAC-07', 'every approve_sign grant is conditional on delegation', n = 0, 'unconditional approve grants=' || n;
+  select count(*) into n from public.role_permissions rp join public.permissions p on p.id = rp.permission_id
+   join public.roles r on r.id = rp.role_id where r.code = 'SUPER_ADMIN' and p.code = 'approve_sign';
+  return query select 'T-RBAC-04', 'Super Administrator has no approve_sign', n = 0, 'grants=' || n;
+  select count(*) into n from public.role_permissions rp join public.permissions p on p.id = rp.permission_id
+   join public.roles r on r.id = rp.role_id where r.code = 'AI_SERVICE' and p.code <> 'view';
+  return query select 'T-RBAC-05', 'AI service identity can only view', n = 0, 'non-view grants=' || n;
+  select count(*) into n from public.roles r where not exists (select 1 from public.role_permissions rp where rp.role_id = r.id);
+  return query select 'T-RBAC-06', 'every role has at least one permission', n = 0, 'roles without permission=' || n;
+
+  -- T-SEC-01 authenticated browser role cannot read business tables (deny by default, RLS and grants)
+  ok := false; msg := null;
+  set role authenticated;
+  begin
+    perform 1 from public.samples limit 1;
+    msg := 'query succeeded';
+  exception when insufficient_privilege then ok := true; msg := sqlerrm;
+  when others then msg := sqlerrm;
+  end;
+  reset role;
+  return query select 'T-SEC-01', 'authenticated role cannot read samples', ok, msg;
+
+  -- T-SEC-02 anon role cannot write roles
+  ok := false; msg := null;
+  set role anon;
+  begin
+    insert into public.roles (code, name) values ('TEST-ANON', 'x');
+    msg := 'insert succeeded';
+  exception when insufficient_privilege then ok := true; msg := sqlerrm;
+  when others then msg := sqlerrm;
+  end;
+  reset role;
+  return query select 'T-SEC-02', 'anon role cannot insert into roles', ok, msg;
+
   -- T-DB-12 seed present and labelled SIMULATED
   select count(*) into n from public.organizations where code = 'DEMO-ORG' and name_en like '%SIMULATED%';
   return query select 'T-DB-12', 'demo organization present and labelled SIMULATED', n = 1, 'matches=' || n;

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "T-APP-01",
+    "desc": "login page renders (Arabic default, RTL)",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-02",
+    "desc": "English switch renders LTR",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-03",
+    "desc": "anonymous /dashboard redirects to /login",
+    "ok": true,
+    "detail": "status 307 -> /login"
+  },
+  {
+    "id": "T-APP-04",
+    "desc": "anonymous /dashboard/rbac redirects to /login",
+    "ok": true,
+    "detail": "status 307"
+  },
+  {
+    "id": "T-APP-05",
+    "desc": "super admin session reaches dashboard with demo banner",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-06",
+    "desc": "samples list shows synthetic sample DEMO-S-0001",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-07",
+    "desc": "RBAC matrix shows 13 roles and approve column for admin",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-08",
+    "desc": "analyst is denied the RBAC screen (no admin permission)",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-09",
+    "desc": "analyst can view samples (view permission)",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-10",
+    "desc": "service role key is not present in served HTML",
+    "ok": true,
+    "detail": ""
+  }
+]

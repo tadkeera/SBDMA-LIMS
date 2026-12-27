@@ -141,3 +141,11 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
   - Integrity tests: 13 / 13 PASS (tests/db/RESULTS_2026-12-27.txt).
 - Exit report: docs/stage-reports/PHASE_6_EXIT_REPORT.md. Decision: CONDITIONAL PASS (column review, C-11 decision, gate E pending).
 - Vercel build-skip rule verified earlier in 10e: pushes to main are CANCELED, production stays at the last READY deployment.
+
+## 10h. Phase 6 revision and Phase 7 start (2026-12-27)
+- Owner items this turn: (1) column types accepted as basis (column review still open); (2) C-11 custody table chosen (DEC-31, agent, pending owner confirmation); (3) backup run postponed; (4) roles and RBAC matrix entered (migration 0006, docs/RBAC_MATRIX.md); (6) tests run; (7) roles and RBAC approved by owner; Phase 7 started.
+- Schema regenerated (tools/gen_schema.py): 96 tables, 125 FKs, 0 unresolved. Earlier 0001 in e5cf480 was defective (role_permissions lost role_id). DB public schema rebuilt once (synthetic data only).
+- Integrity suite: 23/23 PASS. T-RBAC-03 rule changed to delegation-aware (DEC-32, agent, pending owner confirmation). The seed was not changed.
+- Demo sign-in accounts created (demo.admin, demo.analyst, demo.qa); passwords stored outside the repo.
+- Phase 7 foundation in web/: login, session, RTL/LTR, dashboard, samples, RBAC screen. Build passes; web smoke 10/10 PASS. Not deployed.
+- Open: column review, DEC-31/32 confirmation, derived-role confirmation, RBAC RLS policies, restore/rollback tests, gate E sign-offs.

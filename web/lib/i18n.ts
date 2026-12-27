@@ -1,0 +1,126 @@
+export type Lang = "ar" | "en";
+
+export const LANG_COOKIE = "sbdma_lang";
+
+export const dict = {
+  ar: {
+    appName: "SBDMA-LIMS",
+    demoBanner: "نسخة تجريبية (Demo): البيانات محاكاة فقط. ليست للاستخدام التجاري.",
+    login: {
+      title: "تسجيل الدخول",
+      subtitle: "أدخل بيانات الحساب المعتمد للوصول إلى لوحة التحكم.",
+      email: "البريد الإلكتروني",
+      password: "كلمة المرور",
+      submit: "دخول",
+      invalid: "بيانات الدخول غير صحيحة.",
+      missing: "أدخل البريد الإلكتروني وكلمة المرور.",
+    },
+    nav: {
+      dashboard: "لوحة التحكم",
+      samples: "العينات",
+      rbac: "الأدوار والصلاحيات",
+    },
+    shell: {
+      signOut: "تسجيل الخروج",
+      language: "English",
+      roles: "الأدوار",
+      noRoles: "بدون دور",
+      simulated: "محاكاة",
+    },
+    dashboard: {
+      title: "لوحة التحكم",
+      intro: "مؤشرات أولية من قاعدة البيانات. كل السجلات تجريبية.",
+      kpiSamples: "العينات",
+      kpiRequests: "طلبات الفحص",
+      kpiProducts: "المنتجات",
+      kpiRoles: "الأدوار",
+      kpiUsers: "المستخدمون",
+      kpiAudit: "سجلات التدقيق",
+      recent: "أحدث العينات",
+    },
+    samples: {
+      title: "العينات",
+      intro: "قائمة قراءة فقط. لا يتم تعديل السجلات من هذه الشاشة في الإصدار الحالي.",
+      sampleNo: "رقم العينة",
+      request: "طلب الفحص",
+      product: "المنتج",
+      type: "النوع",
+      status: "الحالة",
+      created: "تاريخ الإنشاء",
+      empty: "لا توجد عينات.",
+    },
+    rbac: {
+      title: "مصفوفة الصلاحيات",
+      intro: "الحد الأدنى المعتمد للنسخة التجريبية. الخلية تعرض نطاق الصلاحية. الاعتماد يحتاج تفويضاً منفصلاً.",
+      role: "الدور",
+      derivedNote: "الأدوار الخمسة الأخيرة مشتقة من أوصاف الأدوار وتحتاج تأكيد المختبر.",
+      noAccess: "هذه الشاشة تتطلب صلاحية الإدارة.",
+    },
+    common: {
+      forbidden: "لا تملك صلاحية عرض هذه الشاشة.",
+      back: "العودة للوحة التحكم",
+      error: "تعذر تحميل البيانات. حاول لاحقاً.",
+    },
+  },
+  en: {
+    appName: "SBDMA-LIMS",
+    demoBanner: "Demo build: data is simulated only. Not for commercial use.",
+    login: {
+      title: "Sign in",
+      subtitle: "Enter your approved account to open the control panel.",
+      email: "Email",
+      password: "Password",
+      submit: "Sign in",
+      invalid: "The email or password is incorrect.",
+      missing: "Enter your email and password.",
+    },
+    nav: {
+      dashboard: "Dashboard",
+      samples: "Samples",
+      rbac: "Roles & permissions",
+    },
+    shell: {
+      signOut: "Sign out",
+      language: "العربية",
+      roles: "Roles",
+      noRoles: "No role",
+      simulated: "SIMULATED",
+    },
+    dashboard: {
+      title: "Dashboard",
+      intro: "Early indicators from the database. All records are synthetic.",
+      kpiSamples: "Samples",
+      kpiRequests: "Test requests",
+      kpiProducts: "Products",
+      kpiRoles: "Roles",
+      kpiUsers: "Users",
+      kpiAudit: "Audit events",
+      recent: "Latest samples",
+    },
+    samples: {
+      title: "Samples",
+      intro: "Read-only list. Records cannot be changed from this screen in this release.",
+      sampleNo: "Sample no.",
+      request: "Test request",
+      product: "Product",
+      type: "Type",
+      status: "Status",
+      created: "Created",
+      empty: "No samples.",
+    },
+    rbac: {
+      title: "Permission matrix",
+      intro: "Approved minimum baseline for the Demo. Each cell shows the scope. Approval needs a separate delegation.",
+      role: "Role",
+      derivedNote: "The last five roles are derived from role descriptions and need lab confirmation.",
+      noAccess: "This screen requires the administration permission.",
+    },
+    common: {
+      forbidden: "You do not have permission to view this screen.",
+      back: "Back to dashboard",
+      error: "Could not load data. Try again later.",
+    },
+  },
+} as const;
+
+export type Dict = (typeof dict)[Lang];
