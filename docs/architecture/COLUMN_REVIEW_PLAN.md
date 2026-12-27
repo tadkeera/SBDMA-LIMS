@@ -48,7 +48,7 @@ Spot checks on this date: dates are correct (`timestamptz` / `date`). Quantities
 
 ## 4. Acceptance criteria
 
-- F1, F2 and F3 are changed and tested. F4 is done for every table that has an MBS state list. Every table with no list has a recorded gap.
+- F1, F2 and F3 are changed and tested. F3 structure: migration 0011 (DEC-42); values are demo proposals until the lab confirms. F4 partial: samples.status done (0012, DEC-43); other status columns are gaps (no MBS list). F4 is done for every table that has an MBS state list. Every table with no list has a recorded gap.
 - The DATA_DICTIONARY lists the final type of every column.
 - No column changes type without a migration, a test, and a decision record.
 - Units and precision are decided for every numeric column (F7).

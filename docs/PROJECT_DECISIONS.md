@@ -45,3 +45,19 @@ Date: 2026-12-27. Each significant decision: statement, status, and source. Deci
 | DEC-39 | Phase 7 Conditional Pass (`docs/stage-reports/PHASE_7_EXIT_REPORT.md`, revision 2): owner accepts the listed conditions. | **Owner accepted the conditions (2026-12-27): \"اعتمد الشروط\".** Phase 7 is closed as Conditional Pass. Gate B1 does not pass until GAP-10 is complete (DEC-40). Phase 7 approval is recorded as conditional, not full. | PHASE_7_EXIT_REPORT §16 |
 | DEC-40 | Per-page specifications (GAP-10) are written by the owner. Template: `docs/PAGE_SPEC_TEMPLATE.csv` (173 Page IDs). | **Owner decision (2026-12-27): \"المالك هو من يكتب المواصفات\".** The agent does not write field, validation or state specifications. | GAP-10 |
 | DEC-41 | Column review F2 (ai_retrieval_citations.relevance_score to numeric(5,4), CHECK 0..1) | **Done under the approved order (DEC-38), migration 0010.** Tests T-DB-17..18 PASS. | COLUMN_REVIEW_PLAN §2 |
+| DEC-42 | Column review F3 (result model, migration 0011): result type and precision on `test_definitions`, LIST values in `result_list_values`, one value rule per result type (NUMERIC / TEXT / PASS_FAIL / LIST), `test_results.unit` replaced by `unit_id` (units_of_measure), audit trigger on results. | **Owner approved (2026-12-27): "اعتمد جميع القيم".** Migration 0011 applied to Demo DB. T-DB-14..16 rewritten for the new model. Integrity 28/28, RLS 14/14. Demo parameters are labelled DEMO-PROPOSED: decimal_places=2 and rounding "half-up, pending lab" on DEMO-TST-ASSAY; PASS_FAIL, TEXT and LIST synthetic parameters. **Lab confirmation of result types, precision, rounding and LIST values is still OPEN.** `result_list_values` has no grant to `authenticated` (not on the T-DB-09 allow-list). | COLUMN_REVIEW_PLAN F3 |
+| DEC-43 | Column review F4 (partial): `samples.status` restricted to the 20 values of the MBS §15.4 Sample Lifecycle (migration 0012); demo value `received` changed to `Received`. Other 28 status columns with no MBS state list are recorded as gaps and are NOT constrained (no states invented). Gaps include `test_requests.status` (value `submitted`), `users.status` and `organizations.status` (value `active`). | **Agent decision under DEC-38 (column review order). Owner may reverse.** Test T-DB-19 added (integrity now 29 checks). | COLUMN_REVIEW_PLAN F4 |
+
+## Mapping: uploaded lab response (SBDMA-LIMS-LAB-REV-001) to this register
+
+No approved entry is renumbered. The uploaded document numbers its items DEC-36..40. Each one maps to this register as follows:
+
+| Uploaded document | Topic | Register entry |
+|---|---|---|
+| DEC-36 | Roles (§A) | DEC-36 (same topic, OPEN, lab) |
+| DEC-37 | Rounding (§B, F1) | No register entry. Lab input in COLUMN_REVIEW_PLAN §5 (register DEC-37 is the B1/B2 module scope, a different topic). |
+| DEC-38 | Result types (§C, F3) | DEC-42 (F3 applied for Demo; values PROPOSED) |
+| DEC-39 | Status lists (§C, F4) | DEC-43 (samples.status follows MBS §15.4; no lab input needed for this list). Other status columns: gaps, see DEC-43. |
+| DEC-40 | Units (§D) | DEC-42 (units_of_measure reused) |
+
+Status of the uploaded document: **PROPOSALS. Not lab-confirmed.** It requires lab confirmation wherever input is missing (DEC-36 stays OPEN).

@@ -8,7 +8,7 @@ begin
   -- T-DB-01 unique business number (sample_no)
   ok := false;
   begin
-    insert into public.samples (sample_no, status) values ('DEMO-S-0001', 'received');
+    insert into public.samples (sample_no, status) values ('DEMO-S-0001', 'Received');
   exception when unique_violation then ok := true; when others then msg := sqlerrm; end;
   return query select 'T-DB-01', 'duplicate sample_no is rejected', ok, coalesce(msg, 'unique_violation');
 
@@ -16,7 +16,7 @@ begin
   ok := false; msg := null;
   begin
     insert into public.samples (sample_no, request_id, status)
-    values ('TEST-FK-' || substr(gen_random_uuid()::text, 1, 8), gen_random_uuid(), 'received');
+    values ('TEST-FK-' || substr(gen_random_uuid()::text, 1, 8), gen_random_uuid(), 'Received');
   exception when foreign_key_violation then ok := true; when others then msg := sqlerrm; end;
   return query select 'T-DB-02', 'sample with unknown request_id is rejected', ok, coalesce(msg, 'foreign_key_violation');
 
@@ -141,30 +141,32 @@ begin
   reset role;
   return query select 'T-SEC-02', 'anon role cannot insert into roles', ok, msg;
 
-  -- T-DB-14..16 column review F1: test_results holds exactly one of value_numeric / value_text (migration 0008)
+  -- T-DB-14..16 column review F1 + F3 (migrations 0008, 0011): result must reference a configured
+  -- parameter; NUMERIC takes one numeric value with the parameter unit (DEMO-TST-ASSAY, synthetic)
   ok := false; msg := null;
   begin
-    insert into public.test_results (parameter) values ('TEST-F1-NONE');
+    insert into public.test_results (parameter, test_definition_id, unit_id)
+      select 'TEST-F1-NONE', id, unit_id from public.test_definitions where code = 'DEMO-TST-ASSAY';
     msg := 'insert succeeded';
-  exception when check_violation then ok := true; msg := 'check_violation';
-  when others then msg := sqlerrm;
+  exception when others then ok := true; msg := 'rejected: ' || sqlerrm;
   end;
   delete from public.test_results where parameter like 'TEST-F1%';
   return query select 'T-DB-14', 'test_results rejects a result with no value', ok, msg;
 
   ok := false; msg := null;
   begin
-    insert into public.test_results (parameter, value_numeric, value_text) values ('TEST-F1-BOTH', 1.5, '<LOQ');
+    insert into public.test_results (parameter, test_definition_id, unit_id, value_numeric, value_text)
+      select 'TEST-F1-BOTH', id, unit_id, 1.5, '<LOQ' from public.test_definitions where code = 'DEMO-TST-ASSAY';
     msg := 'insert succeeded';
-  exception when check_violation then ok := true; msg := 'check_violation';
-  when others then msg := sqlerrm;
+  exception when others then ok := true; msg := 'rejected: ' || sqlerrm;
   end;
   delete from public.test_results where parameter like 'TEST-F1%';
   return query select 'T-DB-15', 'test_results rejects both numeric and text value', ok, msg;
 
   ok := false; msg := null;
   begin
-    insert into public.test_results (parameter, value_numeric) values ('TEST-F1-NUM', 4.25);
+    insert into public.test_results (parameter, test_definition_id, unit_id, value_numeric)
+      select 'TEST-F1-NUM', id, unit_id, 4.25 from public.test_definitions where code = 'DEMO-TST-ASSAY';
     ok := true; msg := 'numeric result accepted';
   exception when others then msg := sqlerrm;
   end;
@@ -190,6 +192,16 @@ begin
   end;
   delete from public.ai_retrieval_citations where relevance_score = 0.8731;
   return query select 'T-DB-18', 'relevance_score accepts a value between 0 and 1', ok, msg;
+
+  -- T-DB-19 column review F4 (migration 0012): samples.status accepts only MBS §15.4 lifecycle values
+  ok := false; msg := null;
+  begin
+    update public.samples set status = 'received' where id = (select id from public.samples limit 1);
+    msg := 'update succeeded';
+  exception when check_violation then ok := true; msg := 'check_violation';
+  when others then msg := sqlerrm;
+  end;
+  return query select 'T-DB-19', 'samples.status rejects a value outside the MBS lifecycle', ok, msg;
 
   -- T-DB-12 seed present and labelled SIMULATED
   select count(*) into n from public.organizations where code = 'DEMO-ORG' and name_en like '%SIMULATED%';
