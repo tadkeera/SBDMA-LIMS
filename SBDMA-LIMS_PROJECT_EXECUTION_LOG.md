@@ -5,9 +5,9 @@ Last updated: 2026-12-27 (Asia/Aden)
 ## 1. Current status
 | Item | Value |
 |---|---|
-| Current phase | **Phase 2 — Requirements Traceability: CONDITIONAL PASS** (documentation only) |
-| Next phase | Phase 3 — Reference LIMS benchmarking + SENAITE source analysis. **Blocked until owner decides OPEN items below.** |
-| Owner approval | Phase 1: approved. Phase 2: approved ("موافق وابدأ المرحلة الثانية"). Phase 3: not yet requested. |
+| Current phase | **Phase 3 — Reference LIMS benchmarking + SENAITE analysis: DRAFT, awaiting owner review** (documentation only) |
+| Next phase | Phase 4 — Requirements/workflow specification. **Blocked until owner approves Phase 3 and decides OPEN items in section 6b.** |
+| Owner approval | Phase 1: approved. Phase 2: approved ("موافق وابدأ المرحلة الثانية"). Phase 3: start approved; **completion not yet approved**. |
 | GitHub | `tadkeera/SBDMA-LIMS`, branch `main`. Phase 2 commit: see section 4 |
 | Supabase | Project `SBDMA-LIMS` (ref `fuibcbzujdhrbwrnkzxu`). **No schema changes yet.** |
 | Vercel | Project `sbdma-lims` (`prj_KR8b5HhohDtbtBXmakjKGGJ0HEb9`). Linked to GitHub main. **Auto-deployed commit 6b34b2c to production (state READY) — see R-05.** |
@@ -82,5 +82,15 @@ None. No code exists yet.
 ## 9. Supabase health (read-only check after Phase 2 push)
 All services ACTIVE_HEALTHY (auth, db, rest, storage, realtime, pooler, pg_bouncer). No migrations or data changes made.
 
-## 10. Next exact action
-Owner answers the OPEN items in section 6. After approval: Phase 3 — write docs/REFERENCE_LIMS_BENCHMARK_REPORT.md, docs/REFERENCE_FEATURE_COMPARISON_MATRIX.md, docs/REFERENCE_UI_UX_GUIDELINES.md, docs/REFERENCE_ARCHITECTURE_DECISIONS.md, docs/SENAITE_*.md (with LICENSE review, GPL-2.0 — concepts only).
+## 10. Phase 3 outputs (2026-12-27)
+- docs/REFERENCE_LIMS_BENCHMARK_REPORT.md — five reference LIMS (LabWare, SampleManager, LabVantage, STARLIMS, Sapio) from public vendor pages; claims marked as unverified; feature table; design questions.
+- docs/SENAITE_REFERENCE_ANALYSIS.md — GPL-2.0 licensing (concepts only, no code copied); architecture (ZODB/Plone, not adopted); sample states, verification guards, instrument status, audit, LOQ/ULOQ concepts.
+- docs/REFERENCE_ARCHITECTURE_DECISIONS.md — proposed ADR-R01…R08 (not approved; approved architecture unchanged).
+- **Not done (deviation from plan):** REFERENCE_FEATURE_COMPARISON_MATRIX.md merged into the benchmark report; REFERENCE_UI_UX_GUIDELINES.md not written (no UI research performed) — carried to Phase 4.
+- Thermo SampleManager: first URL failed; the official URL from the uploaded file was fetched. Agilent fetched in error, excluded.
+- Tests: none (documentation only). No code, no schema changes, no deployment.
+
+## 11. Next exact action
+1. Owner reviews Phase 3 docs and answers section 6b items (DEC-02, DEC-20, DEC-19).
+2. Owner approves Phase 3 → Phase 4 begins (requirements/workflow specification).
+3. Owner performs R-05 manual step in Vercel dashboard (production branch).
