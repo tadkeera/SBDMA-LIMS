@@ -196,3 +196,8 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 - Owner approved personally, by answering the question: formal Phase 7 approval, Conditional Pass (DEC-48). Recorded.
 - Lab request: not sent (DEC-49). Owner to send `docs/LAB_REVIEW_REQUEST.docx`.
 - Gate B1 still blocked on GAP-10 (owner). Gate E still pending.
+
+## 10o. Simulated demo results (2026-12-27)
+- Added 4 SIMULATED test results to the Demo database so the screens show data (`supabase/seed/demo_simulated_results.sql`). Entered by `SIMULATED-DEMO`; parameters prefixed "SIMULATED:".
+- These are NOT lab results and carry no review, approval or signature. DEC-36 and all lab-dependent values stay OPEN.
+- Integrity 31/31, RLS 14/14 after the insert.
