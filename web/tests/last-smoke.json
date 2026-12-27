@@ -96,6 +96,48 @@
     "detail": "none"
   },
   {
+    "id": "T-APP-18",
+    "desc": "super admin opens the audit trail with rows",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-19",
+    "desc": "analyst is denied the audit trail",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-20",
+    "desc": "analyst opens notifications (own only, may be empty)",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-21",
+    "desc": "unknown module returns 404",
+    "ok": true,
+    "detail": "status 404"
+  },
+  {
+    "id": "T-APP-22",
+    "desc": "settings are denied to analyst",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-23",
+    "desc": "settings show read-only info and 'service key not used'",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-24",
+    "desc": "super admin dashboard shows role workspace with module links",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
     "id": "T-APP-10",
     "desc": "service role key is not present in served HTML",
     "ok": true,

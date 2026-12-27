@@ -1,6 +1,10 @@
 # Column-Type Review Plan (Phase 6 condition 1)
 
-Status: **APPROVED by owner, 2026-12-27** (DEC-33: "اعتمد جميع النقاط"). Execution is not done yet; the schema is unchanged by this plan.
+Status: **APPROVED by owner, 2026-12-27** (DEC-33). Execution order approved (DEC-38): F1 first.
+
+**Progress:**
+- F1 structural step: DONE (migration 0008). `test_results.value` renamed to `value_text`; new `value_numeric numeric`; CHECK: exactly one is set. Guard refuses to run if rows exist. Tests T-DB-14..16 PASS. Rounding and significant figures: OPEN, lab input (LAB_REVIEW_REQUEST §B).
+- F2..F8: OPEN.
 Scope: the live Demo database `SBDMA-LIMS` (migrations 0001–0007). Synthetic data only (DEC-07).
 
 ## 1. Baseline (measured on the live database, 2026-12-27)

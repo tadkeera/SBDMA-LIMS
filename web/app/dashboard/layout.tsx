@@ -4,6 +4,7 @@ import LangSwitch from "@/components/LangSwitch";
 import { getSessionUser } from "@/lib/session";
 import { getLang, t } from "@/lib/lang";
 import { NAV, canSee } from "@/lib/nav";
+import { MODULES } from "@/lib/modules";
 import { signOut } from "@/lib/actions";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -13,6 +14,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const lang = await getLang();
   const d = t(lang);
   const items = NAV.filter((i) => canSee(i, user));
+  const modules = MODULES.filter((m) => canSee(m, user));
 
   return (
     <>
@@ -26,7 +28,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
           <nav className="nav" aria-label="main">
             {items.map((i) => (
               <Link key={i.key} href={i.href}>
-                {d.nav[i.key]}
+                {d.nav[i.key as keyof typeof d.nav]}
+              </Link>
+            ))}
+            {modules.map((m) => (
+              <Link key={m.key} href={`/dashboard/m/${m.key}`}>
+                {lang === "ar" ? m.ar : m.en}
               </Link>
             ))}
           </nav>

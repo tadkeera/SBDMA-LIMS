@@ -1,5 +1,9 @@
 import { getLang, t } from "@/lib/lang";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getSessionUser } from "@/lib/session";
+import { canSee } from "@/lib/nav";
+import { MODULES } from "@/lib/modules";
+import Link from "next/link";
 
 async function count(table: string): Promise<number> {
   const supa = await createSupabaseServerClient();
@@ -8,6 +12,7 @@ async function count(table: string): Promise<number> {
 }
 
 export default async function DashboardPage() {
+  const user = await getSessionUser();
   const lang = await getLang();
   const d = t(lang).dashboard;
   const supa = await createSupabaseServerClient();
@@ -29,6 +34,15 @@ export default async function DashboardPage() {
     [d.kpiProducts, products],
   ];
 
+  // Role workspace: one count per module the user may open. Counts go through RLS.
+  const visible = user ? MODULES.filter((m) => canSee(m, user)) : [];
+  const workspace = await Promise.all(
+    visible.map(async (m) => {
+      const { count: n } = await supa.from(m.table).select("*", { count: "exact", head: true });
+      return { m, n: n ?? 0 };
+    }),
+  );
+
   return (
     <>
       <div>
@@ -43,6 +57,19 @@ export default async function DashboardPage() {
           </div>
         ))}
       </div>
+      {workspace.length > 0 && (
+        <section className="card">
+          <h2>{t(lang).module.workspace}</h2>
+          <div className="kpis">
+            {workspace.map(({ m, n }) => (
+              <Link key={m.key} href={`/dashboard/m/${m.key}`} className="card kpi">
+                <div className="value">{n}</div>
+                <div className="label">{lang === "ar" ? m.ar : m.en}</div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
       <section className="card">
         <h2>{d.recent}</h2>
         <div className="table-wrap">

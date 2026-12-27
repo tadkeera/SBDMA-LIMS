@@ -5,8 +5,8 @@ create or replace function public.run_rls_tests()
 returns table (test_id text, description text, passed boolean, detail text)
 language plpgsql as $$
 declare
-  uid_analyst uuid; uid_qa uuid; uid_admin uuid;
-  n bigint; ok boolean; msg text; perms text[];
+  uid_analyst uuid; uid_qa uuid; uid_admin uuid; app_analyst uuid; app_qa uuid;
+  n bigint; ok boolean; msg text; perms text[]; c_an bigint; c_qa bigint; c_adm bigint;
 begin
   select id into uid_admin from auth.users where email = 'demo.admin@example.com';
   select id into uid_analyst from auth.users where email = 'demo.analyst@example.com';
@@ -96,6 +96,41 @@ begin
   reset role;
   return query select 'T-RLS-11', 'my_permissions() for analyst contains view and not admin',
     perms @> array['view'] and not (perms @> array['admin']), 'perms=' || array_to_string(perms, ',');
+
+  -- T-RLS-12 audit trail: Super Administrator only (DEC-35)
+  perform set_config('request.jwt.claims', json_build_object('sub', uid_analyst::text, 'role', 'authenticated')::text, true);
+  set role authenticated;
+  select count(*) into n from public.audit_events;
+  reset role;
+  return query select 'T-RLS-12', 'analyst cannot read the audit trail', n = 0, 'rows=' || n;
+
+  perform set_config('request.jwt.claims', json_build_object('sub', uid_admin::text, 'role', 'authenticated')::text, true);
+  set role authenticated;
+  select count(*) into n from public.audit_events;
+  reset role;
+  return query select 'T-RLS-13', 'Super Administrator reads the audit trail', n >= 1, 'rows=' || n;
+
+  -- T-RLS-14 notifications are the recipient's own (rolled back, leaves no rows)
+  select id into app_analyst from public.users where auth_user_id = uid_analyst;
+  select id into app_qa from public.users where auth_user_id = uid_qa;
+  c_an := -1; c_qa := -1; c_adm := -1;
+  begin
+    insert into public.notifications (recipient_id, type, status) values (app_analyst, 'RLS-TEST-NOTIFY', 'unread');
+    perform set_config('request.jwt.claims', json_build_object('sub', uid_analyst::text, 'role', 'authenticated')::text, true);
+    set role authenticated;
+    select count(*) into c_an from public.notifications where type = 'RLS-TEST-NOTIFY';
+    reset role;
+    perform set_config('request.jwt.claims', json_build_object('sub', uid_qa::text, 'role', 'authenticated')::text, true);
+    set role authenticated;
+    select count(*) into c_qa from public.notifications where type = 'RLS-TEST-NOTIFY';
+    reset role;
+    raise exception 'RLS_ROLLBACK';
+  exception when others then
+    reset role;
+    if sqlerrm <> 'RLS_ROLLBACK' then c_an := -2; c_qa := -2; end if;
+  end;
+  return query select 'T-RLS-14', 'notification visible to recipient only (not to another user)', c_an = 1 and c_qa = 0,
+    'recipient=' || c_an || ' other=' || c_qa;
 
   perform set_config('request.jwt.claims', '', true);
 end $$;

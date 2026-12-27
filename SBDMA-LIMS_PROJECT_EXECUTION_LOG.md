@@ -158,3 +158,10 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 - Tests: integrity 23/23; RLS 11/11 (`tests/db/rls_tests.sql`); web smoke 17/17. Build and type check pass.
 - Page index: 173 Page IDs reachable as structure-only pages (B1 partial). Per-page specs (GAP-10) and role dashboards still open.
 - Reports: PHASE_6_EXIT_REPORT revision 3; PHASE_7_EXIT_REPORT (Conditional Pass, owner approval pending).
+
+## 10j. Owner decisions and Phase 7 completion, revision 2 (2026-12-27)
+- Owner confirmed: DEC-35 (Super Administrator only for system tables, audit trail, RBAC screen). DEC-36 arrangement approved; lab request prepared at `docs/LAB_REVIEW_REQUEST.md`; lab confirmation OPEN. DEC-37: remaining B1/B2 modules stay in Phase 7. DEC-38: column review F1 first.
+- Migration 0008 (F1): test_results value split (value_numeric / value_text), CHECK exactly one set. Migration 0009: read policies for B2 modules.
+- Web: module screens (audit, notifications, documents, workflows, quality, instruments, certificates), role workspace on dashboard, read-only settings page. Build passes.
+- Tests: integrity 26/26; RLS 14/14; web smoke 24/24.
+- Not complete: GAP-10 per-page specifications (need lab or owner input); role-specific layouts; write flows. Phase 7 report: Conditional Pass, owner approval pending.

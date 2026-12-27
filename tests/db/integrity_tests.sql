@@ -75,8 +75,10 @@ begin
   select count(*) into m from information_schema.table_privileges
    where table_schema = 'public' and grantee = 'authenticated'
      and not (privilege_type = 'SELECT' and table_name in ('users','user_roles','roles','permissions',
-       'role_permissions','samples','test_requests','products'));
-  return query select 'T-DB-09', 'anon has no table grants; authenticated SELECT-only on allow-list', n = 0 and m = 0,
+       'role_permissions','samples','test_requests','products','audit_events','notifications','documents',
+       'workflow_definitions','workflow_instances','workflow_tasks','deviations','quality_events','capa_actions',
+       'instruments','test_runs','certificates','test_results'));
+  return query select 'T-DB-09', 'anon has no table grants; authenticated SELECT-only on allow-list (21 tables)', n = 0 and m = 0,
     'anon=' || n || ' authenticated_outside_allowlist=' || m;
 
   -- T-DB-10 storage bucket is private
@@ -138,6 +140,36 @@ begin
   end;
   reset role;
   return query select 'T-SEC-02', 'anon role cannot insert into roles', ok, msg;
+
+  -- T-DB-14..16 column review F1: test_results holds exactly one of value_numeric / value_text (migration 0008)
+  ok := false; msg := null;
+  begin
+    insert into public.test_results (parameter) values ('TEST-F1-NONE');
+    msg := 'insert succeeded';
+  exception when check_violation then ok := true; msg := 'check_violation';
+  when others then msg := sqlerrm;
+  end;
+  delete from public.test_results where parameter like 'TEST-F1%';
+  return query select 'T-DB-14', 'test_results rejects a result with no value', ok, msg;
+
+  ok := false; msg := null;
+  begin
+    insert into public.test_results (parameter, value_numeric, value_text) values ('TEST-F1-BOTH', 1.5, '<LOQ');
+    msg := 'insert succeeded';
+  exception when check_violation then ok := true; msg := 'check_violation';
+  when others then msg := sqlerrm;
+  end;
+  delete from public.test_results where parameter like 'TEST-F1%';
+  return query select 'T-DB-15', 'test_results rejects both numeric and text value', ok, msg;
+
+  ok := false; msg := null;
+  begin
+    insert into public.test_results (parameter, value_numeric) values ('TEST-F1-NUM', 4.25);
+    ok := true; msg := 'numeric result accepted';
+  exception when others then msg := sqlerrm;
+  end;
+  delete from public.test_results where parameter like 'TEST-F1%';
+  return query select 'T-DB-16', 'test_results accepts a numeric-only result', ok, msg;
 
   -- T-DB-12 seed present and labelled SIMULATED
   select count(*) into n from public.organizations where code = 'DEMO-ORG' and name_en like '%SIMULATED%';

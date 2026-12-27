@@ -84,3 +84,5 @@ Template: docs/STAGE_EXIT_REPORT_TEMPLATE.md · Date: 2026-12-27 · Operator: bu
 - DEC-33: column-type review plan approved by the owner. Plan: `docs/architecture/COLUMN_REVIEW_PLAN.md`. Execution is open. Priority findings: `test_results.value` is text (F1), `relevance_score` is text (F2), 29 free-text status columns (F4). Condition (1) stays OPEN until the plan is executed.
 - Migration 0007 adds SELECT-only RLS policies (see PHASE_7_EXIT_REPORT). Tests T-DB-09 and T-SEC-01 were updated to match the new design; integrity suite is 23/23 PASS; RLS suite 11/11 PASS.
 - Role names are checked against MBS §15.3 (13 of 13 match). Lab confirmation of the derived-role permission rows is still OPEN (DEC-36).
+
+**Revision 4 (2026-12-27):** migration 0008 (F1) applied: `test_results.value` split into `value_numeric` and `value_text`; integrity 26/26; migration 0009 read policies for the B2 modules; RLS suite 14/14. Lab confirmation of DEC-36 remains OPEN. Conditions (1) and (2) of this report stay as stated, with F1 structure done and F2..F8 open.

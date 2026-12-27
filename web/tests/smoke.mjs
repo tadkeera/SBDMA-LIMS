@@ -106,6 +106,22 @@ record("T-APP-16", "analyst dashboard shows sample KPI and no admin-only KPI", r
   record("T-APP-17", "no service-role key reference in web source (app, lib, components, middleware)", hits === "", hits || "none");
 }
 
+// 3c. B2 module screens (DEC-37)
+r = await get("/dashboard/m/audit", adminCookie);
+record("T-APP-18", "super admin opens the audit trail with rows", r.status === 200 && /<tbody>\s*<tr>/.test(r.body) && !r.body.includes("لا توجد سجلات"), `status ${r.status}`);
+r = await get("/dashboard/m/audit", analystCookie);
+record("T-APP-19", "analyst is denied the audit trail", r.status === 200 && r.body.includes("لا تملك صلاحية"), `status ${r.status}`);
+r = await get("/dashboard/m/notifications", analystCookie);
+record("T-APP-20", "analyst opens notifications (own only, may be empty)", r.status === 200 && r.body.includes("الإشعارات"), `status ${r.status}`);
+r = await get("/dashboard/m/nope", adminCookie);
+record("T-APP-21", "unknown module returns 404", r.status === 404, `status ${r.status}`);
+r = await get("/dashboard/settings", analystCookie);
+record("T-APP-22", "settings are denied to analyst", r.status === 200 && r.body.includes("لمسؤول النظام"), `status ${r.status}`);
+r = await get("/dashboard/settings", adminCookie);
+record("T-APP-23", "settings show read-only info and 'service key not used'", r.status === 200 && r.body.includes("غير مستخدم") && r.body.includes("غير مفعّلة"), `status ${r.status}`);
+r = await get("/dashboard", adminCookie);
+record("T-APP-24", "super admin dashboard shows role workspace with module links", r.status === 200 && r.body.includes("مساحة العمل حسب الدور") && r.body.includes("/dashboard/m/audit"), `status ${r.status}`);
+
 // 4. security headers and no secret in served pages
 r = await get("/login");
 const leaked = (process.env.SUPABASE_SERVICE_ROLE_KEY ?? "").length > 20 && r.body.includes(process.env.SUPABASE_SERVICE_ROLE_KEY);

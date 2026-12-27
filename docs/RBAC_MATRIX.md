@@ -3,7 +3,7 @@
 **Status:** seeded in the Supabase Demo database by migration `0006_rbac_seed.sql` and `0005` (scope column). Synthetic Demo scope only (DEC-07).  
 **Owner approval:** the owner approved the minimum RBAC matrix and the role list (DEC-16 and the 2026-12-27 instruction). The 8 roles in §10 are the approved baseline.  
 **Role names (checked 2026-12-27):** all 13 English names match MBS §15.3 exactly. 11 Arabic roles are in the Arabic role table (docx table 27 in 1-based order; cited as table 26 in earlier notes). Mapping is in §2. Two roles (Training Coordinator, AI Assistant) have no Arabic name in that table.  
-**Lab confirmation:** still OPEN for the permission rows of the derived roles (DEC-36). The agent cannot confirm them.  
+**Lab confirmation:** still OPEN for the permission rows of the derived roles (DEC-36). Request prepared: docs/LAB_REVIEW_REQUEST.md. The agent cannot confirm them.  
 **Sign-offs:** no Operations, QA, IT or Security sign-off is recorded here (MBS §20, gate E pending).
 
 ## 1. Rules
@@ -70,10 +70,11 @@ Owner action: arrange the lab review. The agent does not record it as done.
 
 ## 6. Access decisions (Phase 7)
 
-- DEC-35: system tables (other users' profiles, roles, permissions, role matrix) and the RBAC screen: Super Administrator role only (MBS §15.3: "system administration ... no scientific approval").
-- Operational records (samples, test requests, products): any user holding `view`.
+- DEC-35 (confirmed by owner): system tables (other users' profiles, roles, permissions, role matrix), the audit trail and the RBAC screen: Super Administrator role only (MBS §15.3).
+- Operational records (samples, test requests, products, documents, workflows, quality events, instruments, certificates, test results): any user holding `view` (migrations 0007, 0009).
+- Notifications: the recipient only, or Super Administrator.
 - Own profile and own roles: every signed-in user.
 
 ## 7. Tests
 
-`public.run_db_integrity_tests()` (`tests/db/integrity_tests.sql`): T-RBAC-01..07. Latest run: 23/23 PASS (`tests/db/RESULTS_2026-12-27.txt`). `public.run_rls_tests()` (`tests/db/rls_tests.sql`): T-RLS-01..11, impersonating the Demo accounts. Latest run: 11/11 PASS (`tests/db/RLS_RESULTS_2026-12-27.txt`).
+`public.run_db_integrity_tests()` (`tests/db/integrity_tests.sql`): T-RBAC-01..07. Latest run: 26/26 PASS, including T-DB-14..16 (F1) (`tests/db/RESULTS_2026-12-27.txt`). `public.run_rls_tests()` (`tests/db/rls_tests.sql`): T-RLS-01..14, impersonating the Demo accounts. Latest run: 14/14 PASS (`tests/db/RLS_RESULTS_2026-12-27.txt`).
