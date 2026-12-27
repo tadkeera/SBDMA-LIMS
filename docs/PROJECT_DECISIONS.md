@@ -1,0 +1,26 @@
+# SBDMA-LIMS — Project Decisions Log (ADR-lite)
+
+Date: 2026-12-27. Each significant decision: statement, status, and source. Decisions marked OPEN or Proposed require owner confirmation before they are treated as binding.
+
+| ID | Decision | Status | Source / link |
+| --- | --- | --- | --- |
+| DEC-01 | Stack: Next.js + React + TypeScript; Supabase (Postgres, Auth, Storage, RLS); Vercel hosting | Accepted (owner prompt §8, MBS 2.1) | Owner's execution prompt |
+| DEC-02 | MBS V1.1 is the governing spec; V1.0 kept verbatim in annex; no final approval claimed | Proposed — owner confirm | C-02 |
+| DEC-03 | Build on existing GitHub repo main; no re-initialization; phase commits on main (no unnecessary branches) | Accepted (MBS 37.2, prompt §16) | C-13 |
+| DEC-04 | Use existing Supabase project fuibcbzujdhrbwrnkzxu (SBDMA-LIMS). Do not touch Lab-Calibration (pjvjxrotjnlozaeereok) | Accepted (owner prompt §2) | Phase 1 inventory |
+| DEC-05 | Use existing Vercel project sbdma-lims (prj_KR8b5HhohDtbtBXmakjKGGJ0HEb9). Do not touch other Vercel projects | Accepted (owner prompt §2) | Phase 1 inventory |
+| DEC-06 | Modular monolith + Infrastructure Adapter Layer (auth, storage, jobs, notifications, AI). Domain logic not in Supabase/Vercel-specific code | Accepted (MBS 2.1, 12.1, NFR-11) | — |
+| DEC-07 | Demo data is synthetic and labelled DEMO / SIMULATED in UI, reports and certificates | Accepted (MBS 0, 3) | — |
+| DEC-08 | Requirement IDs preserved; new IDs use ADD-, PG-, WF-, STD-, T- prefixes; no renumbering | Accepted (MBS 0) | — |
+| DEC-09 | No hard delete of operational or audit records; cancel/void/archive with reason; RLS enabled on all tables | Accepted (MBS 10.4, 13.1) | — |
+| DEC-10 | UTC storage; display in site timezone | Accepted (BR-13) | — |
+| DEC-11 | AI assistant is advisory only; provider replaceable; Demo uses synthetic documents only; no real data to external AI until privacy approval | Accepted (MBS 2.4, 40); provider choice pending | C-15 |
+| DEC-12 | Offline Demo scope: read-only cache, queued notes, sync queue with idempotency and conflicts; no offline result entry, approval, CoA or admin changes | Proposed — owner confirm | C-08 |
+| DEC-13 | Electronic signatures record identity, meaning, time and record hash; no legal-equivalence claim | Accepted (MBS 0, 14) | C-16 |
+| DEC-14 | Audit events append-only; no delete role; corrections are new linked events | Accepted (MBS 14, BR-12) | — |
+| DEC-15 | Quality (CAPA, deviations, change control) placed under M06 extended scope | OPEN — owner decision | C-05 |
+| DEC-16 | MFA required for Super Administrator, Authorized Approver and QA Officer; recommended for all users | Proposed (MBS 14 says mandatory for admin/approvers, recommended for all) | NFR-04 |
+| DEC-17 | Test IDs: T-<REQ-ID>-nn for requirement tests; AT-nn for acceptance tests; status NOT EXECUTED until run | Accepted (prompt §15) | — |
+| DEC-18 | Production deployment requires explicit owner authorization; Demo/Preview deployment allowed after Phase 13 checks | Accepted (prompt §17, MBS 23) | C-09 |
+| DEC-19 | Plan limits (Vercel Hobby, Supabase plan) must be verified before claiming availability, backup or RPO/RTO | OPEN — owner decision | C-10 |
+| DEC-20 | Standards applicability: 43 items; N/A only with justification and owner confirmation | Proposed | STD-42 |

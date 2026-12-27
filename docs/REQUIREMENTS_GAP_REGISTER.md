@@ -1,0 +1,47 @@
+# SBDMA-LIMS — Requirements Gap & Conflict Register
+
+Date: 2026-12-27. Gaps from Requirements & Architecture Audit V1.0 (GAP-01..16) and conflicts found while reading MBS V1.1, SRS, Readiness V1.1, Prompt LIMS, Professional Standard V2.0 and the owner's execution roadmap.
+
+## 1. Gaps (audit GAP-01..16)
+
+| Gap ID | Priority | Gap | Action taken in Phase 2 | Status |
+| --- | --- | --- | --- | --- |
+| GAP-01 | Critical | No full RTM | Created: docs/REQUIREMENTS_TRACEABILITY.md covering FR, BR, NFR, ADD, AT-01..34, pages, modules, roles, entities, planned tests. | Partially closed — rows SPECIFIED; tests NOT EXECUTED; per-row test case authoring pending. |
+| GAP-02 | Critical | Entities for six extensions | Extension entities listed in readiness §5 are mapped in RTM. Missing from the 52-entity list: training/competency, ELN, calculation versions, import batches (C-06, C-07). | OPEN — ERD and DDL in Phase 5/6. |
+| GAP-03 | High | Regulatory library detail | Entities and workflow WF-REG-01 identified; AT-15..17 defined. | OPEN — detailed FS in Phase 5. |
+| GAP-04 | High | AI governance detail | ADD-AI entities, WF-AI-01, AT-18..21, policy events mapped. | OPEN — RAG design in Phase 5/7. |
+| GAP-05 | High | Offline capability matrix | Offline Capability Matrix (readiness §7) reproduced in ADD-OFF / DEC-12. | OPEN — policy approval needed (C-08). |
+| GAP-06 | High | Acceptance tests for extensions | AT-15..AT-34 defined (readiness §8) and mapped. | Partially closed — tests not written or executed. |
+| GAP-07 | High | Standards applicability | docs/STANDARDS_APPLICABILITY_MATRIX.md: STD-01..43 proposed Applicable/Partial/N/A with evidence. | Partially closed — owner must confirm (STD-42). |
+| GAP-08 | High | Stage exit report completeness | Stage Exit Report template in docs/STAGE_EXIT_REPORT_TEMPLATE.md (MBS 6, 18.1, 43). | Closed for template; applied at each phase end. |
+| GAP-09 | Medium | STARLIMS and Sapio missing from benchmark | Recorded as C-03; scheduled for Phase 3 benchmark report. | OPEN — Phase 3. |
+| GAP-10 | Medium | Page inventory not atomic | docs/PAGE_INVENTORY.md draft: 170+ Page IDs with route, module, status. Roles, states and actions pending. | OPEN — full atomic inventory in Phase 7. |
+| GAP-11 | Medium | Workflow specs missing for some modules | WF-COC-01, WF-REG-01, WF-AI-01, WF-OFF-01, WF-VAL-01, WF-RES-01 from readiness §6 mapped. Documents, calibration, stock, training, stability and change workflows still to specify. | OPEN — Phase 5. |
+| GAP-12 | Medium | UX/Theme/AJAX acceptance | Mapped to STD-07/08/09 and NFR-08..10 with UI test IDs. | OPEN — UI tests Phase 7/11. |
+| GAP-13 | Medium | Portability unproven | AT-34 and ARCH-01 planned; Portability Matrix in Phase 5 (ADR). | OPEN — PoC in Phase 5/12. |
+| GAP-14 | Medium | Standards count conflict | Recorded as C-01; 43 numbered items adopted. | Closed by decision proposal — owner confirm. |
+| GAP-15 | Medium | RBAC matrix | Role list (MBS 15.3) and permissions referenced by FR-045; full matrix (view/create/edit/delete/assign/review/approve/export/admin) pending. | OPEN — Phase 5 RBAC matrix. |
+| GAP-16 | Medium | Data dictionary not physical | Entity names listed; field-level dictionary pending. | OPEN — Phase 5. |
+
+## 2. Conflicts and open decisions (C-xx)
+
+Rule (MBS §5, SRS §4): conflicts are recorded with both statements, the source, a proposed resolution, and are not silently resolved.
+
+| ID | Topic | Conflict (both sides) | Proposed resolution | Status | Decision needed from |
+| --- | --- | --- | --- | --- | --- |
+| C-01 | Standards count | Prompt/Readiness: '41' standards in intro of Professional Standard V2.0; body numbered 01–43. | Adopt 43 numbered items; record source inconsistency. | Proposed (GAP-14) | Owner confirm |
+| C-02 | Baseline status of MBS V1.0 | MBS V1.0 declares itself 'approved baseline'; Audit & Readiness state V1.0 is NOT a closed contract. | V1.1 governs; V1.0 kept verbatim in Annex A. Not treated as final approval. | Proposed | Owner confirm (DEC-02) |
+| C-03 | Reference systems set | Prompt LIMS lists 5 systems (LabWare, SampleManager, LabVantage, STARLIMS, Sapio); MBS benchmarks LabWare, SampleManager, LabVantage, SENAITE (+OpenLab). | Add STARLIMS and Sapio to reference register as functional context only. | Proposed (GAP-09) | Phase 3 |
+| C-04 | Entity count vs table | MBS states 52 entities; several rows group multiple tables (roles/permissions, deviations/capa, reagents/lots). | Normalize to separate tables in Data Dictionary; keep original group names in RTM. | Proposed (GAP-16) | Phase 5 |
+| C-05 | Quality module missing | CAPA, Deviations, Change Control, Internal Audits are in the mandatory roadmap and Page Inventory (QLT) but no numbered module in 24-module catalog. | Place under M06 (OOS & Quality) as extended scope; keep IDs; owner to confirm module boundary. | OPEN | Owner (DEC-15) |
+| C-06 | Training & competency entities | FR-014 and BR-01 require analyst qualification and method authorization; no such entity in the 52-entity list. | Add training/competency tables in Phase 5 ERD extension. | OPEN (GAP-02) | Phase 5 |
+| C-07 | ELN entities | FR-040 (ELN/LES) requires templates/steps/entries; no ELN table in 52-entity list. | Add ELN tables in Phase 5 ERD extension. | OPEN (GAP-02) | Phase 5 |
+| C-08 | Offline priority | FR-049 is P2, but MBS 15.5 and ADD-OFF require Queue/idempotency/conflict detection; Offline is named as a Demo capability (MBS 3). | Implement minimal Demo Offline (queue, idempotency, conflict view) with prohibited list; full scope later. | OPEN | Owner confirm (DEC-12) |
+| C-09 | Production scope vs Demo | Mandatory prompt asks for production deployment (Phase 15); MBS says Demo is not regulatory approval and production is a separate gate. | Phase 13: Preview + Demo deployment. Production only after owner authorization and Gate D. | Proposed | Owner (DEC-18) |
+| C-10 | Supabase/Vercel plan limits | Vercel project is on Hobby plan; Supabase plan not confirmed. Requirements (backup, PITR, SLA NFR-02) may exceed plan capability. | Verify plan limits before claiming NFR-02/RPO/RTO; record as risk. | OPEN | Owner (DEC-19) |
+| C-11 | Chain of custody overlap | Module 02 (Sample Management) and Module 16 (Digital CoC) both include custody. | Module 16 owns custody events; Module 02 links to it. | Proposed | Phase 5 |
+| C-12 | Source-document duplicate | ZIP contains Master Build Spec V1.1 twice (identical SHA-256). | Treat as one document; record duplicate. | Resolved | — |
+| C-13 | Repository state | Mandatory prompt says the GitHub repo is empty; repo has 'Initial commit' with README.md only. | Build on existing repo; no re-initialization. | Resolved (G-01) | — |
+| C-14 | Auth/RLS vs Auth Adapter | MBS requires Auth Adapter and no provider lock-in; prompt approves Supabase Auth/RLS. | Supabase Auth behind an adapter interface; RLS as DB defense-in-depth; business rules in server code (ADR in Phase 5). | Proposed | Phase 5 ADR |
+| C-15 | AI provider not chosen | FR-050 and ADD-AI require a model/provider decision and data policy; none approved. | Demo uses synthetic docs only with a replaceable provider adapter; no real data sent. | OPEN | Owner (DEC-11) |
+| C-16 | Digital signature legal meaning | FR-028/MBS 14 require meaningful e-signature; legal/regulatory equivalence is not decided. | Implement signature record (identity, meaning, time, record hash); no legal claim in Demo. | Accepted (MBS 0) | — |

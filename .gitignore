@@ -1,0 +1,12 @@
+# Secrets and local files — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*token*.txt
+secrets/
+node_modules/
+.next/
+.vercel/
+.DS_Store
