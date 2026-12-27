@@ -86,3 +86,5 @@ Template: docs/STAGE_EXIT_REPORT_TEMPLATE.md · Date: 2026-12-27 · Operator: bu
     - Sign-offs (operations, QA, IT, security) for gate E: not given.
 
 **Revision 3 (2026-12-27):** owner accepted the conditions (DEC-39). Per-page specifications are owned by the owner (DEC-40). Lab review: agent proposals written, lab confirmation still OPEN (DEC-36). Column review F2 done (migration 0010, tests T-DB-17..18; integrity 28/28).
+
+**Revision 4 (2026-12-27):** added the lab review page `/dashboard/lab-review` (10 items, all "Pending lab"; no lab answers recorded). Smoke suite 25/25 (T-APP-25 added). Database changes since revision 3 (0011 to 0013) are described in PHASE_6_EXIT_REPORT revision 5. Formal Phase 7 approval remains the owner's decision.

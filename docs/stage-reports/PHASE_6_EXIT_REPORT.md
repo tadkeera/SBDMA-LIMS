@@ -86,3 +86,9 @@ Template: docs/STAGE_EXIT_REPORT_TEMPLATE.md · Date: 2026-12-27 · Operator: bu
 - Role names are checked against MBS §15.3 (13 of 13 match). Lab confirmation of the derived-role permission rows is still OPEN (DEC-36).
 
 **Revision 4 (2026-12-27):** migration 0008 (F1) applied: `test_results.value` split into `value_numeric` and `value_text`; integrity 26/26; migration 0009 read policies for the B2 modules; RLS suite 14/14. Lab confirmation of DEC-36 remains OPEN. Conditions (1) and (2) of this report stay as stated, with F1 structure done and F2..F8 open.
+
+**Revision 5 (2026-12-27):** column review status after F2 to F8 (see `docs/architecture/COLUMN_REVIEW_PLAN.md`):
+- F2 done (0010). F3 structure done (0011, DEC-42; values are demo proposals). F4 partial (0012, DEC-43; `samples.status` = MBS §15.4). F5 classified, no CHECK (DEC-44, owner approved). F6 classified; accepted limitations approved by owner (DEC-45). F7 partial (0013, DEC-46; 9 numeric columns await lab). F8 applied (0013, DEC-47; owner approved approach; unit list awaits lab).
+- Integrity suite 31/31 PASS (T-DB-01..21 series, T-RBAC, T-SEC). RLS suite 14/14 PASS.
+- Lab confirmation of DEC-36 and all lab-dependent column values remain OPEN. Nothing here is recorded as a lab answer.
+- Migrations 0011 to 0013 are applied to the Demo database; the repo chain is 0001 to 0013.
