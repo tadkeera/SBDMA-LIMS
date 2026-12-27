@@ -1,15 +1,15 @@
 table,column,discriminator_column,candidate_target,decision,note
-ai_sources,source_version_id,none,none (no source_versions table),PROPOSED_ACCEPTED_LIMITATION,external or not yet modelled
-analyst_capacity_snapshots,skill_id,none,none (no skills table),PROPOSED_ACCEPTED_LIMITATION,skills not modelled in Demo
-electronic_signatures,record_id,record_type,polymorphic,PROPOSED_ACCEPTED_LIMITATION,trigger only after record_type value list (F5)
+ai_sources,source_version_id,none,none (no source_versions table),ACCEPTED_LIMITATION_OWNER,external or not yet modelled
+analyst_capacity_snapshots,skill_id,none,none (no skills table),ACCEPTED_LIMITATION_OWNER,skills not modelled in Demo
+electronic_signatures,record_id,record_type,polymorphic,ACCEPTED_LIMITATION_OWNER,trigger only after record_type value list (F5)
 qc_runs,control_lot_id,none,reagent_lots,CANDIDATE_FK_PENDING_OWNER,semantic match (control lot = reagent lot) needs owner and lab confirmation
-resource_alerts,resource_id,resource_type,polymorphic,PROPOSED_ACCEPTED_LIMITATION,trigger only after resource_type value list (F5)
-resource_status_snapshots,resource_id,resource_type,polymorphic,PROPOSED_ACCEPTED_LIMITATION,trigger only after resource_type value list (F5)
-stability_studies,protocol_id,none,none (no protocols table),PROPOSED_ACCEPTED_LIMITATION,stability module is B6 scope (not in Demo data)
-stability_timepoints,condition_id,none,none (no conditions table),PROPOSED_ACCEPTED_LIMITATION,stability module is B6 scope
-sync_queue_items,entity_id,entity_type,polymorphic,PROPOSED_ACCEPTED_LIMITATION,trigger only after entity_type value list (F5)
-user_roles,scope_id,scope_type,polymorphic,PROPOSED_ACCEPTED_LIMITATION,trigger only after scope_type value list (F5)
-users,identity_provider_id,none,external (Supabase Auth user id),PROPOSED_ACCEPTED_LIMITATION,external identity, cannot be an FK to a table in this project
-validation_tests,protocol_id,none,none,PROPOSED_ACCEPTED_LIMITATION,validation module not in Demo data
-validation_tests,test_case_id,none,none,PROPOSED_ACCEPTED_LIMITATION,validation module not in Demo data
-workflow_instances,record_id,record_type,polymorphic,PROPOSED_ACCEPTED_LIMITATION,trigger only after record_type value list (F5)
+resource_alerts,resource_id,resource_type,polymorphic,ACCEPTED_LIMITATION_OWNER,trigger only after resource_type value list (F5)
+resource_status_snapshots,resource_id,resource_type,polymorphic,ACCEPTED_LIMITATION_OWNER,trigger only after resource_type value list (F5)
+stability_studies,protocol_id,none,none (no protocols table),ACCEPTED_LIMITATION_OWNER,stability module is B6 scope (not in Demo data)
+stability_timepoints,condition_id,none,none (no conditions table),ACCEPTED_LIMITATION_OWNER,stability module is B6 scope
+sync_queue_items,entity_id,entity_type,polymorphic,ACCEPTED_LIMITATION_OWNER,trigger only after entity_type value list (F5)
+user_roles,scope_id,scope_type,polymorphic,ACCEPTED_LIMITATION_OWNER,trigger only after scope_type value list (F5)
+users,identity_provider_id,none,external (Supabase Auth user id),ACCEPTED_LIMITATION_OWNER,external identity, cannot be an FK to a table in this project
+validation_tests,protocol_id,none,none,ACCEPTED_LIMITATION_OWNER,validation module not in Demo data
+validation_tests,test_case_id,none,none,ACCEPTED_LIMITATION_OWNER,validation module not in Demo data
+workflow_instances,record_id,record_type,polymorphic,ACCEPTED_LIMITATION_OWNER,trigger only after record_type value list (F5)

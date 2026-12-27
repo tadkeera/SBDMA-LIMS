@@ -66,6 +66,6 @@ Spot checks on this date: dates are correct (`timestamptz` / `date`). Quantities
 
 ## Status update (2026-12-27)
 - F5: classification done and owner approved (DEC-44). No CHECK added. Value lists needed from owner or lab for 73 columns.
-- F6: classification done (DEC-45, `F6_ID_REFERENCES.csv`). Accepted limitations are proposed; owner to accept.
+- F6: classification done (DEC-45, `F6_ID_REFERENCES.csv`). Accepted limitations approved by owner (DEC-45).
 - F7: partial (DEC-46, `F7_NUMERIC_PRECISION.csv`). 2 columns bounded; 9 wait for lab unit tables.
-- F8: applied (DEC-47, migration 0013). Owner to confirm approach; lab to confirm unit list.
+- F8: applied (DEC-47, migration 0013). Owner approved the approach; lab to confirm the unit list.

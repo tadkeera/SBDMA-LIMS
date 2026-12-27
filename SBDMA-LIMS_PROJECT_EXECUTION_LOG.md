@@ -172,3 +172,15 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 - Owner accepted Phase 7 conditions (DEC-39).
 - Column review F2 done: migration 0010, integrity 28/28 (T-DB-17..18).
 - Open: F3 to F8 (lab inputs), lab confirmation (DEC-36), GAP-10 (owner).
+
+## 10l. Column review F3 to F8 (2026-12-27)
+- Lab response document (SBDMA-LIMS-LAB-REV-001) treated as PROPOSALS, not lab confirmation. Mapping to the register recorded in `docs/PROJECT_DECISIONS.md`; no renumbering.
+- F3 (DEC-42, migration 0011): result model on `test_definitions`, `result_list_values`, value rules by result type, `test_results.unit` to `unit_id`. Demo values labelled DEMO-PROPOSED. T-DB-14..16 rewritten.
+- A first F3 attempt was applied to the live Demo DB by mistake while the session was read-only; it broke T-DB-14..16 and was rolled back. Live DB verified afterwards (28/28, 14/14).
+- F4 partial (DEC-43, migration 0012): `samples.status` restricted to the 20 MBS §15.4 lifecycle values; `received` changed to `Received`. Other status columns are gaps (no MBS list). T-DB-19 added.
+- F5 (DEC-44): 80 enum-like text columns classified (`docs/architecture/F5_ENUM_CLASSIFICATION.csv`, generator `tools/f5_classify.py`). No CHECK added. Owner approved.
+- F6 (DEC-45): 14 non-uuid `*_id` columns classified (`F6_ID_REFERENCES.csv`). Accepted limitations approved by owner. One candidate FK not applied (needs lab).
+- F7 (DEC-46, migration 0013): `utilization_pct` numeric(5,2) 0..100. 9 numeric columns wait for lab unit tables (`F7_NUMERIC_PRECISION.csv`).
+- F8 (DEC-47, migration 0013): `sample_containers.unit` and `specification_limits.unit` to `unit_id` FK. Owner approved the approach; unit list needs lab.
+- Verification: integrity 31/31 (T-DB-01..21 series, T-RBAC, T-SEC), RLS 14/14, smoke 24/24.
+- Still open: lab confirmation (DEC-36; F3 values; F5 value lists for 73 columns; F7 for 9 columns; F8 unit list); GAP-10 (owner); Gate E; Vercel production branch (postponed by owner); backup (postponed).
