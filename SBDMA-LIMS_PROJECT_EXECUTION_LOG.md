@@ -206,3 +206,8 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 - Owner instruction: skip the open items and move to the next phase (DEC-50). Phase 8 = security and performance (MBS §33).
 - Done: secret scan (0 hits), tracked env check (values empty), production dependency audit (next and postcss findings), public page timings (about 12 to 21 ms), integrity 31/31, RLS 14/14, smoke 25/25.
 - Open: DEC-51 (Next.js major upgrade needed for the advisory; owner decision). Restore test (AT-14) deferred with backup. Authenticated page timings not yet measured.
+
+## 10q. Next.js upgrade approved and applied (2026-12-27)
+- Owner approved DEC-51. `next` 15.5.31 to 16.5.3 (exact). npm audit: 0 vulnerabilities (was 2). tsc pass, build pass, smoke 25/25.
+- Follow-up: rename `middleware` to `proxy` later (deprecation warning only).
+- Phase 8 still IN PROGRESS: authenticated timings and restore test (AT-14, deferred with backup) remain.

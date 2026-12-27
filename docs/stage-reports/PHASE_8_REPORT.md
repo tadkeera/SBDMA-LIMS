@@ -25,7 +25,14 @@ Date: 2026-12-27. Operator: build agent. Owner decisions remain with the owner.
 - **Multi-factor authentication:** cancelled by the owner (TOTP task). Not part of this phase.
 - **Load test:** not done. Demo scope, synthetic data only.
 
-## 4. Next steps
+## 4. Next steps (superseded in part by §5)
 1. Owner decides F-08-01 and F-08-02 (upgrade or accept with a limit).
 2. Measure authenticated page timings.
 3. Owner approves the Phase 8 exit report; the gate is not claimed here.
+
+## 5. Update after owner approval of DEC-51 (2026-12-27)
+- Owner approved the upgrade: `next` 15.5.31 to **16.5.3** (exact), no other framework change. React 19.1.10 kept.
+- F-08-01 and F-08-02: **closed.** `npm audit --omit=dev` reports 0 vulnerabilities after the upgrade.
+- Verification after upgrade: `tsc` pass; `next build` pass; smoke 25/25 PASS; public page timings about 10 to 32 ms.
+- Follow-up (not blocking): Next 16 deprecates the `middleware` file convention in favour of `proxy`. The current file still works; rename in a later change with its own smoke run.
+- Still open for the phase: authenticated page timings; restore test AT-14 (deferred with backup). Phase 8 remains IN PROGRESS.
