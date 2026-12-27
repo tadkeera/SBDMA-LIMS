@@ -1,0 +1,35 @@
+at,area,mbs_expected_short,status,evidence,gap_note
+AT-01,Samples,"register valid sample: unique ID, label, receipt and audit",PARTIAL,T-DB-01 (unique sample_no); T-DB-02 (FK to request); T-APP-06 (sample visible),no write flow in Demo (DEC-37); no label or receipt
+AT-02,Samples,incomplete or rejected sample: reasoned rejection saved,NOT_IN_DEMO,none,no write flow
+AT-03,Testing,assign test with approved method and specification,NOT_IN_DEMO,none,no assignment flow
+AT-04,Instruments,expired calibration blocks test start,NOT_IN_DEMO,none,instrument screen read-only
+AT-05,Testing,unqualified analyst blocked from assignment,NOT_IN_DEMO,none,no assignment logic
+AT-06,Results,pass by comparator and unit,NOT_IN_DEMO,"T-DB-14, T-DB-15, T-DB-16 (value shape and unit match only)",no comparator calculation
+AT-07,OOS,OOS opens case and blocks approval,NOT_IN_DEMO,none,no OOS workflow
+AT-08,Retest,new run with reason and approval; earlier results kept,NOT_IN_DEMO,none,no retest workflow
+AT-09,Review,no self-approval where required; signature recorded,PARTIAL,T-RBAC-03 and T-RBAC-07 (approve only with delegation at permission level),no approval workflow; no signature capture
+AT-10,Results,no silent edit after approval; correction path,PARTIAL,T-DB-05 (audit rows cannot be updated),post-approval lock not tested
+AT-11,CoA,no CoA before tests and approvals complete,NOT_IN_DEMO,none,no CoA module
+AT-12,CoA,QR shows correct status without confidential data,NOT_IN_DEMO,none,no QR
+AT-13,Access,server rejects unauthorised request even on direct API call,COVERED,"T-RLS-01, T-RLS-02, T-RLS-05, T-RLS-06, T-RLS-10, T-RLS-12, T-SEC-01, T-SEC-02; T-APP-08, T-APP-11, T-APP-19, T-APP-22 (denied screens)",database RLS and web checks; no custom API routes exist (PostgREST with RLS)
+AT-14,Restore,"restore data, files and fingerprints consistently",DEFERRED,none,deferred with backup (owner decision)
+AT-15,Regulatory,source and version with validity dates and check status,NOT_IN_DEMO,none,regulatory screens not built
+AT-16,Regulatory,spec limit without reference or approval is blocked,NOT_IN_DEMO,none,no limit-approval flow
+AT-17,Regulatory,new reference version keeps history and links results,NOT_IN_DEMO,none,no versioned reference flow
+AT-18,AI,answer from readable SOP with citation,NOT_IN_DEMO,T-RBAC-05 (AI identity view-only),no AI answer feature in Demo
+AT-19,AI,no leak of unreadable document,NOT_IN_DEMO,none,no AI feature
+AT-20,AI,"AI cannot approve, change limits or sign",NOT_IN_DEMO,T-RBAC-05 (view-only permission only),no AI feature; policy block not built
+AT-21,AI,AI admits insufficient sources,NOT_IN_DEMO,none,no AI feature
+AT-22,Resources,stopped or expired instrument excluded from capacity,NOT_IN_DEMO,none,no capacity logic
+AT-23,Resources,stale data shows timestamp and warning,NOT_IN_DEMO,none,no capacity logic
+AT-24,Offline,same operation sent twice applied once,PARTIAL,T-DB-06 (duplicate idempotency key rejected),no sync client; table-level check only
+AT-25,Offline,local and server conflict creates a conflict record,NOT_IN_DEMO,none,no sync client
+AT-26,Offline,revoked user or device blocks sync,NOT_IN_DEMO,none,no sync client
+AT-27,Validation,URS without test or evidence shows traceability gap,NOT_IN_DEMO,none,validation module tables exist without logic
+AT-28,Validation,change without approved change control blocks release,NOT_IN_DEMO,none,no release gate
+AT-29,Validation,failed OQ with open deviation keeps verification open,NOT_IN_DEMO,none,no protocol execution
+AT-30,Custody,handover with receiver acknowledgement recorded,NOT_IN_DEMO,none,custody table exists; no handover flow
+AT-31,Custody,direct edit of earlier custody event blocked,COVERED,T-DB-22 (custody update blocked by trg_append_only; insert rolled back),correction-as-new-event not tested
+AT-32,Custody,sample status mismatch at receipt opens exception,NOT_IN_DEMO,none,no receipt flow
+AT-33,Access,unauthorised action rejected server side,COVERED,T-RBAC-03 to T-RBAC-07 (permission rules); T-RLS-10 (no write grant); T-APP-08 and T-APP-11 (denied screens),no custom API routes; PostgREST with RLS is the server side
+AT-34,Portability,migration and restore copy on a local environment,DEFERRED,none,Phase 12 PoC not executed (GAP-13); tied to backup

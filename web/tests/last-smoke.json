@@ -144,6 +144,12 @@
     "detail": "status 200 pending=24"
   },
   {
+    "id": "T-APP-26",
+    "desc": "anonymous lab review page redirects to /login and shows no items",
+    "ok": true,
+    "detail": "status 307"
+  },
+  {
     "id": "T-APP-10",
     "desc": "service role key is not present in served HTML",
     "ok": true,

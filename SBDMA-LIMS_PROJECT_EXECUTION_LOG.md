@@ -211,3 +211,9 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 - Owner approved DEC-51. `next` 15.5.31 to 16.5.3 (exact). npm audit: 0 vulnerabilities (was 2). tsc pass, build pass, smoke 25/25.
 - Follow-up: rename `middleware` to `proxy` later (deprecation warning only).
 - Phase 8 still IN PROGRESS: authenticated timings and restore test (AT-14, deferred with backup) remain.
+
+## 10r. Phase 9 next step: acceptance test mapping (2026-12-27)
+- `docs/architecture/AT_COVERAGE_MAP.csv`: 34 MBS acceptance tests mapped to evidence. COVERED 3 (AT-13, AT-31, AT-33), PARTIAL 4, DEFERRED 2 (AT-14, AT-34), NOT_IN_DEMO 25.
+- New tests: T-DB-22 (custody update blocked, rolled back), T-APP-26 (anonymous lab review redirect).
+- Results: integrity 32/32, RLS 14/14, smoke 26/26.
+- Decision needed from the owner: scope of the 25 acceptance tests that need write flows (DEC-37).

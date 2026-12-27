@@ -219,6 +219,22 @@ begin
    where table_schema = 'public' and column_name = 'unit' and table_name in ('sample_containers', 'specification_limits');
   return query select 'T-DB-21', 'container and limit units are references (no text unit column)', n = 0, 'text unit columns=' || n;
 
+  -- T-DB-22 AT-31 (negative): custody events are append-only (trg_append_only). The insert is rolled back afterwards.
+  ok := false; msg := null;
+  begin
+    insert into public.custody_events (event_type) values ('TEST-AT31');
+    begin
+      update public.custody_events set event_type = 'TEST-AT31-CHANGED' where event_type = 'TEST-AT31';
+      msg := 'update succeeded';
+    exception when check_violation then ok := true; msg := 'check_violation';
+    when others then msg := sqlerrm;
+    end;
+    raise exception 'T-DB-22-ROLLBACK';
+  exception when others then
+    if sqlerrm <> 'T-DB-22-ROLLBACK' then ok := false; msg := 'insert failed: ' || sqlerrm; end if;
+  end;
+  return query select 'T-DB-22', 'custody event update is blocked (append-only, AT-31)', ok, msg;
+
   -- T-DB-12 seed present and labelled SIMULATED
   select count(*) into n from public.organizations where code = 'DEMO-ORG' and name_en like '%SIMULATED%';
   return query select 'T-DB-12', 'demo organization present and labelled SIMULATED', n = 1, 'matches=' || n;
