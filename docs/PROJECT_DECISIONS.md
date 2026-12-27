@@ -14,13 +14,13 @@ Date: 2026-12-27. Each significant decision: statement, status, and source. Deci
 | DEC-08 | Requirement IDs preserved; new IDs use ADD-, PG-, WF-, STD-, T- prefixes; no renumbering | Accepted (MBS 0) | — |
 | DEC-09 | No hard delete of operational or audit records; cancel/void/archive with reason; RLS enabled on all tables | Accepted (MBS 10.4, 13.1) | — |
 | DEC-10 | UTC storage; display in site timezone | Accepted (BR-13) | — |
-| DEC-11 | AI assistant is advisory only; provider replaceable; Demo uses synthetic documents only; no real data to external AI until privacy approval | Accepted (MBS 2.4, 40); provider choice pending | C-15 |
-| DEC-12 | Offline Demo scope: read-only cache, queued notes, sync queue with idempotency and conflicts; no offline result entry, approval, CoA or admin changes | Proposed — owner confirm | C-08 |
+| DEC-11 | AI assistant is advisory only; provider replaceable; Demo uses synthetic documents only; no real data to external AI until privacy approval | **Accepted by owner (2026-12-27): synthetic docs via replaceable adapter; no real provider data sent** | C-15 |
+| DEC-12 | Offline Demo scope: read-only cache, queued notes, sync queue with idempotency and conflicts; no offline result entry, approval, CoA or admin changes | **Accepted by owner (2026-12-27): minimal scope** | C-08 |
 | DEC-13 | Electronic signatures record identity, meaning, time and record hash; no legal-equivalence claim | Accepted (MBS 0, 14) | C-16 |
 | DEC-14 | Audit events append-only; no delete role; corrections are new linked events | Accepted (MBS 14, BR-12) | — |
-| DEC-15 | Quality (CAPA, deviations, change control) placed under M06 extended scope | OPEN — owner decision | C-05 |
+| DEC-15 | Quality (CAPA, deviations, change control) placed under M06 extended scope | **Accepted by owner (2026-12-27)** | C-05 |
 | DEC-16 | MFA required for Super Administrator, Authorized Approver and QA Officer; recommended for all users | Proposed (MBS 14 says mandatory for admin/approvers, recommended for all) | NFR-04 |
 | DEC-17 | Test IDs: T-<REQ-ID>-nn for requirement tests; AT-nn for acceptance tests; status NOT EXECUTED until run | Accepted (prompt §15) | — |
-| DEC-18 | Production deployment requires explicit owner authorization; Demo/Preview deployment allowed after Phase 13 checks | Accepted (prompt §17, MBS 23) | C-09 |
+| DEC-18 | Production deployment requires explicit owner authorization; Demo/Preview deployment allowed after Phase 13 checks | Accepted (prompt §17, MBS 23). **Owner decision 2026-12-27: auto-production on push must be disabled; manual step pending (see R-05)** | C-09 |
 | DEC-19 | Plan limits (Vercel Hobby, Supabase plan) must be verified before claiming availability, backup or RPO/RTO | OPEN — owner decision | C-10 |
 | DEC-20 | Standards applicability: 43 items; N/A only with justification and owner confirmation | Proposed | STD-42 |

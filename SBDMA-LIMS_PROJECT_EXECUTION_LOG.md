@@ -50,7 +50,15 @@ Last updated: 2026-12-27 (Asia/Aden)
 - Uploads: MASTER AUTONOMOUS PROMPT, Execution Roadmap (خريطة تنفيذ SBD).
 - Access token file (uploads). Used in-process only; **not stored in the repo**; **to be deleted when the system is complete** (owner instruction).
 
-## 6. Blockers and OPEN owner decisions (needed before Phase 3)
+## 6. Owner decisions received (2026-12-27)
+| ID | Decision |
+|---|---|
+| DEC-15 | Quality (CAPA, deviations, change control) under M06 extended scope |
+| DEC-12 | Offline Demo: minimal scope (read-only cache, queued notes, sync queue + conflicts; no offline results/approval/CoA/admin changes) |
+| DEC-11 | AI: synthetic documents only through a replaceable adapter; no real data to external AI |
+| R-05 | Disable automatic production deployment on push. **Not yet done by agent:** Vercel API does not allow changing the production branch (`link` field rejected). Owner action required — see section 8 steps. |
+
+## 6b. Blockers and OPEN owner decisions (still open)
 | ID | Question | Recommended default |
 |---|---|---|
 | DEC-15 / C-05 | Where do CAPA, deviations, change control live? (no numbered module) | Under M06 extended scope |
@@ -65,7 +73,7 @@ Also: C-06/C-07 (training, ELN entities missing from 52-entity list) will be res
 None. No code exists yet.
 
 ## 8. Risks
-- R-05 (NEW): Vercel project is linked to `main` with automatic production deployments. Pushing Phase 2 created production deployment `dpl_5J6se6ZxKZ8NXq81fFdfCRdyozHv` (READY). This conflicts with DEC-18 (no production deployment without owner authorization). Action needed: owner decides whether to disable auto-production deploys, or to switch to preview-only deploys until Phase 13.
+- R-05: Vercel project is linked to `main` with automatic production deployments. Pushing Phase 2 created production deployment `dpl_5J6se6ZxKZ8NXq81fFdfCRdyozHv` (READY). This conflicts with DEC-18. Owner decided: disable auto-production. **Manual step (Vercel dashboard):** Project `sbdma-lims` → Settings → Git → Production Branch → set to a branch that is not used (e.g., `production`), so pushes to `main` create Preview deployments only; then confirm with a test push or by checking that new deployments show target = preview. Agent cannot change this via the available API. Until done, every push to `main` may publish to production.
 - R-01: Full line-by-line reading of MBS Annex D (professional standards body) not done; standards evidence in Phase 3.
 - R-02: NFR targets (2.5s, 99.5%) are preliminary; need measurement before acceptance.
 - R-03: Public GitHub repo and public Vercel project metadata: no secrets may be committed (enforced by .gitignore; secret scan planned in Phase 13).
