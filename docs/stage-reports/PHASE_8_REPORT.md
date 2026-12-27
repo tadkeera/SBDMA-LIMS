@@ -36,3 +36,8 @@ Date: 2026-12-27. Operator: build agent. Owner decisions remain with the owner.
 - Verification after upgrade: `tsc` pass; `next build` pass; smoke 25/25 PASS; public page timings about 10 to 32 ms.
 - Follow-up (not blocking): Next 16 deprecates the `middleware` file convention in favour of `proxy`. The current file still works; rename in a later change with its own smoke run.
 - Still open for the phase: authenticated page timings; restore test AT-14 (deferred with backup). Phase 8 remains IN PROGRESS.
+
+## 6. Owner approval and protected-page timing (2026-12-27)
+- **Owner approved Phase 8** (DEC-52). Carried items: restore test AT-14 (tied to the postponed backup) and the NFR-01 reference load (not yet defined).
+- Protected pages measured with a real session (`web/tests/perf-auth.mjs`, T-PERF-01, 5 runs per page, single user): medians 0.80 to 1.63 s; the dashboard is the slowest (max 2.35 s). Within the NFR-01 target of 2.5 s. The earlier 2 s threshold was a local choice and was corrected to the MBS target.
+- Middleware to proxy rename postponed to the final phase (DEC-53).

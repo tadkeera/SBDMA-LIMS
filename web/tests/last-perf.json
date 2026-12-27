@@ -1,0 +1,32 @@
+[
+  {
+    "page": "/dashboard",
+    "status": 200,
+    "medianMs": 1553,
+    "maxMs": 1649
+  },
+  {
+    "page": "/dashboard/samples",
+    "status": 200,
+    "medianMs": 1008,
+    "maxMs": 1068
+  },
+  {
+    "page": "/dashboard/pages",
+    "status": 200,
+    "medianMs": 829,
+    "maxMs": 842
+  },
+  {
+    "page": "/dashboard/lab-review",
+    "status": 200,
+    "medianMs": 799,
+    "maxMs": 835
+  },
+  {
+    "page": "/dashboard/rbac",
+    "status": 200,
+    "medianMs": 1207,
+    "maxMs": 1306
+  }
+]
