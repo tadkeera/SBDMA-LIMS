@@ -203,6 +203,22 @@ begin
   end;
   return query select 'T-DB-19', 'samples.status rejects a value outside the MBS lifecycle', ok, msg;
 
+  -- T-DB-20 column review F7 (migration 0013): utilization_pct is a percent 0..100 (numeric(5,2))
+  ok := false; msg := null;
+  begin
+    insert into public.resource_status_snapshots (resource_type, resource_id, utilization_pct) values ('TEST-F7', gen_random_uuid()::text, 150);
+    msg := 'insert succeeded';
+  exception when check_violation then ok := true; msg := 'check_violation';
+  when others then msg := sqlerrm;
+  end;
+  delete from public.resource_status_snapshots where resource_type = 'TEST-F7';
+  return query select 'T-DB-20', 'utilization_pct rejects a value above 100', ok, msg;
+
+  -- T-DB-21 column review F8 (migration 0013): no free-text unit column left on containers and limits
+  select count(*) into n from information_schema.columns
+   where table_schema = 'public' and column_name = 'unit' and table_name in ('sample_containers', 'specification_limits');
+  return query select 'T-DB-21', 'container and limit units are references (no text unit column)', n = 0, 'text unit columns=' || n;
+
   -- T-DB-12 seed present and labelled SIMULATED
   select count(*) into n from public.organizations where code = 'DEMO-ORG' and name_en like '%SIMULATED%';
   return query select 'T-DB-12', 'demo organization present and labelled SIMULATED', n = 1, 'matches=' || n;

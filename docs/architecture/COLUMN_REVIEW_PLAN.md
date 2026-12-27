@@ -48,7 +48,7 @@ Spot checks on this date: dates are correct (`timestamptz` / `date`). Quantities
 
 ## 4. Acceptance criteria
 
-- F1, F2 and F3 are changed and tested. F3 structure: migration 0011 (DEC-42); values are demo proposals until the lab confirms. F4 partial: samples.status done (0012, DEC-43); other status columns are gaps (no MBS list). F4 is done for every table that has an MBS state list. Every table with no list has a recorded gap.
+- F1, F2 and F3 are changed and tested. F3 structure: migration 0011 (DEC-42); values are demo proposals until the lab confirms. F4 partial: samples.status done (0012, DEC-43); other status columns are gaps (no MBS list). F5 classified (DEC-44): 80 columns, no CHECK added; list in F5_ENUM_CLASSIFICATION.csv; value lists needed from owner or lab. F4 is done for every table that has an MBS state list. Every table with no list has a recorded gap.
 - The DATA_DICTIONARY lists the final type of every column.
 - No column changes type without a migration, a test, and a decision record.
 - Units and precision are decided for every numeric column (F7).
@@ -63,3 +63,9 @@ Spot checks on this date: dates are correct (`timestamptz` / `date`). Quantities
 
 - Changing approved requirements (not allowed by DEC-02).
 - Full data migration from any real lab system (not allowed: synthetic data only, DEC-07).
+
+## Status update (2026-12-27)
+- F5: classification done and owner approved (DEC-44). No CHECK added. Value lists needed from owner or lab for 73 columns.
+- F6: classification done (DEC-45, `F6_ID_REFERENCES.csv`). Accepted limitations are proposed; owner to accept.
+- F7: partial (DEC-46, `F7_NUMERIC_PRECISION.csv`). 2 columns bounded; 9 wait for lab unit tables.
+- F8: applied (DEC-47, migration 0013). Owner to confirm approach; lab to confirm unit list.

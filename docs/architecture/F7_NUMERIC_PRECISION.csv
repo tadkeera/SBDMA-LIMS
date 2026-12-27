@@ -1,0 +1,12 @@
+table,column,current_type,decision,applied_in,note
+ai_retrieval_citations,relevance_score,numeric(5,4) CHECK 0..1,DONE_F2,0010,meaning fixes range 0..1
+resource_status_snapshots,utilization_pct,numeric(5,2) CHECK 0..100,DONE_F7,0013,meaning fixes range (percent)
+bottleneck_observations,queue_age,numeric unbounded,PENDING_LAB,,unit not defined
+inventory_transactions,quantity,numeric unbounded,PENDING_LAB,,unit via F8 reference, lab precision needed
+reference_standards,potency,numeric unbounded,PENDING_LAB,,unit and precision needed from lab
+sample_aliquots,quantity,numeric unbounded,PENDING_LAB,,unit and precision needed from lab
+sample_containers,quantity,numeric unbounded,PENDING_LAB,,unit and precision needed from lab
+specification_limits,lower,numeric unbounded,PENDING_LAB,,follows parameter precision (F3 decimal_places)
+specification_limits,upper,numeric unbounded,PENDING_LAB,,follows parameter precision (F3 decimal_places)
+test_results,reporting_limit,numeric unbounded,PENDING_LAB,,follows parameter precision (F3 decimal_places)
+test_results,value_numeric,numeric unbounded,PENDING_LAB,,follows parameter precision (F3 decimal_places); demo DEMO-TST-ASSAY uses 2 (DEMO-PROPOSED)
