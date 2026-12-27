@@ -10,3 +10,8 @@ node_modules/
 .next/
 .vercel/
 .DS_Store
+
+# Local backups (DEC-23): never commit dumps or manifests
+*.dump
+*.partial
+SBDMA-backups/

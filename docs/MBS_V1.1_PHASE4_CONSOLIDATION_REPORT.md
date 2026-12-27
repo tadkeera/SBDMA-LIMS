@@ -172,11 +172,11 @@ Note: the public Supabase and Vercel pages were searched on 2026-12-27. Plan lim
 |---|---|---|
 | DEC-21 | Build sequence: use body B0–B10 and treat V0–V4 as release labels? | **Accepted (2026-12-27)** |
 | DEC-22 | Is this Demo non-commercial (required for Vercel Hobby, C-19)? | **Confirmed by owner (2026-12-27): not commercial.** |
-| DEC-23 | Where do self-made database exports (C-17) go, and how often? | **Accepted: weekly, synthetic data only. Destination store still to be named by owner before the export job is built.** |
+| DEC-23 | Where do self-made database exports (C-17) go, and how often? | **Accepted: weekly, synthetic data only, storage local (computer or phone).** |
 | DEC-24 | Accept "no availability commitment" for the Demo instead of 99.5% (C-18)? | **Accepted (2026-12-27).** |
 | DEC-25 | Verify MFA availability on Supabase Free before relying on it (C-22)? | Verify in Phase 5 |
-| DEC-16 | MFA scope (already proposed) | Confirm: required for Super Admin, Authorized Approver, QA Officer |
-| RBAC | Lab approval of the RBAC matrix (CON-002) | Required before Gate C |
+| DEC-16 | MFA scope | **Accepted (2026-12-27)** |
+| RBAC | Approval of the minimum RBAC matrix (CON-002) | **Approved by owner (2026-12-27)** as the baseline for Demo |
 
 ---
 

@@ -50,7 +50,7 @@ Rule (MBS §5, SRS §4): conflicts are recorded with both statements, the source
 
 | ID | Type | Item | Action | Status | Owner decision |
 |---|---|---|---|---|---|
-| C-17 | Free-plan conflict | FR-047, NFR-12, AT-14, STD-23 need backup/restore; Supabase Free has no automated backups | Weekly self-export (synthetic data), storage place still to be named; no platform-restore claims | DECIDED (store pending) | DEC-23 |
+| C-17 | Free-plan conflict | FR-047, NFR-12, AT-14, STD-23 need backup/restore; Supabase Free has no automated backups | Weekly self-export (synthetic data), storage place still to be named; no platform-restore claims | DECIDED — local storage; tool and runbook written (success path not yet run) | DEC-23 |
 | C-18 | Free-plan conflict | NFR-02 99.5% availability; Free plans have no uptime SLA and pause on inactivity/limits | Record as target only; no availability claim | DECIDED | DEC-24 |
 | C-19 | Free-plan conflict | Vercel Hobby Terms allow personal/non-commercial use only | Owner confirmed: Demo is not commercial | DECIDED | DEC-22 |
 | C-20 | Free-plan limit | Supabase Free DB and file storage are small (about 500 MB DB, about 1 GB files; figures from third-party summaries, to re-verify) | Synthetic small data; upload limits in Phase 5 | OPEN | — |

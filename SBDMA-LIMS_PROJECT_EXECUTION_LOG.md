@@ -104,9 +104,10 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 ## 10d. Owner decisions received (2026-12-27)
 - DEC-21 accepted: build sequence B0–B10; V0–V4 = release labels.
 - DEC-22 confirmed: Demo is NOT commercial (Vercel Hobby use permitted under Terms §4 for this Demo; re-check if use changes).
-- DEC-23 accepted: weekly self-export, synthetic data only. **Destination store not yet named — needed before implementing the export job.**
+- DEC-23 accepted: weekly self-export, synthetic data only, storage LOCAL (computer; phone copy optional). Tool `tools/backup_export.sh` and runbook `docs/BACKUP_RUNBOOK.md` written. Tests: missing-env and bad-URL failure paths pass; success path NOT executed (no DB password; no PostgreSQL server in sandbox).
 - DEC-24 accepted: NFR-02 recorded as target only.
-- Still open: DEC-16 (MFA scope), DEC-25 (verify MFA on Supabase Free), RBAC matrix approval by lab (CON-002), reading of completion package 226–550 and standards body 1083–4326.
+- DEC-16 accepted (MFA required for Super Admin, Authorized Approver, QA Officer). RBAC minimum matrix approved as Demo baseline (CON-002).
+- Still open: DEC-25 (verify MFA on Supabase Free), reading of completion package 226–550 and standards body 1083–4326, Phase 4 gate E sign-off.
 - Vercel R-05: still open. Production branch is `main`; every push to `main` created a production deployment (`dpl_6V3d…` from 6ffd796, `dpl_BkUs…` from cbca48d).
 
 ## 11. Next exact action

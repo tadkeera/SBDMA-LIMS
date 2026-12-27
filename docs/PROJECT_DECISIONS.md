@@ -19,13 +19,13 @@ Date: 2026-12-27. Each significant decision: statement, status, and source. Deci
 | DEC-13 | Electronic signatures record identity, meaning, time and record hash; no legal-equivalence claim | Accepted (MBS 0, 14) | C-16 |
 | DEC-14 | Audit events append-only; no delete role; corrections are new linked events | Accepted (MBS 14, BR-12) | — |
 | DEC-15 | Quality (CAPA, deviations, change control) placed under M06 extended scope | **Accepted by owner (2026-12-27)** | C-05 |
-| DEC-16 | MFA required for Super Administrator, Authorized Approver and QA Officer; recommended for all users | Proposed (MBS 14 says mandatory for admin/approvers, recommended for all) | NFR-04 |
+| DEC-16 | MFA required for Super Administrator, Authorized Approver and QA Officer; recommended for all users | **Accepted by owner (2026-12-27)**. Previously proposed (MBS 14 says mandatory for admin/approvers, recommended for all) | NFR-04 |
 | DEC-17 | Test IDs: T-<REQ-ID>-nn for requirement tests; AT-nn for acceptance tests; status NOT EXECUTED until run | Accepted (prompt §15) | — |
 | DEC-18 | Production deployment requires explicit owner authorization; Demo/Preview deployment allowed after Phase 13 checks | Accepted (prompt §17, MBS 23). **Owner decision 2026-12-27: auto-production on push must be disabled; manual step pending (see R-05)** | C-09 |
 | DEC-19 | Plan limits (Vercel Hobby, Supabase plan) must be verified before claiming availability, backup or RPO/RTO | **Owner decision (2026-12-27): use FREE plans only (Vercel Hobby, Supabase Free). Do not perform any action that requires a paid subscription.** No availability/backup/RPO/RTO claims. | C-10 |
 | DEC-20 | Standards applicability: 43 items; N/A only with justification and owner confirmation | **Confirmed by owner (2026-12-27: "نعم"), including STD-42** | STD-42 |
 | DEC-21 | Build sequence: body B0–B10 governs; V0–V4 used only as release labels (C-21) | **Accepted by owner (2026-12-27: "نعم", as recommended)** | MBS_V1.1_PHASE4_CONSOLIDATION_REPORT §4 |
 | DEC-22 | Demo non-commercial status (Vercel Hobby Terms §4; C-19) | **Confirmed by owner (2026-12-27): the Demo is NOT for commercial use** | Vercel Terms (2026-10-19) |
-| DEC-23 | Location and cadence of self-made database exports (free plan has no automated backups; C-17) | **Accepted by owner as recommended: weekly self-export, synthetic data only. Destination store NOT yet named — needed before implementation of the export job** | Supabase backup docs |
+| DEC-23 | Location and cadence of self-made database exports (free plan has no automated backups; C-17) | **Accepted by owner (2026-12-27): weekly self-export, synthetic data only, storage LOCAL (computer or phone). Tool: tools/backup_export.sh; runbook: docs/BACKUP_RUNBOOK.md** | Supabase backup docs |
 | DEC-24 | NFR-02 99.5% not claimed on free plans; recorded as target only (C-18) | **Accepted by owner (2026-12-27): recorded as target, no availability claim** Supabase pricing (no uptime SLA on Free) |
 | DEC-25 | Verify MFA availability on Supabase Free before relying on it (C-22) | Proposed — verify in Phase 5 | — |
