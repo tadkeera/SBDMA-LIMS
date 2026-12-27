@@ -90,7 +90,10 @@ All services ACTIVE_HEALTHY (auth, db, rest, storage, realtime, pooler, pg_bounc
 - Thermo SampleManager: first URL failed; the official URL from the uploaded file was fetched. Agilent fetched in error, excluded.
 - Tests: none (documentation only). No code, no schema changes, no deployment.
 
+## 10b. R-05 evidence after Phase 3 push (2026-12-27)
+Vercel production deployments created by pushes to `main` (all READY, target production): `b4caebf`, `17349f9`, `d34c81b`. Project setting read-only check: `productionBranch = main`, `createDeployments = disabled` (Git deployments flag reported disabled, yet production deployments were still created). **R-05 is still open. The owner must change the production branch in the dashboard.** Every push to `main` currently publishes to production.
+
 ## 11. Next exact action
 1. Owner reviews Phase 3 docs and answers section 6b items (DEC-02, DEC-20, DEC-19).
 2. Owner approves Phase 3 → Phase 4 begins (requirements/workflow specification).
-3. Owner performs R-05 manual step in Vercel dashboard (production branch).
+3. **Owner performs R-05 manual step in Vercel dashboard (production branch) — URGENT, every push to main currently goes to production.**
