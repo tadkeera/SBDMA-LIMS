@@ -201,3 +201,8 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 - Added 4 SIMULATED test results to the Demo database so the screens show data (`supabase/seed/demo_simulated_results.sql`). Entered by `SIMULATED-DEMO`; parameters prefixed "SIMULATED:".
 - These are NOT lab results and carry no review, approval or signature. DEC-36 and all lab-dependent values stay OPEN.
 - Integrity 31/31, RLS 14/14 after the insert.
+
+## 10p. Phase 8 started (2026-12-27)
+- Owner instruction: skip the open items and move to the next phase (DEC-50). Phase 8 = security and performance (MBS §33).
+- Done: secret scan (0 hits), tracked env check (values empty), production dependency audit (next and postcss findings), public page timings (about 12 to 21 ms), integrity 31/31, RLS 14/14, smoke 25/25.
+- Open: DEC-51 (Next.js major upgrade needed for the advisory; owner decision). Restore test (AT-14) deferred with backup. Authenticated page timings not yet measured.
