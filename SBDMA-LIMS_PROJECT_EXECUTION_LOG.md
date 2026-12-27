@@ -165,3 +165,10 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 - Web: module screens (audit, notifications, documents, workflows, quality, instruments, certificates), role workspace on dashboard, read-only settings page. Build passes.
 - Tests: integrity 26/26; RLS 14/14; web smoke 24/24.
 - Not complete: GAP-10 per-page specifications (need lab or owner input); role-specific layouts; write flows. Phase 7 report: Conditional Pass, owner approval pending.
+
+## 10k. Owner answers and next step (2026-12-27)
+- Owner: lab review answered by the agent "as it sees fit". Recorded as agent proposals in `docs/LAB_REVIEW_REQUEST.md`, NOT lab confirmation. DEC-36 stays OPEN.
+- Owner: per-page specifications (GAP-10) are written by the owner (DEC-40). Template: `docs/PAGE_SPEC_TEMPLATE.csv`.
+- Owner accepted Phase 7 conditions (DEC-39).
+- Column review F2 done: migration 0010, integrity 28/28 (T-DB-17..18).
+- Open: F3 to F8 (lab inputs), lab confirmation (DEC-36), GAP-10 (owner).

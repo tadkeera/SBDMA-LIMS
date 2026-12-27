@@ -171,6 +171,26 @@ begin
   delete from public.test_results where parameter like 'TEST-F1%';
   return query select 'T-DB-16', 'test_results accepts a numeric-only result', ok, msg;
 
+  -- T-DB-17..18 column review F2: relevance_score is numeric 0..1 (migration 0010)
+  ok := false; msg := null;
+  begin
+    insert into public.ai_retrieval_citations (relevance_score) values (1.5);
+    msg := 'insert succeeded';
+  exception when check_violation then ok := true; msg := 'check_violation';
+  when others then msg := sqlerrm;
+  end;
+  delete from public.ai_retrieval_citations where relevance_score = 1.5;
+  return query select 'T-DB-17', 'relevance_score rejects a value above 1', ok, msg;
+
+  ok := false; msg := null;
+  begin
+    insert into public.ai_retrieval_citations (relevance_score) values (0.8731);
+    ok := true; msg := 'numeric score accepted';
+  exception when others then msg := sqlerrm;
+  end;
+  delete from public.ai_retrieval_citations where relevance_score = 0.8731;
+  return query select 'T-DB-18', 'relevance_score accepts a value between 0 and 1', ok, msg;
+
   -- T-DB-12 seed present and labelled SIMULATED
   select count(*) into n from public.organizations where code = 'DEMO-ORG' and name_en like '%SIMULATED%';
   return query select 'T-DB-12', 'demo organization present and labelled SIMULATED', n = 1, 'matches=' || n;

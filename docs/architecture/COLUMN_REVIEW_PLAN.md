@@ -4,7 +4,8 @@ Status: **APPROVED by owner, 2026-12-27** (DEC-33). Execution order approved (DE
 
 **Progress:**
 - F1 structural step: DONE (migration 0008). `test_results.value` renamed to `value_text`; new `value_numeric numeric`; CHECK: exactly one is set. Guard refuses to run if rows exist. Tests T-DB-14..16 PASS. Rounding and significant figures: OPEN, lab input (LAB_REVIEW_REQUEST §B).
-- F2..F8: OPEN.
+- F2 structural step: DONE (migration 0010). `ai_retrieval_citations.relevance_score` is `numeric(5,4)` with CHECK 0..1. Tests T-DB-17..18 PASS.
+- F3 to F8: OPEN. F3 and F4 wait for the lab (LAB_REVIEW_REQUEST §C). F5 to F8 follow.
 Scope: the live Demo database `SBDMA-LIMS` (migrations 0001–0007). Synthetic data only (DEC-07).
 
 ## 1. Baseline (measured on the live database, 2026-12-27)

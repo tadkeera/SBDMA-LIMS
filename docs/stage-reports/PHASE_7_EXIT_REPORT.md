@@ -76,10 +76,13 @@ Template: docs/STAGE_EXIT_REPORT_TEMPLATE.md · Date: 2026-12-27 · Operator: bu
     - E Build authorization: **PENDING.** MBS §20 sign-offs from operations, QA, IT and security have NOT been given.
 14. **Git checkpoint:** commit after this report, see the execution log section 10i. Previous: `5debe90`.
 15. **Deployment state:** Not deployed. Production branch change deferred (DEC-27). Build-skip rule active. Pushes to `main` create production deployments that are cancelled by the interim control.
-16. **Decision: CONDITIONAL PASS (revision 2).** Phase 7 scope in DEC-34 and DEC-37 is built, except for the items in item 10. Conditions: (1) GAP-10 per-page specifications, from the lab or owner, before B1 can pass; (2) role-specific dashboards after (1); (3) read-only status of module screens is accepted for the Demo, or write flows are added in a further decision; (4) MBS §20 sign-offs before any build authorization or deployment. The agent does not record the owner's Phase 7 approval.
+16. **Decision: CONDITIONAL PASS (revision 2), conditions accepted by owner (DEC-39, 2026-12-27).** Owner also decided that the owner writes the per-page specifications (DEC-40; template `docs/PAGE_SPEC_TEMPLATE.csv`).
+    Original decision text: Phase 7 scope in DEC-34 and DEC-37 is built, except for the items in item 10. Conditions: (1) GAP-10 per-page specifications, from the lab or owner, before B1 can pass; (2) role-specific dashboards after (1); (3) read-only status of module screens is accepted for the Demo, or write flows are added in a further decision; (4) MBS §20 sign-offs before any build authorization or deployment. The agent does not record the owner's Phase 7 approval.
 17. **Next steps and owner items:**
     - Owner: send `docs/LAB_REVIEW_REQUEST.md` to the lab (DEC-36). Lab confirmation is not yet given.
     - Owner or lab: per-page specifications for GAP-10 (fields, validations, states, roles per page). Without them, B1 cannot pass.
     - Owner: approve or reject the Phase 7 conditional pass.
     - Column review: F2 to F8 next, after the lab answers in `docs/LAB_REVIEW_REQUEST.md` (B and C sections).
     - Sign-offs (operations, QA, IT, security) for gate E: not given.
+
+**Revision 3 (2026-12-27):** owner accepted the conditions (DEC-39). Per-page specifications are owned by the owner (DEC-40). Lab review: agent proposals written, lab confirmation still OPEN (DEC-36). Column review F2 done (migration 0010, tests T-DB-17..18; integrity 28/28).
