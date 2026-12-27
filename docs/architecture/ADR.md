@@ -2,20 +2,20 @@
 
 Date: 2026-12-27 · Source of the list: MBS V1.1 §11 ("ADRs required"). Each record has the recommendation from the spec, the decision for the Demo, and what is still open.
 
-**Approval status.** The owner delegated technical decisions to the build agent on 2026-12-27 ("قم بعمل واعتماد كل ما تراه مناسبا"). Records marked **Accepted (Demo)** are approved for Phase 5 and Phase 6 work. Records marked **Accepted (Demo) — ratification pending** touch security, data or legal topics. MBS §20 and §15.1 require sign-off by operations, QA, IT and security, and that sign-off has not been given. Those records stay open until it is.
+**Approval status.** The owner delegated technical decisions to the build agent on 2026-12-27. The owner then ratified ADR-001, 003, 004, 005, 007 and 008 for the Demo (DEC-28). This ratification covers the architecture decisions only. The MBS §20 sign-offs by operations, QA, IT and security (gate E) are separate and are still PENDING.
 
 Free-plan limits (DEC-19) apply to every record. No record assumes a paid plan.
 
 | ADR | Topic | Status |
 |---|---|---|
-| ADR-001 | Hosting stage | Accepted (Demo) — ratification pending (data location, backup owner) |
+| ADR-001 | Hosting stage | Accepted (Demo) — ratified by owner (DEC-28) |
 | ADR-002 | Database | Accepted (Demo) |
-| ADR-003 | User identity | Accepted (Demo) — ratification pending (IT: SSO/LDAP choice) |
-| ADR-004 | Files | Accepted (Demo) — ratification pending (security: encryption, retention) |
-| ADR-005 | AI | Accepted (Demo) — ratification pending (security/QA: data class, processing location) |
+| ADR-003 | User identity | Accepted (Demo) — ratified by owner (DEC-28) |
+| ADR-004 | Files | Accepted (Demo) — ratified by owner (DEC-28) |
+| ADR-005 | AI | Accepted (Demo) — ratified by owner (DEC-28) |
 | ADR-006 | Offline | Accepted (Demo) |
-| ADR-007 | Electronic signature | Accepted (Demo) — ratification pending (QA/legal: scope) |
-| ADR-008 | Audit trail | Accepted (Demo) — ratification pending (QA: retention) |
+| ADR-007 | Electronic signature | Accepted (Demo) — ratified by owner (DEC-28) |
+| ADR-008 | Audit trail | Accepted (Demo) — ratified by owner (DEC-28) |
 | ADR-009 | Multi-site scope | Accepted (Demo) |
 | ADR-010 | Workflow engine | Accepted (Demo) |
 

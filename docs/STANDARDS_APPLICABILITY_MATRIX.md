@@ -15,7 +15,7 @@ Status values: **Applicable**, **Partial** (applies with stated limit), **N/A-Ju
 | STD-07 | القوالب والتصاميم Theme Engine | Partial | Design tokens; separation of design from logic (Std 07 text). No multi-theme product in scope. | UI token file + tests |
 | STD-08 | تصميم وتجربة المستخدم UI/UX | Applicable | NFR-08/09/10, RTL/LTR, control panel differs from public pages | UI tests (Phase 7/11) |
 | STD-09 | العمليات الديناميكية AJAX | Applicable | Fetch/AJAX in panels with loading/error states | E2E tests |
-| STD-10 | قواعد البيانات | Applicable | MBS §10, §13.1; constraints, RESTRICT, versioning | DB tests (Phase 6) |
+| STD-10 | قواعد البيانات | Applicable | MBS §10, §13.1; constraints, RESTRICT, versioning | supabase/migrations 0001–0004; tests/db 13/13 PASS |
 | STD-11 | الإعدادات المركزية | Applicable | System settings editable from admin UI (no code change) | config tests |
 | STD-12 | أمن المعلومات | Applicable | NFR-04/05, MBS §11/§14; MFA per DEC-16; TOTP only on free plan (DEC-25) | security test report (Phase 13) |
 | STD-13 | واجهات البرمجة API | Applicable | Versioned API routes; server-side checks (BR-10) | API tests; API documentation (Phase 13, not yet written) |

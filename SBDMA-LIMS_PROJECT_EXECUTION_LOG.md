@@ -128,3 +128,16 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 - Result: CONDITIONAL PASS. Gate B PARTIAL (ERD review and ratification pending). Gate E PENDING (sign-offs not given).
 - Tests: none executed in this phase; AT-34 NOT EXECUTED.
 - Owner items still open: Supabase TOTP MFA (owner account only), R-05 dashboard change, sign-offs and ADR ratification.
+
+
+## 10g. Owner decisions 2026-12-27 and Phase 6 (database)
+- Owner cancelled the Supabase account MFA action (DEC-26). Product MFA rule DEC-16 unchanged.
+- Owner deferred the Vercel production branch change to the end of the project (DEC-27). Build-skip rule for `main` remains active.
+- Owner ratified ADR-001, 003, 004, 005, 007, 008 for the Demo (DEC-28). Gate E sign-offs remain PENDING.
+- Owner approved C-06 and C-07 entities (DEC-29): closed in gap register.
+- Owner approved Phase 6 (DEC-30).
+- Phase 6 applied to Supabase project SBDMA-LIMS (ref fuibcbzujdhrbwrnkzxu), not Lab-Calibration:
+  - Migrations 0001 (96 tables), 0002 (constraints, triggers, indexes), 0003 (RLS deny-by-default, private bucket), 0004 (synthetic seed). No errors.
+  - Integrity tests: 13 / 13 PASS (tests/db/RESULTS_2026-12-27.txt).
+- Exit report: docs/stage-reports/PHASE_6_EXIT_REPORT.md. Decision: CONDITIONAL PASS (column review, C-11 decision, gate E pending).
+- Vercel build-skip rule verified earlier in 10e: pushes to main are CANCELED, production stays at the last READY deployment.

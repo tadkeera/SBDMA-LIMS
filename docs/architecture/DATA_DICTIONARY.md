@@ -1,6 +1,6 @@
 # SBDMA-LIMS — Data Dictionary (Key Entities)
 
-Status: **PROPOSED for Phase 6 migrations** · Date: 2026-12-27 · Sources: MBS V1.1 §10 (52 core entities, Annex table) and Readiness package §5.1–5.7 (extension entities, text).
+Status: **Implemented in Phase 6 (supabase/migrations/0001..0004). Column types were generated from key-field text; a column-by-column review is still open (see the Phase 6 exit report).** · Date: 2026-12-27 · Sources: MBS V1.1 §10 (52 core entities, Annex table) and Readiness package §5.1–5.7 (extension entities, text).
 
 **Scope:** entity names, purposes and key fields as written in the source. This is not a column-by-column physical dictionary. Column types, nullability, defaults and indexes are a Phase 6 deliverable (GAP-16 stays open for that part). Names are the source names; any rename is decided in the ERD review.
 
@@ -99,10 +99,16 @@ Status: **PROPOSED for Phase 6 migrations** · Date: 2026-12-27 · Sources: MBS 
 | 5.6 Laboratory Resource Intelligence | resource_alerts | alert_id, resource_type, resource_id, alert_type, severity, generated_at, acknowledged_by, status | تنبيه مع مصدر وسبب. |
 | 5.6 Laboratory Resource Intelligence | bottleneck_observations | observation_id, workflow_id, queue_age, queue_size, observed_at, calculation_version | التوقعات موسومة كتقديرية وليست قراراً آلياً. |
 
-## C. Source gaps to resolve in ERD review
+## C. Source gaps (status after Phase 6)
 
-- **C-06 training / competency** (FR-014, BR-01): no entity in the 52-entity list. Proposed for review (not approved): `training_courses`, `training_records`, `method_authorizations` (analyst, method_version, valid_from, valid_to, status).
-- **C-07 ELN** (FR-040): no entity in the 52-entity list. Proposed for review (not approved): `eln_templates`, `eln_entries`, `eln_entry_steps`.
+- **C-06 training / competency** (FR-014, BR-01): **APPROVED by owner (DEC-29)** and implemented in migration 0001: `training_courses`, `training_records`, `method_authorizations`.
+- **C-07 ELN** (FR-040): **APPROVED by owner (DEC-29)** and implemented in migration 0001: `eln_templates`, `eln_entries`, `eln_entry_steps`.
 - **C-04 grouped rows:** several rows group more than one table (`roles / permissions`, `user_roles / role_permissions`, `deviations / capa_actions`, `reagents / reagent_lots`, `reference_standards / standard_lots`, `workflow_*`). Split into separate tables in Phase 6.
 - **Shared fields (§5.7, §10.3):** UUID keys; `created_at`, `created_by`, `updated_at`, `updated_by` where applicable; `site_id` / `department_id` for scope; `version` for optimistic locking on mutable records.
 - **Deletion (§10.4):** no physical delete of approved laboratory records through the app. Use cancel / void / archive with reason, date and user. Audit, custody and AI policy tables are append-only.
+
+## D. Phase 6 implementation notes
+- Migration `0001` creates 96 tables: 52 core, 33 extension (5.1–5.6), and 6 approved C-06/C-07 tables plus 5 grouped-row splits. Each has `id uuid`, `created_at/by`, `updated_at/by`, `version`.
+- The first listed field of each source row is treated as the table's own primary key and replaced by `id`.
+- Foreign keys: 109. Polymorphic or external references (`record_id`, `scope_id`, `entity_id`, `resource_id`, `control_lot_id`, `protocol_id`, `condition_id`, `test_case_id`, `skill_id`, `source_version_id`) are `text`, not foreign keys, and must be validated by the application.
+- Known duplicate concept (C-11): `chain_of_custody_events` (§10) and `custody_events` (§5.1) both exist. Both are append-only. A merge decision is still open.
