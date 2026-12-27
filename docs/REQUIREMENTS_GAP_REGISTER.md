@@ -45,3 +45,17 @@ Rule (MBS §5, SRS §4): conflicts are recorded with both statements, the source
 | C-14 | Auth/RLS vs Auth Adapter | MBS requires Auth Adapter and no provider lock-in; prompt approves Supabase Auth/RLS. | Supabase Auth behind an adapter interface; RLS as DB defense-in-depth; business rules in server code (ADR in Phase 5). | Proposed | Phase 5 ADR |
 | C-15 | AI provider not chosen | FR-050 and ADD-AI require a model/provider decision and data policy; none approved. | Demo uses synthetic docs only with a replaceable provider adapter; no real data sent. | OPEN | Owner (DEC-11) |
 | C-16 | Digital signature legal meaning | FR-028/MBS 14 require meaningful e-signature; legal/regulatory equivalence is not decided. | Implement signature record (identity, meaning, time, record hash); no legal claim in Demo. | Accepted (MBS 0) | — |
+
+## 3. Phase 4 additions (2026-12-27)
+
+| ID | Type | Item | Action | Status | Owner decision |
+|---|---|---|---|---|---|
+| C-17 | Free-plan conflict | FR-047, NFR-12, AT-14, STD-23 need backup/restore; Supabase Free has no automated backups | Self-export via free tooling; storage place to be named; no platform-restore claims | OPEN | DEC-23 |
+| C-18 | Free-plan conflict | NFR-02 99.5% availability; Free plans have no uptime SLA and pause on inactivity/limits | Record as target only; no availability claim | OPEN | DEC-24 |
+| C-19 | Free-plan conflict | Vercel Hobby Terms allow personal/non-commercial use only | Owner confirms Demo is non-commercial | OPEN | DEC-22 |
+| C-20 | Free-plan limit | Supabase Free DB and file storage are small (about 500 MB DB, about 1 GB files; figures from third-party summaries, to re-verify) | Synthetic small data; upload limits in Phase 5 | OPEN | — |
+| C-21 | Source conflict | Build stages B0–B10 (body) vs releases V0–V4 (Annex B) | Use B0–B10 for sequence; V0–V4 as labels | OPEN | DEC-21 |
+| C-22 | Verification gap | MFA availability on Supabase Free not verified; NFR-04 and DEC-16 depend on it | Verify in Phase 5 | OPEN | DEC-25 |
+| CON-001..006 | Source conflicts (V1.1 §5) | Mapped in section 3 of MBS_V1.1_PHASE4_CONSOLIDATION_REPORT | Mapped | Mapped | see report |
+| GAP-17 | Process | Standards body (1083–4326) and completion package 226–550 not fully read | Read in Phase 4 completion; standards statuses stay PROPOSED until then | OPEN | — |
+| GAP-18 | Data | Page names: 167 in MBS 15.2 vs 173 PG rows in draft inventory | Reconcile in Phase 5 | OPEN | — |

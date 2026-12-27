@@ -5,7 +5,7 @@ Date: 2026-12-27. Each significant decision: statement, status, and source. Deci
 | ID | Decision | Status | Source / link |
 | --- | --- | --- | --- |
 | DEC-01 | Stack: Next.js + React + TypeScript; Supabase (Postgres, Auth, Storage, RLS); Vercel hosting | Accepted (owner prompt §8, MBS 2.1) | Owner's execution prompt |
-| DEC-02 | MBS V1.1 is the governing spec; V1.0 kept verbatim in annex; no final approval claimed | Proposed — owner confirm | C-02 |
+| DEC-02 | MBS V1.1 is the governing spec; V1.0 kept verbatim in annex; no final approval claimed | **Confirmed by owner (2026-12-27: "نعم")** | C-02 |
 | DEC-03 | Build on existing GitHub repo main; no re-initialization; phase commits on main (no unnecessary branches) | Accepted (MBS 37.2, prompt §16) | C-13 |
 | DEC-04 | Use existing Supabase project fuibcbzujdhrbwrnkzxu (SBDMA-LIMS). Do not touch Lab-Calibration (pjvjxrotjnlozaeereok) | Accepted (owner prompt §2) | Phase 1 inventory |
 | DEC-05 | Use existing Vercel project sbdma-lims (prj_KR8b5HhohDtbtBXmakjKGGJ0HEb9). Do not touch other Vercel projects | Accepted (owner prompt §2) | Phase 1 inventory |
@@ -22,5 +22,10 @@ Date: 2026-12-27. Each significant decision: statement, status, and source. Deci
 | DEC-16 | MFA required for Super Administrator, Authorized Approver and QA Officer; recommended for all users | Proposed (MBS 14 says mandatory for admin/approvers, recommended for all) | NFR-04 |
 | DEC-17 | Test IDs: T-<REQ-ID>-nn for requirement tests; AT-nn for acceptance tests; status NOT EXECUTED until run | Accepted (prompt §15) | — |
 | DEC-18 | Production deployment requires explicit owner authorization; Demo/Preview deployment allowed after Phase 13 checks | Accepted (prompt §17, MBS 23). **Owner decision 2026-12-27: auto-production on push must be disabled; manual step pending (see R-05)** | C-09 |
-| DEC-19 | Plan limits (Vercel Hobby, Supabase plan) must be verified before claiming availability, backup or RPO/RTO | OPEN — owner decision | C-10 |
-| DEC-20 | Standards applicability: 43 items; N/A only with justification and owner confirmation | Proposed | STD-42 |
+| DEC-19 | Plan limits (Vercel Hobby, Supabase plan) must be verified before claiming availability, backup or RPO/RTO | **Owner decision (2026-12-27): use FREE plans only (Vercel Hobby, Supabase Free). Do not perform any action that requires a paid subscription.** No availability/backup/RPO/RTO claims. | C-10 |
+| DEC-20 | Standards applicability: 43 items; N/A only with justification and owner confirmation | **Confirmed by owner (2026-12-27: "نعم"), including STD-42** | STD-42 |
+| DEC-21 | Build sequence: body B0–B10 governs; V0–V4 used only as release labels (C-21) | Proposed — owner decision (Phase 4) | MBS_V1.1_PHASE4_CONSOLIDATION_REPORT §4 |
+| DEC-22 | Demo non-commercial status (Vercel Hobby Terms §4; C-19) | Proposed — owner must confirm | Vercel Terms (2026-10-19) |
+| DEC-23 | Location and cadence of self-made database exports (free plan has no automated backups; C-17) | Proposed — owner names the store | Supabase backup docs |
+| DEC-24 | NFR-02 99.5% not claimed on free plans; recorded as target only (C-18) | Proposed — owner confirm | Supabase pricing (no uptime SLA on Free) |
+| DEC-25 | Verify MFA availability on Supabase Free before relying on it (C-22) | Proposed — verify in Phase 5 | — |
