@@ -21,6 +21,7 @@ export const dict = {
       rbac: "الأدوار والصلاحيات",
       pages: "فهرس الصفحات",
       settings: "إعدادات النظام",
+      labReview: "مراجعة المختبر",
     },
     shell: {
       signOut: "تسجيل الخروج",
@@ -116,6 +117,7 @@ export const dict = {
       rbac: "Roles & permissions",
       pages: "Page index",
       settings: "System settings",
+      labReview: "Lab review",
     },
     shell: {
       signOut: "Sign out",

@@ -184,3 +184,9 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 - F8 (DEC-47, migration 0013): `sample_containers.unit` and `specification_limits.unit` to `unit_id` FK. Owner approved the approach; unit list needs lab.
 - Verification: integrity 31/31 (T-DB-01..21 series, T-RBAC, T-SEC), RLS 14/14, smoke 24/24.
 - Still open: lab confirmation (DEC-36; F3 values; F5 value lists for 73 columns; F7 for 9 columns; F8 unit list); GAP-10 (owner); Gate E; Vercel production branch (postponed by owner); backup (postponed).
+
+## 10m. Lab review visibility and Word request (2026-12-27)
+- Owner asked for model answers written as the lab owner. Declined: lab answers are recorded only when the lab replies. Offered visibility and a send-ready request instead; owner chose both.
+- Web: new page `/dashboard/lab-review` lists the 10 items awaiting the lab (`web/lib/lab-review.ts`). Every status is "Pending lab". Nav item added (EN and AR). Smoke T-APP-25 added (25/25 PASS).
+- Word: `docs/LAB_REVIEW_REQUEST.docx` built by `tools/build_lab_request_docx.py` from the markdown. Reply cells are blank; the reply sheet covers items 1 to 7; reviewer block left for the lab.
+- Still open: lab reply (DEC-36 and F3, F5, F7, F8 values); owner sends the request.

@@ -122,6 +122,10 @@ record("T-APP-23", "settings show read-only info and 'service key not used'", r.
 r = await get("/dashboard", adminCookie);
 record("T-APP-24", "super admin dashboard shows role workspace with module links", r.status === 200 && r.body.includes("مساحة العمل حسب الدور") && r.body.includes("/dashboard/m/audit"), `status ${r.status}`);
 
+r = await get("/dashboard/lab-review", analystCookie);
+const pendingCount = (r.body.match(/Pending lab|بانتظار المختبر/g) ?? []).length;
+record("T-APP-25", "lab review page lists pending items (10), none marked confirmed", r.status === 200 && pendingCount >= 10 && !/Confirmed by lab|مؤكد من المختبر/.test(r.body), `status ${r.status} pending=${pendingCount}`);
+
 // 4. security headers and no secret in served pages
 r = await get("/login");
 const leaked = (process.env.SUPABASE_SERVICE_ROLE_KEY ?? "").length > 20 && r.body.includes(process.env.SUPABASE_SERVICE_ROLE_KEY);

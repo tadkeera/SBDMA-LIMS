@@ -138,6 +138,12 @@
     "detail": "status 200"
   },
   {
+    "id": "T-APP-25",
+    "desc": "lab review page lists pending items (10), none marked confirmed",
+    "ok": true,
+    "detail": "status 200 pending=24"
+  },
+  {
     "id": "T-APP-10",
     "desc": "service role key is not present in served HTML",
     "ok": true,

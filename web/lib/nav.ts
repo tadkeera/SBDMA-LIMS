@@ -8,6 +8,7 @@ export const NAV: NavItem[] = [
   { key: "dashboard", href: "/dashboard", perm: null, role: null },
   { key: "samples", href: "/dashboard/samples", perm: "view", role: null },
   { key: "pages", href: "/dashboard/pages", perm: null, role: null },
+  { key: "labReview", href: "/dashboard/lab-review", perm: null, role: null },
   { key: "rbac", href: "/dashboard/rbac", perm: null, role: "SUPER_ADMIN" },
   { key: "settings", href: "/dashboard/settings", perm: null, role: "SUPER_ADMIN" },
 ];
