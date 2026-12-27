@@ -55,7 +55,7 @@ Rule (MBS §5, SRS §4): conflicts are recorded with both statements, the source
 | C-19 | Free-plan conflict | Vercel Hobby Terms allow personal/non-commercial use only | Owner confirmed: Demo is not commercial | DECIDED | DEC-22 |
 | C-20 | Free-plan limit | Supabase Free DB and file storage are small (about 500 MB DB, about 1 GB files; figures from third-party summaries, to re-verify) | Synthetic small data; upload limits in Phase 5 | OPEN | — |
 | C-21 | Source conflict | Build stages B0–B10 (body) vs releases V0–V4 (Annex B) | Use B0–B10 for sequence; V0–V4 as labels | DECIDED | DEC-21 |
-| C-22 | Verification gap | MFA availability on Supabase Free not verified; NFR-04 and DEC-16 depend on it | Verify in Phase 5 | OPEN | DEC-25 |
+| C-22 | Verification gap | MFA on Supabase Free | Verified: TOTP included; phone MFA paid (excluded) | CLOSED | DEC-25 |
 | CON-001..006 | Source conflicts (V1.1 §5) | Mapped in section 3 of MBS_V1.1_PHASE4_CONSOLIDATION_REPORT | Mapped | Mapped | see report |
-| GAP-17 | Process | Standards body (1083–4326) and completion package 226–550 not fully read | Read in Phase 4 completion; standards statuses stay PROPOSED until then | OPEN | — |
-| GAP-18 | Data | Page names: 167 in MBS 15.2 vs 173 PG rows in draft inventory | Reconcile in Phase 5 | OPEN | — |
+| GAP-17 | Process | Standards body and completion package not fully read | Read in Phase 4: spec lines 226–1084 (sections 1–20, Annex C §0–5, catalogs); Annex D 1075–2161 read as headings and requirement lines. Annex C after §5 not verified. Annexes E/F (2162–4326) not read in detail. | CLOSED for Phase 4 | — |
+| GAP-18 | Data | Page names: 167 in MBS 15.2 (165 unique) vs 173 PG rows | Reconciled: docs/PAGE_RECONCILIATION.csv. 164 matched; 1 Arabic/English pair (اختيار اللغة = Language Selection). 9 inventory rows are additions (Notifications, Import/Export, Security Settings, 3 Document pages, Language Selection, 'Batches' under stability, 'Report: Sample Intake' duplicate). Decide keep/merge in Phase 5. | CLOSED (reconciled); merge decisions Phase 5 | — |

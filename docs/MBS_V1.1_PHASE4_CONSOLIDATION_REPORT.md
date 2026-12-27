@@ -19,9 +19,11 @@ Roadmap deliverable (uploads, Phase 4): "SBDMA-LIMS Master Build Specification V
 | Extract the master register from the .docx by script (not by hand) with count assertions | Done | `tools/build_master_register.py` → `docs/MBS_V1.1_MASTER_REGISTER.csv` (211 rows) |
 | Check source-document facts that affect free-plan decisions | Done (web sources, section 7) | Supabase and Vercel public documentation |
 
-**Not read in this phase (open, must be closed before Phase 4 exit):**
-- Completion package lines 226–550 (Phase 2 read them partially; full line-by-line reading still open).
-- Professional Standard body, lines 1083–4326 (about 238 KB). Only the standard headings, STD-42 and STD-43 were read. The standards matrix stays **PROPOSED** until each standard's text is read (Phase 2 open item, R-01).
+**Read in the completion of Phase 4 (2026-12-27):**
+- Governing sections 1–20 and Annex C §0–5 (spec .txt lines 226–549); supplement and section 15 catalogs (lines 551–1084). Annex C content after §5 not verified.
+- Annex D (Professional Standard, 43 standards) lines 1075–2161, read as headings and requirement lines (structured read, not every sentence).
+- Annexes E and F (lines 2162–4326) are not read in detail. No Phase 4 requirement is taken from them; they are reference only.
+- Page inventory reconciled to MBS 15.2 (docs/PAGE_RECONCILIATION.csv).
 
 ---
 
@@ -176,6 +178,7 @@ Note: the public Supabase and Vercel pages were searched on 2026-12-27. Plan lim
 | DEC-24 | Accept "no availability commitment" for the Demo instead of 99.5% (C-18)? | **Accepted (2026-12-27).** |
 | DEC-25 | Verify MFA availability on Supabase Free before relying on it (C-22)? | Verify in Phase 5 |
 | DEC-16 | MFA scope | **Accepted (2026-12-27)** |
+| DEC-25 | MFA on Supabase Free | **Verified: TOTP included; phone MFA is paid, excluded (Demo: TOTP only).** |
 | RBAC | Approval of the minimum RBAC matrix (CON-002) | **Approved by owner (2026-12-27)** as the baseline for Demo |
 
 ---

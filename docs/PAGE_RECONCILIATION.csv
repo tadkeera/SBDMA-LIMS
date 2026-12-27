@@ -1,0 +1,179 @@
+domain,source_page_name,inventory_page_id,result,similarity
+عام/مصادقة,Login,PG-AUTH-LOGIN,MATCHED,1.0
+عام/مصادقة,Password Recovery,PG-AUTH-RECOVERY,MATCHED,1.0
+عام/مصادقة,User Profile,PG-USER-PROFILE,MATCHED,1.0
+عام/مصادقة,Session/Device Management,PG-AUTH-SESSIONS,MATCHED,1.0
+عام/مصادقة,اختيار اللغة,,NOT IN INVENTORY,0
+لوحة الإدارة,Executive Dashboard,PG-DASH-EXEC,MATCHED,1.0
+لوحة الإدارة,KPI Drill-down,PG-DASH-KPI,MATCHED,1.0
+لوحة الإدارة,Department Performance,PG-DASH-DEPT,MATCHED,1.0
+لوحة الإدارة,OOS Overview,PG-DASH-OOS,MATCHED,1.0
+لوحة الإدارة,Workload & TAT,PG-DASH-WORKLOAD,MATCHED,1.0
+العينات,Sample Register,PG-SMP-REGISTER,MATCHED,1.0
+العينات,Request List,PG-SMP-REQ-LIST,MATCHED,1.0
+العينات,Create Request,PG-SMP-REQ-NEW,MATCHED,1.0
+العينات,Sample Intake,PG-SMP-INTAKE,MATCHED,1.0
+العينات,Accessioning,PG-SMP-ACCESSION,MATCHED,1.0
+العينات,Sample Details,PG-SMP-DETAIL,MATCHED,1.0
+العينات,Sample Timeline,PG-SMP-TIMELINE,MATCHED,1.0
+العينات,Sample Movement,PG-SMP-MOVEMENT,MATCHED,1.0
+العينات,Chain of Custody,PG-SMP-COC,MATCHED,1.0
+العينات,Storage Locations,PG-SMP-LOCATIONS,MATCHED,1.0
+العينات,Rejection/Hold,PG-SMP-REJECT,MATCHED,1.0
+العينات,Aliquot Management,PG-SMP-ALIQUOTS,MATCHED,1.0
+العينات,QR/Barcode,PG-SMP-QR,MATCHED,1.0
+المنتجات,Product Catalog,PG-PRD-CATALOG,MATCHED,1.0
+المنتجات,Product Details,PG-PRD-DETAIL,MATCHED,1.0
+المنتجات,Manufacturers,PG-PRD-MANUF,MATCHED,1.0
+المنتجات,Importers/Requesters,PG-PRD-IMPORT,MATCHED,1.0
+المنتجات,Pharmaceutical Forms,PG-PRD-FORMS,MATCHED,1.0
+المنتجات,Batches,PG-PRD-BATCH,MATCHED,1.0
+المنتجات,Product-Test Matrix,PG-PRD-TEST-MATRIX,MATCHED,1.0
+الأقسام,Department Directory,PG-DEPT-DIR,MATCHED,1.0
+الأقسام,Department Dashboard,PG-DEPT-DASH,MATCHED,1.0
+الأقسام,Department Work Queue,PG-DEPT-QUEUE,MATCHED,1.0
+الأقسام,Department Configuration,PG-DEPT-CONFIG,MATCHED,1.0
+الاختبارات,Test Catalog,PG-TST-CATALOG,MATCHED,1.0
+الاختبارات,Test Details,PG-TST-DETAIL,MATCHED,1.0
+الاختبارات,Test Parameters,PG-TST-PARAMS,MATCHED,1.0
+الاختبارات,Test Methods,PG-TST-METHODS,MATCHED,1.0
+الاختبارات,Method Versions,PG-TST-METHOD-VERSIONS,MATCHED,1.0
+الاختبارات,SOP Link,PG-TST-SOP,MATCHED,1.0
+الاختبارات,Specification List,PG-TST-SPECS,MATCHED,1.0
+الاختبارات,Specification Versions,PG-TST-SPEC-VERSIONS,MATCHED,1.0
+الاختبارات,Test Assignment,PG-TST-ASSIGN,MATCHED,1.0
+الاختبارات,Scheduling,PG-TST-SCHEDULE,MATCHED,1.0
+الاختبارات,Assignment Queue,PG-TST-QUEUE,MATCHED,1.0
+المواصفات,Specification Library,PG-SPEC-LIB,MATCHED,1.0
+المواصفات,Standard Sources,PG-REG-SOURCES,MATCHED,1.0
+المواصفات,Edition Register,PG-REG-EDITIONS,MATCHED,1.0
+المواصفات,Effective Dates,PG-SPEC-EFFECTIVE,MATCHED,1.0
+المواصفات,Limits & Units,PG-SPEC-LIMITS,MATCHED,1.0
+المواصفات,Version Comparison,PG-SPEC-COMPARE,MATCHED,1.0
+المواصفات,Reference Documents,PG-REG-REFS,MATCHED,1.0
+المواصفات,License/Access Metadata,PG-REG-LICENSE,MATCHED,1.0
+مساحة المحلل,My Tasks,PG-LES-MY-WORK,MATCHED,1.0
+مساحة المحلل,Assigned Samples,PG-LES-ASSIGNED,MATCHED,1.0
+مساحة المحلل,Test Run Workspace,PG-LES-RUN,MATCHED,1.0
+مساحة المحلل,LES Steps,PG-LES-STEPS,MATCHED,1.0
+مساحة المحلل,ELN Notebook,PG-LES-ELN,MATCHED,1.0
+مساحة المحلل,Result Entry,PG-LES-RESULTS,MATCHED,1.0
+مساحة المحلل,Raw Data Upload,PG-LES-RAW,MATCHED,1.0
+مساحة المحلل,QC Entry,PG-LES-QC,MATCHED,1.0
+مساحة المحلل,Deviation Capture,PG-LES-DEVIATION,MATCHED,1.0
+مساحة المحلل,Testing History,PG-LES-HISTORY,MATCHED,1.0
+الجودة,QC Dashboard,PG-QLT-QC,MATCHED,1.0
+الجودة,OOS/OOT Register,PG-QLT-OOS,MATCHED,1.0
+الجودة,OOS Investigation,PG-QLT-OOS-INV,MATCHED,1.0
+الجودة,Root Cause,PG-QLT-ROOT,MATCHED,1.0
+الجودة,Investigation Actions,PG-QLT-ACTIONS,MATCHED,1.0
+الجودة,Deviations,PG-QLT-DEV,MATCHED,1.0
+الجودة,CAPA Register,PG-QLT-CAPA,MATCHED,1.0
+الجودة,CAPA Effectiveness,PG-QLT-CAPA-EFF,MATCHED,1.0
+الجودة,QA Review,PG-QLT-QA-REVIEW,MATCHED,1.0
+الأجهزة,Instrument Register,PG-RES-INSTRUMENTS,MATCHED,1.0
+الأجهزة,Instrument Profile,PG-RES-PROFILE,MATCHED,1.0
+الأجهزة,Calibration Schedule,PG-RES-CAL-SCHED,MATCHED,1.0
+الأجهزة,Calibration Records,PG-RES-CALIBRATION,MATCHED,1.0
+الأجهزة,Maintenance Work Orders,PG-RES-MAINT,MATCHED,1.0
+الأجهزة,Instrument Usage,PG-RES-USAGE,MATCHED,1.0
+الأجهزة,Qualification Status,PG-RES-QUAL,MATCHED,1.0
+المواد والمخزون,Reagent Catalog,PG-RES-REAGENT-CAT,MATCHED,1.0
+المواد والمخزون,Reagent Lots,PG-RES-REAGENT-LOTS,MATCHED,1.0
+المواد والمخزون,Reference Standards,PG-RES-STD-CAT,MATCHED,1.0
+المواد والمخزون,Standard Lots,PG-RES-STD-LOTS,MATCHED,1.0
+المواد والمخزون,Inventory Balance,PG-RES-STOCK,MATCHED,1.0
+المواد والمخزون,Receipt,PG-RES-RECEIPT,MATCHED,1.0
+المواد والمخزون,Issue/Consumption,PG-RES-ISSUE,MATCHED,1.0
+المواد والمخزون,Expiry Alerts,PG-RES-EXPIRY,MATCHED,1.0
+المواد والمخزون,SDS,PG-RES-SDS,MATCHED,1.0
+المواد والمخزون,Chromatography Columns,PG-RES-COLUMNS,MATCHED,1.0
+المواد والمخزون,Column Usage,PG-RES-COLUMN-USAGE,MATCHED,1.0
+الثباتية,Protocols,PG-STB-PROTOCOLS,MATCHED,0.95
+الثباتية,Studies,PG-STB-STUDIES,MATCHED,1.0
+الثباتية,Batches,,DUPLICATE_IN_SOURCE,
+الثباتية,Chambers/Conditions,PG-STB-CHAMBERS,MATCHED,1.0
+الثباتية,Timepoints,PG-STB-TIMEPOINTS,MATCHED,1.0
+الثباتية,Scheduled Tests,PG-STB-SCHEDULE,MATCHED,1.0
+الثباتية,Results,PG-STB-RESULTS,MATCHED,0.95
+الثباتية,Trend Charts,PG-STB-TRENDS,MATCHED,1.0
+الثباتية,Stability Reports,PG-STB-REPORTS,MATCHED,1.0
+المراجعة والشهادات,Review Inbox,PG-REV-INBOX,MATCHED,1.0
+المراجعة والشهادات,Technical Review,PG-REV-TECH,MATCHED,1.0
+المراجعة والشهادات,Approval Queue,PG-REV-APPROVAL,MATCHED,1.0
+المراجعة والشهادات,Signature Capture,PG-REV-SIGN,MATCHED,1.0
+المراجعة والشهادات,CoA Builder/Preview,PG-COA-BUILDER,MATCHED,1.0
+المراجعة والشهادات,CoA Versions,PG-COA-VERSIONS,MATCHED,1.0
+المراجعة والشهادات,QR Verification,PG-COA-VERIFY,MATCHED,1.0
+المراجعة والشهادات,Revocation History,PG-COA-REVOKE,MATCHED,1.0
+التدريب والكفاءة,Training Matrix,PG-TRN-MATRIX,MATCHED,1.0
+التدريب والكفاءة,Training Courses,PG-TRN-COURSES,MATCHED,1.0
+التدريب والكفاءة,Analyst Competency,PG-TRN-COMPETENCY,MATCHED,1.0
+التدريب والكفاءة,Method Authorization,PG-TRN-METHOD-AUTH,MATCHED,1.0
+التدريب والكفاءة,Instrument Authorization,PG-TRN-INST-AUTH,MATCHED,1.0
+التدريب والكفاءة,Expiry/Recertification,PG-TRN-EXPIRY,MATCHED,1.0
+التقارير,Sample Intake,,DUPLICATE_IN_SOURCE,
+التقارير,Sample Status,PG-RPT-STATUS,MATCHED,1.0
+التقارير,TAT,PG-RPT-TAT,MATCHED,1.0
+التقارير,OOS/OOT,PG-RPT-OOS,MATCHED,1.0
+التقارير,QC,PG-RPT-QC,MATCHED,1.0
+التقارير,Analyst Productivity,PG-RPT-PRODUCTIVITY,MATCHED,1.0
+التقارير,Instrument Utilization,PG-RPT-INSTR,MATCHED,1.0
+التقارير,Reagent Consumption,PG-RPT-REAGENT,MATCHED,1.0
+التقارير,Stability,PG-RPT-STABILITY,MATCHED,1.0
+التقارير,CoA,PG-RPT-COA,MATCHED,1.0
+التقارير,Custody,PG-RPT-CUSTODY,MATCHED,1.0
+التقارير,Audit Reports,PG-RPT-AUDIT,MATCHED,0.95
+AI Assistant,Chat/Ask,PG-AI-CHAT,MATCHED,1.0
+AI Assistant,Search Results,PG-AI-SEARCH,MATCHED,1.0
+AI Assistant,Source Viewer,PG-AI-SOURCES,MATCHED,1.0
+AI Assistant,PDF Extraction,PG-AI-PDF,MATCHED,1.0
+AI Assistant,OOS Summary,PG-AI-OOS,MATCHED,1.0
+AI Assistant,Management Insights,PG-AI-INSIGHTS,MATCHED,1.0
+AI Assistant,Feedback/Confidence,PG-AI-FEEDBACK,MATCHED,1.0
+Offline,Offline Status,PG-OFF-STATUS,MATCHED,1.0
+Offline,Cached Work Queue,PG-OFF-CACHE,MATCHED,1.0
+Offline,Local Drafts,PG-OFF-DRAFTS,MATCHED,1.0
+Offline,Sync Queue,PG-OFF-QUEUE,MATCHED,1.0
+Offline,Conflict Resolution,PG-OFF-CONFLICTS,MATCHED,1.0
+Offline,Failed Sync,PG-OFF-FAILED,MATCHED,1.0
+Offline,Sync History,PG-OFF-HISTORY,MATCHED,1.0
+Offline,Device Data Policy,PG-OFF-POLICY,MATCHED,1.0
+Validation,Validation Project,PG-VAL-PROJECT,MATCHED,1.0
+Validation,URS,PG-VAL-URS,MATCHED,1.0
+Validation,FS,PG-VAL-FS,MATCHED,1.0
+Validation,DS,PG-VAL-DS,MATCHED,1.0
+Validation,Risk Register,PG-VAL-RISK,MATCHED,1.0
+Validation,Traceability Matrix,PG-VAL-TRACE,MATCHED,1.0
+Validation,Test Protocols,PG-VAL-PROTOCOLS,MATCHED,1.0
+Validation,IQ,PG-VAL-IQ,MATCHED,1.0
+Validation,OQ,PG-VAL-OQ,MATCHED,1.0
+Validation,PQ,PG-VAL-PQ,MATCHED,1.0
+Validation,Evidence Repository,PG-VAL-EVIDENCE,MATCHED,1.0
+Validation,Change Control,PG-VAL-CHANGE,MATCHED,1.0
+Validation,Validation Summary,PG-VAL-SUMMARY,MATCHED,1.0
+الإدارة,Users,PG-ADM-USERS,MATCHED,1.0
+الإدارة,Roles,PG-ADM-ROLES,MATCHED,1.0
+الإدارة,Permissions,PG-ADM-PERM,MATCHED,1.0
+الإدارة,Role Matrix,PG-ADM-ROLEMATRIX,MATCHED,1.0
+الإدارة,Departments,PG-ADM-DEPTS,MATCHED,1.0
+الإدارة,Sites/Branches,PG-ADM-SITES,MATCHED,1.0
+الإدارة,Workflow Configuration,PG-ADM-WORKFLOW,MATCHED,1.0
+الإدارة,System Settings,PG-ADM-SETTINGS,MATCHED,1.0
+الإدارة,Document Control,PG-DOC-CONTROL,MATCHED,1.0
+الإدارة,Audit Trail,PG-ADM-AUDIT,MATCHED,1.0
+الإدارة,Login History,PG-ADM-LOGINS,MATCHED,1.0
+الإدارة,Backup/Restore Status,PG-ADM-BACKUP,MATCHED,1.0
+الإدارة,Monitoring,PG-ADM-MONITOR,MATCHED,1.0
+الإدارة,Feature Flags,PG-ADM-FLAGS,MATCHED,1.0
+
+INVENTORY_ROWS_WITHOUT_SOURCE_MATCH
+,Language Selection,PG-AUTH-LANG,INVENTORY_ONLY,
+,Batches,PG-STB-BATCHES,INVENTORY_ONLY,
+,Report: Sample Intake,PG-RPT-INTAKE,INVENTORY_ONLY,
+,Document Library,PG-DOC-LIBRARY,INVENTORY_ONLY,
+,Document Review & Approval,PG-DOC-REVIEW,INVENTORY_ONLY,
+,Document Training Assignment,PG-DOC-TRAINING,INVENTORY_ONLY,
+,"Notifications (ADD page ID, not in MBS catalog)",PG-NOTIF-INBOX,INVENTORY_ONLY,
+,"Import / Export (ADD page ID, not in MBS catalog)",PG-ADM-IMPORT,INVENTORY_ONLY,
+,Security Settings (Readiness §4 prefix SEC),PG-SEC-SETTINGS,INVENTORY_ONLY,

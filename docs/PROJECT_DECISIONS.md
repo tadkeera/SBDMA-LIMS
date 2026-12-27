@@ -28,4 +28,4 @@ Date: 2026-12-27. Each significant decision: statement, status, and source. Deci
 | DEC-22 | Demo non-commercial status (Vercel Hobby Terms §4; C-19) | **Confirmed by owner (2026-12-27): the Demo is NOT for commercial use** | Vercel Terms (2026-10-19) |
 | DEC-23 | Location and cadence of self-made database exports (free plan has no automated backups; C-17) | **Accepted by owner (2026-12-27): weekly self-export, synthetic data only, storage LOCAL (computer or phone). Tool: tools/backup_export.sh; runbook: docs/BACKUP_RUNBOOK.md** | Supabase backup docs |
 | DEC-24 | NFR-02 99.5% not claimed on free plans; recorded as target only (C-18) | **Accepted by owner (2026-12-27): recorded as target, no availability claim** Supabase pricing (no uptime SLA on Free) |
-| DEC-25 | Verify MFA availability on Supabase Free before relying on it (C-22) | Proposed — verify in Phase 5 | — |
+| DEC-25 | MFA on Supabase Free (C-22) | **Verified 2026-12-27: TOTP (authenticator app) is included on Free; phone MFA is a paid add-on and is excluded. Decision: Demo uses TOTP only.** | supabase.com/docs/guides/auth/auth-mfa/totp; supabase.com/pricing |
