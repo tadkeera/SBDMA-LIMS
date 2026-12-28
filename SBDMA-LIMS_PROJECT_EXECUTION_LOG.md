@@ -230,3 +230,11 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 - Owner instruction: move to Phase 10 and postpone closing Phase 9. Phase 9 remains IN PROGRESS, not closed.
 - Report created: `docs/stage-reports/PHASE_10_REPORT.md` (IN PROGRESS, not a gate pass).
 - No gate is claimed. No push made.
+
+## 10u. Release pack 0014 applied (owner-approved files, 2026-12-28)
+- Downloaded the four owner-signed files (SHA-256 recorded in the commit). Files: `0014_gap02_and_normalization.sql`, `0014_integrity_tests_TDB22_28.sql`, `PAGE_SPEC_MASTER_APPROVED_173.csv`, `SBDMA_LIMS_PAGE_SPEC_MASTER_173-v2.xlsx`.
+- Migration `0014` applied live to project `fuibcbzujdhrbwrnkzxu` (HTTP 201, one transaction). Pre-state: regulatory_sources 0 rows, validation_documents 0, test_definitions 4, users 3, test_results 4.
+- Deviation: the pack's test IDs T-DB-22..28 clash with the existing T-DB-22 (AT-31). Kept AT-31 as T-DB-22 and renamed the pack tests to T-DB-29..35. Converted the standalone DO blocks into the suite function style so they return rows. The BR-02 test now fails if fewer than two users exist (the pack version skipped silently).
+- Results: integrity 39/39, RLS 14/14 (`tests/db/RESULTS_2026-12-28.txt`), smoke 26/26, `tsc --noEmit` PASS, `next build` PASS.
+- Docs: DEC-57..61 recorded (owner ratified; not lab confirmation). GAP-10 closed (173 pages, owner approval). GAP-02 closed in the database; UI still pending. Column review and data dictionary addenda added.
+- Not pushed. Push requires owner approval.

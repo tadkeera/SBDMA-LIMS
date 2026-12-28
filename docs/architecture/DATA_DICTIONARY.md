@@ -112,3 +112,23 @@ Status: **Implemented in Phase 6 (supabase/migrations/0001..0004). Column types 
 - The first listed field of each source row is treated as the table's own primary key and replaced by `id`.
 - Foreign keys: 109. Polymorphic or external references (`record_id`, `scope_id`, `entity_id`, `resource_id`, `control_lot_id`, `protocol_id`, `condition_id`, `test_case_id`, `skill_id`, `source_version_id`) are `text`, not foreign keys, and must be validated by the application.
 - Known duplicate concept (C-11): `chain_of_custody_events` (§10) and `custody_events` (§5.1) both exist. Both are append-only. A merge decision is still open.
+
+## Addendum (2026-12-28): migration 0014 tables and changed columns
+New tables (RLS enabled, no grants to anon or authenticated, row-meta and audit triggers):
+- `dosage_forms` (code, name_ar, name_en): reference list for M03 product forms.
+- `stability_protocols` (protocol_code, study_type, status): M09 protocols. `stability_studies.protocol_uuid` links to it.
+- `stability_chambers` (chamber_code, site_id, temp_target_c, rh_target_pct, status): M09 chambers.
+- `stability_conditions` (code, ich_zone, temp_c, rh_pct, chamber_id): M09 conditions. `stability_timepoints.condition_uuid` and `chamber_id` link to them.
+- `competency_assessments` (user_id, assessor_user_id, outcome, valid_until): M13. Assessor cannot be the assessed user.
+- `instrument_authorizations` (user_id, instrument_id, valid_from, valid_to, status): M13. Grantor cannot be the user.
+- `calculation_versions` (code, version_no, formula_expression, status, checksum_sha256): M10 ELN templates. Verifier and approver must differ.
+- `validation_risk_assessments` (severity, probability, detectability, rpn generated): M21 FMEA.
+- `system_settings` (setting_key, category, value_jsonb, is_locked_baseline): M15. Physical delete is blocked (DEC-09).
+- `policy_exceptions` (policy_code, scope_type, expires_at): BR-02. Cannot exempt AUDIT_IMMUTABILITY, ESIGN_REAUTH, BR11_SOD, RLS_ENFORCEMENT, BLINDING_PROTECTION.
+- `import_batches` (operation_mode, target_entity, status): FR-048. Cannot import into test_results, certificates, electronic_signatures, audit_events, custody_events, ai_policy_events.
+
+Changed columns:
+- `regulatory_sources`: code, source_category (CHECK: USP, BP, EP, JP, WHO, ICH, NATIONAL, INTERNAL, OTHER), is_active. Old columns code_usp, bp, ep, jp, who, ich removed.
+- `validation_documents`: doc_type (CHECK: URS, FS, DS, RISK, PROTOCOL, IQ, OQ, PQ, VSR), approved_by_user_id. Old doc_type_urs..doc_pq removed.
+- `test_definitions`: significant_figures, spec_compare_mode.
+- Numeric precision: see COLUMN_REVIEW_PLAN addendum.

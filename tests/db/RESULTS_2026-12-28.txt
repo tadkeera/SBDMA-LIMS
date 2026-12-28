@@ -1,0 +1,62 @@
+# Test results 2026-12-28 (migration 0014 applied; live project fuibcbzujdhrbwrnkzxu)
+Integrity: 39/39 PASS
+RLS: 14/14 PASS
+Smoke (web, 26 checks): 26/26 PASS (next start, Next 16.5.3)
+Typecheck (tsc --noEmit): PASS. Build (next build): PASS.
+
+## Integrity (tests/db/integrity_tests.sql)
+PASS T-DB-01 duplicate sample_no is rejected | unique_violation
+PASS T-DB-02 sample with unknown request_id is rejected | foreign_key_violation
+PASS T-DB-03 negative inventory quantity is rejected | check_violation
+PASS T-DB-04 batch expiry before manufacture is rejected | check_violation
+PASS T-DB-05 audit_events UPDATE is blocked | check_violation
+PASS T-DB-05b audit_events DELETE is blocked | check_violation
+PASS T-DB-06 duplicate idempotency_key is rejected | unique_violation
+PASS T-DB-07 update increments version (optimistic lock) | version=2
+PASS T-DB-08 RLS enabled on all public tables | tables without RLS=0
+PASS T-DB-09 anon has no table grants; authenticated SELECT-only on allow-list (21 tables) | anon=0 authenticated_outside_allowlist=0
+PASS T-DB-10 sbdma-files bucket exists and is private | matches=1
+PASS T-DB-11 every public table has a primary key | without PK=0
+PASS T-DB-13 chain_of_custody_events is a view (C-11 resolved) | views=1
+PASS T-RBAC-01 13 roles present | roles=13
+PASS T-RBAC-02 9 permission actions present | permissions=9
+PASS T-RBAC-03 admin + approval only with delegation (separation of duties) | unconditional violations=0
+PASS T-RBAC-07 every approve_sign grant is conditional on delegation | unconditional approve grants=0
+PASS T-RBAC-04 Super Administrator has no approve_sign | grants=0
+PASS T-RBAC-05 AI service identity can only view | non-view grants=0
+PASS T-RBAC-06 every role has at least one permission | roles without permission=0
+PASS T-SEC-01 authenticated role without a session reads 0 samples | rows=0
+PASS T-SEC-02 anon role cannot insert into roles | permission denied for table roles
+PASS T-DB-14 test_results rejects a result with no value | rejected: F3: NUMERIC result needs a numeric value
+PASS T-DB-15 test_results rejects both numeric and text value | rejected: F3: NUMERIC result cannot carry text
+PASS T-DB-16 test_results accepts a numeric-only result | numeric result accepted
+PASS T-DB-17 relevance_score rejects a value above 1 | check_violation
+PASS T-DB-18 relevance_score accepts a value between 0 and 1 | numeric score accepted
+PASS T-DB-19 samples.status rejects a value outside the MBS lifecycle | check_violation
+PASS T-DB-20 utilization_pct rejects a value above 100 | check_violation
+PASS T-DB-21 container and limit units are references (no text unit column) | text unit columns=0
+PASS T-DB-22 custody event update is blocked (append-only, AT-31) | check_violation
+PASS T-DB-29 regulatory_sources rejects an invalid source_category (0014) | check_violation
+PASS T-DB-30 validation_documents rejects an invalid doc_type (0014) | check_violation
+PASS T-DB-31 policy exception cannot exempt BR11_SOD (BR-02 guardrail) | check_violation
+PASS T-DB-32 import batch cannot commit into a regulated entity (FR-048) | check_violation
+PASS T-DB-33 test_definitions rejects an unknown rounding_rule (DEC-57) | check_violation
+PASS T-DB-34 reference standard potency must be > 0 (F7) | check_violation
+PASS T-DB-35 NFR-12 RPO/RTO baseline present and RLS enabled on 11 new tables (DEC-61, GAP-02) | baseline=1 rls_tables=11
+PASS T-DB-12 demo organization present and labelled SIMULATED | matches=1
+
+## RLS (tests/db/rls_tests.sql)
+PASS T-RLS-01 anon cannot read samples (no grant) | permission denied for table samples
+PASS T-RLS-02 authenticated without a session sees 0 samples | rows=0
+PASS T-RLS-03 analyst (view) reads samples | rows=1
+PASS T-RLS-04 analyst sees only own user profile | rows=1
+PASS T-RLS-05 analyst cannot read role_permissions | rows=0
+PASS T-RLS-06 QA officer cannot read roles | rows=0
+PASS T-RLS-07 QA officer sees only own user profile | rows=1
+PASS T-RLS-08 Super Administrator reads 13 roles | rows=13
+PASS T-RLS-09 Super Administrator reads all user profiles | rows=3
+PASS T-RLS-10 authenticated cannot insert samples (no write grant) | permission denied for table samples
+PASS T-RLS-11 my_permissions() for analyst contains view and not admin | perms=create,edit,execute,export,view
+PASS T-RLS-12 analyst cannot read the audit trail | rows=0
+PASS T-RLS-13 Super Administrator reads the audit trail | rows=92
+PASS T-RLS-14 notification visible to recipient only (not to another user) | recipient=1 other=0

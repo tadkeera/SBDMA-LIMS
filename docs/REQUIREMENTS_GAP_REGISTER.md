@@ -7,7 +7,7 @@ Date: 2026-12-27. Gaps from Requirements & Architecture Audit V1.0 (GAP-01..16) 
 | Gap ID | Priority | Gap | Action taken in Phase 2 | Status |
 | --- | --- | --- | --- | --- |
 | GAP-01 | Critical | No full RTM | Created: docs/REQUIREMENTS_TRACEABILITY.md covering FR, BR, NFR, ADD, AT-01..34, pages, modules, roles, entities, planned tests. | Partially closed — rows SPECIFIED; tests NOT EXECUTED; per-row test case authoring pending. |
-| GAP-02 | Critical | Entities for six extensions | Extension entities listed in readiness §5 are mapped in RTM. Missing from the 52-entity list: training/competency, ELN, calculation versions, import batches (C-06, C-07). | OPEN — ERD and DDL in Phase 5/6. |
+| GAP-02 | Critical | Entities for six extensions | CLOSED IN DATABASE 2026-12-28 by migration 0014 (DEC-59): 11 extension tables created with deny-by-default RLS, row-meta and audit triggers. Still open: write screens and workflows for these entities (later phases). | Closed structurally; UI pending |
 | GAP-03 | High | Regulatory library detail | Entities and workflow WF-REG-01 identified; AT-15..17 defined. | Entities in DATA_DICTIONARY §B (5.2). Detailed FS still Phase 7/8. | Phase 5 partly done |
 | GAP-04 | High | AI governance detail | ADD-AI entities, WF-AI-01, AT-18..21, policy events mapped. | RAG and governance design in ARCHITECTURE §11 and ADR-005; provider choice needs security ratification. | Phase 5 partly done |
 | GAP-05 | High | Offline capability matrix | Offline Capability Matrix (readiness §7) reproduced in ADD-OFF / DEC-12. | OPEN — policy approval needed (C-08). |
@@ -15,7 +15,7 @@ Date: 2026-12-27. Gaps from Requirements & Architecture Audit V1.0 (GAP-01..16) 
 | GAP-07 | High | Standards applicability | docs/STANDARDS_APPLICABILITY_MATRIX.md: STD-01..43 proposed Applicable/Partial/N/A with evidence. | Partially closed — owner must confirm (STD-42). |
 | GAP-08 | High | Stage exit report completeness | Stage Exit Report template in docs/STAGE_EXIT_REPORT_TEMPLATE.md (MBS 6, 18.1, 43). | Closed for template; applied at each phase end. |
 | GAP-09 | Medium | STARLIMS and Sapio missing from benchmark | Recorded as C-03; scheduled for Phase 3 benchmark report. | OPEN — Phase 3. |
-| GAP-10 | Medium | Page inventory not atomic | docs/PAGE_INVENTORY.md draft: 170+ Page IDs with route, module, status. Roles, states and actions pending. | OPEN — full atomic inventory in Phase 7. |
+| GAP-10 | Medium | Page inventory not atomic | CLOSED 2026-12-28. Owner-approved page specification for all 173 pages (APPROVED_BY_OWNER, docs/PAGE_SPEC_MASTER_APPROVED_173.csv; signed sheet in docs/SBDMA_LIMS_PAGE_SPEC_MASTER_173-v2.xlsx). Owner approval only; not a lab or QA sign-off (DEC-49, MBS §20). |
 | GAP-11 | Medium | Workflow specs missing for some modules | WF-COC-01, WF-REG-01, WF-AI-01, WF-OFF-01, WF-VAL-01, WF-RES-01 from readiness §6 mapped. Documents, calibration, stock, training, stability and change workflows still to specify. | OPEN — Phase 5. |
 | GAP-12 | Medium | UX/Theme/AJAX acceptance | Mapped to STD-07/08/09 and NFR-08..10 with UI test IDs. | OPEN — UI tests Phase 7/11. |
 | GAP-13 | Medium | Portability unproven | AT-34 and ARCH-01 planned; Portability Matrix in Phase 5 (ADR). | Design: PORTABILITY_MATRIX.md. Proof: AT-34 PoC NOT EXECUTED (Phase 12). | Design done; proof open |

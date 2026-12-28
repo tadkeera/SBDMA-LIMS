@@ -69,3 +69,15 @@ Spot checks on this date: dates are correct (`timestamptz` / `date`). Quantities
 - F6: classification done (DEC-45, `F6_ID_REFERENCES.csv`). Accepted limitations approved by owner (DEC-45).
 - F7: partial (DEC-46, `F7_NUMERIC_PRECISION.csv`). 2 columns bounded; 9 wait for lab unit tables.
 - F8: applied (DEC-47, migration 0013). Owner approved the approach; lab to confirm the unit list.
+
+## Addendum (2026-12-28): migration 0014 status (DEC-57..61, owner-ratified, not lab-confirmed)
+| Area | Applied in 0014 | Still open |
+|---|---|---|
+| F1 / F3 rounding | `test_definitions.rounding_rule` CHECK (HALF_UP, HALF_EVEN, TRUNCATE, CUSTOM_SOP); new `significant_figures` (1..12) and `spec_compare_mode` | Lab confirmation (DEC-36) |
+| F4 status | 12 CHECK constraints on status columns (users, organizations, documents, instruments, reagent_lots, oos_cases.phase, capa_actions, change_controls, validation_projects, training_records, method_authorizations, stability_studies) | Other status columns without a value list (see DEC-43) |
+| F5 | `regulatory_sources`: code/source_category normalized; old columns dropped after coalesce into code. `validation_documents`: doc_type normalized; old doc_type_* columns dropped | 73 columns still await value lists from the lab |
+| F7 precision | 9 numeric columns set to bounded precision; non-negativity and bounds checks on bottleneck_observations.queue_age, reference_standards.potency, specification_limits | Units list (F8, lab item 7) |
+| GAP-02 | 11 extension tables created (see DEC-59) | Write screens and workflows |
+| NFR-12 | `system_settings.backup.rpo_rto_targets` (RPO 15 min, RTO 4 h, quarterly restore test) | Restore test and production gate (QA, lab) |
+
+Test evidence: integrity 39/39 (T-DB-29..35 added for 0014; T-DB-22 stays AT-31), RLS 14/14, saved in tests/db/RESULTS_2026-12-28.txt.
