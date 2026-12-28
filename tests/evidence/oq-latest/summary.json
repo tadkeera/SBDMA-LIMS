@@ -1,0 +1,206 @@
+{
+ "AT-01": {
+  "status": "PARTIAL",
+  "phase9": "PARTIAL",
+  "priority": "P0 - High",
+  "module": "إدارة العينات (M02)"
+ },
+ "AT-02": {
+  "status": "PARTIAL",
+  "phase9": "NOT_IN_DEMO",
+  "priority": "P0 - High",
+  "module": "إدارة العينات (M02)"
+ },
+ "AT-03": {
+  "status": "SKIPPED (NOT_IN_DEMO)",
+  "phase9": "NOT_IN_DEMO",
+  "priority": "P0 - High",
+  "module": "إدارة الاختبارات (M05)"
+ },
+ "AT-04": {
+  "status": "PARTIAL",
+  "phase9": "NOT_IN_DEMO",
+  "priority": "P0 - High",
+  "module": "إدارة الأجهزة والمعايرة (M07)"
+ },
+ "AT-05": {
+  "status": "PARTIAL",
+  "phase9": "NOT_IN_DEMO",
+  "priority": "P0 - High",
+  "module": "التدريب وكفاءة المحللين (M13)"
+ },
+ "AT-06": {
+  "status": "PARTIAL",
+  "phase9": "NOT_IN_DEMO",
+  "priority": "P0 - High",
+  "module": "تسجيل النتائج والمواصفات (M10/M06)"
+ },
+ "AT-07": {
+  "status": "PARTIAL",
+  "phase9": "NOT_IN_DEMO",
+  "priority": "P0 - High",
+  "module": "إدارة نتائج خارج المواصفة OOS (M06)"
+ },
+ "AT-08": {
+  "status": "SKIPPED (NOT_IN_DEMO)",
+  "phase9": "NOT_IN_DEMO",
+  "priority": "P0 - High",
+  "module": "إعادة الاختبار (M10/M06)"
+ },
+ "AT-09": {
+  "status": "PARTIAL",
+  "phase9": "PARTIAL",
+  "priority": "P0 - High",
+  "module": "المراجعة والاعتماد والتوقيع الإلكتروني (M11)"
+ },
+ "AT-10": {
+  "status": "PARTIAL",
+  "phase9": "PARTIAL",
+  "priority": "P0 - High",
+  "module": "حماية النتائج بعد الاعتماد وسجل التدقيق (M10/M15)"
+ },
+ "AT-11": {
+  "status": "SKIPPED (NOT_IN_DEMO)",
+  "phase9": "NOT_IN_DEMO",
+  "priority": "P0 - High",
+  "module": "إصدار شهادات التحليل CoA (M12)"
+ },
+ "AT-12": {
+  "status": "SKIPPED (NOT_IN_DEMO)",
+  "phase9": "NOT_IN_DEMO",
+  "priority": "P0 - High",
+  "module": "التحقق من الشهادة عبر رمز QR (M12)"
+ },
+ "AT-13": {
+  "status": "PASS",
+  "phase9": "COVERED",
+  "priority": "P0 - Critical",
+  "module": "أمن الوصول وفرض الصلاحيات على الخادم (M15)"
+ },
+ "AT-14": {
+  "status": "PARTIAL",
+  "phase9": "DEFERRED",
+  "priority": "P0 - High",
+  "module": "النسخ الاحتياطي والاستعادة (M15)"
+ },
+ "AT-15": {
+  "status": "PARTIAL",
+  "phase9": "NOT_IN_DEMO",
+  "priority": "P1 - Medium",
+  "module": "المكتبة التنظيمية والدساتير (M17)"
+ },
+ "AT-16": {
+  "status": "PARTIAL",
+  "phase9": "NOT_IN_DEMO",
+  "priority": "P0 - High",
+  "module": "المكتبة التنظيمية وحدود المواصفات (M17/M06)"
+ },
+ "AT-17": {
+  "status": "PARTIAL",
+  "phase9": "NOT_IN_DEMO",
+  "priority": "P1 - Medium",
+  "module": "تاريخية الإصدارات المرجعية (M17/M06)"
+ },
+ "AT-18": {
+  "status": "PARTIAL",
+  "phase9": "NOT_IN_DEMO",
+  "priority": "P1 - Medium",
+  "module": "المساعد الذكي واسترجاع الاستشهادات (M18)"
+ },
+ "AT-19": {
+  "status": "SKIPPED (NOT_IN_DEMO)",
+  "phase9": "NOT_IN_DEMO",
+  "priority": "P0 - Critical",
+  "module": "منع تسرب الوثائق غير المصرح بها عبر AI (M18)"
+ },
+ "AT-20": {
+  "status": "PARTIAL",
+  "phase9": "NOT_IN_DEMO",
+  "priority": "P0 - Critical",
+  "module": "حوكمة AI ومنع الإجراءات التنظيمية (M18)"
+ },
+ "AT-21": {
+  "status": "SKIPPED (NOT_IN_DEMO)",
+  "phase9": "NOT_IN_DEMO",
+  "priority": "P1 - Medium",
+  "module": "الامتناع عن الهلوسة عند نقص المصادر (M18)"
+ },
+ "AT-22": {
+  "status": "PARTIAL",
+  "phase9": "NOT_IN_DEMO",
+  "priority": "P1 - Medium",
+  "module": "ذكاء الموارد واستبعاد الأجهزة غير الجاهزة (M19)"
+ },
+ "AT-23": {
+  "status": "PARTIAL",
+  "phase9": "NOT_IN_DEMO",
+  "priority": "P2 - Low",
+  "module": "شفافية حداثة بيانات الموارد (M19)"
+ },
+ "AT-24": {
+  "status": "PARTIAL",
+  "phase9": "PARTIAL",
+  "priority": "P0 - High",
+  "module": "التشغيل دون اتصال وتكرار الإرسال Idempotency (M20)"
+ },
+ "AT-25": {
+  "status": "SKIPPED (NOT_IN_DEMO)",
+  "phase9": "NOT_IN_DEMO",
+  "priority": "P1 - Medium",
+  "module": "اكتشاف وحل تعارضات المزامنة (M20)"
+ },
+ "AT-26": {
+  "status": "PARTIAL",
+  "phase9": "NOT_IN_DEMO",
+  "priority": "P0 - Critical",
+  "module": "حظر مزامنة مستخدم أو جهاز مُلغى (M20)"
+ },
+ "AT-27": {
+  "status": "PARTIAL",
+  "phase9": "NOT_IN_DEMO",
+  "priority": "P1 - Medium",
+  "module": "التحقق الحاسوبي ومصفوفة التتبع (M21)"
+ },
+ "AT-28": {
+  "status": "PARTIAL",
+  "phase9": "NOT_IN_DEMO",
+  "priority": "P0 - High",
+  "module": "ضبط التغيير قبل النشر (M21/M15)"
+ },
+ "AT-29": {
+  "status": "PARTIAL",
+  "phase9": "NOT_IN_DEMO",
+  "priority": "P0 - High",
+  "module": "إغلاق التحقق ومنع الإغلاق بانحراف مفتوح (M21)"
+ },
+ "AT-30": {
+  "status": "SKIPPED (NOT_IN_DEMO)",
+  "phase9": "NOT_IN_DEMO",
+  "priority": "P0 - High",
+  "module": "سلسلة الحيازة الرقمية والتسليم (M16)"
+ },
+ "AT-31": {
+  "status": "PARTIAL",
+  "phase9": "COVERED",
+  "priority": "P0 - Critical",
+  "module": "عدم قابلية تعديل سجل الحيازة (M16)"
+ },
+ "AT-32": {
+  "status": "SKIPPED (NOT_IN_DEMO)",
+  "phase9": "NOT_IN_DEMO",
+  "priority": "P1 - Medium",
+  "module": "كشف عدم تطابق حالة العينة عند الاستلام (M16/M02)"
+ },
+ "AT-33": {
+  "status": "PARTIAL",
+  "phase9": "COVERED",
+  "priority": "P0 - Critical",
+  "module": "فرض مصفوفة RBAC وفصل الواجبات على الخادم (M15)"
+ },
+ "AT-34": {
+  "status": "PARTIAL",
+  "phase9": "DEFERRED",
+  "priority": "P1 - Medium",
+  "module": "قابلية النقل والاستعادة على بيئة محلية (M24/Arch)"
+ }
+}

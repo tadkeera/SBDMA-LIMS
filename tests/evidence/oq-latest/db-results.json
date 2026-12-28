@@ -1,0 +1,303 @@
+[
+ {
+  "at_id": "AT-01",
+  "check_code": "samples_request_fk",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "samples references test_requests"
+ },
+ {
+  "at_id": "AT-01",
+  "check_code": "samples_sample_no_unique",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "unique key on samples.sample_no"
+ },
+ {
+  "at_id": "AT-01",
+  "check_code": "samples_status_chk_lifecycle",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "MBS 15.4 lifecycle list (0012)"
+ },
+ {
+  "at_id": "AT-02",
+  "check_code": "samples_status_chk_exists",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "list constraint present (existence only); rejection behaviour is in T-DB-19; UI rejection flow NOT_IN_DEMO"
+ },
+ {
+  "at_id": "AT-03",
+  "check_code": "method_versions_effective_range",
+  "layer": "DB-CATALOG",
+  "status": "SKIPPED",
+  "detail": "SKIPPED: NOT_IN_DEMO write flow; no DB check defined for AT-03 in baseline"
+ },
+ {
+  "at_id": "AT-04",
+  "check_code": "ck_instruments_status_values",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "calibration and out-of-service states (0014)"
+ },
+ {
+  "at_id": "AT-05",
+  "check_code": "competency_assessor_not_self",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "0014"
+ },
+ {
+  "at_id": "AT-05",
+  "check_code": "instrument_auth_not_self",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "0014"
+ },
+ {
+  "at_id": "AT-06",
+  "check_code": "rounding_rule_list",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "DEC-57 list (0014)"
+ },
+ {
+  "at_id": "AT-06",
+  "check_code": "significant_figures_range",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "DEC-57 range 1..12 (0014)"
+ },
+ {
+  "at_id": "AT-07",
+  "check_code": "oos_phase_list",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "OOS phases (0014)"
+ },
+ {
+  "at_id": "AT-08",
+  "check_code": "retest_rules",
+  "layer": "DB-CATALOG",
+  "status": "SKIPPED",
+  "detail": "SKIPPED: NOT_IN_DEMO; no DB check defined for AT-08 in baseline"
+ },
+ {
+  "at_id": "AT-09",
+  "check_code": "derived_roles_no_approve_sign",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "DEC-58"
+ },
+ {
+  "at_id": "AT-10",
+  "check_code": "audit_events_append_only",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "trg_append_only (0002)"
+ },
+ {
+  "at_id": "AT-11",
+  "check_code": "coa_issue_rules",
+  "layer": "DB-CATALOG",
+  "status": "SKIPPED",
+  "detail": "SKIPPED: NOT_IN_DEMO; no DB check defined for AT-11 in baseline"
+ },
+ {
+  "at_id": "AT-12",
+  "check_code": "coa_verify_rules",
+  "layer": "DB-CATALOG",
+  "status": "SKIPPED",
+  "detail": "SKIPPED: NOT_IN_DEMO; no DB check defined for AT-12 in baseline"
+ },
+ {
+  "at_id": "AT-13",
+  "check_code": "no_anon_authenticated_grants_new_tables",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "no grants to anon/authenticated"
+ },
+ {
+  "at_id": "AT-13",
+  "check_code": "rls_enabled_new_tables",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "11 tables with RLS (0014)"
+ },
+ {
+  "at_id": "AT-14",
+  "check_code": "rpo_rto_baseline_present",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "DEC-61 values stored; restore test DEFERRED"
+ },
+ {
+  "at_id": "AT-15",
+  "check_code": "regulatory_source_category_list",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "F5 normalization (0014)"
+ },
+ {
+  "at_id": "AT-16",
+  "check_code": "specification_limits_bounds",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "lower <= upper (0014)"
+ },
+ {
+  "at_id": "AT-17",
+  "check_code": "regulatory_editions_effective_range",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "effective range check only; version history UI NOT_IN_DEMO"
+ },
+ {
+  "at_id": "AT-18",
+  "check_code": "relevance_score_range",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "0..1 (0010)"
+ },
+ {
+  "at_id": "AT-19",
+  "check_code": "ai_document_acl",
+  "layer": "DB-CATALOG",
+  "status": "SKIPPED",
+  "detail": "SKIPPED: NOT_IN_DEMO; no AI screen in Demo"
+ },
+ {
+  "at_id": "AT-20",
+  "check_code": "ai_policy_events_append_only",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "trg_append_only; AI_SERVICE role has no write path in Demo"
+ },
+ {
+  "at_id": "AT-21",
+  "check_code": "ai_abstention",
+  "layer": "DB-CATALOG",
+  "status": "SKIPPED",
+  "detail": "SKIPPED: NOT_IN_DEMO; no AI screen in Demo"
+ },
+ {
+  "at_id": "AT-22",
+  "check_code": "utilization_pct_bounds",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "0..100 (0013)"
+ },
+ {
+  "at_id": "AT-23",
+  "check_code": "queue_age_nonneg",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": ">= 0 (0014)"
+ },
+ {
+  "at_id": "AT-24",
+  "check_code": "offline_prohibited_operations_seeded",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "ADR-006 list (0014)"
+ },
+ {
+  "at_id": "AT-24",
+  "check_code": "sync_idempotency_unique",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "sync_queue_items"
+ },
+ {
+  "at_id": "AT-25",
+  "check_code": "sync_conflict_resolution",
+  "layer": "DB-CATALOG",
+  "status": "SKIPPED",
+  "detail": "SKIPPED: NOT_IN_DEMO; offline UI not built"
+ },
+ {
+  "at_id": "AT-26",
+  "check_code": "users_status_list",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "0014 status list"
+ },
+ {
+  "at_id": "AT-27",
+  "check_code": "fmea_rpn_generated",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "RPN is a stored generated column"
+ },
+ {
+  "at_id": "AT-27",
+  "check_code": "validation_doc_type_list",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "0014"
+ },
+ {
+  "at_id": "AT-28",
+  "check_code": "change_control_status_list",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "0014"
+ },
+ {
+  "at_id": "AT-28",
+  "check_code": "policy_exception_non_exemptable",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "BR-02 (0014)"
+ },
+ {
+  "at_id": "AT-29",
+  "check_code": "validation_project_status_list",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "0014"
+ },
+ {
+  "at_id": "AT-30",
+  "check_code": "custody_chain_rules",
+  "layer": "DB-CATALOG",
+  "status": "SKIPPED",
+  "detail": "SKIPPED: NOT_IN_DEMO write flow; no DB check defined for AT-30 in baseline"
+ },
+ {
+  "at_id": "AT-31",
+  "check_code": "custody_events_append_only",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "trg_append_only; behaviour in integrity T-DB-22"
+ },
+ {
+  "at_id": "AT-32",
+  "check_code": "receipt_mismatch_rules",
+  "layer": "DB-CATALOG",
+  "status": "SKIPPED",
+  "detail": "SKIPPED: NOT_IN_DEMO; no DB check defined for AT-32 in baseline"
+ },
+ {
+  "at_id": "AT-33",
+  "check_code": "derived_roles_no_approve_sign",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "DEC-58"
+ },
+ {
+  "at_id": "AT-33",
+  "check_code": "import_blocks_regulated_entities",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "0014 FR-048"
+ },
+ {
+  "at_id": "AT-34",
+  "check_code": "import_guard_present",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "guard only; portability PoC DEFERRED"
+ }
+]

@@ -1,0 +1,261 @@
+[
+  {
+    "at": "AT-01",
+    "id": "API-AT01-a",
+    "status": "PASS",
+    "desc": "synthetic sample visible to SUPER_ADMIN, hidden from anon",
+    "detail": "admin=200/1 anon=401"
+  },
+  {
+    "at": "AT-13",
+    "id": "API-anon-test_results",
+    "status": "PASS",
+    "desc": "anon read of test_results is refused or empty",
+    "detail": "status=401"
+  },
+  {
+    "at": "AT-13",
+    "id": "API-anon-custody_events",
+    "status": "PASS",
+    "desc": "anon read of custody_events is refused or empty",
+    "detail": "status=401"
+  },
+  {
+    "at": "AT-13",
+    "id": "API-anon-audit_events",
+    "status": "PASS",
+    "desc": "anon read of audit_events is refused or empty",
+    "detail": "status=401"
+  },
+  {
+    "at": "AT-13",
+    "id": "API-anon-system_settings",
+    "status": "PASS",
+    "desc": "anon read of system_settings is refused or empty",
+    "detail": "status=401"
+  },
+  {
+    "at": "AT-13",
+    "id": "API-analyst-system_settings",
+    "status": "PASS",
+    "desc": "ANALYST cannot read system_settings",
+    "detail": "status=403"
+  },
+  {
+    "at": "AT-33",
+    "id": "API-analyst-audit_events",
+    "status": "PASS",
+    "desc": "ANALYST cannot read audit_events (rows returned must be 0)",
+    "detail": "status=200 rows=0"
+  },
+  {
+    "at": "AT-33",
+    "id": "API-analyst-write-system_settings",
+    "status": "PASS",
+    "desc": "ANALYST write to system_settings refused (filter matches no rows)",
+    "detail": "status=403"
+  },
+  {
+    "at": "AT-31",
+    "id": "API-qa-write-custody_events",
+    "status": "PASS",
+    "desc": "QA write to custody_events matches nothing and is refused or empty (append-only also covered by DB check)",
+    "detail": "status=403"
+  },
+  {
+    "at": "AT-20",
+    "id": "API-AI_SERVICE",
+    "status": "SKIPPED",
+    "desc": "role AI_SERVICE has no Demo test account",
+    "detail": "NO_TEST_ACCOUNT"
+  },
+  {
+    "at": "AT-09",
+    "id": "API-TECH_REVIEWER / AUTHORIZED_APPROVER",
+    "status": "SKIPPED",
+    "desc": "role TECH_REVIEWER / AUTHORIZED_APPROVER has no Demo test account",
+    "detail": "NO_TEST_ACCOUNT"
+  },
+  {
+    "at": "AT-05",
+    "id": "API-TRAINING_COORDINATOR",
+    "status": "SKIPPED",
+    "desc": "role TRAINING_COORDINATOR has no Demo test account",
+    "detail": "NO_TEST_ACCOUNT"
+  },
+  {
+    "at": "AT-04",
+    "id": "API-INSTRUMENT_OFFICER",
+    "status": "SKIPPED",
+    "desc": "role INSTRUMENT_OFFICER has no Demo test account",
+    "detail": "NO_TEST_ACCOUNT"
+  },
+  {
+    "at": "AT-34",
+    "id": "API-IT_INFRA_LEAD",
+    "status": "SKIPPED",
+    "desc": "role IT_INFRA_LEAD has no Demo test account",
+    "detail": "NO_TEST_ACCOUNT"
+  },
+  {
+    "at": "AT-02",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-03",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-07",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-08",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-11",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-12",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-15",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-16",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-17",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-18",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-19",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-21",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-22",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-23",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-25",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-26",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-27",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-28",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-29",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-30",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-32",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-14",
+    "id": "API-restore",
+    "status": "SKIPPED",
+    "desc": "DEFERRED: restore test is tied to the backup work (DEC-55)",
+    "detail": ""
+  },
+  {
+    "at": "AT-24",
+    "id": "API-sync",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: offline sync endpoints not built (DB idempotency is checked in oq_db_checks)",
+    "detail": ""
+  }
+]

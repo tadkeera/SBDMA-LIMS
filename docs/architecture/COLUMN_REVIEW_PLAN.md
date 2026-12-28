@@ -80,4 +80,4 @@ Spot checks on this date: dates are correct (`timestamptz` / `date`). Quantities
 | GAP-02 | 11 extension tables created (see DEC-59) | Write screens and workflows |
 | NFR-12 | `system_settings.backup.rpo_rto_targets` (RPO 15 min, RTO 4 h, quarterly restore test) | Restore test and production gate (QA, lab) |
 
-Test evidence: integrity 39/39 (T-DB-29..35 added for 0014; T-DB-22 stays AT-31), RLS 14/14, saved in tests/db/RESULTS_2026-12-28.txt.
+Test evidence: integrity 39/39 (T-DB-23..29 added for 0014; T-DB-22 stays AT-31), RLS 14/14, saved in tests/db/RESULTS_2026-12-28.txt.

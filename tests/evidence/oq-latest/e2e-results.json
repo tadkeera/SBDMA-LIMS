@@ -1,0 +1,2454 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/home/user/repo/web/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "/home/user/repo/web/playwright.config.ts",
+    "rootDir": "/home/user/repo/web/tests/e2e/oq",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/user/repo/tests/evidence/oq-latest/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/user/repo/web/tests/e2e/oq",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/user/repo/tests/evidence/oq-latest/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/home/user/repo/web/tests/e2e/oq",
+        "snapshotDir": "/home/user/repo/web/tests/e2e/oq",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://localhost:3000",
+          "trace": "off",
+          "screenshot": "off",
+          "video": "off",
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/user/repo/tests/evidence/oq-latest/e2e-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "01-samples-and-custody.spec.ts",
+      "file": "01-samples-and-custody.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AT-01 read: synthetic sample visible to SUPER_ADMIN",
+          "ok": true,
+          "tags": [
+            "AT-01",
+            "P0-High",
+            "PG-SMP-REQ-NEW",
+            "PG-SMP-INTAKE",
+            "PG-SMP-ACCESSION",
+            "PG-SMP-QR",
+            "PG-SMP-DETAIL"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "OQ_STATUS",
+                  "description": "PARTIAL: read part only. Intake, accession, and label flows are not built (see the skipped test below)."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3608,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:23.505Z",
+                  "annotations": [
+                    {
+                      "type": "OQ_STATUS",
+                      "description": "PARTIAL: read part only. Intake, accession, and label flows are not built (see the skipped test below)."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "baad0bd70fdfc3dcae01-0319340821810a1a3510",
+          "file": "01-samples-and-custody.spec.ts",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "AT-01 full OQ scenario (write and workflow steps)",
+          "ok": true,
+          "tags": [
+            "AT-01",
+            "P0-High",
+            "PG-SMP-REQ-NEW",
+            "PG-SMP-INTAKE",
+            "PG-SMP-ACCESSION",
+            "PG-SMP-QR",
+            "PG-SMP-DETAIL"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/01-samples-and-custody.spec.ts",
+                    "line": 15,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 56,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:27.354Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/01-samples-and-custody.spec.ts",
+                        "line": 15,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "baad0bd70fdfc3dcae01-3419011305beccba4b6c",
+          "file": "01-samples-and-custody.spec.ts",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "AT-02 OQ scenario (إدارة العينات (M02))",
+          "ok": true,
+          "tags": [
+            "AT-02",
+            "P0-High",
+            "PG-SMP-INTAKE",
+            "PG-SMP-ACCESSION",
+            "PG-SMP-REJECT"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/01-samples-and-custody.spec.ts",
+                    "line": 19,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 38,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:27.418Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/01-samples-and-custody.spec.ts",
+                        "line": 19,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "baad0bd70fdfc3dcae01-9c8e1148b724b62c9b44",
+          "file": "01-samples-and-custody.spec.ts",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "AT-30 OQ scenario (سلسلة الحيازة الرقمية والتسليم (M16))",
+          "ok": true,
+          "tags": [
+            "AT-30",
+            "P0-High",
+            "PG-SMP-COC",
+            "PG-RPT-CUSTODY"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/01-samples-and-custody.spec.ts",
+                    "line": 23,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 38,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:27.463Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/01-samples-and-custody.spec.ts",
+                        "line": 23,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "baad0bd70fdfc3dcae01-465b64b26d73342c4f0b",
+          "file": "01-samples-and-custody.spec.ts",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "AT-31 OQ scenario (عدم قابلية تعديل سجل الحيازة (M16))",
+          "ok": true,
+          "tags": [
+            "AT-31",
+            "P0-Critical",
+            "PG-SMP-COC"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/01-samples-and-custody.spec.ts",
+                    "line": 27,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 37,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:27.505Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/01-samples-and-custody.spec.ts",
+                        "line": 27,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "baad0bd70fdfc3dcae01-a647c60dbe9e67d7b7bd",
+          "file": "01-samples-and-custody.spec.ts",
+          "line": 26,
+          "column": 1
+        },
+        {
+          "title": "AT-32 OQ scenario (كشف عدم تطابق حالة العينة عند الاستلام (M16/M02))",
+          "ok": true,
+          "tags": [
+            "AT-32",
+            "P1-Medium",
+            "PG-SMP-INTAKE",
+            "PG-SMP-COC",
+            "PG-SMP-REJECT"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/01-samples-and-custody.spec.ts",
+                    "line": 31,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 36,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:27.545Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/01-samples-and-custody.spec.ts",
+                        "line": 31,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "baad0bd70fdfc3dcae01-97b74e3eb7f5b77d631f",
+          "file": "01-samples-and-custody.spec.ts",
+          "line": 30,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "02-testing-instruments-training.spec.ts",
+      "file": "02-testing-instruments-training.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AT-03 OQ scenario (إدارة الاختبارات (M05))",
+          "ok": true,
+          "tags": [
+            "AT-03",
+            "P0-High",
+            "PG-TST-METHOD-VERSIONS",
+            "PG-TST-SPEC-VERSIONS",
+            "PG-TST-ASSIGN",
+            "PG-TST-QUEUE"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/02-testing-instruments-training.spec.ts",
+                    "line": 7,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 49,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:27.590Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/02-testing-instruments-training.spec.ts",
+                        "line": 7,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "257378289e680cecf913-0aa573bf7ec24586518e",
+          "file": "02-testing-instruments-training.spec.ts",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "AT-04 OQ scenario (إدارة الأجهزة والمعايرة (M07))",
+          "ok": true,
+          "tags": [
+            "AT-04",
+            "P0-High",
+            "PG-RES-INSTRUMENTS",
+            "PG-RES-CALIBRATION",
+            "PG-TST-ASSIGN",
+            "PG-LES-RUN"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/02-testing-instruments-training.spec.ts",
+                    "line": 11,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 36,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:27.642Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/02-testing-instruments-training.spec.ts",
+                        "line": 11,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "257378289e680cecf913-c1837c2f6af5e20a59db",
+          "file": "02-testing-instruments-training.spec.ts",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "AT-05 OQ scenario (التدريب وكفاءة المحللين (M13))",
+          "ok": true,
+          "tags": [
+            "AT-05",
+            "P0-High",
+            "PG-TRN-COMPETENCY",
+            "PG-TRN-METHOD-AUTH",
+            "PG-TRN-INST-AUTH",
+            "PG-TST-ASSIGN",
+            "PG-LES-RUN"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/02-testing-instruments-training.spec.ts",
+                    "line": 15,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 35,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:27.681Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/02-testing-instruments-training.spec.ts",
+                        "line": 15,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "257378289e680cecf913-8189615d2c8e6f7f1cfa",
+          "file": "02-testing-instruments-training.spec.ts",
+          "line": 14,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "03-results-oos-retest-review-coa.spec.ts",
+      "file": "03-results-oos-retest-review-coa.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AT-06 OQ scenario (تسجيل النتائج والمواصفات (M10/M06))",
+          "ok": true,
+          "tags": [
+            "AT-06",
+            "P0-High",
+            "PG-SPEC-LIMITS",
+            "PG-LES-RESULTS"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
+                    "line": 7,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 52,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:27.726Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
+                        "line": 7,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "e2747ae16efca20580b4-f2ee1bc2889f66fceeb1",
+          "file": "03-results-oos-retest-review-coa.spec.ts",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "AT-07 OQ scenario (إدارة نتائج خارج المواصفة OOS (M06))",
+          "ok": true,
+          "tags": [
+            "AT-07",
+            "P0-High",
+            "PG-LES-RESULTS",
+            "PG-QLT-OOS",
+            "PG-QLT-OOS-INV",
+            "PG-REV-APPROVAL",
+            "PG-COA-BUILDER"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
+                    "line": 11,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 39,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:27.782Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
+                        "line": 11,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "e2747ae16efca20580b4-a6a234d0888bfa5e5539",
+          "file": "03-results-oos-retest-review-coa.spec.ts",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "AT-08 OQ scenario (إعادة الاختبار (M10/M06))",
+          "ok": true,
+          "tags": [
+            "AT-08",
+            "P0-High",
+            "PG-QLT-OOS-INV",
+            "PG-LES-RUN",
+            "PG-LES-HISTORY"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
+                    "line": 15,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 44,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:27.825Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
+                        "line": 15,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "e2747ae16efca20580b4-e3adefc4fc032134de0c",
+          "file": "03-results-oos-retest-review-coa.spec.ts",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "AT-09 OQ scenario (المراجعة والاعتماد والتوقيع الإلكتروني (M11))",
+          "ok": true,
+          "tags": [
+            "AT-09",
+            "P0-High",
+            "PG-REV-INBOX",
+            "PG-REV-TECH",
+            "PG-REV-APPROVAL",
+            "PG-REV-SIGN"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
+                    "line": 19,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 42,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:27.875Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
+                        "line": 19,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "e2747ae16efca20580b4-76c747b753de90dc6a08",
+          "file": "03-results-oos-retest-review-coa.spec.ts",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "AT-10 audit trail shows rows to SUPER_ADMIN",
+          "ok": true,
+          "tags": [
+            "AT-10",
+            "P0-High",
+            "PG-LES-RESULTS",
+            "PG-REV-SIGN",
+            "PG-ADM-AUDIT",
+            "PG-RPT-AUDIT"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "OQ_STATUS",
+                  "description": "PARTIAL: read-only audit view. Append-only enforcement is checked in the database layer (T-DB-22, oq_db_checks)."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3693,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:27.920Z",
+                  "annotations": [
+                    {
+                      "type": "OQ_STATUS",
+                      "description": "PARTIAL: read-only audit view. Append-only enforcement is checked in the database layer (T-DB-22, oq_db_checks)."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e2747ae16efca20580b4-1bb55acf4ebe1709a789",
+          "file": "03-results-oos-retest-review-coa.spec.ts",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "AT-10 full OQ scenario (write and workflow steps)",
+          "ok": true,
+          "tags": [
+            "AT-10",
+            "P0-High",
+            "PG-LES-RESULTS",
+            "PG-REV-SIGN",
+            "PG-ADM-AUDIT",
+            "PG-RPT-AUDIT"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
+                    "line": 31,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 72,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:31.618Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
+                        "line": 31,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "e2747ae16efca20580b4-996afd1d3dc5a33ab92c",
+          "file": "03-results-oos-retest-review-coa.spec.ts",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "AT-11 OQ scenario (إصدار شهادات التحليل CoA (M12))",
+          "ok": true,
+          "tags": [
+            "AT-11",
+            "P0-High",
+            "PG-COA-BUILDER",
+            "PG-COA-VERSIONS"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
+                    "line": 35,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 38,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:31.696Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
+                        "line": 35,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "e2747ae16efca20580b4-bf75254ac9c71663fa12",
+          "file": "03-results-oos-retest-review-coa.spec.ts",
+          "line": 34,
+          "column": 1
+        },
+        {
+          "title": "AT-12 OQ scenario (التحقق من الشهادة عبر رمز QR (M12))",
+          "ok": true,
+          "tags": [
+            "AT-12",
+            "P0-High",
+            "PG-COA-VERIFY",
+            "PG-COA-REVOKE"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
+                    "line": 39,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 42,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:31.738Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
+                        "line": 39,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "e2747ae16efca20580b4-1ae1380ef0c45c5e0f34",
+          "file": "03-results-oos-retest-review-coa.spec.ts",
+          "line": 38,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "04-security-rbac-backup-portability.spec.ts",
+      "file": "04-security-rbac-backup-portability.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AT-13 anonymous access to protected screens redirects to login",
+          "ok": true,
+          "tags": [
+            "AT-13",
+            "P0-Critical",
+            "PG-ADM-USERS",
+            "PG-ADM-ROLEMATRIX",
+            "PG-SEC-SETTINGS"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 321,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:31.797Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "af39b1084b8ea41e1ab7-e9a8ffa2c9298a3cf57f",
+          "file": "04-security-rbac-backup-portability.spec.ts",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "AT-13 ANALYST is denied admin screens",
+          "ok": true,
+          "tags": [
+            "AT-13",
+            "P0-Critical",
+            "PG-ADM-USERS",
+            "PG-ADM-ROLEMATRIX",
+            "PG-SEC-SETTINGS"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4504,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:32.123Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "af39b1084b8ea41e1ab7-425212ee79ac95d21ab4",
+          "file": "04-security-rbac-backup-portability.spec.ts",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "AT-13 service role key is absent from the served login page",
+          "ok": true,
+          "tags": [
+            "AT-13",
+            "P0-Critical",
+            "PG-ADM-USERS",
+            "PG-ADM-ROLEMATRIX",
+            "PG-SEC-SETTINGS"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 237,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:36.644Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "af39b1084b8ea41e1ab7-a480711b95885bf3e12f",
+          "file": "04-security-rbac-backup-portability.spec.ts",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "AT-14 OQ scenario (النسخ الاحتياطي والاستعادة (M15))",
+          "ok": true,
+          "tags": [
+            "AT-14",
+            "P0-High",
+            "PG-ADM-BACKUP",
+            "PG-VAL-EVIDENCE"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "DEFERRED: restore test is tied to the backup work (DEC-55); requires the backup runbook execution.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/04-security-rbac-backup-portability.spec.ts",
+                    "line": 29,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 44,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:36.886Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "DEFERRED: restore test is tied to the backup work (DEC-55); requires the backup runbook execution.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/04-security-rbac-backup-portability.spec.ts",
+                        "line": 29,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "af39b1084b8ea41e1ab7-f297075f5e2d5180709d",
+          "file": "04-security-rbac-backup-portability.spec.ts",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "AT-33 SUPER_ADMIN sees the RBAC matrix with the approve column",
+          "ok": true,
+          "tags": [
+            "AT-33",
+            "P0-Critical",
+            "PG-ADM-PERM",
+            "PG-ADM-ROLEMATRIX"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4228,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:36.933Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "af39b1084b8ea41e1ab7-7a4210047323f1820e6a",
+          "file": "04-security-rbac-backup-portability.spec.ts",
+          "line": 32,
+          "column": 1
+        },
+        {
+          "title": "AT-33 ANALYST and QA_OFFICER are denied the RBAC screen",
+          "ok": true,
+          "tags": [
+            "AT-33",
+            "P0-Critical",
+            "PG-ADM-PERM",
+            "PG-ADM-ROLEMATRIX"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "OQ_STATUS",
+                  "description": "PARTIAL: screen level only for SUPER_ADMIN, ANALYST, QA_OFFICER. Derived roles are checked in the database layer."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6912,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:41.165Z",
+                  "annotations": [
+                    {
+                      "type": "OQ_STATUS",
+                      "description": "PARTIAL: screen level only for SUPER_ADMIN, ANALYST, QA_OFFICER. Derived roles are checked in the database layer."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "af39b1084b8ea41e1ab7-8e4ddff354d9f9bfb0c1",
+          "file": "04-security-rbac-backup-portability.spec.ts",
+          "line": 39,
+          "column": 1
+        },
+        {
+          "title": "AT-33 derived roles (AUDITOR, INSTRUMENT_OFFICER, INVENTORY_OFFICER, TRAINING_COORDINATOR, AI_SERVICE) screen denial",
+          "ok": true,
+          "tags": [
+            "AT-33",
+            "P0-Critical",
+            "PG-ADM-PERM",
+            "PG-ADM-ROLEMATRIX"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NO_TEST_ACCOUNT: no Demo account for these roles. DB check AT-33 derived_roles_no_approve_sign covers the permission data.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/04-security-rbac-backup-portability.spec.ts",
+                    "line": 51,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 34,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:48.088Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NO_TEST_ACCOUNT: no Demo account for these roles. DB check AT-33 derived_roles_no_approve_sign covers the permission data.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/04-security-rbac-backup-portability.spec.ts",
+                        "line": 51,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "af39b1084b8ea41e1ab7-a356d937cac41539a357",
+          "file": "04-security-rbac-backup-portability.spec.ts",
+          "line": 50,
+          "column": 1
+        },
+        {
+          "title": "AT-34 OQ scenario (قابلية النقل والاستعادة على بيئة محلية (M24/Arch))",
+          "ok": true,
+          "tags": [
+            "AT-34",
+            "P1-Medium",
+            "PG-ADM-BACKUP",
+            "PG-ADM-IMPORT",
+            "PG-VAL-OQ"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "DEFERRED: portability proof of concept is tied to the backup and export work (DEC-55).",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/04-security-rbac-backup-portability.spec.ts",
+                    "line": 55,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 37,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:48.127Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "DEFERRED: portability proof of concept is tied to the backup and export work (DEC-55).",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/04-security-rbac-backup-portability.spec.ts",
+                        "line": 55,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "af39b1084b8ea41e1ab7-dcfb57b5fa47dbbe096c",
+          "file": "04-security-rbac-backup-portability.spec.ts",
+          "line": 54,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "05-regulatory-ai-resources.spec.ts",
+      "file": "05-regulatory-ai-resources.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AT-15 OQ scenario (المكتبة التنظيمية والدساتير (M17))",
+          "ok": true,
+          "tags": [
+            "AT-15",
+            "P1-Medium",
+            "PG-REG-SOURCES",
+            "PG-REG-EDITIONS",
+            "PG-REG-REFS",
+            "PG-REG-LICENSE"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
+                    "line": 7,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 31,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:48.176Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
+                        "line": 7,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "8363bbddf58aa2d5b467-b54e113f95a4329545a7",
+          "file": "05-regulatory-ai-resources.spec.ts",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "AT-16 OQ scenario (المكتبة التنظيمية وحدود المواصفات (M17/M06))",
+          "ok": true,
+          "tags": [
+            "AT-16",
+            "P0-High",
+            "PG-TST-SPECS",
+            "PG-TST-SPEC-VERSIONS",
+            "PG-SPEC-LIMITS",
+            "PG-REG-REFS"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
+                    "line": 11,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 34,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:48.210Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
+                        "line": 11,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "8363bbddf58aa2d5b467-436e18d4fd0613215db9",
+          "file": "05-regulatory-ai-resources.spec.ts",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "AT-17 OQ scenario (تاريخية الإصدارات المرجعية (M17/M06))",
+          "ok": true,
+          "tags": [
+            "AT-17",
+            "P1-Medium",
+            "PG-REG-EDITIONS",
+            "PG-TST-SPEC-VERSIONS",
+            "PG-SPEC-EFFECTIVE",
+            "PG-SPEC-COMPARE"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
+                    "line": 15,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 39,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:48.248Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
+                        "line": 15,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "8363bbddf58aa2d5b467-3f6cd1a6453e273ac042",
+          "file": "05-regulatory-ai-resources.spec.ts",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "AT-18 OQ scenario (المساعد الذكي واسترجاع الاستشهادات (M18))",
+          "ok": true,
+          "tags": [
+            "AT-18",
+            "P1-Medium",
+            "PG-AI-CHAT",
+            "PG-AI-SEARCH",
+            "PG-AI-SOURCES"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
+                    "line": 19,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 40,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:48.290Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
+                        "line": 19,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "8363bbddf58aa2d5b467-042452a02ccb9a0c79b5",
+          "file": "05-regulatory-ai-resources.spec.ts",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "AT-19 OQ scenario (منع تسرب الوثائق غير المصرح بها عبر AI (M18))",
+          "ok": true,
+          "tags": [
+            "AT-19",
+            "P0-Critical",
+            "PG-AI-CHAT",
+            "PG-AI-SEARCH",
+            "PG-AI-SOURCES"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
+                    "line": 23,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 41,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:48.334Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
+                        "line": 23,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "8363bbddf58aa2d5b467-962e196f3a89b8269278",
+          "file": "05-regulatory-ai-resources.spec.ts",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "AT-20 OQ scenario (حوكمة AI ومنع الإجراءات التنظيمية (M18))",
+          "ok": true,
+          "tags": [
+            "AT-20",
+            "P0-Critical",
+            "PG-AI-CHAT",
+            "PG-AI-OOS",
+            "PG-AI-INSIGHTS"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
+                    "line": 27,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 39,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:48.381Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
+                        "line": 27,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "8363bbddf58aa2d5b467-93869ad6811504dab62a",
+          "file": "05-regulatory-ai-resources.spec.ts",
+          "line": 26,
+          "column": 1
+        },
+        {
+          "title": "AT-21 OQ scenario (الامتناع عن الهلوسة عند نقص المصادر (M18))",
+          "ok": true,
+          "tags": [
+            "AT-21",
+            "P1-Medium",
+            "PG-AI-CHAT",
+            "PG-AI-SEARCH"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
+                    "line": 31,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 36,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:48.423Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
+                        "line": 31,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "8363bbddf58aa2d5b467-8dfe666c43cd4b65d2f0",
+          "file": "05-regulatory-ai-resources.spec.ts",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "AT-22 OQ scenario (ذكاء الموارد واستبعاد الأجهزة غير الجاهزة (M19))",
+          "ok": true,
+          "tags": [
+            "AT-22",
+            "P1-Medium",
+            "PG-RES-USAGE",
+            "PG-DASH-WORKLOAD",
+            "PG-TST-SCHEDULE",
+            "PG-RES-INSTRUMENTS"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
+                    "line": 35,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 36,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:48.462Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
+                        "line": 35,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "8363bbddf58aa2d5b467-a792f75ee11f5c90402d",
+          "file": "05-regulatory-ai-resources.spec.ts",
+          "line": 34,
+          "column": 1
+        },
+        {
+          "title": "AT-23 OQ scenario (شفافية حداثة بيانات الموارد (M19))",
+          "ok": true,
+          "tags": [
+            "AT-23",
+            "P2-Low",
+            "PG-RES-USAGE",
+            "PG-DASH-WORKLOAD",
+            "PG-DEPT-DASH"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
+                    "line": 39,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 40,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:48.501Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
+                        "line": 39,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "8363bbddf58aa2d5b467-4ffcfc00039623d937a8",
+          "file": "05-regulatory-ai-resources.spec.ts",
+          "line": 38,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "06-offline-and-validation.spec.ts",
+      "file": "06-offline-and-validation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AT-24 OQ scenario (التشغيل دون اتصال وتكرار الإرسال Idempotency (M20))",
+          "ok": true,
+          "tags": [
+            "AT-24",
+            "P0-High",
+            "PG-OFF-QUEUE",
+            "PG-OFF-DRAFTS",
+            "PG-OFF-HISTORY",
+            "PG-LES-ELN"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/06-offline-and-validation.spec.ts",
+                    "line": 7,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 37,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:48.570Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/06-offline-and-validation.spec.ts",
+                        "line": 7,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "841112cdf69c4fdc2523-13ec9975aac5524922a5",
+          "file": "06-offline-and-validation.spec.ts",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "AT-25 OQ scenario (اكتشاف وحل تعارضات المزامنة (M20))",
+          "ok": true,
+          "tags": [
+            "AT-25",
+            "P1-Medium",
+            "PG-OFF-CONFLICTS",
+            "PG-OFF-QUEUE",
+            "PG-LES-ELN"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/06-offline-and-validation.spec.ts",
+                    "line": 11,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 35,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:48.611Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/06-offline-and-validation.spec.ts",
+                        "line": 11,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "841112cdf69c4fdc2523-8a4569a255c22010ba51",
+          "file": "06-offline-and-validation.spec.ts",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "AT-26 OQ scenario (حظر مزامنة مستخدم أو جهاز مُلغى (M20))",
+          "ok": true,
+          "tags": [
+            "AT-26",
+            "P0-Critical",
+            "PG-AUTH-SESSIONS",
+            "PG-OFF-STATUS",
+            "PG-OFF-POLICY",
+            "PG-ADM-USERS"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/06-offline-and-validation.spec.ts",
+                    "line": 15,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 38,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:48.652Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/06-offline-and-validation.spec.ts",
+                        "line": 15,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "841112cdf69c4fdc2523-36bea3805731601a9526",
+          "file": "06-offline-and-validation.spec.ts",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "AT-27 OQ scenario (التحقق الحاسوبي ومصفوفة التتبع (M21))",
+          "ok": true,
+          "tags": [
+            "AT-27",
+            "P1-Medium",
+            "PG-VAL-URS",
+            "PG-VAL-RISK",
+            "PG-VAL-TRACE",
+            "PG-VAL-PROTOCOLS"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/06-offline-and-validation.spec.ts",
+                    "line": 19,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 40,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:48.695Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/06-offline-and-validation.spec.ts",
+                        "line": 19,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "841112cdf69c4fdc2523-f8109d7873abfd028a05",
+          "file": "06-offline-and-validation.spec.ts",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "AT-28 OQ scenario (ضبط التغيير قبل النشر (M21/M15))",
+          "ok": true,
+          "tags": [
+            "AT-28",
+            "P0-High",
+            "PG-VAL-CHANGE",
+            "PG-VAL-SUMMARY",
+            "PG-ADM-SETTINGS",
+            "PG-ADM-FLAGS"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/06-offline-and-validation.spec.ts",
+                    "line": 23,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 31,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:48.740Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/06-offline-and-validation.spec.ts",
+                        "line": 23,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "841112cdf69c4fdc2523-e6469ecafa7d5125c134",
+          "file": "06-offline-and-validation.spec.ts",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "AT-29 OQ scenario (إغلاق التحقق ومنع الإغلاق بانحراف مفتوح (M21))",
+          "ok": true,
+          "tags": [
+            "AT-29",
+            "P0-High",
+            "PG-VAL-OQ",
+            "PG-VAL-SUMMARY",
+            "PG-VAL-PROJECT"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fixme",
+                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "location": {
+                    "file": "/home/user/repo/web/tests/e2e/oq/06-offline-and-validation.spec.ts",
+                    "line": 27,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 38,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T03:19:48.776Z",
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/06-offline-and-validation.spec.ts",
+                        "line": 27,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "841112cdf69c4fdc2523-2f39a23e817b81f2dfda",
+          "file": "06-offline-and-validation.spec.ts",
+          "line": 26,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-28T03:19:22.898Z",
+    "duration": 25960.308,
+    "expected": 7,
+    "skipped": 33,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

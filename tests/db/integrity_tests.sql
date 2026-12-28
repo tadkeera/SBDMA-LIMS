@@ -235,7 +235,7 @@ begin
   end;
   return query select 'T-DB-22', 'custody event update is blocked (append-only, AT-31)', ok, msg;
 
-  -- T-DB-29 (0014 F5, DEC-60): regulatory_sources rejects an invalid source_category
+  -- T-DB-23 (0014 F5, DEC-60): regulatory_sources rejects an invalid source_category
   ok := false; msg := null;
   begin
     insert into public.regulatory_sources (code, name, source_category) values ('TEST-REG-BAD', 'Invalid Cat', 'INVALID_CAT');
@@ -243,9 +243,9 @@ begin
   exception when check_violation then ok := true; msg := 'check_violation';
   when others then msg := sqlerrm;
   end;
-  return query select 'T-DB-29', 'regulatory_sources rejects an invalid source_category (0014)', ok, msg;
+  return query select 'T-DB-23', 'regulatory_sources rejects an invalid source_category (0014)', ok, msg;
 
-  -- T-DB-30 (0014 F5, DEC-60): validation_documents rejects an invalid doc_type
+  -- T-DB-24 (0014 F5, DEC-60): validation_documents rejects an invalid doc_type
   ok := false; msg := null;
   begin
     insert into public.validation_documents (doc_type, version_label, status) values ('RANDOM_DOC', '1.0', 'Draft');
@@ -253,9 +253,9 @@ begin
   exception when check_violation then ok := true; msg := 'check_violation';
   when others then msg := sqlerrm;
   end;
-  return query select 'T-DB-30', 'validation_documents rejects an invalid doc_type (0014)', ok, msg;
+  return query select 'T-DB-24', 'validation_documents rejects an invalid doc_type (0014)', ok, msg;
 
-  -- T-DB-31 (0014 BR-02, DEC-59): a policy exception cannot exempt BR11_SOD (non-exemptable)
+  -- T-DB-25 (0014 BR-02, DEC-59): a policy exception cannot exempt BR11_SOD (non-exemptable)
   ok := false; msg := null;
   declare u1 uuid; u2 uuid;
   begin
@@ -266,16 +266,16 @@ begin
     else
       begin
         insert into public.policy_exceptions (policy_code, authorized_by_user_id, qa_approved_by_user_id, reason, scope_type, expires_at)
-        values ('BR11_SOD', u1, u2, 'TEST-T-DB-31 invalid bypass attempt', 'SYSTEM', now() + interval '1 day');
+        values ('BR11_SOD', u1, u2, 'TEST-T-DB-25 invalid bypass attempt', 'SYSTEM', now() + interval '1 day');
         msg := 'insert succeeded';
       exception when check_violation then ok := true; msg := 'check_violation';
       when others then msg := sqlerrm;
       end;
     end if;
   end;
-  return query select 'T-DB-31', 'policy exception cannot exempt BR11_SOD (BR-02 guardrail)', ok, msg;
+  return query select 'T-DB-25', 'policy exception cannot exempt BR11_SOD (BR-02 guardrail)', ok, msg;
 
-  -- T-DB-32 (0014 FR-048, DEC-59): controlled import cannot bulk-import test_results
+  -- T-DB-26 (0014 FR-048, DEC-59): controlled import cannot bulk-import test_results
   ok := false; msg := null;
   declare u1 uuid;
   begin
@@ -292,9 +292,9 @@ begin
       end;
     end if;
   end;
-  return query select 'T-DB-32', 'import batch cannot commit into a regulated entity (FR-048)', ok, msg;
+  return query select 'T-DB-26', 'import batch cannot commit into a regulated entity (FR-048)', ok, msg;
 
-  -- T-DB-33 (0014 F3, DEC-57): test_definitions rejects an unknown rounding rule
+  -- T-DB-27 (0014 F3, DEC-57): test_definitions rejects an unknown rounding rule
   ok := false; msg := null;
   begin
     insert into public.test_definitions (code, name, result_type, rounding_rule) values ('TEST-RND-BAD', 'Bad Rounding', 'NUMERIC', 'MAGIC_ROUND');
@@ -302,9 +302,9 @@ begin
   exception when check_violation then ok := true; msg := 'check_violation';
   when others then msg := sqlerrm;
   end;
-  return query select 'T-DB-33', 'test_definitions rejects an unknown rounding_rule (DEC-57)', ok, msg;
+  return query select 'T-DB-27', 'test_definitions rejects an unknown rounding_rule (DEC-57)', ok, msg;
 
-  -- T-DB-34 (0014 F7, DEC-60): reference_standards.potency must be positive
+  -- T-DB-28 (0014 F7, DEC-60): reference_standards.potency must be positive
   ok := false; msg := null;
   begin
     insert into public.reference_standards (code, potency) values ('TEST-POT-BAD', 0);
@@ -312,16 +312,16 @@ begin
   exception when check_violation then ok := true; msg := 'check_violation';
   when others then msg := sqlerrm;
   end;
-  return query select 'T-DB-34', 'reference standard potency must be > 0 (F7)', ok, msg;
+  return query select 'T-DB-28', 'reference standard potency must be > 0 (F7)', ok, msg;
 
-  -- T-DB-35 (0014 DEC-61 / GAP-02): RPO/RTO baseline exists and RLS is enabled on all 11 new tables
+  -- T-DB-29 (0014 DEC-61 / GAP-02): RPO/RTO baseline exists and RLS is enabled on all 11 new tables
   select count(*) into n from public.system_settings where setting_key = 'backup.rpo_rto_targets';
   select count(*) into m from pg_class c join pg_namespace ns on ns.oid = c.relnamespace
    where ns.nspname = 'public' and c.relkind = 'r' and c.relrowsecurity
      and c.relname in ('dosage_forms','stability_protocols','stability_chambers','stability_conditions',
        'competency_assessments','instrument_authorizations','calculation_versions',
        'validation_risk_assessments','system_settings','policy_exceptions','import_batches');
-  return query select 'T-DB-35', 'NFR-12 RPO/RTO baseline present and RLS enabled on 11 new tables (DEC-61, GAP-02)',
+  return query select 'T-DB-29', 'NFR-12 RPO/RTO baseline present and RLS enabled on 11 new tables (DEC-61, GAP-02)',
     (n = 1 and m = 11), 'baseline=' || n || ' rls_tables=' || m;
 
   -- T-DB-12 seed present and labelled SIMULATED

@@ -238,3 +238,14 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 - Results: integrity 39/39, RLS 14/14 (`tests/db/RESULTS_2026-12-28.txt`), smoke 26/26, `tsc --noEmit` PASS, `next build` PASS.
 - Docs: DEC-57..61 recorded (owner ratified; not lab confirmation). GAP-10 closed (173 pages, owner approval). GAP-02 closed in the database; UI still pending. Column review and data dictionary addenda added.
 - Not pushed. Push requires owner approval.
+
+## 10v. OQ package and automated OQ layers (2026-12-28)
+- Received `SBDMA-LIMS-VAL-OQ-001` v1.0 (3 files) from the owner's release pack. Stored in `docs/validation/`, unchanged.
+- Renumbered the 0014 database tests to T-DB-23..29 (T-DB-22 stays AT-31). Mapping in `docs/validation/TEST_ID_MAPPING.md`.
+- Added `tests/db/oq_db_checks.sql` (read-only catalog checks, 43 rows for 34 ATs: 34 PASS, 9 SKIPPED with reason).
+- Added `web/tests/oq-api.mjs` (9 PASS, 28 SKIPPED with reason: NOT_IN_DEMO, DEFERRED, NO_TEST_ACCOUNT).
+- Added Playwright (`@playwright/test` devDependency), `web/playwright.config.ts`, `web/tests/e2e/oq/` (generated, 34 ATs). 7 PASS, 33 skipped with reason.
+- Results: integrity 39/39, RLS 14/14, smoke 26/26, typecheck PASS, build PASS.
+- Roll-up (`tools/oq_report.py`): PASS 1 (AT-13), PARTIAL 24, SKIPPED (NOT_IN_DEMO) 9. No AT is claimed PASS while any part is skipped.
+- Owner-approved statuses are unchanged: DEC-49 (no lab or QA sign-off recorded), DEC-37 (NOT_IN_DEMO), DEC-55 (AT-14, AT-34 DEFERRED).
+- Not pushed. Push requires owner approval.
