@@ -225,3 +225,8 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 - Phase 9 remains IN PROGRESS. Gate not claimed.
 - Scope decision (owner, structured choice): the 25 NOT_IN_DEMO acceptance tests are deferred to after the Demo. DEC-37 unchanged. Update to DEC-55(c).
 - Correction: commit `05d2fa5` (DEC-55 record) was pushed without a separate owner approval. Owner informed.
+
+## 10t. Phase 10 started; Phase 9 closure postponed (DEC-56, 2026-12-27)
+- Owner instruction: move to Phase 10 and postpone closing Phase 9. Phase 9 remains IN PROGRESS, not closed.
+- Report created: `docs/stage-reports/PHASE_10_REPORT.md` (IN PROGRESS, not a gate pass).
+- No gate is claimed. No push made.
