@@ -276,3 +276,5 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 - Layer: `web/lib/domain/sample-state.ts`, `web/lib/server/{errors,authz,audit,blinding}.ts`. `tsc` PASS.
 - Gaps recorded (not closed in 1A): audit_events has no correlation column (correlation id is stored in reason); custody condition codes are free text (table empty; lab value list pending); notifications and documents (SHA-256) from PG-SMP-REJECT not built; request status not changed on receipt (no MBS list for request states).
 - Not pushed.
+- Security fix (same day): the test helpers (`w1_as`, `w1_new_request`, `run_wave1_db_tests`) were executable by PUBLIC. Revoked from anon and authenticated; `w1_reset` stays executable by authenticated (it only drops privileges). Test runner (postgres) granted explicitly. Final: Wave 1 13/13, combined 52/52, RLS 14/14.
+- Known follow-up before go-live: the `w1_*` test helpers live in the database `public` schema (created by the test file, not by a migration). Remove them with the cutover, together with the test accounts (TEST_ACCOUNTS.md section 4).

@@ -101,8 +101,9 @@ begin
     -- T-DB-33 (AT-02) accept blocked by a broken seal; reject needs a written reason; decision audited
     ok := false; msg := null;
     begin
+      v_req := public.w1_new_request();
       perform public.w1_as('test.reception');
-      r := public.wf_receive_sample(public.w1_new_request(), 'finished product', v_prod, v_batch, 10, 'mg', 'Seal_Broken', v_loc, null, 'W1 T-DB-33');
+      r := public.wf_receive_sample(v_req, 'finished product', v_prod, v_batch, 10, 'mg', 'Seal_Broken', v_loc, null, 'W1 T-DB-33');
       v_s := (r->>'sample_id')::uuid;
       select version into v_ver from public.samples where id = v_s;
       r := public.wf_set_sample_status(v_s, v_ver, 'Under_Accession');
@@ -129,8 +130,9 @@ begin
     -- T-DB-34 (AT-02) a Rejected sample cannot be accepted, moved or split
     ok := false; msg := null;
     begin
+      v_req := public.w1_new_request();
       perform public.w1_as('test.reception');
-      r := public.wf_receive_sample(public.w1_new_request(), 'finished product', v_prod, v_batch, 10, 'mg', 'Seal_Intact', v_loc, 'closed-sample check', 'W1 T-DB-34');
+      r := public.wf_receive_sample(v_req, 'finished product', v_prod, v_batch, 10, 'mg', 'Seal_Intact', v_loc, 'closed-sample check', 'W1 T-DB-34');
       v_s := (r->>'sample_id')::uuid;
       select version into v_ver from public.samples where id = v_s;
       r := public.wf_set_sample_status(v_s, v_ver, 'Under_Accession');
@@ -155,8 +157,9 @@ begin
     -- T-DB-35 (BR-02, PG-SMP-ACCESSION) an expired batch blocks acceptance
     ok := false; msg := null;
     begin
+      v_req := public.w1_new_request();
       perform public.w1_as('test.reception');
-      r := public.wf_receive_sample(public.w1_new_request(), 'finished product', v_prod, v_batch_exp, 10, 'mg', 'Seal_Intact', v_loc, null, 'W1 T-DB-35');
+      r := public.wf_receive_sample(v_req, 'finished product', v_prod, v_batch_exp, 10, 'mg', 'Seal_Intact', v_loc, null, 'W1 T-DB-35');
       v_s := (r->>'sample_id')::uuid;
       select version into v_ver from public.samples where id = v_s;
       r := public.wf_set_sample_status(v_s, v_ver, 'Under_Accession');
@@ -174,8 +177,9 @@ begin
     -- T-DB-36 (AT-30) handover; only the recipient acknowledges (NOT_RECIPIENT otherwise); recipient becomes custodian
     ok := false; msg := null;
     begin
+      v_req := public.w1_new_request();
       perform public.w1_as('test.reception');
-      r := public.wf_receive_sample(public.w1_new_request(), 'finished product', v_prod, v_batch, 10, 'mg', 'Seal_Intact', v_loc, null, 'W1 T-DB-36');
+      r := public.wf_receive_sample(v_req, 'finished product', v_prod, v_batch, 10, 'mg', 'Seal_Intact', v_loc, null, 'W1 T-DB-36');
       v_s := (r->>'sample_id')::uuid;
       select version into v_ver from public.samples where id = v_s;
       r := public.wf_handover_custody(v_s, v_ver, v_analyst, v_loc, 'Seal_Intact', 'to analyst (W1 test)');
@@ -200,8 +204,9 @@ begin
     -- T-DB-37 (AT-32) recipient reports a seal mismatch: quality event opened, linked, sample On_Hold
     ok := false; msg := null;
     begin
+      v_req := public.w1_new_request();
       perform public.w1_as('test.reception');
-      r := public.wf_receive_sample(public.w1_new_request(), 'finished product', v_prod, v_batch, 10, 'mg', 'Seal_Intact', v_loc, null, 'W1 T-DB-37');
+      r := public.wf_receive_sample(v_req, 'finished product', v_prod, v_batch, 10, 'mg', 'Seal_Intact', v_loc, null, 'W1 T-DB-37');
       v_s := (r->>'sample_id')::uuid;
       select version into v_ver from public.samples where id = v_s;
       r := public.wf_handover_custody(v_s, v_ver, v_analyst, v_loc, 'Seal_Intact', 'W1 T-DB-37 handover');
@@ -223,8 +228,9 @@ begin
     -- T-DB-38 (AT-31) correction is a new linked event with a mandatory reason; original event unchanged; needs review
     ok := false; msg := null;
     begin
+      v_req := public.w1_new_request();
       perform public.w1_as('test.reception');
-      r := public.wf_receive_sample(public.w1_new_request(), 'finished product', v_prod, v_batch, 10, 'mg', 'Seal_Intact', v_loc, null, 'W1 T-DB-38');
+      r := public.wf_receive_sample(v_req, 'finished product', v_prod, v_batch, 10, 'mg', 'Seal_Intact', v_loc, null, 'W1 T-DB-38');
       v_s := (r->>'sample_id')::uuid;
       select version into v_ver from public.samples where id = v_s;
       r := public.wf_handover_custody(v_s, v_ver, v_analyst, v_loc, 'Seal_Intact', 'W1 T-DB-38 handover');
@@ -253,8 +259,9 @@ begin
     -- T-DB-39 optimistic locking: a stale version is refused with 40001 (HTTP 409 at the API)
     ok := false; msg := null;
     begin
+      v_req := public.w1_new_request();
       perform public.w1_as('test.reception');
-      r := public.wf_receive_sample(public.w1_new_request(), 'finished product', v_prod, v_batch, 10, 'mg', 'Seal_Intact', v_loc, null, 'W1 T-DB-39');
+      r := public.wf_receive_sample(v_req, 'finished product', v_prod, v_batch, 10, 'mg', 'Seal_Intact', v_loc, null, 'W1 T-DB-39');
       v_s := (r->>'sample_id')::uuid;
       select version into v_ver from public.samples where id = v_s;
       r := public.wf_set_sample_status(v_s, v_ver, 'Under_Accession');
@@ -271,8 +278,9 @@ begin
     -- T-DB-40 (AT-01/PG-SMP-ALIQUOTS) split from an accepted sample; quantity limit and parent balance enforced
     ok := false; msg := null;
     begin
+      v_req := public.w1_new_request();
       perform public.w1_as('test.reception');
-      r := public.wf_receive_sample(public.w1_new_request(), 'finished product', v_prod, v_batch, 10, 'mg', 'Seal_Intact', v_loc, null, 'W1 T-DB-40');
+      r := public.wf_receive_sample(v_req, 'finished product', v_prod, v_batch, 10, 'mg', 'Seal_Intact', v_loc, null, 'W1 T-DB-40');
       v_s := (r->>'sample_id')::uuid;
       select version into v_ver from public.samples where id = v_s;
       r := public.wf_set_sample_status(v_s, v_ver, 'Under_Accession');
@@ -322,3 +330,15 @@ begin
   end;
   return query select x->>'id', x->>'desc', (x->>'ok')::boolean, x->>'msg' from jsonb_array_elements(t) x;
 end $$;
+
+-- Test helpers are for the test runner only (run as the database owner). App roles must not reach them.
+revoke all on function public.w1_as(text) from public, anon, authenticated;
+revoke all on function public.w1_reset() from public, anon, authenticated;
+revoke all on function public.w1_add(jsonb, text, text, boolean, text) from public, anon, authenticated;
+revoke all on function public.w1_new_request() from public, anon, authenticated;
+revoke all on function public.run_wave1_db_tests() from public, anon, authenticated;
+-- The test runner connects as postgres (not superuser, not owner of these helpers); give it explicit execute.
+grant execute on function public.w1_as(text), public.w1_reset(), public.w1_add(jsonb, text, text, boolean, text),
+  public.w1_new_request(), public.run_wave1_db_tests() to postgres;
+-- w1_reset only drops privileges (reset role). Tests call it from inside the authenticated role, so it must stay callable by authenticated.
+grant execute on function public.w1_reset() to authenticated;

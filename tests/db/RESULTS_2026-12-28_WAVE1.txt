@@ -1,9 +1,10 @@
-# Wave 1 database tests, Station 1A (DEC-64). Run 2026-12-28. Source: tests/db/wave1_tests.sql (rolled back, no test rows left).
-# Combined with run_db_integrity_tests(): see line 'combined'. Evidence only; DEMO/SIMULATED data.
+# Wave 1 database tests, Station 1A (DEC-64). Run 2026-12-28 (final run after helper-security fix).
+# Source: tests/db/wave1_tests.sql. All data rolled back; no test rows left. Combined with run_db_integrity_tests(): 52/52. RLS 14/14.
+# Synthetic data only. Evidence of database behaviour, not lab or QA sign-off.
 
-PASS  T-DB-30  AT-01: receive creates a Received sample, RECEIVED custody event and audit row with correlation id  |  sample_no=SMP-2026-00078
+PASS  T-DB-30  AT-01: receive creates a Received sample, RECEIVED custody event and audit row with correlation id  |  sample_no=SMP-2026-00129
 PASS  T-DB-31  AT-13/AT-33: AUDITOR is refused the receive RPC on the server  |  42501 FORBIDDEN:create
-PASS  T-DB-32  FR-002: duplicate intake needs a justification; with one a new sample_no is issued  |  DUPLICATE_INTAKE | with justification: SMP-2026-00079
+PASS  T-DB-32  FR-002: duplicate intake needs a justification; with one a new sample_no is issued  |  DUPLICATE_INTAKE | with justification: SMP-2026-00130
 PASS  T-DB-33  AT-02: accept blocked by a broken seal; reject needs a reason; decision audited  |  ACCEPT_BLOCKED:valid_container | status=Rejected
 PASS  T-DB-34  AT-02: a Rejected sample cannot be accepted, moved or split  |  ILLEGAL_TRANSITION:Rejected->Accepted; SAMPLE_CLOSED; ALIQUOT_NOT_ALLOWED:Rejected
 PASS  T-DB-35  BR-02: expired batch blocks acceptance (batch_expired)  |  ACCEPT_BLOCKED:batch_expired
@@ -11,6 +12,6 @@ PASS  T-DB-36  AT-30: handover recorded; only the recipient acknowledges; recipi
 PASS  T-DB-37  AT-32: seal mismatch opens a linked quality event and puts the sample On_Hold  |  sample_status=On_Hold
 PASS  T-DB-38  AT-31: correction is a linked new event; reason mandatory; review only; original unchanged  |  FORBIDDEN:review | REASON_REQUIRED
 PASS  T-DB-39  Optimistic lock: stale version refused with 40001 (VERSION_CONFLICT)  |  40001 VERSION_CONFLICT
-PASS  T-DB-40  Aliquot: quantity over the container balance refused; valid split debits the parent  |  INSUFFICIENT_QUANTITY | child=SMP-2026-00087-A01
+PASS  T-DB-40  Aliquot: quantity over the container balance refused; valid split debits the parent  |  INSUFFICIENT_QUANTITY | child=SMP-2026-00138-A01
 PASS  T-DB-41  AT-13: helper functions closed to app roles; write RPCs open to authenticated only  |  helpers closed, RPC open to authenticated
 PASS  T-DB-42  DEC-58: the five derived-role test accounts have no approve_sign  |  test.auditor=false test.instrument-officer=false test.inventory-officer=false test.training-coordinator=false test.ai-service=false
