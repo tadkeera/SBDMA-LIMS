@@ -1,5 +1,7 @@
 # Test ID mapping (2026-12-28)
 
+**Formal owner approval (2026-12-28):** the owner approved this mapping as the official cross-reference for the database test numbering T-DB-23..29 and the referral corrections (for example T-DB-25 for the policy-exception test). The OQ master files remain unchanged. Owner approval is not a lab or QA sign-off.
+
 Database integrity suite (`tests/db/integrity_tests.sql`), current IDs:
 
 | ID | Test | Source |

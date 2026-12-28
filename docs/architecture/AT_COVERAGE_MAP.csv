@@ -12,7 +12,7 @@ AT-10,حماية النتائج بعد الاعتماد وسجل التدقيق 
 AT-11,إصدار شهادات التحليل CoA (M12),NOT_IN_DEMO,SKIPPED (NOT_IN_DEMO),(none executed),OQ run 2026-12-28; see docs/validation/OQ_BASELINE_RUN_2026-12-28.md
 AT-12,التحقق من الشهادة عبر رمز QR (M12),NOT_IN_DEMO,SKIPPED (NOT_IN_DEMO),(none executed),OQ run 2026-12-28; see docs/validation/OQ_BASELINE_RUN_2026-12-28.md
 AT-13,أمن الوصول وفرض الصلاحيات على الخادم (M15),COVERED,PASS,API-analyst-system_settings; API-anon-audit_events; API-anon-custody_events; API-anon-system_settings; API-anon-test_results; AT-13 ANALYST is denied admin screens; AT-13 anonymous access to protected screens redirects to login; AT-13 service role key is absent from the served login page; no_anon_authenticated_grants_new_tables; rls_enabled_new_tables,OQ run 2026-12-28; see docs/validation/OQ_BASELINE_RUN_2026-12-28.md
-AT-14,النسخ الاحتياطي والاستعادة (M15),DEFERRED,PARTIAL,rpo_rto_baseline_present,OQ run 2026-12-28; see docs/validation/OQ_BASELINE_RUN_2026-12-28.md
+AT-14,النسخ الاحتياطي والاستعادة (M15),DEFERRED,DEFERRED,rpo_rto_baseline_present,OQ run 2026-12-28; see docs/validation/OQ_BASELINE_RUN_2026-12-28.md
 AT-15,المكتبة التنظيمية والدساتير (M17),NOT_IN_DEMO,PARTIAL,regulatory_source_category_list,OQ run 2026-12-28; see docs/validation/OQ_BASELINE_RUN_2026-12-28.md
 AT-16,المكتبة التنظيمية وحدود المواصفات (M17/M06),NOT_IN_DEMO,PARTIAL,specification_limits_bounds,OQ run 2026-12-28; see docs/validation/OQ_BASELINE_RUN_2026-12-28.md
 AT-17,تاريخية الإصدارات المرجعية (M17/M06),NOT_IN_DEMO,PARTIAL,regulatory_editions_effective_range,OQ run 2026-12-28; see docs/validation/OQ_BASELINE_RUN_2026-12-28.md
@@ -32,4 +32,4 @@ AT-30,سلسلة الحيازة الرقمية والتسليم (M16),NOT_IN_DEM
 AT-31,عدم قابلية تعديل سجل الحيازة (M16),COVERED,PARTIAL,API-qa-write-custody_events; custody_events_append_only,OQ run 2026-12-28; see docs/validation/OQ_BASELINE_RUN_2026-12-28.md
 AT-32,كشف عدم تطابق حالة العينة عند الاستلام (M16/M02),NOT_IN_DEMO,SKIPPED (NOT_IN_DEMO),(none executed),OQ run 2026-12-28; see docs/validation/OQ_BASELINE_RUN_2026-12-28.md
 AT-33,فرض مصفوفة RBAC وفصل الواجبات على الخادم (M15),COVERED,PARTIAL,API-analyst-audit_events; API-analyst-write-system_settings; AT-33 ANALYST and QA_OFFICER are denied the RBAC screen; AT-33 SUPER_ADMIN sees the RBAC matrix with the approve column; derived_roles_no_approve_sign; import_blocks_regulated_entities,OQ run 2026-12-28; see docs/validation/OQ_BASELINE_RUN_2026-12-28.md
-AT-34,قابلية النقل والاستعادة على بيئة محلية (M24/Arch),DEFERRED,PARTIAL,import_guard_present,OQ run 2026-12-28; see docs/validation/OQ_BASELINE_RUN_2026-12-28.md
+AT-34,قابلية النقل والاستعادة على بيئة محلية (M24/Arch),DEFERRED,DEFERRED,import_guard_present,OQ run 2026-12-28; see docs/validation/OQ_BASELINE_RUN_2026-12-28.md

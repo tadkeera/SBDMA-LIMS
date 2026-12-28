@@ -249,3 +249,10 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 - Roll-up (`tools/oq_report.py`): PASS 1 (AT-13), PARTIAL 24, SKIPPED (NOT_IN_DEMO) 9. No AT is claimed PASS while any part is skipped.
 - Owner-approved statuses are unchanged: DEC-49 (no lab or QA sign-off recorded), DEC-37 (NOT_IN_DEMO), DEC-55 (AT-14, AT-34 DEFERRED).
 - Not pushed. Push requires owner approval.
+
+## 10w. Owner formal decisions (DEC-62) and handover v2 (2026-12-28)
+- Owner approved in writing, item by item: integrity numbering (AT-31 = T-DB-22; 0014 = T-DB-23..29), suite function style and BR-02 fail-if-fewer-than-two-users, owner-only scope of DEC-57..61, OQ corrections, DEFERRED shown as its own category (AT-14, AT-34), TEST_ID_MAPPING.md approval, empty QA_SignOff for the baseline, no accounts for the six missing roles, skipped tests never counted as passed.
+- OQ roll-up updated: PASS 1, PARTIAL 22, SKIPPED (NOT_IN_DEMO) 9, DEFERRED 2 (total 34).
+- Handover package v2: `SBDMA-LIMS_Handover_2026-12-28.zip` (192 files), supersedes the 2026-12-27 pack.
+- Checks: typecheck PASS; build PASS; smoke 26/26; OQ API 9 PASS / 28 SKIPPED; browser 7 PASS / 33 skipped; integrity 39/39; RLS 14/14 (see earlier result files).
+- Not pushed. Push, production deploy, and Vercel production-branch change need separate owner approval.

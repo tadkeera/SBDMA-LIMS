@@ -68,6 +68,8 @@ for s in e2e['suites']:
 def roll(lst):
     st = [x[1] for x in lst]
     if any(s == 'FAIL' for s in st): return 'FAIL'
+    # Owner decision (2026-12-28): deferred tests are a separate category, never merged into PARTIAL or SKIPPED.
+    if any(s == 'SKIP:DEFERRED' for s in st): return 'DEFERRED'
     skips = [s for s in st if s.startswith('SKIP:')]
     passes = [s for s in st if s in ('PASS', 'PARTIAL')]
     if not skips and all(s == 'PASS' for s in st): return 'PASS'
@@ -115,9 +117,11 @@ for k in ['PASS', 'PARTIAL', 'SKIPPED (NOT_IN_DEMO)', 'SKIPPED (NO_TEST_ACCOUNT)
     if k in counts: L.append(f'| {k} | {counts[k]} |')
 L.append(f'| **Total** | **{len(rollup)}** |')
 L.append('')
+L.append('Owner decision (2026-12-28): DEFERRED (AT-14, AT-34) is reported as its own category. Their DB config check passes, but that is not a restore or portability test, so it does not make them PARTIAL.')
+L.append('')
 L.append(f'Evidence items: DB catalog checks {n_items["DB"]}, API checks {n_items["API"]}, browser tests {n_items["E2E"]}.')
 L.append('')
-L.append('Roll-up rule: FAIL if any item fails; PASS only if every item passes with no partial or skipped part; PARTIAL if some part passes and some part is skipped or partial; DEFERRED or SKIPPED if nothing passes (reason shown).')
+L.append('Roll-up rule: FAIL if any item fails; DEFERRED if any item is deferred by decision (DEC-55) and not failed; PASS only if every item passes with no partial or skipped part; PARTIAL if some part passes and some part is skipped or partial; DEFERRED or SKIPPED if nothing passes (reason shown).')
 L.append('')
 L.append('## 2. Per-test results')
 L.append('')

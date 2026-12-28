@@ -38,3 +38,10 @@ Documentation and final handover, with a phase closure report and passing of the
 2. Owner decides whether to close Phase 9 (exit report) before the Phase 10 closure.
 3. Assemble the closure report for phases 1–10, listing each gate as PASS, CONDITIONAL, or OPEN with the evidence.
 4. Gate B1 and Gate E remain blocked until the owner and third parties provide their inputs.
+
+## 6. Update 2026-12-28 (owner decisions, DEC-62)
+- Release pack 0014 applied and documented (DEC-57..61, owner-approved, not lab-confirmed). GAP-10 closed (173 page specs, owner approval). GAP-02 closed structurally in the database; write screens still pending.
+- Integrity numbering: AT-31 is T-DB-22; 0014 tests are T-DB-23..29 (owner-approved).
+- OQ package stored in `docs/validation/`. Baseline run: PASS 1, PARTIAL 22, SKIPPED (NOT_IN_DEMO) 9, DEFERRED 2 (AT-14, AT-34). Source: `docs/validation/OQ_BASELINE_RUN_2026-12-28.md`.
+- QA_SignOff stays empty for the baseline. No account created for the six roles without Demo accounts (DEFERRED, DEC-37).
+- Still open: lab reply (DEC-36, items 1–7), F5 value lists (73 columns), F8 unit list, middleware→proxy rename (owner to decide timing), closing Phase 9 (owner), production sign-offs (DEC-49), backup and restore test (AT-14), Vercel production branch (deferred). No production deployment.

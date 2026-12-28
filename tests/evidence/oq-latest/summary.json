@@ -78,7 +78,7 @@
   "module": "أمن الوصول وفرض الصلاحيات على الخادم (M15)"
  },
  "AT-14": {
-  "status": "PARTIAL",
+  "status": "DEFERRED",
   "phase9": "DEFERRED",
   "priority": "P0 - High",
   "module": "النسخ الاحتياطي والاستعادة (M15)"
@@ -198,7 +198,7 @@
   "module": "فرض مصفوفة RBAC وفصل الواجبات على الخادم (M15)"
  },
  "AT-34": {
-  "status": "PARTIAL",
+  "status": "DEFERRED",
   "phase9": "DEFERRED",
   "priority": "P1 - Medium",
   "module": "قابلية النقل والاستعادة على بيئة محلية (M24/Arch)"

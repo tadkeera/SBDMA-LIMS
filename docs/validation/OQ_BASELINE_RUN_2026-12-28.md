@@ -1,6 +1,6 @@
 # OQ baseline run (AT-01 .. AT-34), SBDMA-LIMS-VAL-OQ-001 v1.0
 
-Run time: 2026-12-28 03:19 UTC. Project: SBDMA-LIMS (`fuibcbzujdhrbwrnkzxu`). Data: synthetic, DEMO/SIMULATED (DEC-07). Free plan (DEC-19).
+Run time: 2026-12-28 03:28 UTC. Project: SBDMA-LIMS (`fuibcbzujdhrbwrnkzxu`). Data: synthetic, DEMO/SIMULATED (DEC-07). Free plan (DEC-19).
 
 This is an automated baseline run. It is **not** the formal OQ execution: the OQ master still needs an executed/QA sign-off per row (`QA_SignOff` is empty). No lab or third-party sign-off is recorded here (DEC-49, MBS §20).
 
@@ -9,13 +9,16 @@ This is an automated baseline run. It is **not** the formal OQ execution: the OQ
 | Status | Count |
 |---|---|
 | PASS | 1 |
-| PARTIAL | 24 |
+| PARTIAL | 22 |
 | SKIPPED (NOT_IN_DEMO) | 9 |
+| DEFERRED | 2 |
 | **Total** | **34** |
+
+Owner decision (2026-12-28): DEFERRED (AT-14, AT-34) is reported as its own category. Their DB config check passes, but that is not a restore or portability test, so it does not make them PARTIAL.
 
 Evidence items: DB catalog checks 43, API checks 37, browser tests 40.
 
-Roll-up rule: FAIL if any item fails; PASS only if every item passes with no partial or skipped part; PARTIAL if some part passes and some part is skipped or partial; DEFERRED or SKIPPED if nothing passes (reason shown).
+Roll-up rule: FAIL if any item fails; DEFERRED if any item is deferred by decision (DEC-55) and not failed; PASS only if every item passes with no partial or skipped part; PARTIAL if some part passes and some part is skipped or partial; DEFERRED or SKIPPED if nothing passes (reason shown).
 
 ## 2. Per-test results
 
@@ -34,7 +37,7 @@ Roll-up rule: FAIL if any item fails; PASS only if every item passes with no par
 | AT-11 | إصدار شهادات التحليل CoA (M12) | P0 - High | NOT_IN_DEMO | **SKIPPED (NOT_IN_DEMO)** | skip (NOT_IN_DEMO) | skip (NOT_IN_DEMO) | skip (NOT_IN_DEMO) |
 | AT-12 | التحقق من الشهادة عبر رمز QR (M12) | P0 - High | NOT_IN_DEMO | **SKIPPED (NOT_IN_DEMO)** | skip (NOT_IN_DEMO) | skip (NOT_IN_DEMO) | skip (NOT_IN_DEMO) |
 | AT-13 | أمن الوصول وفرض الصلاحيات على الخادم (M15) | P0 - Critical | COVERED | **PASS** | PASS | PASS | PASS |
-| AT-14 | النسخ الاحتياطي والاستعادة (M15) | P0 - High | DEFERRED | **PARTIAL** | PASS | skip (DEFERRED) | skip (DEFERRED) |
+| AT-14 | النسخ الاحتياطي والاستعادة (M15) | P0 - High | DEFERRED | **DEFERRED** | PASS | skip (DEFERRED) | skip (DEFERRED) |
 | AT-15 | المكتبة التنظيمية والدساتير (M17) | P1 - Medium | NOT_IN_DEMO | **PARTIAL** | PASS | skip (NOT_IN_DEMO) | skip (NOT_IN_DEMO) |
 | AT-16 | المكتبة التنظيمية وحدود المواصفات (M17/M06) | P0 - High | NOT_IN_DEMO | **PARTIAL** | PASS | skip (NOT_IN_DEMO) | skip (NOT_IN_DEMO) |
 | AT-17 | تاريخية الإصدارات المرجعية (M17/M06) | P1 - Medium | NOT_IN_DEMO | **PARTIAL** | PASS | skip (NOT_IN_DEMO) | skip (NOT_IN_DEMO) |
@@ -54,7 +57,7 @@ Roll-up rule: FAIL if any item fails; PASS only if every item passes with no par
 | AT-31 | عدم قابلية تعديل سجل الحيازة (M16) | P0 - Critical | COVERED | **PARTIAL** | PASS | PASS | skip (NOT_IN_DEMO) |
 | AT-32 | كشف عدم تطابق حالة العينة عند الاستلام (M16/M02) | P1 - Medium | NOT_IN_DEMO | **SKIPPED (NOT_IN_DEMO)** | skip (NOT_IN_DEMO) | skip (NOT_IN_DEMO) | skip (NOT_IN_DEMO) |
 | AT-33 | فرض مصفوفة RBAC وفصل الواجبات على الخادم (M15) | P0 - Critical | COVERED | **PARTIAL** | PASS | PASS | mixed (PARTIAL,PASS,skip) |
-| AT-34 | قابلية النقل والاستعادة على بيئة محلية (M24/Arch) | P1 - Medium | DEFERRED | **PARTIAL** | PASS | skip (NO_TEST_ACCOUNT) | skip (DEFERRED) |
+| AT-34 | قابلية النقل والاستعادة على بيئة محلية (M24/Arch) | P1 - Medium | DEFERRED | **DEFERRED** | PASS | skip (NO_TEST_ACCOUNT) | skip (DEFERRED) |
 
 ## 3. Evidence detail
 
@@ -134,7 +137,7 @@ Roll-up rule: FAIL if any item fails; PASS only if every item passes with no par
 - [E2E] `PASS` AT-13 ANALYST is denied admin screens: browser test
 - [E2E] `PASS` AT-13 service role key is absent from the served login page: browser test
 
-### AT-14 — PARTIAL
+### AT-14 — DEFERRED
 - [DB] `PASS` rpo_rto_baseline_present: DB catalog check — DEC-61 values stored; restore test DEFERRED
 - [API] `SKIP:DEFERRED` API-restore: DEFERRED: restore test is tied to the backup work (DEC-55)
 - [E2E] `SKIP:DEFERRED` AT-14 OQ scenario (النسخ الاحتياطي والاستعادة (M15)): browser test (not executed) — DEFERRED: restore test is tied to the backup work (DEC-55); requires the backup runbook execution.
@@ -241,7 +244,7 @@ Roll-up rule: FAIL if any item fails; PASS only if every item passes with no par
 - [E2E] `PARTIAL` AT-33 ANALYST and QA_OFFICER are denied the RBAC screen: browser test — PARTIAL: screen level only for SUPER_ADMIN, ANALYST, QA_OFFICER. Derived roles are checked in the database layer.
 - [E2E] `SKIP:NO_TEST_ACCOUNT` AT-33 derived roles (AUDITOR, INSTRUMENT_OFFICER, INVENTORY_OFFICER, TRAINING_COORDINATOR, AI_SERVICE) screen denial: browser test (not executed) — NO_TEST_ACCOUNT: no Demo account for these roles. DB check AT-33 derived_roles_no_approve_sign covers the permission data.
 
-### AT-34 — PARTIAL
+### AT-34 — DEFERRED
 - [DB] `PASS` import_guard_present: DB catalog check — guard only; portability PoC DEFERRED
 - [API] `SKIP:NO_TEST_ACCOUNT` API-IT_INFRA_LEAD: role IT_INFRA_LEAD has no Demo test account — NO_TEST_ACCOUNT
 - [E2E] `SKIP:DEFERRED` AT-34 OQ scenario (قابلية النقل والاستعادة على بيئة محلية (M24/Arch)): browser test (not executed) — DEFERRED: portability proof of concept is tied to the backup and export work (DEC-55).
