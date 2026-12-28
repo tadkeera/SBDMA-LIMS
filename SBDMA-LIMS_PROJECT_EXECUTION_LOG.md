@@ -217,3 +217,9 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 - New tests: T-DB-22 (custody update blocked, rolled back), T-APP-26 (anonymous lab review redirect).
 - Results: integrity 32/32, RLS 14/14, smoke 26/26.
 - Decision needed from the owner: scope of the 25 acceptance tests that need write flows (DEC-37).
+
+## 10s. Push and deferral decisions (2026-12-27)
+- Owner approved the push of `795bb93`. Pushed `75e5b5c..795bb93` to `origin/main` with the token-header method (no token written to files).
+- Owner accepted deferring AT-14 and AT-34 with the backup work (DEC-55).
+- Scope of the 25 NOT_IN_DEMO acceptance tests: still open (DEC-55 c). The owner's reply did not choose between Demo scope and post-Demo.
+- Phase 9 remains IN PROGRESS. Gate not claimed.
