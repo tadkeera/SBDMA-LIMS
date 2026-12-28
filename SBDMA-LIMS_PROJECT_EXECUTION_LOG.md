@@ -262,3 +262,8 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 - Checks: typecheck PASS; build PASS (middleware deprecation gone); smoke 26/26 (including T-APP-08, 11, 17, 19, 22, 26); OQ API 9 PASS and 28 SKIPPED; OQ browser 7 PASS and 33 SKIPPED.
 - Phase 9 closed for the Demo Baseline scope only (owner decision DEC-63). Not a production authorization.
 - Not pushed.
+
+## 10y. Full System Build decision (DEC-64, 2026-12-28)
+- Owner decision file received. Recorded DEC-64; DEC-37 marked as reversed; DEC-62 item 7 superseded on accounts.
+- Verified the approved spec: 173 pages; wave totals 24+34+43+18+21+33 = 173; AT-01..34 mapped to waves with no gaps.
+- Plan-first stop: no Wave 1 code written. Waiting for owner approval of the Wave 1 plan.
