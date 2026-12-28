@@ -45,3 +45,7 @@ Documentation and final handover, with a phase closure report and passing of the
 - OQ package stored in `docs/validation/`. Baseline run: PASS 1, PARTIAL 22, SKIPPED (NOT_IN_DEMO) 9, DEFERRED 2 (AT-14, AT-34). Source: `docs/validation/OQ_BASELINE_RUN_2026-12-28.md`.
 - QA_SignOff stays empty for the baseline. No account created for the six roles without Demo accounts (DEFERRED, DEC-37).
 - Still open: lab reply (DEC-36, items 1–7), F5 value lists (73 columns), F8 unit list, middleware→proxy rename (owner to decide timing), closing Phase 9 (owner), production sign-offs (DEC-49), backup and restore test (AT-14), Vercel production branch (deferred). No production deployment.
+
+## 7. Update 2026-12-28 (DEC-63)
+- `middleware` renamed to `proxy` (file `web/proxy.ts`, export `proxy`). Build no longer reports the middleware deprecation. Smoke 26/26, OQ API 9 pass and 28 skipped, OQ browser 7 pass and 33 skipped.
+- Phase 9 closed for the Demo Baseline scope (DEC-63). Production gate remains open.

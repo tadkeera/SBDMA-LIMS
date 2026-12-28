@@ -16,7 +16,7 @@ export async function createSupabaseServerClient() {
         try {
           cookiesToSet.forEach(({ name, value, options }) => store.set(name, value, options));
         } catch {
-          // Called from a Server Component: cookies are refreshed by middleware instead.
+          // Called from a Server Component: cookies are refreshed by proxy instead.
         }
       },
     },

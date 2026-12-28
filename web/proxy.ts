@@ -5,7 +5,7 @@ import { NextResponse, type NextRequest } from "next/server";
  * Refreshes the Supabase session cookie and keeps unauthenticated visitors out of /dashboard.
  * Pages also check the session themselves (defence in depth).
  */
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
   const supa = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

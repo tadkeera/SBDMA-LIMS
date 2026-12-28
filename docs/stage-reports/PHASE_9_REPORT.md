@@ -1,4 +1,14 @@
-# Phase 9 report: Tests and bug fixes (MBS V1.1 §33, phase 9)
+# Phase 9 Report: Tests and Bug Fixes (MBS §33, phase 9)
+
+**Status: CLOSED for the Demo Baseline scope only (owner decision DEC-63, 2026-12-28).**
+This closure is **not** a production release authorization. Production gate remains conditional on: lab replies (DEC-36 and F5/F8 items), the four sign-offs (DEC-49), building the write flows, and executing AT-14 and AT-34 (DEC-55).
+
+## 0. Closure record (2026-12-28)
+- Basis: all executed tests pass. Database integrity 39/39, RLS 14/14, web smoke 26/26 (after the `middleware` to `proxy` rename, DEC-63), OQ API 9 pass and 28 skipped with reasons, OQ browser 7 pass and 33 skipped with reasons. Zero FAIL in the OQ baseline run.
+- Product defects: the executed battery found **0 product defects**. The only defects found in this phase were in test design (see §2) and were fixed.
+- Acceptance coverage is not complete: the OQ baseline roll-up is PASS 1, PARTIAL 22, SKIPPED (NOT_IN_DEMO) 9, DEFERRED 2 (`docs/validation/OQ_BASELINE_RUN_2026-12-28.md`). Skipped tests are never counted as passed.
+- Carried to the production gate: see the restriction in DEC-63.
+
 
 Status: **IN PROGRESS. Not a gate pass.** Started 2026-12-27 (DEC-54) after Phase 8 approval (DEC-52).
 

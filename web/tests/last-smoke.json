@@ -91,7 +91,7 @@
   },
   {
     "id": "T-APP-17",
-    "desc": "no service-role key reference in web source (app, lib, components, middleware)",
+    "desc": "no service-role key reference in web source (app, lib, components, proxy)",
     "ok": true,
     "detail": "none"
   },

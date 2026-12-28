@@ -256,3 +256,9 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 - Handover package v2: `SBDMA-LIMS_Handover_2026-12-28.zip` (192 files), supersedes the 2026-12-27 pack.
 - Checks: typecheck PASS; build PASS; smoke 26/26; OQ API 9 PASS / 28 SKIPPED; browser 7 PASS / 33 skipped; integrity 39/39; RLS 14/14 (see earlier result files).
 - Not pushed. Push, production deploy, and Vercel production-branch change need separate owner approval.
+
+## 10x. middleware to proxy rename and Phase 9 closure (DEC-63, 2026-12-28)
+- Renamed `web/middleware.ts` to `web/proxy.ts` (export `proxy`). Smoke check T-APP-17 now scans `proxy.ts`.
+- Checks: typecheck PASS; build PASS (middleware deprecation gone); smoke 26/26 (including T-APP-08, 11, 17, 19, 22, 26); OQ API 9 PASS and 28 SKIPPED; OQ browser 7 PASS and 33 SKIPPED.
+- Phase 9 closed for the Demo Baseline scope only (owner decision DEC-63). Not a production authorization.
+- Not pushed.

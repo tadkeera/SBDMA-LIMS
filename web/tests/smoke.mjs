@@ -102,8 +102,8 @@ record("T-APP-16", "analyst dashboard shows sample KPI and no admin-only KPI", r
 {
   // Static check: the web app must not use the service-role key anywhere in its source.
   const { execSync } = await import("node:child_process");
-  const hits = execSync("grep -rl 'SUPABASE_SERVICE_ROLE_KEY' app lib components middleware.ts || true", { cwd: new URL("..", import.meta.url).pathname }).toString().trim();
-  record("T-APP-17", "no service-role key reference in web source (app, lib, components, middleware)", hits === "", hits || "none");
+  const hits = execSync("grep -rl 'SUPABASE_SERVICE_ROLE_KEY' app lib components proxy.ts || true", { cwd: new URL("..", import.meta.url).pathname }).toString().trim();
+  record("T-APP-17", "no service-role key reference in web source (app, lib, components, proxy)", hits === "", hits || "none");
 }
 
 // 3c. B2 module screens (DEC-37)
