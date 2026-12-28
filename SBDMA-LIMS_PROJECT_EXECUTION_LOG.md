@@ -267,3 +267,12 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 - Owner decision file received. Recorded DEC-64; DEC-37 marked as reversed; DEC-62 item 7 superseded on accounts.
 - Verified the approved spec: 173 pages; wave totals 24+34+43+18+21+33 = 173; AT-01..34 mapped to waves with no gaps.
 - Plan-first stop: no Wave 1 code written. Waiting for owner approval of the Wave 1 plan.
+
+## 10z. Full System Build, Station 1A (DEC-64, Wave 1, 2026-12-28)
+- Test accounts: 10 SIMULATED accounts (`test.*`, `.invalid` domain) created by `tools/seed_test_accounts.py`; roles linked; `docs/validation/TEST_ACCOUNTS.md`. Credentials outside the repo (mode 600).
+- Migration `supabase/migrations/0015_wave1_write_path.sql` applied live (HTTP 201; applied twice: the first apply had a column bug, `unit` vs `unit_id`, and an aliquot numbering bug; both fixed by re-apply, no data depended on the first version). Additive only: 0001..0014 unchanged.
+- Wave 1 RPCs: receive, status (accept/reject/hold/release), movement, handover, acknowledgement (with non-conformance quality event), correction, aliquot.
+- Tests: `tests/db/wave1_tests.sql` (T-DB-30..42), rolled back; result `tests/db/RESULTS_2026-12-28_WAVE1.txt`. Combined with integrity: 52/52. RLS 14/14.
+- Layer: `web/lib/domain/sample-state.ts`, `web/lib/server/{errors,authz,audit,blinding}.ts`. `tsc` PASS.
+- Gaps recorded (not closed in 1A): audit_events has no correlation column (correlation id is stored in reason); custody condition codes are free text (table empty; lab value list pending); notifications and documents (SHA-256) from PG-SMP-REJECT not built; request status not changed on receipt (no MBS list for request states).
+- Not pushed.

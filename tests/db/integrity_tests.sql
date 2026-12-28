@@ -329,4 +329,7 @@ begin
   return query select 'T-DB-12', 'demo organization present and labelled SIMULATED', n = 1, 'matches=' || n;
 end $$;
 
-select * from public.run_db_integrity_tests();
+-- Wave 1 suite (DEC-64): T-DB-30..41, defined in tests/db/wave1_tests.sql (run that file first)
+select * from public.run_db_integrity_tests()
+union all
+select * from public.run_wave1_db_tests();
