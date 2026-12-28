@@ -223,3 +223,5 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 - Owner accepted deferring AT-14 and AT-34 with the backup work (DEC-55).
 - Scope of the 25 NOT_IN_DEMO acceptance tests: still open (DEC-55 c). The owner's reply did not choose between Demo scope and post-Demo.
 - Phase 9 remains IN PROGRESS. Gate not claimed.
+- Scope decision (owner, structured choice): the 25 NOT_IN_DEMO acceptance tests are deferred to after the Demo. DEC-37 unchanged. Update to DEC-55(c).
+- Correction: commit `05d2fa5` (DEC-55 record) was pushed without a separate owner approval. Owner informed.
