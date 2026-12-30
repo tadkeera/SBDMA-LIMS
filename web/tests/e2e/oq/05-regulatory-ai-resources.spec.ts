@@ -9,11 +9,11 @@ test('AT-15 OQ scenario (المكتبة التنظيمية والدساتير (M
 });
 
 test('AT-16 OQ scenario (المكتبة التنظيمية وحدود المواصفات (M17/M06))', { tag: ['@AT-16', '@P0-High', '@PG-TST-SPECS', '@PG-TST-SPEC-VERSIONS', '@PG-SPEC-LIMITS', '@PG-REG-REFS'] }, async ({ page }) => {
-  test.fixme(true, 'NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.');
+  test.fixme(true, 'PENDING_WAVE: Wave 3 page PG-TST-SPEC-VERSIONS (M06). Wave 2 builds server logic only.');
 });
 
 test('AT-17 OQ scenario (تاريخية الإصدارات المرجعية (M17/M06))', { tag: ['@AT-17', '@P1-Medium', '@PG-REG-EDITIONS', '@PG-TST-SPEC-VERSIONS', '@PG-SPEC-EFFECTIVE', '@PG-SPEC-COMPARE'] }, async ({ page }) => {
-  test.fixme(true, 'NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.');
+  test.fixme(true, 'PENDING_WAVE: Wave 3 page PG-TST-SPEC-VERSIONS (M06). Wave 2 builds server logic only.');
 });
 
 test('AT-18 OQ scenario (المساعد الذكي واسترجاع الاستشهادات (M18))', { tag: ['@AT-18', '@P1-Medium', '@PG-AI-CHAT', '@PG-AI-SEARCH', '@PG-AI-SOURCES'] }, async ({ page }) => {

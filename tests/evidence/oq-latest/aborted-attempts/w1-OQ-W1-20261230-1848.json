@@ -1,0 +1,63 @@
+{
+ "run": "OQ-W1-20261230-1848",
+ "marker": "SIMULATED",
+ "gate": "RUN_MUTATING_OQ=1",
+ "entries": [
+  {
+   "at": "W1-UI",
+   "step": "accession SMP-2026-00688: Received -> Under_Accession -> Accepted through the form (DB verified)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:48:27.457Z"
+  },
+  {
+   "at": "W1-UI",
+   "step": "accession SMP-2026-00688: Accepted -> Registered through the form (DB verified)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:48:29.776Z"
+  },
+  {
+   "at": "W1-UI",
+   "step": "illegal transition Received -> Rejected refused in the form (ILLEGAL_TRANSITION); status unchanged (DB verified)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:48:34.680Z"
+  },
+  {
+   "at": "W1-UI",
+   "step": "Under_Accession -> Rejected with a reason through the form (DB verified)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:48:39.099Z"
+  },
+  {
+   "at": "W1-UI",
+   "step": "accession SMP-2026-00691: Received -> Under_Accession -> Accepted through the form (DB verified)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:49:07.374Z"
+  },
+  {
+   "at": "W1-UI",
+   "step": "accession SMP-2026-00691: Accepted -> Registered through the form (DB verified)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:49:09.736Z"
+  },
+  {
+   "at": "W1-UI",
+   "step": "illegal transition Received -> Rejected refused in the form (ILLEGAL_TRANSITION); status unchanged (DB verified)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:49:14.728Z"
+  }
+ ]
+}

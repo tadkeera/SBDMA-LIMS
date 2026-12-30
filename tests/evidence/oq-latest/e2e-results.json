@@ -120,12 +120,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 7994,
+                  "duration": 8927,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:05:45.182Z",
+                  "startTime": "2026-12-30T19:15:11.556Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -158,12 +158,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 8859,
+                  "duration": 9423,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:05:53.344Z",
+                  "startTime": "2026-12-30T19:15:20.663Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -196,12 +196,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 20048,
+                  "duration": 20665,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:06:02.208Z",
+                  "startTime": "2026-12-30T19:15:30.091Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -234,12 +234,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 27608,
+                  "duration": 28854,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:06:22.263Z",
+                  "startTime": "2026-12-30T19:15:50.761Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -272,12 +272,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 28472,
+                  "duration": 28837,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:06:49.876Z",
+                  "startTime": "2026-12-30T19:16:19.632Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -319,12 +319,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3844,
+                  "duration": 4283,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:07:18.354Z",
+                  "startTime": "2026-12-30T19:16:48.474Z",
                   "annotations": [
                     {
                       "type": "OQ_STATUS",
@@ -367,7 +367,7 @@
               "annotations": [
                 {
                   "type": "fixme",
-                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "description": "PENDING_WAVE: browser flows are enabled in 08-ui-forms-wave1-wave2 and 09-ui-wave1-closure (refusal on draft, acceptance with Effective versions). Remaining steps depend on the Wave 3 pages PG-TST-SPEC-VERSIONS (M06) and PG-LES-RUN (M10).",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/02-testing-instruments-training.spec.ts",
                     "line": 8,
@@ -383,16 +383,16 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 94,
+                  "duration": 55,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:07:22.222Z",
+                  "startTime": "2026-12-30T19:16:52.789Z",
                   "annotations": [
                     {
                       "type": "fixme",
-                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "description": "PENDING_WAVE: browser flows are enabled in 08-ui-forms-wave1-wave2 and 09-ui-wave1-closure (refusal on draft, acceptance with Effective versions). Remaining steps depend on the Wave 3 pages PG-TST-SPEC-VERSIONS (M06) and PG-LES-RUN (M10).",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/02-testing-instruments-training.spec.ts",
                         "line": 8,
@@ -428,7 +428,7 @@
               "annotations": [
                 {
                   "type": "fixme",
-                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "description": "PENDING_WAVE: instrument registration and calibration are enabled in 08-ui-forms-wave1-wave2. Remaining steps depend on the Wave 3 page PG-LES-RUN (M10).",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/02-testing-instruments-training.spec.ts",
                     "line": 12,
@@ -444,16 +444,16 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 35,
+                  "duration": 53,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:07:22.321Z",
+                  "startTime": "2026-12-30T19:16:52.855Z",
                   "annotations": [
                     {
                       "type": "fixme",
-                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "description": "PENDING_WAVE: instrument registration and calibration are enabled in 08-ui-forms-wave1-wave2. Remaining steps depend on the Wave 3 page PG-LES-RUN (M10).",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/02-testing-instruments-training.spec.ts",
                         "line": 12,
@@ -490,7 +490,7 @@
               "annotations": [
                 {
                   "type": "fixme",
-                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "description": "PENDING_WAVE: competency and self-authorization refusals are enabled in 08-ui-forms-wave1-wave2. Remaining steps depend on the Wave 3 page PG-LES-RUN (M10).",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/02-testing-instruments-training.spec.ts",
                     "line": 16,
@@ -506,16 +506,16 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 38,
+                  "duration": 42,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:07:22.366Z",
+                  "startTime": "2026-12-30T19:16:52.912Z",
                   "annotations": [
                     {
                       "type": "fixme",
-                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "description": "PENDING_WAVE: competency and self-authorization refusals are enabled in 08-ui-forms-wave1-wave2. Remaining steps depend on the Wave 3 page PG-LES-RUN (M10).",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/02-testing-instruments-training.spec.ts",
                         "line": 16,
@@ -573,12 +573,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 34,
+                  "duration": 39,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:07:22.414Z",
+                  "startTime": "2026-12-30T19:16:52.967Z",
                   "annotations": [
                     {
                       "type": "fixme",
@@ -635,12 +635,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 39,
+                  "duration": 44,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:07:22.452Z",
+                  "startTime": "2026-12-30T19:16:53.010Z",
                   "annotations": [
                     {
                       "type": "fixme",
@@ -679,7 +679,7 @@
               "annotations": [
                 {
                   "type": "fixme",
-                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "description": "PENDING_WAVE: Wave 3 page PG-LES-RUN (M10). Wave 2 builds server logic only.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
                     "line": 16,
@@ -695,16 +695,16 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 31,
+                  "duration": 49,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:07:22.496Z",
+                  "startTime": "2026-12-30T19:16:53.065Z",
                   "annotations": [
                     {
                       "type": "fixme",
-                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "description": "PENDING_WAVE: Wave 3 page PG-LES-RUN (M10). Wave 2 builds server logic only.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
                         "line": 16,
@@ -756,12 +756,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 36,
+                  "duration": 40,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:07:22.532Z",
+                  "startTime": "2026-12-30T19:16:53.119Z",
                   "annotations": [
                     {
                       "type": "fixme",
@@ -812,12 +812,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4593,
+                  "duration": 4857,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:07:22.571Z",
+                  "startTime": "2026-12-30T19:16:53.162Z",
                   "annotations": [
                     {
                       "type": "OQ_STATUS",
@@ -868,12 +868,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 44,
+                  "duration": 104,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:07:27.168Z",
+                  "startTime": "2026-12-30T19:16:58.027Z",
                   "annotations": [
                     {
                       "type": "fixme",
@@ -927,12 +927,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 39,
+                  "duration": 48,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:07:27.217Z",
+                  "startTime": "2026-12-30T19:16:58.146Z",
                   "annotations": [
                     {
                       "type": "fixme",
@@ -986,12 +986,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 32,
+                  "duration": 50,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:07:27.259Z",
+                  "startTime": "2026-12-30T19:16:58.202Z",
                   "annotations": [
                     {
                       "type": "fixme",
@@ -1042,12 +1042,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3260,
+                  "duration": 3280,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:07:27.304Z",
+                  "startTime": "2026-12-30T19:16:58.272Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1080,12 +1080,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3374,
+                  "duration": 3346,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:07:30.568Z",
+                  "startTime": "2026-12-30T19:17:01.559Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1118,12 +1118,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3230,
+                  "duration": 3428,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:07:33.948Z",
+                  "startTime": "2026-12-30T19:17:04.909Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1156,12 +1156,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3255,
+                  "duration": 3535,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:07:37.182Z",
+                  "startTime": "2026-12-30T19:17:08.346Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1194,12 +1194,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3334,
+                  "duration": 3850,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:07:40.440Z",
+                  "startTime": "2026-12-30T19:17:11.889Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1232,12 +1232,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3347,
+                  "duration": 3522,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:07:43.786Z",
+                  "startTime": "2026-12-30T19:17:15.750Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1270,12 +1270,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3136,
+                  "duration": 3510,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:07:47.136Z",
+                  "startTime": "2026-12-30T19:17:19.281Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1308,12 +1308,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3208,
+                  "duration": 3532,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:07:50.275Z",
+                  "startTime": "2026-12-30T19:17:22.796Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1346,12 +1346,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3823,
+                  "duration": 3555,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:07:53.487Z",
+                  "startTime": "2026-12-30T19:17:26.333Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1384,12 +1384,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3241,
+                  "duration": 3552,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:07:57.313Z",
+                  "startTime": "2026-12-30T19:17:29.894Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1422,12 +1422,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3499,
+                  "duration": 3588,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:08:00.560Z",
+                  "startTime": "2026-12-30T19:17:33.451Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1460,12 +1460,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3398,
+                  "duration": 3605,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:08:04.063Z",
+                  "startTime": "2026-12-30T19:17:37.042Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1500,12 +1500,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 304,
+                  "duration": 380,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:08:07.470Z",
+                  "startTime": "2026-12-30T19:17:40.669Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1540,12 +1540,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4204,
+                  "duration": 4227,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:08:07.780Z",
+                  "startTime": "2026-12-30T19:17:41.065Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1580,12 +1580,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 159,
+                  "duration": 213,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:08:11.990Z",
+                  "startTime": "2026-12-30T19:17:45.297Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1629,12 +1629,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 83,
+                  "duration": 55,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:08:12.153Z",
+                  "startTime": "2026-12-30T19:17:45.517Z",
                   "annotations": [
                     {
                       "type": "fixme",
@@ -1678,12 +1678,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3955,
+                  "duration": 4120,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:08:12.240Z",
+                  "startTime": "2026-12-30T19:17:45.576Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1722,12 +1722,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6450,
+                  "duration": 6921,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:08:16.202Z",
+                  "startTime": "2026-12-30T19:17:49.709Z",
                   "annotations": [
                     {
                       "type": "OQ_STATUS",
@@ -1776,12 +1776,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 41,
+                  "duration": 44,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:08:22.656Z",
+                  "startTime": "2026-12-30T19:17:56.636Z",
                   "annotations": [
                     {
                       "type": "fixme",
@@ -1836,12 +1836,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 40,
+                  "duration": 47,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:08:22.701Z",
+                  "startTime": "2026-12-30T19:17:56.685Z",
                   "annotations": [
                     {
                       "type": "fixme",
@@ -1905,12 +1905,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 43,
+                  "duration": 45,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:08:22.751Z",
+                  "startTime": "2026-12-30T19:17:56.749Z",
                   "annotations": [
                     {
                       "type": "fixme",
@@ -1950,7 +1950,7 @@
               "annotations": [
                 {
                   "type": "fixme",
-                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "description": "PENDING_WAVE: Wave 3 page PG-TST-SPEC-VERSIONS (M06). Wave 2 builds server logic only.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
                     "line": 12,
@@ -1966,16 +1966,16 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 35,
+                  "duration": 39,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:08:22.797Z",
+                  "startTime": "2026-12-30T19:17:56.799Z",
                   "annotations": [
                     {
                       "type": "fixme",
-                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "description": "PENDING_WAVE: Wave 3 page PG-TST-SPEC-VERSIONS (M06). Wave 2 builds server logic only.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
                         "line": 12,
@@ -2011,7 +2011,7 @@
               "annotations": [
                 {
                   "type": "fixme",
-                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                  "description": "PENDING_WAVE: Wave 3 page PG-TST-SPEC-VERSIONS (M06). Wave 2 builds server logic only.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
                     "line": 16,
@@ -2027,16 +2027,16 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 44,
+                  "duration": 43,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:08:22.835Z",
+                  "startTime": "2026-12-30T19:17:56.843Z",
                   "annotations": [
                     {
                       "type": "fixme",
-                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
+                      "description": "PENDING_WAVE: Wave 3 page PG-TST-SPEC-VERSIONS (M06). Wave 2 builds server logic only.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
                         "line": 16,
@@ -2087,12 +2087,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 32,
+                  "duration": 40,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:08:22.883Z",
+                  "startTime": "2026-12-30T19:17:56.892Z",
                   "annotations": [
                     {
                       "type": "fixme",
@@ -2147,12 +2147,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 37,
+                  "duration": 43,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:08:22.918Z",
+                  "startTime": "2026-12-30T19:17:56.936Z",
                   "annotations": [
                     {
                       "type": "fixme",
@@ -2207,12 +2207,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 45,
+                  "duration": 50,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:08:22.959Z",
+                  "startTime": "2026-12-30T19:17:56.982Z",
                   "annotations": [
                     {
                       "type": "fixme",
@@ -2266,12 +2266,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 46,
+                  "duration": 49,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:08:23.007Z",
+                  "startTime": "2026-12-30T19:17:57.037Z",
                   "annotations": [
                     {
                       "type": "fixme",
@@ -2327,12 +2327,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 36,
+                  "duration": 42,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:08:23.067Z",
+                  "startTime": "2026-12-30T19:17:57.091Z",
                   "annotations": [
                     {
                       "type": "fixme",
@@ -2387,12 +2387,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 36,
+                  "duration": 45,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:08:23.107Z",
+                  "startTime": "2026-12-30T19:17:57.142Z",
                   "annotations": [
                     {
                       "type": "fixme",
@@ -2456,12 +2456,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 39,
+                  "duration": 41,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:08:23.150Z",
+                  "startTime": "2026-12-30T19:17:57.197Z",
                   "annotations": [
                     {
                       "type": "fixme",
@@ -2516,12 +2516,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 32,
+                  "duration": 47,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:08:23.191Z",
+                  "startTime": "2026-12-30T19:17:57.241Z",
                   "annotations": [
                     {
                       "type": "fixme",
@@ -2577,12 +2577,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 39,
+                  "duration": 45,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:08:23.226Z",
+                  "startTime": "2026-12-30T19:17:57.295Z",
                   "annotations": [
                     {
                       "type": "fixme",
@@ -2638,12 +2638,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 35,
+                  "duration": 44,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:08:23.269Z",
+                  "startTime": "2026-12-30T19:17:57.345Z",
                   "annotations": [
                     {
                       "type": "fixme",
@@ -2699,12 +2699,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 35,
+                  "duration": 41,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:08:23.307Z",
+                  "startTime": "2026-12-30T19:17:57.395Z",
                   "annotations": [
                     {
                       "type": "fixme",
@@ -2759,12 +2759,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 36,
+                  "duration": 46,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-30T18:08:23.347Z",
+                  "startTime": "2026-12-30T19:17:57.440Z",
                   "annotations": [
                     {
                       "type": "fixme",
@@ -2803,7 +2803,7 @@
           "column": 6,
           "specs": [
             {
-              "title": "W1-UI registration: reception saves a request through the form; a too-short reason is refused and shown",
+              "title": "AT-01 UI registration: reception saves a request through the form; a too-short reason is refused and shown",
               "ok": true,
               "tags": [
                 "SIMULATED",
@@ -2823,12 +2823,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6587,
+                      "duration": 6874,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-30T18:08:23.394Z",
+                      "startTime": "2026-12-30T19:17:57.505Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2836,7 +2836,7 @@
                   "status": "expected"
                 }
               ],
-              "id": "6600abe23d4fc65a034e-303f6efe2e866e7b1b33",
+              "id": "6600abe23d4fc65a034e-974258804f67f00177b4",
               "file": "08-ui-forms-wave1-wave2.spec.ts",
               "line": 39,
               "column": 3
@@ -2872,12 +2872,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 16817,
+                      "duration": 16756,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-30T18:08:29.984Z",
+                      "startTime": "2026-12-30T19:18:04.383Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2920,12 +2920,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 31329,
+                      "duration": 30676,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-30T18:08:46.807Z",
+                      "startTime": "2026-12-30T19:18:21.143Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2939,70 +2939,351 @@
               "column": 3
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "title": "09-ui-wave1-closure.spec.ts",
+      "file": "09-ui-wave1-closure.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
         {
-          "title": "Wave 2: AT-03 test assignment (UI)",
-          "file": "08-ui-forms-wave1-wave2.spec.ts",
-          "line": 175,
+          "title": "Wave 1 UI forms, closure (GAP-W1-UI-FORM-E2E) and AT-03 (UI)",
+          "file": "09-ui-wave1-closure.spec.ts",
+          "line": 103,
           "column": 6,
           "specs": [
             {
-              "title": "AT-03 UI: department manager assigns a test to a sample through the form (saved, or refused with the server code)",
+              "title": "AT-02 UI accession: Received -> Under_Accession -> Accepted -> Registered through the form (DB verified); a blocked acceptance is refused and shown",
               "ok": true,
               "tags": [
-                "AT-03",
                 "SIMULATED",
-                "OQ-W2",
-                "PG-TST-ASSIGN"
+                "OQ-W1",
+                "GAP-W1-UI-FORM-E2E",
+                "PG-SMP-ACCESSION",
+                "AT-02"
               ],
               "tests": [
                 {
-                  "timeout": 90000,
+                  "timeout": 300000,
                   "annotations": [
                     {
-                      "type": "skip",
-                      "description": "OPEN: AT-03 UI needs a Registered sample (SAMPLE_NOT_ASSIGNABLE otherwise). Accession to Registered is not yet run in OQ.",
+                      "type": "serial",
                       "location": {
-                        "file": "/home/user/repo/web/tests/e2e/oq/08-ui-forms-wave1-wave2.spec.ts",
-                        "line": 189,
-                        "column": 14
+                        "file": "/home/user/repo/web/tests/e2e/oq/09-ui-wave1-closure.spec.ts",
+                        "line": 0,
+                        "column": 0
                       }
+                    },
+                    {
+                      "type": "OQ_STATUS",
+                      "description": "PARTIAL: the UI covers screening, acceptance with the blocker refusal shown, and Registered. Other AT-02 gated steps (aliquot and partition checks) are verified only in the gated API and DB tests."
                     }
                   ],
-                  "expectedStatus": "skipped",
+                  "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
                   "results": [
                     {
                       "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "skipped",
-                      "duration": 7535,
+                      "status": "passed",
+                      "duration": 19578,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-30T18:09:18.141Z",
+                      "startTime": "2026-12-30T19:18:51.847Z",
                       "annotations": [
                         {
-                          "type": "skip",
-                          "description": "OPEN: AT-03 UI needs a Registered sample (SAMPLE_NOT_ASSIGNABLE otherwise). Accession to Registered is not yet run in OQ.",
+                          "type": "serial",
                           "location": {
-                            "file": "/home/user/repo/web/tests/e2e/oq/08-ui-forms-wave1-wave2.spec.ts",
-                            "line": 189,
-                            "column": 14
+                            "file": "/home/user/repo/web/tests/e2e/oq/09-ui-wave1-closure.spec.ts",
+                            "line": 0,
+                            "column": 0
                           }
+                        },
+                        {
+                          "type": "OQ_STATUS",
+                          "description": "PARTIAL: the UI covers screening, acceptance with the blocker refusal shown, and Registered. Other AT-02 gated steps (aliquot and partition checks) are verified only in the gated API and DB tests."
                         }
                       ],
                       "attachments": []
                     }
                   ],
-                  "status": "skipped"
+                  "status": "expected"
                 }
               ],
-              "id": "6600abe23d4fc65a034e-89e3729d7bf64b49c69c",
-              "file": "08-ui-forms-wave1-wave2.spec.ts",
-              "line": 176,
+              "id": "ce3555e2cde6a3358529-1e9621eab6162a80f314",
+              "file": "09-ui-wave1-closure.spec.ts",
+              "line": 104,
+              "column": 3
+            },
+            {
+              "title": "AT-32 UI reject: a refused transition is shown (Received -> Rejected); Under_Accession -> Rejected needs a reason (DB verified)",
+              "ok": true,
+              "tags": [
+                "SIMULATED",
+                "OQ-W1",
+                "GAP-W1-UI-FORM-E2E",
+                "PG-SMP-REJECT",
+                "AT-32"
+              ],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/09-ui-wave1-closure.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "OQ_STATUS",
+                      "description": "PARTIAL: the UI covers the refused illegal transition and the rejection with a reason. Hold and the other AT-32 steps are not covered by a UI test."
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 27800,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-30T19:19:11.429Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/user/repo/web/tests/e2e/oq/09-ui-wave1-closure.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        },
+                        {
+                          "type": "OQ_STATUS",
+                          "description": "PARTIAL: the UI covers the refused illegal transition and the rejection with a reason. Hold and the other AT-32 steps are not covered by a UI test."
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ce3555e2cde6a3358529-0ac84ebe0273a68a2ded",
+              "file": "09-ui-wave1-closure.spec.ts",
+              "line": 149,
+              "column": 3
+            },
+            {
+              "title": "AT-30 UI custody: handover from reception to an analyst; the analyst acknowledges through the form; the chain is in the DB",
+              "ok": true,
+              "tags": [
+                "SIMULATED",
+                "OQ-W1",
+                "GAP-W1-UI-FORM-E2E",
+                "PG-SMP-COC",
+                "AT-30"
+              ],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/09-ui-wave1-closure.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "OQ_STATUS",
+                      "description": "PARTIAL: the UI covers the handover and the acknowledgement. The correction and chain-integrity steps are covered only by the gated API and DB tests."
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 21132,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-30T19:19:39.241Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/user/repo/web/tests/e2e/oq/09-ui-wave1-closure.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        },
+                        {
+                          "type": "OQ_STATUS",
+                          "description": "PARTIAL: the UI covers the handover and the acknowledgement. The correction and chain-integrity steps are covered only by the gated API and DB tests."
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ce3555e2cde6a3358529-b7f3aac0e8579cc614ba",
+              "file": "09-ui-wave1-closure.spec.ts",
+              "line": 183,
+              "column": 3
+            },
+            {
+              "title": "AT-01 UI evidence: a PNG is uploaded through the evidence form; the server records it (DB verified)",
+              "ok": true,
+              "tags": [
+                "SIMULATED",
+                "OQ-W1",
+                "GAP-W1-UI-FORM-E2E",
+                "PG-SMP-DETAIL",
+                "AT-01"
+              ],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/09-ui-wave1-closure.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "OQ_STATUS",
+                      "description": "PARTIAL: the UI covers the SHA-256 upload. Listing the evidence on the detail page is blocked by GAP-W1-EVIDENCE-LIST (no SELECT grant on sample_evidence_links)."
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5905,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-30T19:20:00.377Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/user/repo/web/tests/e2e/oq/09-ui-wave1-closure.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        },
+                        {
+                          "type": "OQ_STATUS",
+                          "description": "PARTIAL: the UI covers the SHA-256 upload. Listing the evidence on the detail page is blocked by GAP-W1-EVIDENCE-LIST (no SELECT grant on sample_evidence_links)."
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ce3555e2cde6a3358529-0f4bd1e840ff7659a1e8",
+              "file": "09-ui-wave1-closure.spec.ts",
+              "line": 222,
+              "column": 3
+            },
+            {
+              "title": "AT-03 UI: assignment refused for a draft specification and a draft method; accepted with the Effective versions; the assignment IDs are shown and stored",
+              "ok": true,
+              "tags": [
+                "AT-03",
+                "SIMULATED",
+                "OQ-W2",
+                "PG-TST-ASSIGN",
+                "PG-TST-METHOD-VERSIONS",
+                "PG-TST-SPEC-VERSIONS"
+              ],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/oq/09-ui-wave1-closure.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "OQ_STATUS",
+                      "description": "PARTIAL: the UI covers the two refusals and the accepted assignment with IDs. Test-result entry, the queue, and the Wave 3 pages PG-TST-SPEC-VERSIONS and PG-LES-RUN remain pending."
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13610,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-30T19:20:06.286Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/user/repo/web/tests/e2e/oq/09-ui-wave1-closure.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        },
+                        {
+                          "type": "OQ_STATUS",
+                          "description": "PARTIAL: the UI covers the two refusals and the accepted assignment with IDs. Test-result entry, the queue, and the Wave 3 pages PG-TST-SPEC-VERSIONS and PG-LES-RUN remain pending."
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ce3555e2cde6a3358529-d2f8ebf1ee10cd0af573",
+              "file": "09-ui-wave1-closure.spec.ts",
+              "line": 247,
               "column": 3
             }
           ]
@@ -3012,10 +3293,10 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-30T18:05:44.340Z",
-    "duration": 221394.563,
-    "expected": 27,
-    "skipped": 29,
+    "startTime": "2026-12-30T19:15:10.582Z",
+    "duration": 309396.08499999996,
+    "expected": 32,
+    "skipped": 28,
     "unexpected": 0,
     "flaky": 0
   }

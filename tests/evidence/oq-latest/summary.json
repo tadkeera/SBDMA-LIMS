@@ -6,7 +6,7 @@
   "module": "إدارة العينات (M02)"
  },
  "AT-02": {
-  "status": "PASS",
+  "status": "PARTIAL",
   "phase9": "NOT_IN_DEMO",
   "priority": "P0 - High",
   "module": "إدارة العينات (M02)"

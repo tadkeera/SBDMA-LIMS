@@ -36,7 +36,7 @@ function step(at: string, text: string, outcome: 'PASS' | 'FAIL', note?: string)
 }
 
 test.describe('Wave 1: registration form (GAP-W1-UI-FORM-E2E)', () => {
-  test('W1-UI registration: reception saves a request through the form; a too-short reason is refused and shown', { tag: ['@SIMULATED', '@OQ-W1', '@GAP-W1-UI-FORM-E2E', '@PG-SMP-REQ-NEW'] }, async ({ browser }) => {
+  test('AT-01 UI registration: reception saves a request through the form; a too-short reason is refused and shown', { tag: ['@SIMULATED', '@OQ-W1', '@GAP-W1-UI-FORM-E2E', '@PG-SMP-REQ-NEW'] }, async ({ browser }) => {
     test.skip(!MUTATING, MUTATING_SKIP);
     const { ctx, page } = await personaContext(browser, 'reception');
     try {
@@ -166,49 +166,6 @@ test.describe('Wave 2: AT-04 instrument and calibration (UI)', () => {
       });
       step('AT-04', 'register shows the instrument out of service after the FAIL calibration', 'PASS');
       await page.screenshot({ path: ev('artifacts/ui-at04-out-of-service.png') });
-    } finally {
-      await ctx.close();
-    }
-  });
-});
-
-test.describe('Wave 2: AT-03 test assignment (UI)', () => {
-  test('AT-03 UI: department manager assigns a test to a sample through the form (saved, or refused with the server code)', { tag: ['@AT-03', '@SIMULATED', '@OQ-W2', '@PG-TST-ASSIGN'] }, async ({ browser }) => {
-    test.skip(!MUTATING, MUTATING_SKIP);
-    const analyst = await personaContext(browser, 'analyst');
-    const analystId = await ownAppUserId(analyst.ctx);
-    await analyst.ctx.close();
-
-    const { ctx, page } = await personaContext(browser, 'dept');
-    try {
-      await page.goto('/ar/tst/assign');
-      // Only Registered or Assigned samples accept assignments (SAMPLE_NOT_ASSIGNABLE otherwise). Choose a Registered one.
-      const sampleOpts = page.locator('#sample option').filter({ hasText: /· Registered$/ });
-      if ((await sampleOpts.count()) < 1) {
-        // OPEN precondition, not a product failure: the live samples are Received (20) or Assigned (1). Accession to Registered is not run yet.
-        test.skip(true, 'OPEN: AT-03 UI needs a Registered sample (SAMPLE_NOT_ASSIGNABLE otherwise). Accession to Registered is not yet run in OQ.');
-        return;
-      }
-      const sampleValue = (await sampleOpts.first().getAttribute('value')) ?? '';
-      await page.goto(`/ar/tst/assign?sample=${encodeURIComponent(sampleValue)}`);
-      const form = formWith(page, 'f-test_id');
-      await expect(form).toBeVisible({ timeout: 20000 });
-      const testOpts = await page.locator('#f-test_id option').count();
-      await page.locator('#f-test_id').selectOption({ index: testOpts - 1 });
-      await page.locator('#f-method_version_id').selectOption({ index: 1 });
-      await page.locator('#f-spec_version_id').selectOption({ index: 1 });
-      await page.locator('#f-analyst_id').fill(analystId);
-      await form.locator('button[type=submit]').click();
-      const msg = feedback(page);
-      await expect(msg).not.toHaveCount(0, { timeout: 20000 });
-      await expect(msg.first()).toBeVisible({ timeout: 20000 });
-      const text = (await msg.first().innerText()).trim();
-      if (text.includes('تم الحفظ بنجاح')) {
-        step('AT-03', 'department manager assigns a test to a sample through the form (saved)', 'PASS');
-      } else {
-        step('AT-03', 'department manager assigns a test through the form (server refused)', 'FAIL', text.slice(0, 120));
-      }
-      await page.screenshot({ path: ev('artifacts/ui-at03-assign.png') });
     } finally {
       await ctx.close();
     }

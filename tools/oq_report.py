@@ -23,10 +23,13 @@ items = {}  # at -> list of (layer, status, id, desc, detail)
 def add(at, layer, status, ident, desc, detail):
     items.setdefault(at, []).append((layer, status, ident, desc, detail))
 
+SKIP_CLASSES = ('DEFERRED', 'NO_TEST_ACCOUNT', 'NOT_IN_DEMO', 'PENDING_WAVE', 'OPEN')
 def cls_skip(reason):
-    if reason.startswith('DEFERRED'): return 'DEFERRED'
-    if reason.startswith('NO_TEST_ACCOUNT'): return 'NO_TEST_ACCOUNT'
-    return 'NOT_IN_DEMO'
+    # Station 2C-4b: map each known prefix to its own class. OPEN and later-wave reasons were previously labelled NOT_IN_DEMO.
+    # Anything without a known prefix is UNCLASSIFIED and is rolled up as OPEN (never hidden as NOT_IN_DEMO).
+    for c in SKIP_CLASSES:
+        if reason.startswith(c): return c
+    return 'UNCLASSIFIED'
 
 for r in db:
     at, st = r['at_id'], r['status']
@@ -76,6 +79,7 @@ def roll(lst):
     if passes: return 'PARTIAL'
     reasons = set(s[5:] for s in skips)
     if reasons == {'DEFERRED'}: return 'DEFERRED'
+    if reasons & {'OPEN', 'UNCLASSIFIED'}: return 'OPEN'
     return 'SKIPPED (NO_TEST_ACCOUNT)' if 'NO_TEST_ACCOUNT' in reasons else 'PENDING_WAVE'
 
 master = list(csv.DictReader(open(os.path.join(ROOT, 'docs/validation/OQ_AT01_34_MASTER.csv'), encoding='utf-8-sig')))
@@ -113,7 +117,7 @@ L.append('## 1. Summary (per acceptance test, roll-up of all layers)')
 L.append('')
 L.append('| Status | Count |')
 L.append('|---|---|')
-for k in ['PASS', 'PARTIAL', 'PENDING_WAVE', 'SKIPPED (NO_TEST_ACCOUNT)', 'DEFERRED', 'FAIL']:
+for k in ['PASS', 'PARTIAL', 'PENDING_WAVE', 'OPEN', 'SKIPPED (NO_TEST_ACCOUNT)', 'DEFERRED', 'FAIL']:
     if k in counts: L.append(f'| {k} | {counts[k]} |')
 L.append(f'| **Total** | **{len(rollup)}** |')
 L.append('')

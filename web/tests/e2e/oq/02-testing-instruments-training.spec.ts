@@ -5,13 +5,13 @@ import { login, ev, MUTATING, MUTATING_SKIP, RUN, SUPA, ANON, personaContext, ac
 
 
 test('AT-03 OQ scenario (إدارة الاختبارات (M05))', { tag: ['@AT-03', '@P0-High', '@PG-TST-METHOD-VERSIONS', '@PG-TST-SPEC-VERSIONS', '@PG-TST-ASSIGN', '@PG-TST-QUEUE'] }, async ({ page }) => {
-  test.fixme(true, 'NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.');
+  test.fixme(true, 'PENDING_WAVE: browser flows are enabled in 08-ui-forms-wave1-wave2 and 09-ui-wave1-closure (refusal on draft, acceptance with Effective versions). Remaining steps depend on the Wave 3 pages PG-TST-SPEC-VERSIONS (M06) and PG-LES-RUN (M10).');
 });
 
 test('AT-04 OQ scenario (إدارة الأجهزة والمعايرة (M07))', { tag: ['@AT-04', '@P0-High', '@PG-RES-INSTRUMENTS', '@PG-RES-CALIBRATION', '@PG-TST-ASSIGN', '@PG-LES-RUN'] }, async ({ page }) => {
-  test.fixme(true, 'NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.');
+  test.fixme(true, 'PENDING_WAVE: instrument registration and calibration are enabled in 08-ui-forms-wave1-wave2. Remaining steps depend on the Wave 3 page PG-LES-RUN (M10).');
 });
 
 test('AT-05 OQ scenario (التدريب وكفاءة المحللين (M13))', { tag: ['@AT-05', '@P0-High', '@PG-TRN-COMPETENCY', '@PG-TRN-METHOD-AUTH', '@PG-TRN-INST-AUTH', '@PG-TST-ASSIGN', '@PG-LES-RUN'] }, async ({ page }) => {
-  test.fixme(true, 'NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.');
+  test.fixme(true, 'PENDING_WAVE: competency and self-authorization refusals are enabled in 08-ui-forms-wave1-wave2. Remaining steps depend on the Wave 3 page PG-LES-RUN (M10).');
 });

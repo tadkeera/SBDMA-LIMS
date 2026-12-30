@@ -32,6 +32,12 @@ allow_list as (
 derived_roles as (
   select unnest(array['AUDITOR','INSTRUMENT_OFFICER','INVENTORY_OFFICER','TRAINING_COORDINATOR','AI_SERVICE']) as r
 ),
+-- Station 2C-4b: test-only routines (run_*_tests, rls_test_count) must not be executable by anon or authenticated.
+exposed_tests as (
+  select count(*)::int as n from pg_proc p join pg_namespace ns on ns.oid = p.pronamespace
+   where ns.nspname = 'public' and (p.proname like 'run\_%\_tests' or p.proname = 'rls_test_count')
+     and (has_function_privilege('anon', p.oid, 'EXECUTE') or has_function_privilege('authenticated', p.oid, 'EXECUTE'))
+),
 checks(at_id, check_code, ok, detail) as (
   values
   -- AT-01 sample intake: unique sample number, lifecycle list, request link
@@ -127,6 +133,8 @@ checks(at_id, check_code, ok, detail) as (
   ('AT-33', 'derived_roles_no_approve_sign', (select (select count(*) from roles where code in (select r from derived_roles)) = 5
         and not exists(select 1 from role_permissions rp join roles r on r.id = rp.role_id join permissions p on p.id = rp.permission_id
                         where r.code in (select r from derived_roles) and p.code = 'approve_sign')), 'DEC-58'),
+  ('AT-33', 'no_exposed_test_functions', (select n = 0 from exposed_tests),
+    'Station 2C-4b: count of test-only routines executable by anon/authenticated must be 0 (expected 0)'),
   ('AT-33', 'import_blocks_regulated_entities', (select exists(select 1 from con where n='ck_import_blocks_regulated_records' and t='c')), '0014 FR-048'),
   -- AT-34 portability: only the import guard is checked; the PoC is DEFERRED
   ('AT-34', 'import_guard_present', (select exists(select 1 from con where n='ck_import_blocks_regulated_records' and t='c')), 'guard only; portability PoC DEFERRED')
