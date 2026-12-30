@@ -6,8 +6,9 @@ Updated with every push (DEC-72). A new session can resume from here without the
 - Protected: `origin/main` and `origin/production`. No commit, push or merge there without the owner's explicit approval after the wave-closing report (DEC-18, DEC-27, DEC-49).
 - Pushed SHAs on `origin/staging/wave-2`:
   - `3f73367`: first backup push (2A, 2B, 2C-1, 2C-2, 2C-3; 119 files). Vercel preview `dpl_4J7SuAArHLfWtDpKYqPbXC6sSEZX` (project `sbdma-lims`) was building at the time.
-  - `d15c476`: 2C-4 partial push (earlier commit in this branch).
-  - The latest SHA is the HEAD of `origin/staging/wave-2` (see `git log`). The 2C-4 closing commit is the next HEAD after `d15c476`; its SHA is reported in the reply to the owner.
+  - `d15c476`: 2C-4 partial push (earlier commit in this branch). Vercel `dpl_4J7…` was READY on 3f73367; `dpl_6kyQ…` was READY on d15c476.
+  - `5b99957`: 2C-4 closing set (UI form tests, DB harness cleanup, OQ report PENDING_WAVE). Vercel preview `dpl_C53J5BoJq4ZPAd4ftVV2mfsNxcCR`: **READY**, target preview (not production). Branch preview URL: https://sbdma-lims-git-staging-wave-2-tadkeeras-projects.vercel.app (deployment URL: https://sbdma-lims-mlvmjfr5e-tadkeeras-projects.vercel.app).
+  - The latest SHA is the HEAD of `origin/staging/wave-2` (see `git log`). The docs commit that records this table is the HEAD after `5b99957`.
 - Station 2C-4: **done for this scope; Wave 2 NOT closed.** Report: `tests/evidence/oq-latest/W2_STATION_2C4_REPORT.md`. Wave 2 status **PENDING_WAVE**.
   - Gates: tsc PASS, build PASS, smoke 33/33, page-by-role 0 real mismatches (348 checks; the 6 flagged rows are the expected PG-AUTH-LOGIN 307), load 0 mismatches (138), DB suites 0 FAIL (rls 25, integrity+wave1 64, wave2 31, station2c 16, 2C-2 4, 2C-3 4, oq_db 44), oq-api gated 61 PASS / 0 FAIL, ungated 50 PASS / 0 FAIL (separate output).
   - UI (gated, SIMULATED): W1 registration form PASS; AT-05 UI PASS (4 steps); AT-04 UI PASS (3 steps); AT-03 UI OPEN (no `Registered` sample; accession not yet run). Final full gated Playwright run: 27 passed, 29 skipped (fixme), 0 failed.
