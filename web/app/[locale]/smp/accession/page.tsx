@@ -15,7 +15,7 @@ export default async function AccessionPage({ searchParams }: { searchParams: Pr
   const { data: list, error } = await supa
     .from("samples")
     .select("id, sample_no, status, version, type, batch_id, request_id, batches(expiry_date)")
-    .in("status", ["Received", "Under_Accession"])
+    .in("status", ["Received", "Under_Accession", "Accepted"])  // Accepted is listed so Accepted -> Registered is reachable in the UI (2C-4b)
     .order("created_at")
     .limit(200);
   const sel = (list ?? []).find((s) => s.id === id);

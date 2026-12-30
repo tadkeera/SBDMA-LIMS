@@ -1,0 +1,95 @@
+{
+ "run": "OQ-W1-20261230-1851",
+ "marker": "SIMULATED",
+ "gate": "RUN_MUTATING_OQ=1",
+ "entries": [
+  {
+   "at": "W1-UI",
+   "step": "request REQ-2026-00091 saved, submitted and received through the forms -> SMP-2026-00700 (DB verified)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:51:47.770Z"
+  },
+  {
+   "at": "W1-UI",
+   "step": "accession SMP-2026-00700: Received -> Under_Accession through the form (DB verified)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:51:50.260Z"
+  },
+  {
+   "at": "W1-UI",
+   "step": "accession SMP-2026-00700: Under_Accession -> Accepted through the form (DB verified)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:51:52.589Z"
+  },
+  {
+   "at": "W1-UI",
+   "step": "accession SMP-2026-00700: Accepted -> Registered through the form (DB verified)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:51:55.149Z"
+  },
+  {
+   "at": "W1-UI",
+   "step": "request REQ-2026-00092 saved, submitted and received through the forms -> SMP-2026-00701 (DB verified)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:52:04.484Z"
+  },
+  {
+   "at": "W1-UI",
+   "step": "request REQ-2026-00093 saved, submitted and received through the forms -> SMP-2026-00702 (DB verified)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:52:13.238Z"
+  },
+  {
+   "at": "W1-UI",
+   "step": "illegal transition Received -> Rejected refused in the form (ILLEGAL_TRANSITION); status unchanged (DB verified)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:52:17.976Z"
+  },
+  {
+   "at": "W1-UI",
+   "step": "Under_Accession -> Rejected with a reason through the form (DB verified)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:52:22.453Z"
+  },
+  {
+   "at": "W1-UI",
+   "step": "request REQ-2026-00094 saved, submitted and received through the forms -> SMP-2026-00703 (DB verified)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:52:31.406Z"
+  },
+  {
+   "at": "W1-UI",
+   "step": "handover of SMP-2026-00703 to the analyst through the form (DB verified)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:52:40.120Z"
+  },
+  {
+   "at": "W1-UI",
+   "step": "the analyst acknowledges the handover through the form (acknowledgement written, DB verified)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:52:43.308Z"
+  }
+ ]
+}

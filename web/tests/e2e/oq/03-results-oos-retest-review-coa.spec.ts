@@ -13,7 +13,7 @@ test('AT-07 OQ scenario (إدارة نتائج خارج المواصفة OOS (M0
 });
 
 test('AT-08 OQ scenario (إعادة الاختبار (M10/M06))', { tag: ['@AT-08', '@P0-High', '@PG-QLT-OOS-INV', '@PG-LES-RUN', '@PG-LES-HISTORY'] }, async ({ page }) => {
-  test.fixme(true, 'NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.');
+  test.fixme(true, 'PENDING_WAVE: Wave 3 page PG-LES-RUN (M10). Wave 2 builds server logic only.');
 });
 
 test('AT-09 OQ scenario (المراجعة والاعتماد والتوقيع الإلكتروني (M11))', { tag: ['@AT-09', '@P0-High', '@PG-REV-INBOX', '@PG-REV-TECH', '@PG-REV-APPROVAL', '@PG-REV-SIGN'] }, async ({ page }) => {

@@ -1,0 +1,79 @@
+{
+ "run": "OQ-W1-20261230-1844",
+ "marker": "SIMULATED",
+ "gate": "RUN_MUTATING_OQ=1",
+ "entries": [
+  {
+   "at": "W1-UI",
+   "step": "accession SMP-2026-00663: Received -> Under_Accession -> Accepted through the form (DB verified)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:44:28.596Z"
+  },
+  {
+   "at": "W1-UI",
+   "step": "accession SMP-2026-00663: Accepted -> Registered through the form (DB verified)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:44:31.740Z"
+  },
+  {
+   "at": "W1-UI",
+   "step": "illegal transition Received -> Rejected refused in the form (ILLEGAL_TRANSITION); status unchanged (DB verified)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:44:38.667Z"
+  },
+  {
+   "at": "W1-UI",
+   "step": "Under_Accession -> Rejected with a reason through the form (DB verified)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:44:45.359Z"
+  },
+  {
+   "at": "W1-UI",
+   "step": "handover of SMP-2026-00666 to the analyst through the form (DB verified)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:44:54.528Z"
+  },
+  {
+   "at": "W1-UI",
+   "step": "the analyst acknowledges the handover through the form (acknowledgement written)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:44:58.207Z"
+  },
+  {
+   "at": "W1-UI",
+   "step": "evidence uploaded through the form for SMP-2026-00663 (SHA-256 shown)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:45:03.936Z"
+  },
+  {
+   "at": "AT-03",
+   "step": "assignment with a draft specification refused in the form (SPEC_VERSION_NOT_APPROVED)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:45:14.722Z"
+  },
+  {
+   "at": "AT-03",
+   "step": "assignment with a draft method refused in the form (METHOD_NOT_FOR_TEST)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:45:15.630Z"
+  }
+ ]
+}

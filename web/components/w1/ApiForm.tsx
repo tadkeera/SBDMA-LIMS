@@ -6,7 +6,7 @@ import { useState, type FormEvent } from "react";
 export type FieldDef = {
   name: string;
   label: string;
-  type?: "text" | "number" | "select" | "textarea" | "email" | "password";
+  type?: "text" | "number" | "select" | "textarea" | "email" | "password" | "date" | "datetime";
   required?: boolean;
   options?: { value: string; label: string }[];
   minLength?: number;
@@ -17,10 +17,23 @@ export type FieldDef = {
   dir?: "ltr" | "rtl";
 };
 
+/** Bilingual messages for refusal codes (403 / 409 / 422) returned by /api/v1. */
+const CODE_LABELS: Record<string, { ar: string; en: string }> = {
+  FORBIDDEN_ROLE: { ar: "دورك لا يسمح بهذا الإجراء.", en: "Your role does not allow this action." },
+  FORBIDDEN: { ar: "هذا الإجراء غير مسموح لدورك.", en: "This action is not allowed for your role." },
+  APPROVAL_REQUIRES_QA: { ar: "الاعتماد لمسؤول ضمان الجودة فقط.", en: "Approval is reserved for the QA officer." },
+  SELF_ASSESSMENT: { ar: "لا يجوز تقييم الكفاءة الذاتية.", en: "Self-assessment is not allowed." },
+  VERSION_CONFLICT: { ar: "تغيّر السجل منذ تحميله. أعد التحميل وحاول مجدداً.", en: "The record changed since it was loaded. Reload and try again." },
+  DUPLICATE_COURSE: { ar: "رمز الدورة مستخدم مسبقاً.", en: "This course code is already used." },
+  VALIDATION: { ar: "بيانات غير صالحة. راجع الحقول المعلّمة.", en: "Invalid data. Check the marked fields." },
+  INVALID_STATE: { ar: "الحالة الحالية لا تسمح بهذا الإجراء.", en: "The current state does not allow this action." },
+  UNAUTHENTICATED: { ar: "انتهت الجلسة. سجّل الدخول مجدداً.", en: "Your session expired. Sign in again." },
+};
+
 type Props = {
   lang: "ar" | "en";
   endpoint: string;
-  method?: "POST" | "PUT";
+  method?: "POST" | "PUT" | "PATCH";
   fields: FieldDef[];
   hidden?: Record<string, string | number>;
   submitLabel: string;
@@ -49,7 +62,10 @@ export default function ApiForm(p: Props) {
     for (const f of p.fields) {
       const raw = String(form.get(f.name) ?? "").trim();
       if (raw === "") continue;
-      body[f.name] = f.type === "number" ? Number(raw) : raw;
+      if (f.type === "number") body[f.name] = Number(raw);
+      else if (f.type === "datetime") body[f.name] = new Date(raw + "+03:00").toISOString(); // Aden local time (UTC+3), sent as ISO with offset
+      else if (f.type === "select" && (raw === "true" || raw === "false")) body[f.name] = raw === "true";
+      else body[f.name] = raw;
     }
     const corr = crypto.randomUUID();
     setBusy(true);
@@ -68,7 +84,8 @@ export default function ApiForm(p: Props) {
         else if (p.refreshOnSuccess !== false) router.refresh();
       } else {
         const code = json?.error?.code ?? `HTTP ${r.status}`;
-        const detail = json?.error?.message ?? (ar ? "تعذر الحفظ." : "Could not save.");
+        const known = CODE_LABELS[code];
+        const detail = known ? (ar ? known.ar : known.en) : (json?.error?.message ?? (ar ? "تعذر الحفظ." : "Could not save."));
         setMsg({ kind: "err", text: `${code}: ${detail}`, corr: id });
       }
     } catch {
@@ -100,7 +117,7 @@ export default function ApiForm(p: Props) {
             <input
               id={`f-${f.name}`}
               name={f.name}
-              type={f.type ?? "text"}
+              type={f.type === "datetime" ? "datetime-local" : (f.type ?? "text")}
               required={f.required}
               minLength={f.minLength}
               step={f.step}

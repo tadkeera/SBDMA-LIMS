@@ -28,7 +28,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
           <nav className="nav" aria-label="main">
             {items.map((i) => (
               <Link key={i.key} href={localizedHref(lang, i.href)}>
-                {d.nav[i.key as keyof typeof d.nav]}
+                {i.label ? (lang === "ar" ? i.label.ar : i.label.en) : d.nav[i.key as keyof typeof d.nav]}
               </Link>
             ))}
             {modules.map((m) => (

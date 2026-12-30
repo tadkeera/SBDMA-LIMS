@@ -301,6 +301,13 @@
   "detail": "0014 FR-048"
  },
  {
+  "at_id": "AT-33",
+  "check_code": "no_exposed_test_functions",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "Station 2C-4b: count of test-only routines executable by anon/authenticated must be 0 (expected 0)"
+ },
+ {
   "at_id": "AT-34",
   "check_code": "import_guard_present",
   "layer": "DB-CATALOG",

@@ -1,0 +1,15 @@
+{
+ "run": "OQ-W1-20261230-1825",
+ "marker": "SIMULATED",
+ "gate": "RUN_MUTATING_OQ=1",
+ "entries": [
+  {
+   "at": "W1-UI",
+   "step": "accession DEMO-S-0001: Received -> Under_Accession through the form (DB verified)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:25:23.205Z"
+  }
+ ]
+}

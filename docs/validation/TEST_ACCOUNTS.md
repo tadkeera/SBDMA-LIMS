@@ -21,6 +21,7 @@ The owner's list used role names that differ from the database codes. Mapping ap
 |---|---|---|---|---|
 | test.reception | SAMPLE_RECEPTION_OFFICER | RECEPTION_OFFICER | no | roles table |
 | test.dept-manager | DEPARTMENT_MANAGER | DEPT_MANAGER | no | roles table |
+| test.dept-manager-micro | DEPARTMENT_MANAGER (department scope) | DEPT_MANAGER, scope_type = department (DEMO-MICRO only) | no | user_roles, DEC-70 (2C-1). SIMULATED, .invalid. Used for DEPT_SCOPE_MISMATCH (403) over HTTP in oq-api.mjs (W2-G-dept-scope). The organization-scoped test.dept-manager is unchanged. |
 | test.tech-reviewer | TECHNICAL_REVIEWER | TECH_REVIEWER | yes | roles table |
 | test.auth-approver | AUTHORIZED_APPROVER | AUTH_APPROVER | yes | roles table |
 | test.auditor | AUDITOR | AUDITOR | no (DEC-58) | roles table |

@@ -1,3 +1,4 @@
+// GET  /api/v1/samples/{id}/evidence: the evidence list, read through wf_list_sample_evidence (migration 0026; scope applied in SQL).
 // POST /api/v1/samples/{id}/evidence (multipart: file, title, expected_version).
 // The server computes SHA-256 over the bytes, uploads to the private bucket under evidence/{sample}/ using the caller's
 // own session (storage policy checks the role), then registers the hash with wf_attach_evidence (DEC-65).
@@ -57,4 +58,18 @@ export async function POST(req: Request, ctx: Ctx) {
     return fromDbError(error, corr);
   }
   return ok(data, corr, 201);
+}
+
+// GET: no table grant is used. The function applies the view permission and the analyst scope, and returns metadata only
+// (no storage_key).
+export async function GET(req: Request, ctx: Ctx) {
+  const { id } = await ctx.params;
+  const corr = correlationIdFor(req);
+  if (!UUID_RE.test(id)) return fail(422, "VALIDATION", "id: must be a UUID", corr);
+  const client = await clientFor(req);
+  const caller = await callerFor(req, client);
+  if (!caller) return fail(401, "UNAUTHENTICATED", "Sign in required.", corr);
+  const { data, error } = await client.rpc("wf_list_sample_evidence", { p_sample_id: id });
+  if (error) return fromDbError(error, corr);
+  return ok(data ?? [], corr);
 }

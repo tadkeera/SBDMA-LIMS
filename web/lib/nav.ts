@@ -2,7 +2,8 @@
  * Navigation items. `perm` = permission code required (from my_permissions()).
  * `role` = role code required (from my_roles()). Server pages apply the same rule; RLS is the data-level control.
  */
-export type NavItem = { key: string; href: string; perm: string | null; role: string | null; label?: { ar: string; en: string } };
+/** `roles` = any of these role codes (Wave 2 pages with several approved roles). */
+export type NavItem = { key: string; href: string; perm: string | null; role: string | null; roles?: string[]; label?: { ar: string; en: string } };
 
 export const NAV: NavItem[] = [
   { key: "dashboard", href: "/dashboard", perm: null, role: null },
@@ -11,6 +12,29 @@ export const NAV: NavItem[] = [
   { key: "labReview", href: "/dashboard/lab-review", perm: null, role: null },
   { key: "rbac", href: "/dashboard/rbac", perm: null, role: "SUPER_ADMIN" },
   { key: "settings", href: "/dashboard/settings", perm: null, role: "SUPER_ADMIN" },
+  // Wave 2 Station 2C-2 (M03 products, M04 departments). Each entry uses the page's approved role list (PAGE_SPEC_MASTER_APPROVED_173.csv).
+  { key: "prdCatalog", href: "/prd/catalog", perm: null, role: null, roles: ["DEPT_MANAGER", "QA_OFFICER", "RECEPTION_OFFICER", "LAB_DIRECTOR", "AUTH_APPROVER", "TECH_REVIEWER", "AUDITOR", "ANALYST"], label: { ar: "دليل المنتجات الدوائية", en: "Product catalogue" } },
+  { key: "prdManuf", href: "/prd/manuf", perm: null, role: null, roles: ["RECEPTION_OFFICER", "DEPT_MANAGER", "QA_OFFICER", "LAB_DIRECTOR", "AUTH_APPROVER", "AUDITOR"], label: { ar: "سجل المصنّعين", en: "Manufacturers" } },
+  { key: "prdImport", href: "/prd/import", perm: null, role: null, roles: ["RECEPTION_OFFICER", "DEPT_MANAGER", "QA_OFFICER", "LAB_DIRECTOR", "AUDITOR"], label: { ar: "المستوردون والجهات الطالبة", en: "Importers and requesters" } },
+  { key: "prdForms", href: "/prd/forms", perm: null, role: null, roles: ["QA_OFFICER", "DEPT_MANAGER", "SUPER_ADMIN", "RECEPTION_OFFICER", "TECH_REVIEWER", "AUDITOR"], label: { ar: "الأشكال الصيدلانية", en: "Pharmaceutical forms" } },
+  { key: "prdBatch", href: "/prd/batch", perm: null, role: null, roles: ["RECEPTION_OFFICER", "DEPT_MANAGER", "QA_OFFICER", "TECH_REVIEWER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR"], label: { ar: "سجل التشغيلات", en: "Batches" } },
+  { key: "prdMatrix", href: "/prd/test-matrix", perm: null, role: null, roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "AUTH_APPROVER", "RECEPTION_OFFICER", "AUDITOR"], label: { ar: "مصفوفة فحوصات المنتج", en: "Product-test matrix" } },
+  { key: "deptDir", href: "/dept/dir", perm: null, role: null, label: { ar: "دليل الأقسام المختبرية", en: "Department directory" } },
+  { key: "deptDash", href: "/dept/dash", perm: null, role: null, roles: ["DEPT_MANAGER", "LAB_DIRECTOR", "QA_OFFICER", "AUDITOR", "TECH_REVIEWER"], label: { ar: "لوحة متابعة القسم", en: "Department dashboard" } },
+  { key: "deptQueue", href: "/dept/queue", perm: null, role: null, roles: ["DEPT_MANAGER", "TECH_REVIEWER", "QA_OFFICER", "LAB_DIRECTOR", "AUDITOR", "ANALYST"], label: { ar: "طابور عمل القسم", en: "Department work queue" } },
+  { key: "deptConfig", href: "/dept/config", perm: null, role: null, roles: ["DEPT_MANAGER", "SUPER_ADMIN", "QA_OFFICER", "AUDITOR"], label: { ar: "إعدادات القسم", en: "Department configuration" } },
+  // Wave 2 Station 2C-3 (M05, M07, M13): role-aware entries; shown only when the user holds one of the approved roles.
+  { key: "tstCatalog", href: "/tst/catalog", perm: null, role: null, roles: ["DEPT_MANAGER", "QA_OFFICER", "TECH_REVIEWER", "ANALYST", "RECEPTION_OFFICER", "LAB_DIRECTOR", "AUDITOR"], label: { ar: "كتالوج الاختبارات المختبرية", en: "Test catalogue" } },
+  { key: "tstMethods", href: "/tst/methods", perm: null, role: null, roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "ANALYST", "INSTRUMENT_OFFICER", "AUDITOR"], label: { ar: "طرق التحليل المعتمدة", en: "Test methods" } },
+  { key: "tstAssign", href: "/tst/assign", perm: null, role: null, roles: ["DEPT_MANAGER", "QA_OFFICER", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"], label: { ar: "إسناد الاختبارات للمحللين والأجهزة", en: "Test assignment" } },
+  { key: "tstQueue", href: "/tst/queue", perm: null, role: null, roles: ["DEPT_MANAGER", "QA_OFFICER", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"], label: { ar: "طابور إسناد ومتابعة الاختبارات", en: "Assignment queue" } },
+  { key: "resInstruments", href: "/res/instruments", perm: null, role: null, roles: ["INSTRUMENT_OFFICER", "DEPT_MANAGER", "QA_OFFICER", "LAB_DIRECTOR", "AUDITOR", "ANALYST", "TECH_REVIEWER"], label: { ar: "سجل الأجهزة المختبرية", en: "Instrument register" } },
+  { key: "resCalSched", href: "/res/cal-sched", perm: null, role: null, roles: ["INSTRUMENT_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "LAB_DIRECTOR", "AUDITOR"], label: { ar: "جدول استحقاقات المعايرة", en: "Calibration schedule" } },
+  { key: "resCalibration", href: "/res/calibration", perm: null, role: null, roles: ["INSTRUMENT_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "AUDITOR"], label: { ar: "سجل وشهادات المعايرة", en: "Calibration records and certificates" } },
+  { key: "resColumns", href: "/res/columns", perm: null, role: null, roles: ["INSTRUMENT_OFFICER", "ANALYST", "TECH_REVIEWER", "DEPT_MANAGER", "QA_OFFICER", "AUDITOR"], label: { ar: "سجل أعمدة الكروماتوجرافيا", en: "Chromatography columns" } },
+  { key: "trnMatrix", href: "/trn/matrix", perm: null, role: null, roles: ["TRAINING_COORDINATOR", "QA_OFFICER", "DEPT_MANAGER", "LAB_DIRECTOR", "AUDITOR", "ANALYST"], label: { ar: "مصفوفة التدريب والكفاءة", en: "Training matrix" } },
+  { key: "trnCourses", href: "/trn/courses", perm: null, role: null, roles: ["TRAINING_COORDINATOR", "QA_OFFICER", "DEPT_MANAGER", "ANALYST", "AUDITOR"], label: { ar: "دليل الدورات والبرامج التدريبية", en: "Training courses" } },
+  { key: "trnMethodAuth", href: "/trn/method-auth", perm: null, role: null, roles: ["TRAINING_COORDINATOR", "QA_OFFICER", "DEPT_MANAGER", "ANALYST", "TECH_REVIEWER", "AUDITOR"], label: { ar: "تخويل المحللين على طرق التحليل", en: "Method authorization" } },
 ];
 
 /**
@@ -22,8 +46,9 @@ export function localizedHref(lang: "ar" | "en", href: string): string {
   return `/${lang}${href}`;
 }
 
-export function canSee(item: { perm: string | null; role: string | null }, user: { roles: string[]; permissions: string[] }): boolean {
+export function canSee(item: { perm: string | null; role: string | null; roles?: string[] }, user: { roles: string[]; permissions: string[] }): boolean {
   if (item.role && !user.roles.includes(item.role)) return false;
+  if (item.roles && !item.roles.some((r) => user.roles.includes(r))) return false;
   if (item.perm && !user.permissions.includes(item.perm)) return false;
   return true;
 }

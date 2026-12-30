@@ -26,7 +26,7 @@ export default async function DetailPage({ searchParams }: { searchParams: Promi
     supa.from("test_assignments").select("id, test_id, analyst_id, instrument_id").eq("sample_id", id),
     supa.from("custody_events").select("id, event_type, event_at_utc, seal_status, condition_code, acknowledged_at").eq("sample_id", id).order("event_at_utc", { ascending: false }).limit(20),
     supa.from("sample_movements").select("id, from, to_location, occurred_at, reason").eq("sample_id", id).order("occurred_at", { ascending: false }).limit(20),
-    supa.from("sample_evidence_links").select("id, document_id, documents(title, status, content_hash, created_at)").eq("sample_id", id).limit(50),
+    supa.rpc("wf_list_sample_evidence", { p_sample_id: id }),  // migration 0026: scope in SQL, no table grant (GAP-W1-EVIDENCE-LIST)
   ]);
   const b = blindFor({ ...(s as Record<string, unknown>) }, user) as Record<string, unknown>;
   const pr = (Array.isArray(s.products) ? s.products[0] : s.products) as { code?: string; name?: string } | null;
@@ -92,11 +92,12 @@ export default async function DetailPage({ searchParams }: { searchParams: Promi
       <Section title={T(lang, "الوثائق والأدلة (SHA-256)", "Documents and evidence (SHA-256)")}>
         <Table
           head={[T(lang, "العنوان", "Title"), T(lang, "الحالة", "Status"), T(lang, "البصمة SHA-256", "SHA-256"), T(lang, "تاريخ الرفع", "Uploaded")]}
-          rows={(ev.data ?? []).map((e) => {
-            const d = (Array.isArray(e.documents) ? e.documents[0] : e.documents) as { title?: string; status?: string; content_hash?: string; created_at?: string } | null;
-            return [d?.title ?? "—", d?.status ?? "—", <code key="h" dir="ltr">{(d?.content_hash ?? "").slice(0, 16)}…</code>, fmtDateTime(d?.created_at, lang)];
-          })}
-          empty={T(lang, "لا توجد أدلة مرفقة.", "No evidence attached.")}
+          rows={(ev.data ?? []).map((e: { title?: string; status?: string; content_hash?: string; created_at?: string }) => [
+            e.title ?? "—", e.status ?? "—", <code key="h" dir="ltr">{(e.content_hash ?? "").slice(0, 16)}…</code>, fmtDateTime(e.created_at, lang),
+          ])}
+          empty={ev.error
+            ? T(lang, "الأدلة غير متاحة لدورك على هذه العينة.", "Evidence is not available for your role on this sample.")
+            : T(lang, "لا توجد أدلة مرفقة.", "No evidence attached.")}
         />
         {canEvidence ? (
           <>

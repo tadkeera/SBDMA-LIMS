@@ -6,6 +6,7 @@ import { z, type ZodTypeAny } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { toApiError } from "@/lib/server/errors";
 import { correlationIdFor } from "@/lib/server/audit";
+import { isRefusal, refusalMessage, refusalStatus } from "@/lib/domain/wave2";
 
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -67,6 +68,17 @@ export async function callRpc(client: SupabaseClient, fn: string, args: Record<s
   return ok(data, corr, status);
 }
 
+/**
+ * Calls a Wave 2 gate RPC. A refusal (ok:false) is returned as an HTTP error with its code (403, 409 or 422, see
+ * lib/domain/wave2.ts). The RPC has already written the refusal audit row, so the response must not be 200.
+ */
+export async function callGate(client: SupabaseClient, fn: string, args: Record<string, unknown>, corr: string, status = 200): Promise<Response> {
+  const { data, error } = await client.rpc(fn, args);
+  if (error) return fromDbError(error, corr);
+  if (isRefusal(data)) return fail(refusalStatus(data.code), data.code, refusalMessage(data.code), corr);
+  return ok(data, corr, status);
+}
+
 export async function readBody<T extends ZodTypeAny>(req: Request, schema: T, corr: string):
   Promise<{ ok: true; data: z.infer<T> } | { ok: false; res: Response }> {
   let raw: unknown;
@@ -99,4 +111,17 @@ export const optText = (max: number) =>
   z.string().trim().max(max).optional().nullable().transform((v) => (v ? v : null));
 export const sealStatus = z.string().trim().regex(/^[A-Za-z_]{2,40}$/, "letters and underscores only");
 export const quantity = z.number().positive().finite();
+export const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "must be YYYY-MM-DD");
+export const isoDateTime = z.string().datetime({ offset: true, message: "must be an ISO 8601 date-time with offset" });
+
+/** Preamble for a read route: correlation id, client and verified caller (no body). */
+export async function prepareRead(req: Request, id?: string) {
+  const corr = correlationIdFor(req);
+  if (id !== undefined && !UUID_RE.test(id)) return { corr, early: fail(422, "VALIDATION", "id: must be a UUID", corr) } as const;
+  const client = await clientFor(req);
+  const caller = await callerFor(req, client);
+  if (!caller) return { corr, early: fail(401, "UNAUTHENTICATED", "Sign in required.", corr) } as const;
+  return { corr, client, caller, early: null } as const;
+}
+
 export const sampleTarget = z.enum(["Under_Accession", "Accepted", "Rejected", "On_Hold", "Registered"]);
