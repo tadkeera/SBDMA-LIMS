@@ -201,3 +201,13 @@ Predicates of the 19 Wave 1 read tables (`has_perm('view')` is the base conditio
 | calculation_versions | view, except ANALYST and AI_SERVICE |
 
 The 21 Phase 7 tables keep their 0007 and 0009 policies, except `test_requests`, which 0019 narrows (ANALYST excluded). Migration 0018 changes only the 0017 tables listed above.
+
+## Wave 2 additions (migrations 0020–0025, Station 2C-4)
+
+- No new tables are created by 0020–0025. The Wave 2 data model comes from the 0014 normalisation and the Phase 7 tables.
+- Columns added: `requesters.active` (0023, soft disable, DEC-09), `test_runs.instrument_id` (0020, FK to `instruments`).
+- Policies: 14 `create policy` statements in 0020–0022 (RLS for the Wave 2 read and write paths).
+- Functions: 41 distinct `public.wf_*` functions. Writes run as `SECURITY DEFINER` with `wf_require_role`; `revoke … from public, anon`; `grant execute … to authenticated`. Reads go through `wf_list_*` RPCs (0020, 0024, 0025). `wf_record_training` is redefined in 0023 (status Completed/Expired).
+- Helper: `wf_is_analyst_only()` (0025).
+- Test-only functions are not kept in the live database. `run_station2c3_db_tests()` was created for the 2C-3 run and removed (verified 0 left behind).
+- Gaps (no table exists, none invented): schedules, qualifications (IQ/OQ/PQ), column usage, maintenance work orders, SOP links, test parameters, training requirements, user picker (GAP-2C3-*).

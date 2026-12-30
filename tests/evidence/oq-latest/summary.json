@@ -12,7 +12,7 @@
   "module": "إدارة العينات (M02)"
  },
  "AT-03": {
-  "status": "SKIPPED (NOT_IN_DEMO)",
+  "status": "PARTIAL",
   "phase9": "NOT_IN_DEMO",
   "priority": "P0 - High",
   "module": "إدارة الاختبارات (M05)"
@@ -42,7 +42,7 @@
   "module": "إدارة نتائج خارج المواصفة OOS (M06)"
  },
  "AT-08": {
-  "status": "SKIPPED (NOT_IN_DEMO)",
+  "status": "PENDING_WAVE",
   "phase9": "NOT_IN_DEMO",
   "priority": "P0 - High",
   "module": "إعادة الاختبار (M10/M06)"
@@ -60,13 +60,13 @@
   "module": "حماية النتائج بعد الاعتماد وسجل التدقيق (M10/M15)"
  },
  "AT-11": {
-  "status": "SKIPPED (NOT_IN_DEMO)",
+  "status": "PENDING_WAVE",
   "phase9": "NOT_IN_DEMO",
   "priority": "P0 - High",
   "module": "إصدار شهادات التحليل CoA (M12)"
  },
  "AT-12": {
-  "status": "SKIPPED (NOT_IN_DEMO)",
+  "status": "PENDING_WAVE",
   "phase9": "NOT_IN_DEMO",
   "priority": "P0 - High",
   "module": "التحقق من الشهادة عبر رمز QR (M12)"
@@ -108,7 +108,7 @@
   "module": "المساعد الذكي واسترجاع الاستشهادات (M18)"
  },
  "AT-19": {
-  "status": "SKIPPED (NOT_IN_DEMO)",
+  "status": "PENDING_WAVE",
   "phase9": "NOT_IN_DEMO",
   "priority": "P0 - Critical",
   "module": "منع تسرب الوثائق غير المصرح بها عبر AI (M18)"
@@ -120,7 +120,7 @@
   "module": "حوكمة AI ومنع الإجراءات التنظيمية (M18)"
  },
  "AT-21": {
-  "status": "SKIPPED (NOT_IN_DEMO)",
+  "status": "PENDING_WAVE",
   "phase9": "NOT_IN_DEMO",
   "priority": "P1 - Medium",
   "module": "الامتناع عن الهلوسة عند نقص المصادر (M18)"
@@ -144,7 +144,7 @@
   "module": "التشغيل دون اتصال وتكرار الإرسال Idempotency (M20)"
  },
  "AT-25": {
-  "status": "SKIPPED (NOT_IN_DEMO)",
+  "status": "PENDING_WAVE",
   "phase9": "NOT_IN_DEMO",
   "priority": "P1 - Medium",
   "module": "اكتشاف وحل تعارضات المزامنة (M20)"

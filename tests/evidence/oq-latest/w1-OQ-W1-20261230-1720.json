@@ -1,0 +1,322 @@
+{
+ "run": "OQ-W1-20261230-1720",
+ "marker": "SIMULATED",
+ "gate": "RUN_MUTATING_OQ=1",
+ "entries": [
+  {
+   "at": "AT-01",
+   "step": "create request in Draft",
+   "method": "POST",
+   "path": "/api/v1/requests",
+   "status": 201,
+   "outcome": "PASS",
+   "when": "2026-12-30T17:21:08.849Z"
+  },
+  {
+   "at": "AT-01",
+   "step": "stale submit refused (optimistic lock)",
+   "method": "POST",
+   "path": "/api/v1/requests/79222e7a-db13-4c0a-875b-8f81a38b6523/submit",
+   "status": 409,
+   "outcome": "PASS",
+   "note": "VERSION_CONFLICT",
+   "when": "2026-12-30T17:21:09.487Z"
+  },
+  {
+   "at": "AT-01",
+   "step": "submit with current version",
+   "method": "POST",
+   "path": "/api/v1/requests/79222e7a-db13-4c0a-875b-8f81a38b6523/submit",
+   "status": 200,
+   "outcome": "PASS",
+   "when": "2026-12-30T17:21:10.340Z"
+  },
+  {
+   "at": "AT-01",
+   "step": "receive sample (sample_no assigned)",
+   "method": "POST",
+   "path": "/api/v1/requests/79222e7a-db13-4c0a-875b-8f81a38b6523/receive",
+   "status": 201,
+   "outcome": "PASS",
+   "note": "SMP-2026-00661",
+   "when": "2026-12-30T17:21:10.981Z"
+  },
+  {
+   "at": "AT-01",
+   "step": "evidence upload (PNG) registered with SHA-256",
+   "method": "POST",
+   "path": "/api/v1/samples/e458d852-5cf5-42a3-8b81-3f95b067d65f/evidence",
+   "status": 201,
+   "outcome": "PASS",
+   "note": "hash_match=true",
+   "when": "2026-12-30T17:21:12.506Z"
+  },
+  {
+   "at": "AT-02",
+   "step": "move to Under_Accession",
+   "method": "POST",
+   "path": "/api/v1/samples/87d06f80-877d-464f-b80d-be5290e50a3d/status",
+   "status": 200,
+   "outcome": "PASS",
+   "when": "2026-12-30T17:21:20.148Z"
+  },
+  {
+   "at": "AT-02",
+   "step": "rejection without a reason refused",
+   "method": "POST",
+   "path": "/api/v1/samples/87d06f80-877d-464f-b80d-be5290e50a3d/status",
+   "status": 422,
+   "outcome": "PASS",
+   "note": "VALIDATION",
+   "when": "2026-12-30T17:21:20.735Z"
+  },
+  {
+   "at": "AT-02",
+   "step": "stale version refused (optimistic lock)",
+   "method": "POST",
+   "path": "/api/v1/samples/87d06f80-877d-464f-b80d-be5290e50a3d/status",
+   "status": 409,
+   "outcome": "PASS",
+   "note": "VERSION_CONFLICT",
+   "when": "2026-12-30T17:21:21.396Z"
+  },
+  {
+   "at": "AT-02",
+   "step": "rejection with reason recorded",
+   "method": "POST",
+   "path": "/api/v1/samples/87d06f80-877d-464f-b80d-be5290e50a3d/status",
+   "status": 200,
+   "outcome": "PASS",
+   "when": "2026-12-30T17:21:22.039Z"
+  },
+  {
+   "at": "AT-30",
+   "step": "handover to ANALYST recorded",
+   "method": "POST",
+   "path": "/api/v1/samples/18fe74fb-3311-42d3-a3c2-544baf1be2a2/handover",
+   "status": 201,
+   "outcome": "PASS",
+   "when": "2026-12-30T17:21:38.511Z"
+  },
+  {
+   "at": "AT-30",
+   "step": "recipient acknowledges receipt",
+   "method": "POST",
+   "path": "/api/v1/custody/e906e63a-97c2-4e16-aaae-a26730af2bb4/acknowledge",
+   "status": 201,
+   "outcome": "PASS",
+   "when": "2026-12-30T17:21:41.630Z"
+  },
+  {
+   "at": "AT-30",
+   "step": "second acknowledgement refused (409)",
+   "method": "POST",
+   "path": "/api/v1/custody/e906e63a-97c2-4e16-aaae-a26730af2bb4/acknowledge",
+   "status": 409,
+   "outcome": "PASS",
+   "note": "ALREADY_ACKNOWLEDGED",
+   "when": "2026-12-30T17:21:42.239Z"
+  },
+  {
+   "at": "AT-31",
+   "step": "direct UPDATE on custody_events refused (reception)",
+   "method": "PATCH",
+   "path": "rest/v1/custody_events",
+   "status": 403,
+   "outcome": "PASS",
+   "when": "2026-12-30T17:22:05.250Z"
+  },
+  {
+   "at": "AT-31",
+   "step": "direct DELETE on custody_events refused (reception)",
+   "method": "DELETE",
+   "path": "rest/v1/custody_events",
+   "status": 403,
+   "outcome": "PASS",
+   "when": "2026-12-30T17:22:05.475Z"
+  },
+  {
+   "at": "AT-31",
+   "step": "direct UPDATE on custody_events refused (qa)",
+   "method": "PATCH",
+   "path": "rest/v1/custody_events",
+   "status": 403,
+   "outcome": "PASS",
+   "when": "2026-12-30T17:22:08.007Z"
+  },
+  {
+   "at": "AT-31",
+   "step": "direct DELETE on custody_events refused (qa)",
+   "method": "DELETE",
+   "path": "rest/v1/custody_events",
+   "status": 403,
+   "outcome": "PASS",
+   "when": "2026-12-30T17:22:08.214Z"
+  },
+  {
+   "at": "AT-31",
+   "step": "QA correction creates a linked event",
+   "method": "POST",
+   "path": "/api/v1/custody/67a4cbb0-c069-4934-b319-d0a529ccf56a/correct",
+   "status": 201,
+   "outcome": "PASS",
+   "note": "original_kept=true",
+   "when": "2026-12-30T17:22:14.755Z"
+  },
+  {
+   "at": "AT-32",
+   "step": "handover recorded with Seal_Intact",
+   "method": "POST",
+   "path": "/api/v1/samples/d9246fd0-9a60-41f9-864f-2dcf20820ab8/handover",
+   "status": 201,
+   "outcome": "PASS",
+   "when": "2026-12-30T17:22:28.362Z"
+  },
+  {
+   "at": "AT-32",
+   "step": "mismatched seal acknowledged (Seal_Broken vs Seal_Intact)",
+   "method": "POST",
+   "path": "/api/v1/custody/055a5a01-71c5-45d7-b678-c3fd50ea4e2f/acknowledge",
+   "status": 201,
+   "outcome": "PASS",
+   "when": "2026-12-30T17:22:33.987Z"
+  },
+  {
+   "at": "AT-32",
+   "step": "quality event CUSTODY_NONCONFORMANCE opened (QA view)",
+   "outcome": "PASS",
+   "note": "rows=1",
+   "when": "2026-12-30T17:22:39.410Z"
+  },
+  {
+   "at": "AT-32",
+   "step": "intake blocked while the sample is On_Hold (reception)",
+   "method": "POST",
+   "path": "/api/v1/samples/d9246fd0-9a60-41f9-864f-2dcf20820ab8/status",
+   "status": 403,
+   "outcome": "PASS",
+   "note": "FORBIDDEN",
+   "when": "2026-12-30T17:22:42.812Z"
+  },
+  {
+   "at": "AT-13",
+   "step": "forbidden state for ANALYST: /dash/exec",
+   "method": "GET",
+   "path": "/ar/dash/exec",
+   "status": 200,
+   "outcome": "PASS",
+   "note": "permission_message=true tables=0",
+   "when": "2026-12-30T17:22:57.074Z"
+  },
+  {
+   "at": "AT-13",
+   "step": "forbidden state for ANALYST: /dash/kpi",
+   "method": "GET",
+   "path": "/ar/dash/kpi",
+   "status": 200,
+   "outcome": "PASS",
+   "note": "permission_message=true tables=0",
+   "when": "2026-12-30T17:23:00.494Z"
+  },
+  {
+   "at": "AT-13",
+   "step": "forbidden state for ANALYST: /dash/dept",
+   "method": "GET",
+   "path": "/ar/dash/dept",
+   "status": 200,
+   "outcome": "PASS",
+   "note": "permission_message=true tables=0",
+   "when": "2026-12-30T17:23:03.888Z"
+  },
+  {
+   "at": "AT-13",
+   "step": "forbidden state for ANALYST: /dash/oos",
+   "method": "GET",
+   "path": "/ar/dash/oos",
+   "status": 200,
+   "outcome": "PASS",
+   "note": "permission_message=true tables=0",
+   "when": "2026-12-30T17:23:07.450Z"
+  },
+  {
+   "at": "AT-13",
+   "step": "forbidden state for ANALYST: /dash/workload",
+   "method": "GET",
+   "path": "/ar/dash/workload",
+   "status": 200,
+   "outcome": "PASS",
+   "note": "permission_message=true tables=0",
+   "when": "2026-12-30T17:23:11.490Z"
+  },
+  {
+   "at": "AT-13",
+   "step": "forbidden state for ANALYST: /smp/req-list",
+   "method": "GET",
+   "path": "/ar/smp/req-list",
+   "status": 200,
+   "outcome": "PASS",
+   "note": "permission_message=true tables=0",
+   "when": "2026-12-30T17:23:14.943Z"
+  },
+  {
+   "at": "AT-13",
+   "step": "forbidden state for ANALYST: /smp/req-new",
+   "method": "GET",
+   "path": "/ar/smp/req-new",
+   "status": 200,
+   "outcome": "PASS",
+   "note": "permission_message=true tables=0",
+   "when": "2026-12-30T17:23:18.549Z"
+  },
+  {
+   "at": "AT-13",
+   "step": "forbidden state for ANALYST: /smp/intake",
+   "method": "GET",
+   "path": "/ar/smp/intake",
+   "status": 200,
+   "outcome": "PASS",
+   "note": "permission_message=true tables=0",
+   "when": "2026-12-30T17:23:22.394Z"
+  },
+  {
+   "at": "AT-13",
+   "step": "forbidden state for ANALYST: /smp/accession",
+   "method": "GET",
+   "path": "/ar/smp/accession",
+   "status": 200,
+   "outcome": "PASS",
+   "note": "permission_message=true tables=0",
+   "when": "2026-12-30T17:23:26.016Z"
+  },
+  {
+   "at": "AT-13",
+   "step": "forbidden state for ANALYST: /smp/locations",
+   "method": "GET",
+   "path": "/ar/smp/locations",
+   "status": 200,
+   "outcome": "PASS",
+   "note": "permission_message=true tables=0",
+   "when": "2026-12-30T17:23:29.345Z"
+  },
+  {
+   "at": "AT-13",
+   "step": "forbidden state for ANALYST: /smp/reject",
+   "method": "GET",
+   "path": "/ar/smp/reject",
+   "status": 200,
+   "outcome": "PASS",
+   "note": "permission_message=true tables=0",
+   "when": "2026-12-30T17:23:32.616Z"
+  },
+  {
+   "at": "AT-13",
+   "step": "forbidden state for ANALYST: /rpt/custody",
+   "method": "GET",
+   "path": "/ar/rpt/custody",
+   "status": 200,
+   "outcome": "PASS",
+   "note": "permission_message=true tables=0",
+   "when": "2026-12-30T17:23:35.901Z"
+  }
+ ]
+}
