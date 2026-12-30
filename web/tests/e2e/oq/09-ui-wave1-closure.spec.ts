@@ -220,7 +220,6 @@ test.describe('Wave 1 UI forms, closure (GAP-W1-UI-FORM-E2E) and AT-03 (UI)', ()
   });
 
   test('AT-01 UI evidence: a PNG is uploaded through the evidence form; the server records it (DB verified)', { tag: ['@SIMULATED', '@OQ-W1', '@GAP-W1-UI-FORM-E2E', '@PG-SMP-DETAIL', '@AT-01'] }, async ({ browser }) => {
-    test.info().annotations.push({ type: 'OQ_STATUS', description: 'PARTIAL: the UI covers the SHA-256 upload. Listing the evidence on the detail page is blocked by GAP-W1-EVIDENCE-LIST (no SELECT grant on sample_evidence_links).' });
     test.skip(!MUTATING, MUTATING_SKIP);
     const s = registeredSample ?? (await receiveFreshSample(browser, 'evidence'));
     const rec = await personaContext(browser, 'reception');
@@ -234,10 +233,11 @@ test.describe('Wave 1 UI forms, closure (GAP-W1-UI-FORM-E2E) and AT-03 (UI)', ()
       await rec.page.locator('#ev-file').setInputFiles({ name: 'ui-evidence.png', mimeType: 'image/png', buffer: PNG });
       await form.locator('button[type=submit]').click();
       // The form reports success with the SHA-256 (server-side hash). The DB link is written by wf_attach_evidence.
-      // Known finding (GAP-W1-EVIDENCE-LIST): the detail page cannot list the link because authenticated has no SELECT grant on
-      // sample_evidence_links, so the list is not asserted here.
       await expect(feedback(rec.page)).toContainText('SHA-256', { timeout: 30000 });
-      step('W1-UI', `evidence uploaded through the form for ${s.sample_no}: SHA-256 shown (link written server-side; list not asserted, see GAP-W1-EVIDENCE-LIST)`, 'PASS');
+      // Reload the card: the list is read through wf_list_sample_evidence (migration 0026), so the uploaded title must appear.
+      await rec.page.goto(`/ar/smp/detail?id=${s.id}`);
+      await expect(rec.page.locator('td', { hasText: title }).first()).toBeVisible({ timeout: 20000 });
+      step('W1-UI', `evidence uploaded through the form for ${s.sample_no}: SHA-256 shown and the document is listed on the card (GAP-W1-EVIDENCE-LIST closed)`, 'PASS');
       await rec.page.screenshot({ path: ev('artifacts/ui-w1-evidence-upload.png') });
     } finally {
       await rec.ctx.close();

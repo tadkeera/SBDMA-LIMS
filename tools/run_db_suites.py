@@ -45,8 +45,10 @@ print(f"install_wave1: http={code}")
 try:
     for key, path in [("rls", "tests/db/rls_tests.sql"), ("integrity_and_wave1", "tests/db/integrity_tests.sql"),
                       ("wave2", "tests/db/wave2_tests.sql"), ("station2c", "tests/db/station2c_tests.sql"),
-                      ("station2c2", "tests/db/station2c2_tests.sql"), ("station2c3", "tests/db/station2c3_tests.sql")]:
-        code, rows = rows_of(path, "select * from public.run_station2c3_db_tests();" if key == "station2c3" else None)
+                      ("station2c2", "tests/db/station2c2_tests.sql"), ("station2c3", "tests/db/station2c3_tests.sql"),
+                      ("station2c4b", "tests/db/station2c4b_tests.sql")]:
+        call = f"select * from public.run_{key}_db_tests();" if key in ("station2c3", "station2c4b") else None
+        code, rows = rows_of(path, call)
         out[key] = {"http": code, "rows": rows}
         flat = [r for r in rows if isinstance(r, dict)]
         npass = sum(1 for r in flat if r.get("passed") is True or r.get("status") == "PASS" or r.get("result") == "PASS")

@@ -1,6 +1,6 @@
 # OQ baseline run (AT-01 .. AT-34), SBDMA-LIMS-VAL-OQ-001 v1.0
 
-Run time: 2026-12-30 19:51 UTC. Project: SBDMA-LIMS (`fuibcbzujdhrbwrnkzxu`). Data: synthetic, DEMO/SIMULATED (DEC-07). Free plan (DEC-19).
+Run time: 2026-12-30 20:34 UTC. Project: SBDMA-LIMS (`fuibcbzujdhrbwrnkzxu`). Data: synthetic, DEMO/SIMULATED (DEC-07). Free plan (DEC-19).
 
 This is an automated baseline run. It is **not** the formal OQ execution: the OQ master still needs an executed/QA sign-off per row (`QA_SignOff` is empty). No lab or third-party sign-off is recorded here (DEC-49, MBS §20).
 
@@ -69,7 +69,7 @@ Roll-up rule: FAIL if any item fails; DEFERRED if any item is deferred by decisi
 - [E2E] `PASS` AT-01 gated: receive a SIMULATED sample; stale submit refused (409); SHA-256 evidence upload: browser test
 - [E2E] `PARTIAL` AT-01 read: synthetic sample visible to SUPER_ADMIN: browser test — PARTIAL: read part only. Intake, accession, and label flows are not built (see the skipped test below).
 - [E2E] `PASS` AT-01 UI registration: reception saves a request through the form; a too-short reason is refused and shown: browser test
-- [E2E] `PARTIAL` AT-01 UI evidence: a PNG is uploaded through the evidence form; the server records it (DB verified): browser test — PARTIAL: the UI covers the SHA-256 upload. Listing the evidence on the detail page is blocked by GAP-W1-EVIDENCE-LIST (no SELECT grant on sample_evidence_links).
+- [E2E] `PASS` AT-01 UI evidence: a PNG is uploaded through the evidence form; the server records it (DB verified): browser test
 
 ### AT-02 — PARTIAL
 - [DB] `PASS` samples_status_chk_exists: DB catalog check — list constraint present (existence only); rejection behaviour is in T-DB-19; UI rejection flow NOT_IN_DEMO
@@ -94,9 +94,9 @@ Roll-up rule: FAIL if any item fails; DEFERRED if any item is deferred by decisi
 - [API] `PASS` W2-dept-read: department directory readable by DEPT_MANAGER (200) — status=200
 - [API] `PASS` W2-dosage-read: pharmaceutical forms readable by DEPT_MANAGER (200) — status=200
 - [API] `PASS` W2-test-read: test catalogue readable by DEPT_MANAGER (DEMO-TST-TEXT listed) — status=200 n=4
-- [API] `PASS` W2-G-spec-draft: OQ-W2-20261230-1937 assign with a Draft spec refused (422 SPEC_VERSION_NOT_APPROVED) — status=422 code=SPEC_VERSION_NOT_APPROVED
-- [API] `PASS` W2-G-dup: OQ-W2-20261230-1937 assign of an already-assigned test refused (409 ALREADY_ASSIGNED) — status=409 code=ALREADY_ASSIGNED
-- [API] `PASS` W2-G-dept-scope: OQ-W2-20261230-1937 DEPT_MANAGER scoped to DEMO-MICRO refused on DEMO-QC (403 DEPT_SCOPE_MISMATCH) — status=403 code=DEPT_SCOPE_MISMATCH
+- [API] `PASS` W2-G-spec-draft: OQ-W2-20261230-2013 assign with a Draft spec refused (422 SPEC_VERSION_NOT_APPROVED) — status=422 code=SPEC_VERSION_NOT_APPROVED
+- [API] `PASS` W2-G-dup: OQ-W2-20261230-2013 assign of an already-assigned test refused (409 ALREADY_ASSIGNED) — status=409 code=ALREADY_ASSIGNED
+- [API] `PASS` W2-G-dept-scope: OQ-W2-20261230-2013 DEPT_MANAGER scoped to DEMO-MICRO refused on DEMO-QC (403 DEPT_SCOPE_MISMATCH) — status=403 code=DEPT_SCOPE_MISMATCH
 - [E2E] `SKIP:PENDING_WAVE` AT-03 OQ scenario (إدارة الاختبارات (M05)): browser test (not executed) — PENDING_WAVE: browser flows are enabled in 08-ui-forms-wave1-wave2 and 09-ui-wave1-closure (refusal on draft, acceptance with Effective versions). Remaining ste
 - [E2E] `PARTIAL` AT-03 UI: assignment refused for a draft specification and a draft method; accepted with the Effective versions; the assignment IDs are shown and stored: browser test — PARTIAL: the UI covers the two refusals and the accepted assignment with IDs. Test-result entry, the queue, and the Wave 3 pages PG-TST-SPEC-VERSIONS and PG-LES-RUN remain pending.
 
@@ -104,17 +104,17 @@ Roll-up rule: FAIL if any item fails; DEFERRED if any item is deferred by decisi
 - [DB] `PASS` ck_instruments_status_values: DB catalog check — calibration and out-of-service states (0014)
 - [API] `PASS` W2-inst-read: instruments: SIM-W2-OK-01 Active, SIM-W2-EXP-01 Calibration_Expired — status=200 ok=Active exp=Calibration_Expired
 - [API] `PASS` W2-cal-validate: calibration without a certificate refused (422 VALIDATION) — status=422
-- [API] `PASS` W2-G-cal-expired: OQ-W2-20261230-1937 start run on expired instrument refused (422 CALIBRATION_EXPIRED) — status=422 code=CALIBRATION_EXPIRED
-- [API] `PASS` W2-G-run-ok: OQ-W2-20261230-1937 start run on valid instrument allowed (201) — status=201 run=c1034f0c-3023-4ee3-8e36-bac27fd6d7cc code=null
+- [API] `PASS` W2-G-cal-expired: OQ-W2-20261230-2013 start run on expired instrument refused (422 CALIBRATION_EXPIRED) — status=422 code=CALIBRATION_EXPIRED
+- [API] `PASS` W2-G-run-ok: OQ-W2-20261230-2013 start run on valid instrument allowed (201) — status=201 run=73e7aec3-4b21-4481-91f4-3b86099f27c4 code=null
 - [E2E] `SKIP:PENDING_WAVE` AT-04 OQ scenario (إدارة الأجهزة والمعايرة (M07)): browser test (not executed) — PENDING_WAVE: instrument registration and calibration are enabled in 08-ui-forms-wave1-wave2. Remaining steps depend on the Wave 3 page PG-LES-RUN (M10).
 - [E2E] `PASS` AT-04 UI: a SIMULATED instrument is registered, a FAIL calibration with certificate is recorded, and the register shows it out of service: browser test
 
 ### AT-05 — PARTIAL
 - [DB] `PASS` competency_assessor_not_self: DB catalog check — 0014
 - [DB] `PASS` instrument_auth_not_self: DB catalog check — 0014
-- [API] `PASS` W2-G-self-assess: OQ-W2-20261230-1937 self-assessment refused (403 SELF_ASSESSMENT) — status=403 code=SELF_ASSESSMENT
-- [API] `PASS` W2-G-self-auth: OQ-W2-20261230-1937 self method-authorization refused (403 SELF_AUTHORIZATION) — status=403 code=SELF_AUTHORIZATION
-- [API] `PASS` W2-G-self-inst: OQ-W2-20261230-1937 self instrument-authorization refused (403 SELF_AUTHORIZATION) — status=403 code=SELF_AUTHORIZATION
+- [API] `PASS` W2-G-self-assess: OQ-W2-20261230-2013 self-assessment refused (403 SELF_ASSESSMENT) — status=403 code=SELF_ASSESSMENT
+- [API] `PASS` W2-G-self-auth: OQ-W2-20261230-2013 self method-authorization refused (403 SELF_AUTHORIZATION) — status=403 code=SELF_AUTHORIZATION
+- [API] `PASS` W2-G-self-inst: OQ-W2-20261230-2013 self instrument-authorization refused (403 SELF_AUTHORIZATION) — status=403 code=SELF_AUTHORIZATION
 - [E2E] `SKIP:PENDING_WAVE` AT-05 OQ scenario (التدريب وكفاءة المحللين (M13)): browser test (not executed) — PENDING_WAVE: competency and self-authorization refusals are enabled in 08-ui-forms-wave1-wave2. Remaining steps depend on the Wave 3 page PG-LES-RUN (M10).
 - [E2E] `PASS` AT-05 UI: self-assessment refused; another analyst assessed; self-authorization refused (method and instrument): browser test
 
@@ -299,9 +299,9 @@ Roll-up rule: FAIL if any item fails; DEFERRED if any item is deferred by decisi
 - [API] `PASS` W2-br15-products-analyst: BR-15: ANALYST product rows carry no manufacturer_id — status=200 rows=1
 - [API] `PASS` W2-evidence-analyst: ANALYST refused SOP upload (403 FORBIDDEN_ROLE, no upload) — status=403 code=FORBIDDEN_ROLE
 - [API] `PASS` W2-corr: correlation id echoed on a Wave 2 refusal — header=7c1e2d3f-4a5b-4c6d-8e7f-9a0b1c2d3e4f
-- [API] `PASS` W2-G-evidence-cal: OQ-W2-20261230-1937 INSTRUMENT_OFFICER uploads a calibration certificate (201) — status=201 code=null doc=372fa329-d694-427a-9fec-9726ee46c168
-- [API] `PASS` W2-G-evidence-io-tr: OQ-W2-20261230-1937 INSTRUMENT_OFFICER refused for a training record (403) — status=403 code=FORBIDDEN_ROLE
-- [API] `PASS` W2-G-evidence-tr: OQ-W2-20261230-1937 TRAINING_COORDINATOR uploads a training record (201) — status=201 code=null doc=8ce248bb-fb07-4b5a-8dcb-18293785527c
+- [API] `PASS` W2-G-evidence-cal: OQ-W2-20261230-2013 INSTRUMENT_OFFICER uploads a calibration certificate (201) — status=201 code=null doc=eb79cd4f-9bf9-4824-b9fd-b24bca528e1e
+- [API] `PASS` W2-G-evidence-io-tr: OQ-W2-20261230-2013 INSTRUMENT_OFFICER refused for a training record (403) — status=403 code=FORBIDDEN_ROLE
+- [API] `PASS` W2-G-evidence-tr: OQ-W2-20261230-2013 TRAINING_COORDINATOR uploads a training record (201) — status=201 code=null doc=a5f5b853-2bf2-44c5-a38f-55a6a00eaecc
 - [API] `PASS` W2C2-analyst-requesters: ANALYST refused /api/v1/requesters (403 FORBIDDEN_ROLE) — status=403 code=FORBIDDEN_ROLE
 - [API] `PASS` W2C2-analyst-batches: ANALYST refused /api/v1/batches (403 FORBIDDEN_ROLE) — status=403 code=FORBIDDEN_ROLE
 - [API] `PASS` W2C2-analyst-matrix-links: ANALYST refused /api/v1/matrix-links (403 FORBIDDEN_ROLE) — status=403 code=FORBIDDEN_ROLE

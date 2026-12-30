@@ -297,78 +297,78 @@
     "at": "AT-03",
     "id": "W2-G-spec-draft",
     "status": "PASS",
-    "desc": "OQ-W2-20261230-1937 assign with a Draft spec refused (422 SPEC_VERSION_NOT_APPROVED)",
+    "desc": "OQ-W2-20261230-2013 assign with a Draft spec refused (422 SPEC_VERSION_NOT_APPROVED)",
     "detail": "status=422 code=SPEC_VERSION_NOT_APPROVED"
   },
   {
     "at": "AT-03",
     "id": "W2-G-dup",
     "status": "PASS",
-    "desc": "OQ-W2-20261230-1937 assign of an already-assigned test refused (409 ALREADY_ASSIGNED)",
+    "desc": "OQ-W2-20261230-2013 assign of an already-assigned test refused (409 ALREADY_ASSIGNED)",
     "detail": "status=409 code=ALREADY_ASSIGNED"
   },
   {
     "at": "AT-04",
     "id": "W2-G-cal-expired",
     "status": "PASS",
-    "desc": "OQ-W2-20261230-1937 start run on expired instrument refused (422 CALIBRATION_EXPIRED)",
+    "desc": "OQ-W2-20261230-2013 start run on expired instrument refused (422 CALIBRATION_EXPIRED)",
     "detail": "status=422 code=CALIBRATION_EXPIRED"
   },
   {
     "at": "AT-04",
     "id": "W2-G-run-ok",
     "status": "PASS",
-    "desc": "OQ-W2-20261230-1937 start run on valid instrument allowed (201)",
-    "detail": "status=201 run=c1034f0c-3023-4ee3-8e36-bac27fd6d7cc code=null"
+    "desc": "OQ-W2-20261230-2013 start run on valid instrument allowed (201)",
+    "detail": "status=201 run=73e7aec3-4b21-4481-91f4-3b86099f27c4 code=null"
   },
   {
     "at": "AT-05",
     "id": "W2-G-self-assess",
     "status": "PASS",
-    "desc": "OQ-W2-20261230-1937 self-assessment refused (403 SELF_ASSESSMENT)",
+    "desc": "OQ-W2-20261230-2013 self-assessment refused (403 SELF_ASSESSMENT)",
     "detail": "status=403 code=SELF_ASSESSMENT"
   },
   {
     "at": "AT-05",
     "id": "W2-G-self-auth",
     "status": "PASS",
-    "desc": "OQ-W2-20261230-1937 self method-authorization refused (403 SELF_AUTHORIZATION)",
+    "desc": "OQ-W2-20261230-2013 self method-authorization refused (403 SELF_AUTHORIZATION)",
     "detail": "status=403 code=SELF_AUTHORIZATION"
   },
   {
     "at": "AT-05",
     "id": "W2-G-self-inst",
     "status": "PASS",
-    "desc": "OQ-W2-20261230-1937 self instrument-authorization refused (403 SELF_AUTHORIZATION)",
+    "desc": "OQ-W2-20261230-2013 self instrument-authorization refused (403 SELF_AUTHORIZATION)",
     "detail": "status=403 code=SELF_AUTHORIZATION"
   },
   {
     "at": "AT-03",
     "id": "W2-G-dept-scope",
     "status": "PASS",
-    "desc": "OQ-W2-20261230-1937 DEPT_MANAGER scoped to DEMO-MICRO refused on DEMO-QC (403 DEPT_SCOPE_MISMATCH)",
+    "desc": "OQ-W2-20261230-2013 DEPT_MANAGER scoped to DEMO-MICRO refused on DEMO-QC (403 DEPT_SCOPE_MISMATCH)",
     "detail": "status=403 code=DEPT_SCOPE_MISMATCH"
   },
   {
     "at": "AT-33",
     "id": "W2-G-evidence-cal",
     "status": "PASS",
-    "desc": "OQ-W2-20261230-1937 INSTRUMENT_OFFICER uploads a calibration certificate (201)",
-    "detail": "status=201 code=null doc=372fa329-d694-427a-9fec-9726ee46c168"
+    "desc": "OQ-W2-20261230-2013 INSTRUMENT_OFFICER uploads a calibration certificate (201)",
+    "detail": "status=201 code=null doc=eb79cd4f-9bf9-4824-b9fd-b24bca528e1e"
   },
   {
     "at": "AT-33",
     "id": "W2-G-evidence-io-tr",
     "status": "PASS",
-    "desc": "OQ-W2-20261230-1937 INSTRUMENT_OFFICER refused for a training record (403)",
+    "desc": "OQ-W2-20261230-2013 INSTRUMENT_OFFICER refused for a training record (403)",
     "detail": "status=403 code=FORBIDDEN_ROLE"
   },
   {
     "at": "AT-33",
     "id": "W2-G-evidence-tr",
     "status": "PASS",
-    "desc": "OQ-W2-20261230-1937 TRAINING_COORDINATOR uploads a training record (201)",
-    "detail": "status=201 code=null doc=8ce248bb-fb07-4b5a-8dcb-18293785527c"
+    "desc": "OQ-W2-20261230-2013 TRAINING_COORDINATOR uploads a training record (201)",
+    "detail": "status=201 code=null doc=a5f5b853-2bf2-44c5-a38f-55a6a00eaecc"
   },
   {
     "at": "AT-20",
