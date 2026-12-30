@@ -1,5 +1,18 @@
 # Session handoff (SBDMA-LIMS, Wave 2)
 
+## Wave 3 · Station 3A (branch `staging/wave-3`)
+
+- Branch: `staging/wave-3` (origin). `origin/main` stays `b39eb19`. No production change.
+- Done in 3A: `3A-0` gap note (`docs/WAVE3_3A0_GAP_NOTE.md`, stop condition NOT triggered); DEC-74 recorded; migrations `0027` (M06), `0028` (M10), `0029` (M08), `0030` (M09) dry-run in ROLLBACK, then applied to the live project; `tests/db/station3a_tests.sql` (13 checks, 13 PASS) registered in `tools/run_db_suites.py`.
+- DB gates on the live project after 3A: rls 25/25, integrity+wave1 64/64, wave2 31/31, 2C 16/16, 2C2 4/4, 2C3 4/4, 2C4b 5/5, 3A 13/13. 0 FAIL. AT-33 `no_exposed_test_functions` PASS.
+- DEC-67 on the live DB: `authenticated` has 0 non-SELECT grants on the Wave 3 tables.
+- Open for the owner: `test_results_validate` (migration 0011, a trigger function) matches the `test_%` name pattern. It is not a test helper and is not renamed. Decide whether AT-33's name filter should exclude trigger functions.
+- Not done yet in 3A: `npx tsc --noEmit` and the final push of this section (see the last commit); Vercel check of the new SHA; deletion of the uploaded token file and session env vars (waiting for the Vercel check, per owner file).
+- Next station: 3B. Stop after the 3A report, before 3B.
+
+---
+
+
 Updated with every push (DEC-72). A new session can resume from here without the chat history.
 
 - Branch: `staging/wave-2` (origin: https://github.com/tadkeera/SBDMA-LIMS)

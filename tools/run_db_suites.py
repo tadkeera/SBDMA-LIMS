@@ -46,8 +46,9 @@ try:
     for key, path in [("rls", "tests/db/rls_tests.sql"), ("integrity_and_wave1", "tests/db/integrity_tests.sql"),
                       ("wave2", "tests/db/wave2_tests.sql"), ("station2c", "tests/db/station2c_tests.sql"),
                       ("station2c2", "tests/db/station2c2_tests.sql"), ("station2c3", "tests/db/station2c3_tests.sql"),
-                      ("station2c4b", "tests/db/station2c4b_tests.sql")]:
-        call = f"select * from public.run_{key}_db_tests();" if key in ("station2c3", "station2c4b") else None
+                      ("station2c4b", "tests/db/station2c4b_tests.sql"),
+                      ("station3a", "tests/db/station3a_tests.sql")]:
+        call = f"select * from public.run_{key}_db_tests();" if key in ("station2c3", "station2c4b", "station3a") else None
         code, rows = rows_of(path, call)
         out[key] = {"http": code, "rows": rows}
         flat = [r for r in rows if isinstance(r, dict)]
