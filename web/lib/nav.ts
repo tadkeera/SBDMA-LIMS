@@ -39,6 +39,9 @@ export const NAV: NavItem[] = [
   { key: "tstSpecs", href: "/tst/specs", perm: null, role: null, roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR", "ANALYST"], label: { ar: "قائمة المواصفات القياسية", en: "Specification list" } },
   { key: "specLib", href: "/spec/lib", perm: null, role: null, roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR", "ANALYST"], label: { ar: "مكتبة المواصفات الدوائية الموحّدة", en: "Specification library" } },
   { key: "specEffective", href: "/spec/effective", perm: null, role: null, roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"], label: { ar: "مراقبة تواريخ سريان المواصفات", en: "Effective dates" } },
+  { key: "lesMyWork", href: "/les/my-work", perm: null, role: null, roles: ["ANALYST", "DEPT_MANAGER", "TECH_REVIEWER"], label: { ar: "مهامي اليومية", en: "My tasks" } },
+  { key: "lesAssigned", href: "/les/assigned", perm: null, role: null, roles: ["ANALYST", "DEPT_MANAGER", "TECH_REVIEWER", "QA_OFFICER"], label: { ar: "العينات المسندة للمحلل", en: "Assigned samples" } },
+  { key: "lesHistory", href: "/les/history", perm: null, role: null, roles: ["ANALYST", "TECH_REVIEWER", "DEPT_MANAGER", "QA_OFFICER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR"], label: { ar: "سجل وتاريخ الاختبارات", en: "Testing history" } },
 ];
 
 /**

@@ -3,7 +3,7 @@
 // and the write RPCs (wf_require_role). An empty roles list means "any signed-in user" (public pages are listed with public: true).
 export type W1Page = {
   id: string;
-  module: "CC" | "M01" | "M02" | "M03" | "M04" | "M05" | "M06" | "M07" | "M13" | "M16";
+  module: "CC" | "M01" | "M02" | "M03" | "M04" | "M05" | "M06" | "M07" | "M10" | "M13" | "M16";
   route: string; // path after the locale segment
   ar: string;
   en: string;
@@ -80,6 +80,12 @@ export const W1_PAGES: W1Page[] = [
   { id: "PG-SPEC-EFFECTIVE", module: "M06", route: "/spec/effective", ar: "مراقبة تواريخ سريان المواصفات", en: "Effective dates", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
   { id: "PG-SPEC-LIMITS", module: "M06", route: "/spec/limits", ar: "حدود المواصفات والوحدات المرجعية", en: "Limits and units", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "AUTH_APPROVER", "AUDITOR", "ANALYST"] },
   { id: "PG-SPEC-COMPARE", module: "M06", route: "/spec/compare", ar: "مقارنة إصدارات المواصفات", en: "Version comparison", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR"] },
+  // Wave 3, Station 3C-3 (M10 lab execution), batch 1. Roles = approved "Roles allowed" (PAGE_SPEC_MASTER_APPROVED_173.csv).
+  { id: "PG-LES-MY-WORK", module: "M10", route: "/les/my-work", ar: "مهامي اليومية", en: "My tasks", roles: ["ANALYST", "DEPT_MANAGER", "TECH_REVIEWER"], nav: true },
+  { id: "PG-LES-ASSIGNED", module: "M10", route: "/les/assigned", ar: "العينات المسندة للمحلل", en: "Assigned samples", roles: ["ANALYST", "DEPT_MANAGER", "TECH_REVIEWER", "QA_OFFICER"], nav: true },
+  { id: "PG-LES-RUN", module: "M10", route: "/les/run", ar: "مساحة تنفيذ التشغيل المختبري", en: "Test run workspace", roles: ["ANALYST", "DEPT_MANAGER", "TECH_REVIEWER", "QA_OFFICER", "AUDITOR"] },
+  { id: "PG-LES-RESULTS", module: "M10", route: "/les/results", ar: "إدخال النتائج المختبرية", en: "Result entry", roles: ["ANALYST", "TECH_REVIEWER", "QA_OFFICER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR"] },
+  { id: "PG-LES-HISTORY", module: "M10", route: "/les/history", ar: "سجل وتاريخ الاختبارات", en: "Testing history", roles: ["ANALYST", "TECH_REVIEWER", "DEPT_MANAGER", "QA_OFFICER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
 ];
 
 export const pageByRoute = (route: string) => W1_PAGES.find((p) => p.route === route);
