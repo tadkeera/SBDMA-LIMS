@@ -10,7 +10,8 @@
 - Migration `0031_wave3_dec67_select_hardening.sql` (owner file 11): revoked direct SELECT for `authenticated` on `documents`, `test_results`, `test_runs`. Kept SELECT, with RLS, on six Wave 3 tables that Wave 1/2 pages read directly: `calculation_versions` (dash/kpi), `capa_actions`, `deviations`, `oos_cases`, `quality_events` (dash/oos, dash/exec), `units_of_measure` (w1 options). Removing these would break existing pages. Owner decision needed: move those reads to `wf_*` in a Wave 3 page task.
 - Final gates after 0031 (live): all DB suites 0 FAIL (rls 25, integrity+wave1 64, wave2 31, 2C 16, 2C2 4, 2C3 4, 2C4b 5, 3A 13); AT-33 PASS; smoke 33/33 (`web/tests/smoke.mjs` on `next start`, port 3100); `tsc --noEmit` PASS.
 - Tokens: kept in `uploads/` (mode 600) for the rest of the system build, per owner file 11. Delete only on the owner's explicit instruction, at the end of the system.
-- Vercel: the preview of `5ac8a72` was still BUILDING at the last check. The final SHA's preview must reach READY and its URL is recorded here.
+- Vercel: `3a7ba13` (final 3A commit, 0031 included) preview `dpl_AUadaigkYg1qJ5d2SqG3R7c6Di7K` is **READY**. Branch preview: https://sbdma-lims-git-staging-wave-3-tadkeeras-projects.vercel.app (deployment https://sbdma-lims-a5qyk89u5-tadkeeras-projects.vercel.app). `5ac8a72` preview `dpl_EoWYACu73Zh3vmySgKBV5H6gFGTM` was READY too.
+- **Station 3A: closed** at `3a7ba13` (pending the owner's acceptance). Next station: 3B, not started (owner: stop after the 3A report).
 - Next station: 3B. Stop after the 3A report, before 3B.
 
 ---
