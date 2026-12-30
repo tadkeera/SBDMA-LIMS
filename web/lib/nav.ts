@@ -35,6 +35,10 @@ export const NAV: NavItem[] = [
   { key: "trnMatrix", href: "/trn/matrix", perm: null, role: null, roles: ["TRAINING_COORDINATOR", "QA_OFFICER", "DEPT_MANAGER", "LAB_DIRECTOR", "AUDITOR", "ANALYST"], label: { ar: "مصفوفة التدريب والكفاءة", en: "Training matrix" } },
   { key: "trnCourses", href: "/trn/courses", perm: null, role: null, roles: ["TRAINING_COORDINATOR", "QA_OFFICER", "DEPT_MANAGER", "ANALYST", "AUDITOR"], label: { ar: "دليل الدورات والبرامج التدريبية", en: "Training courses" } },
   { key: "trnMethodAuth", href: "/trn/method-auth", perm: null, role: null, roles: ["TRAINING_COORDINATOR", "QA_OFFICER", "DEPT_MANAGER", "ANALYST", "TECH_REVIEWER", "AUDITOR"], label: { ar: "تخويل المحللين على طرق التحليل", en: "Method authorization" } },
+  // Wave 3, Station 3C-1 (M06): shown only to the approved roles.
+  { key: "tstSpecs", href: "/tst/specs", perm: null, role: null, roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR", "ANALYST"], label: { ar: "قائمة المواصفات القياسية", en: "Specification list" } },
+  { key: "specLib", href: "/spec/lib", perm: null, role: null, roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR", "ANALYST"], label: { ar: "مكتبة المواصفات الدوائية الموحّدة", en: "Specification library" } },
+  { key: "specEffective", href: "/spec/effective", perm: null, role: null, roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"], label: { ar: "مراقبة تواريخ سريان المواصفات", en: "Effective dates" } },
 ];
 
 /**

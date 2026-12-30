@@ -3,7 +3,7 @@
 // and the write RPCs (wf_require_role). An empty roles list means "any signed-in user" (public pages are listed with public: true).
 export type W1Page = {
   id: string;
-  module: "CC" | "M01" | "M02" | "M03" | "M04" | "M05" | "M07" | "M13" | "M16";
+  module: "CC" | "M01" | "M02" | "M03" | "M04" | "M05" | "M06" | "M07" | "M13" | "M16";
   route: string; // path after the locale segment
   ar: string;
   en: string;
@@ -73,6 +73,13 @@ export const W1_PAGES: W1Page[] = [
   { id: "PG-TRN-METHOD-AUTH", module: "M13", route: "/trn/method-auth", ar: "تخويل المحللين على طرق التحليل", en: "Method authorization", roles: ["TRAINING_COORDINATOR", "QA_OFFICER", "DEPT_MANAGER", "ANALYST", "TECH_REVIEWER", "AUDITOR"], nav: true },
   { id: "PG-TRN-INST-AUTH", module: "M13", route: "/trn/inst-auth", ar: "تخويل المحللين على الأجهزة المختبرية", en: "Instrument authorization", roles: ["TRAINING_COORDINATOR", "INSTRUMENT_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "ANALYST", "AUDITOR"] },
   { id: "PG-TRN-EXPIRY", module: "M13", route: "/trn/expiry", ar: "تنبيهات انتهاء التدريب وإعادة الاعتماد", en: "Training expiry and recertification", roles: ["TRAINING_COORDINATOR", "QA_OFFICER", "DEPT_MANAGER", "LAB_DIRECTOR", "AUDITOR", "ANALYST"] },
+  // Wave 3, Station 3C-1 (M06 specifications). Roles = approved "Roles allowed" (PAGE_SPEC_MASTER_APPROVED_173.csv). Route convention: no locale prefix.
+  { id: "PG-TST-SPECS", module: "M06", route: "/tst/specs", ar: "قائمة المواصفات القياسية", en: "Specification list", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR", "ANALYST"], nav: true },
+  { id: "PG-TST-SPEC-VERSIONS", module: "M06", route: "/tst/spec-versions", ar: "إصدارات المواصفات واعتمادها", en: "Specification versions", roles: ["QA_OFFICER", "AUTH_APPROVER", "DEPT_MANAGER", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"] },
+  { id: "PG-SPEC-LIB", module: "M06", route: "/spec/lib", ar: "مكتبة المواصفات الدوائية الموحّدة", en: "Specification library", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR", "ANALYST"], nav: true },
+  { id: "PG-SPEC-EFFECTIVE", module: "M06", route: "/spec/effective", ar: "مراقبة تواريخ سريان المواصفات", en: "Effective dates", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-SPEC-LIMITS", module: "M06", route: "/spec/limits", ar: "حدود المواصفات والوحدات المرجعية", en: "Limits and units", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "AUTH_APPROVER", "AUDITOR", "ANALYST"] },
+  { id: "PG-SPEC-COMPARE", module: "M06", route: "/spec/compare", ar: "مقارنة إصدارات المواصفات", en: "Version comparison", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR"] },
 ];
 
 export const pageByRoute = (route: string) => W1_PAGES.find((p) => p.route === route);

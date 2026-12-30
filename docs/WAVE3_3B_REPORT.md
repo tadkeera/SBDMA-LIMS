@@ -1,9 +1,9 @@
 # Wave 3 · Station 3B report (API layer)
 
-Branch `staging/wave-3`. Parent before this station: `bf80d98`. Owner file 12. Status: **3B complete, stopped before 3C-1.**
+Branch `staging/wave-3`. Parent before this station: `bf80d98`. Owner file 12. Status: **3B complete and closed (owner file 13). Count correction applied in 3C-1 (see `WAVE3_3C1_REPORT.md`).**
 
 ## 1. What was built
-- **27 `wf_*` routes under `/api/v1/wf3/`** (M06 15 functions, M10 3, M08 5, M09 9 with the M08 ledger and lot routes). Each route calls one `wf_*` function with the caller's own session (DEC-67). The DB enforces roles and scope.
+- **27 route files under `/api/v1/wf3/`: 25 POST and 2 GET** (verified against commit `d205428`: `git ls-tree` + handler count). The module split was not re-counted here, so no per-module figure is claimed. Each route calls one `wf_*` function with the caller's own session (DEC-67). The DB enforces roles and scope.
 - **Reads:** `GET /api/v1/wf3/oos` (`wf_list_oos_cases`, ANALYST scope applies), `GET /api/v1/wf3/lots/{reagent|standard}` (`wf_list_lots`, balance from the ledger).
 - **Shared plumbing:** `lib/domain/wave3.ts` (every Wave 3 refusal code from migrations 0027–0030, mapped to 403/404/409/422) and `lib/server/wf3.ts` (`wf3Call`). A refusal is never returned as 200. Unknown codes are 422.
 - **Validation:** strict zod on every body (unknown fields → 422 before any RPC). UUID path ids are checked (422). Lot status is limited to `Released | On_Hold | Quarantine`. Movement direction is `IN | OUT | DISPOSE`. Quantity must be positive.
@@ -21,7 +21,7 @@ Branch `staging/wave-3`. Parent before this station: `bf80d98`. Owner file 12. S
 | Gate | Result |
 |---|---|
 | `tsc --noEmit` | exit 0 |
-| `next build` | exit 0; 27 POST and 3 GET `wf3` routes in the route table |
+| `next build` | exit 0; route table lists the `wf3` routes (25 POST files, 2 GET-only files) |
 | smoke (`SMOKE_BASE` port 3100) | 33/33 PASS |
 | oq-api ungated → `tests/evidence/oq-ungated/api-results.json` | PASS 69, SKIPPED 34, PARTIAL 2, FAIL 0 |
 | oq-api gated → `tests/evidence/oq-w3-gated/api-results.json` | PASS 89, SKIPPED 20, PARTIAL 2, FAIL 0 |

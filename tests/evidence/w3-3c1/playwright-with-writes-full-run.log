@@ -1,0 +1,16 @@
+
+Running 11 tests using 1 worker
+
+  ✓   1 [chromium] › tests/e2e/3c1/m06-spec-screens.spec.ts:25:3 › Station 3C-1 · M06 specification screens › AR default renders RTL and the spec list loads (QA) (5.2s)
+  ✓   2 [chromium] › tests/e2e/3c1/m06-spec-screens.spec.ts:33:3 › Station 3C-1 · M06 specification screens › EN renders LTR and QA sees the create form (4.4s)
+  ✓   3 [chromium] › tests/e2e/3c1/m06-spec-screens.spec.ts:40:3 › Station 3C-1 · M06 specification screens › ANALYST sees an empty spec list and no create form (BR-15, DEC-71) (4.3s)
+  ✓   4 [chromium] › tests/e2e/3c1/m06-spec-screens.spec.ts:50:3 › Station 3C-1 · M06 specification screens › TRAINING_COORDINATOR is refused on the specification library (403 page) (3.9s)
+  ✓   5 [chromium] › tests/e2e/3c1/m06-spec-screens.spec.ts:57:3 › Station 3C-1 · M06 specification screens › DEPT_MANAGER reads the list but has no create form (PG-TST-SPECS) (4.1s)
+  ✓   6 [chromium] › tests/e2e/3c1/m06-spec-screens.spec.ts:64:3 › Station 3C-1 · M06 specification screens › library and effective dates load, and the browser does not call /rest/v1 directly (QA) (7.6s)
+  ✓   7 [chromium] › tests/e2e/3c1/m06-spec-screens.spec.ts:78:5 › Station 3C-1 · M06 specification screens › writes (RUN_MUTATING_OQ=1) › QA creates a specification through the form (6.6s)
+  ✓   8 [chromium] › tests/e2e/3c1/m06-spec-screens.spec.ts:91:5 › Station 3C-1 · M06 specification screens › writes (RUN_MUTATING_OQ=1) › QA creates v1 and a limit, and approval is refused without a regulatory link (AT-16) (25.8s)
+  ✓   9 [chromium] › tests/e2e/3c1/m06-spec-screens.spec.ts:126:5 › Station 3C-1 · M06 specification screens › writes (RUN_MUTATING_OQ=1) › DEPT_MANAGER cannot add a limit to a version (no form, server refuses) (4.5s)
+  ✓  10 [chromium] › tests/e2e/3c1/m06-spec-screens.spec.ts:134:5 › Station 3C-1 · M06 specification screens › writes (RUN_MUTATING_OQ=1) › QA adds v2 with a changed limit, and compare shows the change and an export link (19.3s)
+  ✓  11 [chromium] › tests/e2e/3c1/m06-spec-screens.spec.ts:156:5 › Station 3C-1 · M06 specification screens › writes (RUN_MUTATING_OQ=1) › QA disables an unapproved specification (DEC-09: disable, never delete) (6.1s)
+
+  11 passed (1.5m)

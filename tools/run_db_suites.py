@@ -47,8 +47,8 @@ try:
                       ("wave2", "tests/db/wave2_tests.sql"), ("station2c", "tests/db/station2c_tests.sql"),
                       ("station2c2", "tests/db/station2c2_tests.sql"), ("station2c3", "tests/db/station2c3_tests.sql"),
                       ("station2c4b", "tests/db/station2c4b_tests.sql"),
-                      ("station3a", "tests/db/station3a_tests.sql")]:
-        call = f"select * from public.run_{key}_db_tests();" if key in ("station2c3", "station2c4b", "station3a") else None
+                      ("station3a", "tests/db/station3a_tests.sql"), ("station3c1", "tests/db/station3c1_tests.sql")]:
+        call = f"select * from public.run_{key}_db_tests();" if key in ("station2c3", "station2c4b", "station3a", "station3c1") else None
         code, rows = rows_of(path, call)
         out[key] = {"http": code, "rows": rows}
         flat = [r for r in rows if isinstance(r, dict)]

@@ -1,18 +1,27 @@
 import { z } from "zod";
-import { prepare, prepareRead, uuid, text, optText, isoDate, isoDateTime, quantity, sealStatus } from "@/lib/server/api";
+import { prepare, prepareRead, optText, text, uuid } from "@/lib/server/api";
 import { wf3Call } from "@/lib/server/wf3";
 
 type Ctx = { params: Promise<{ id: string }> };
-
+const NUM = z.number().finite().nullable().optional();
 const body = z.object({
   parameter: text(80),
-  comparator: z.enum(["BETWEEN","GE","LE","QUALITATIVE"]),
-  lower: z.number().finite().nullable().optional(),
-  upper: z.number().finite().nullable().optional(),
+  comparator: z.enum(["BETWEEN", "GE", "LE", "QUALITATIVE"]),
+  lower: NUM,
+  upper: NUM,
   unit_id: uuid.nullable().optional(),
   qualitative_rule: optText(300),
 }).strict();
 
+// GET /api/v1/wf3/spec-versions/{id}/limits: limits of one version with the unit code (wf_list_spec_limits).
+export async function GET(req: Request, ctx: Ctx) {
+  const { id } = await ctx.params;
+  const p = await prepareRead(req, id);
+  if (p.early) return p.early;
+  return wf3Call(p.client, "wf_list_spec_limits", { p_spec_version_id: id }, p.corr);
+}
+
+// POST /api/v1/wf3/spec-versions/{id}/limits: add a limit to a draft version (QA_OFFICER, wf_set_spec_limit).
 export async function POST(req: Request, ctx: Ctx) {
   const { id } = await ctx.params;
   const p = await prepare(req, body, id);

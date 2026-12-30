@@ -28,6 +28,7 @@ const MODULE_LABEL: Record<string, { ar: string; en: string }> = {
   M03: { ar: "المنتجات والمصنّعون", en: "Products and manufacturers" },
   M04: { ar: "الأقسام", en: "Departments" },
   M05: { ar: "الاختبارات والطرق", en: "Tests and methods" },
+  M06: { ar: "المواصفات القياسية", en: "Specifications" },
   M07: { ar: "الأجهزة والموارد", en: "Instruments and resources" },
   M13: { ar: "التدريب والكفاءة", en: "Training and competency" },
 };

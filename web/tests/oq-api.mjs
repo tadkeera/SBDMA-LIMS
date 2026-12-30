@@ -516,7 +516,7 @@ if (W3_GATED && reachable && analyst) {
     ["AT-07", "W3-G-oos-advance-analyst", "ANALYST cannot advance an OOS case (refused, not 2xx)", () => api("POST", `/api/v1/wf3/oos/${NIL}/advance`, { token: analyst, body: { phase: "Closed", root_cause: `${W3_PREFIX} probe`, disposition: "probe" } })],
     ["AT-08", "W3-G-retest-approve-analyst", "ANALYST cannot approve a retest (refused, not 2xx)", () => api("POST", `/api/v1/wf3/runs/${NIL}/retest-approval`, { token: analyst, body: { reason: `${W3_PREFIX} probe` } })],
     ["AT-06", "W3-G-result-missing-run", "result on a missing run refused (not 2xx, no write)", () => api("POST", "/api/v1/wf3/results", { token: analyst, body: { run_id: NIL, test_definition_id: NIL, value_numeric: 1 } })],
-    ["AT-08", "W3-G-lot-movement-missing", "ledger movement on a missing lot refused (not 2xx)", () => api("POST", `/api/v1/wf3/lots/reagent/${NIL}/movements`, { token: analyst, body: { direction: "OUT", quantity: 1, reason: `${W3_PREFIX} probe` } })],
+    ["AT-08", "W3-G-lot-movement-missing", "QA_OFFICER: ledger movement on a missing lot refused (404 or 422, no write)", () => api("POST", `/api/v1/wf3/lots/reagent/${NIL}/movements`, { token: qa, body: { direction: "OUT", quantity: 1, reason: `${W3_PREFIX} probe` } })],
     ["AT-08", "W3-G-lot-status-analyst", "ANALYST cannot change lot release status (refused, not 2xx)", () => api("POST", `/api/v1/wf3/lots/reagent/${NIL}/status`, { token: analyst, body: { status: "Released", reason: `${W3_PREFIX} probe` } })],
     ["AT-08", "W3-G-protocol-analyst", "ANALYST cannot create a stability protocol (refused, not 2xx)", () => api("POST", "/api/v1/wf3/stability/protocols", { token: analyst, body: { code: `${W3_PREFIX}-P`, title: "probe", study_type: "Long_Term" } })],
     ["AT-08", "W3-G-chamber-analyst", "ANALYST cannot change a stability chamber status (refused, not 2xx)", () => api("POST", `/api/v1/wf3/stability/chambers/${NIL}/status`, { token: analyst, body: { status: "Active", reason: `${W3_PREFIX} probe` } })],
@@ -524,7 +524,9 @@ if (W3_GATED && reachable && analyst) {
   ];
   for (const [at, id, desc, run] of g) {
     const r = await run();
-    check(at, id, desc, notOk(r), `status=${r.status} code=${errCode(r)}`);
+    // Missing-lot movement: the label promises 404 or 422 exactly (3C-1 tightening of the 3B check, which accepted any 4xx).
+    const ok = id === "W3-G-lot-movement-missing" ? ([404, 422].includes(r.status) && r.json?.ok === false) : notOk(r);
+    check(at, id, desc, ok, `status=${r.status} code=${errCode(r)}`);
   }
   // The DB suite (station3a_tests) owns the positive and balance chains. The run id goes into the output for traceability.
   W3_RUN_IDS.push(W3_PREFIX);

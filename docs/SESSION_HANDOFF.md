@@ -61,3 +61,11 @@ Updated with every push (DEC-72). A new session can resume from here without the
 - Privileges: 25 remaining Wave 3 tables have 0 direct `authenticated` privileges. Full report: `docs/WAVE3_3B_REPORT.md`.
 - Station 3B commit `d205428` pushed to `staging/wave-3`. Vercel `dpl_3vooer34ooAjSzMUNSaNZRKAKoDF` (SHA `d205428`) is READY, branch alias assigned.
 - Next: Station 3C-1, after the owner accepts the 3B report. Keep the token file (mode 600). Do not delete it until the owner says so.
+
+## Wave 3 · Station 3C-1 (branch `staging/wave-3`)
+- Owner file 13: 3B closed. 3C-1 built (six M06 pages). Full report: `docs/WAVE3_3C1_REPORT.md`. Stopped before 3C-3 (M10).
+- Migration `0032_wave3_3c1_spec_screens.sql`: dry run (ROLLBACK) and live apply, both HTTP 201. Adds the AT-16 approval link gate, BR-03 overlap gate, QA-only limit writes, disable-not-delete, and `wf_list_*` read RPCs. S3A-12 unchanged (NO_LIMITS is checked first).
+- Gates: DB `station3c1` 16/16; full DB suites 0 FAIL (oq_db_checks 36 PASS, 9 SKIPPED); smoke 33/33; oq-api ungated 69/0; gated 89/0; Playwright read-only 6/6 and with writes 11/11; tsc 0; next build 0.
+- Live data: SIMULATED-3C1 rows created by the gated browser run. All three are disabled. None is approved or linked.
+- Open: `GAP-3A-DIRECT-SELECT` (closes in 3C-2). New: `GAP-3C1-ANALYST-SCOPE`, `GAP-3C1-AUTH-APPROVER-READ`, `GAP-3C1-AUTH-DELEGATION`, `GAP-3C1-REG-REFERENCES`, `GAP-3C1-EFFECTIVE-EDIT`. DEC-76 recorded.
+- Next: stop. Do not start 3C-3 until the owner accepts 3C-1. Keep the token file (mode 600). Do not delete it.
