@@ -430,7 +430,7 @@ for (const [at, role] of [["AT-20", "AI_SERVICE"], ["AT-09", "TECH_REVIEWER / AU
 }
 
 // Not built in the Demo (no API surface to test).
-for (const at of ["AT-07", "AT-08", "AT-11", "AT-12", "AT-15", "AT-16", "AT-17", "AT-18", "AT-19", "AT-21", "AT-22", "AT-23", "AT-25", "AT-26", "AT-27", "AT-28", "AT-29"]) {
+for (const at of ["AT-11", "AT-12", "AT-15", "AT-16", "AT-17", "AT-18", "AT-19", "AT-21", "AT-22", "AT-23", "AT-25", "AT-26", "AT-27", "AT-28", "AT-29"]) {
   rec(at, "API-surface", "SKIPPED", "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)");
 }
 rec("AT-14", "API-restore", "SKIPPED", "DEFERRED: restore test is tied to the backup work (DEC-55)");
@@ -458,10 +458,90 @@ if (reachable) {
   check("AT-02", "W2C2-requester-validate", "requester PATCH without expected_version refused (422 VALIDATION, no write)", vd.status === 422 && errCode(vd) === "VALIDATION", `status=${vd.status} code=${errCode(vd)}`);
 }
 
+// ---- Wave 3 (Station 3B): /api/v1/wf3 routes for M06, M08, M09, M10 (DEC-74, DEC-75) ----------------------------------
+// Ungated: anonymous refusals, strict-zod validation (422, no DB call), role-scope reads. Nothing is written.
+// Gated (RUN_MUTATING_OQ=1): refusals that write one refusal audit row each. Each must be non-2xx (never 200 on refusal).
+// Tagged SIMULATED with prefix OQ-W3-<stamp>. Positive chains (balance, retest, timepoint pull) need seeded runs and
+// lots, so they are covered by the live DB suite (tests/db/station3a_tests.sql), not by this file.
+const W3_GATED = process.env.RUN_MUTATING_OQ === "1";
+const W3_STAMP = new Date().toISOString().slice(0, 16).replace(/-/g, "").replace("T", "-").replace(":", "");
+const W3_PREFIX = `OQ-W3-${W3_STAMP}`;
+const W3_ROUTES = [
+  ["POST", "/api/v1/wf3/specifications", { code: "X" }],
+  ["POST", `/api/v1/wf3/spec-versions/${NIL}/approve`, { reason: "X" }],
+  ["POST", `/api/v1/wf3/oos/${NIL}/advance`, { phase: "Closed" }],
+  ["POST", "/api/v1/wf3/results", { run_id: NIL, test_definition_id: NIL, value_numeric: 1 }],
+  ["POST", `/api/v1/wf3/runs/${NIL}/retest-approval`, { reason: "X" }],
+  ["POST", "/api/v1/wf3/reagent-lots", { reagent_id: NIL, lot_no: "X", expiry_at: "2030-01-01T00:00:00Z" }],
+  ["POST", `/api/v1/wf3/lots/reagent/${NIL}/movements`, { direction: "OUT", quantity: 1 }],
+  ["POST", "/api/v1/wf3/stability/protocols", { code: "X", title: "X", study_type: "X" }],
+  ["POST", "/api/v1/wf3/stability/studies", { protocol_id: NIL, product_id: NIL, batch_id: NIL }],
+];
+
+if (reachable) {
+  // Anonymous: every sampled write route refuses with 401 before any body is read.
+  for (const [m, route, body] of W3_ROUTES) {
+    const r = await api(m, route, { body });
+    check("AT-33", `W3-anon-${route.replace(/\/[0-9a-f-]{36}/g, "/:id").slice(8)}`, "anonymous write refused (401), no write", r.status === 401 && errCode(r) === "UNAUTHENTICATED", `status=${r.status}`);
+  }
+  // Strict zod: an unknown field is a 422 VALIDATION, raised before any RPC runs (no write).
+  if (analyst) {
+    for (const [m, route, body] of W3_ROUTES.slice(0, 4)) {
+      const r = await api(m, route, { token: analyst, body: { ...body, unexpected_field: 1 } });
+      check("AT-02", `W3-strict-${route.split("/").slice(3).join("-")}`, "unknown field refused (422 VALIDATION, strict schema, no write)", r.status === 422 && errCode(r) === "VALIDATION", `status=${r.status} code=${errCode(r)}`);
+    }
+    const bad = await api("POST", `/api/v1/wf3/spec-versions/not-a-uuid/approve`, { token: analyst, body: { reason: "X" } });
+    check("AT-02", "W3-uuid-path", "non-UUID path id refused (422 VALIDATION)", bad.status === 422 && errCode(bad) === "VALIDATION", `status=${bad.status}`);
+    const kind = await api("GET", "/api/v1/wf3/lots/bogus", { token: analyst });
+    check("AT-08", "W3-lot-kind", "unknown lot kind refused (422 KIND_INVALID)", kind.status === 422 && errCode(kind) === "KIND_INVALID", `status=${kind.status}`);
+    // M08 status and movement validation (no DB call): status must be in the approved list; direction and quantity strict.
+    const st = await api("POST", `/api/v1/wf3/lots/reagent/${NIL}/status`, { token: analyst, body: { status: "Expired" } });
+    check("AT-08", "W3-lot-status-vocab", "lot status outside Released/On_Hold/Quarantine refused (422)", st.status === 422 && errCode(st) === "VALIDATION", `status=${st.status}`);
+    const mv = await api("POST", `/api/v1/wf3/lots/reagent/${NIL}/movements`, { token: analyst, body: { direction: "OUT", quantity: -5 } });
+    check("AT-08", "W3-lot-qty-negative", "negative movement quantity refused (422, append-only ledger never receives it)", mv.status === 422 && errCode(mv) === "VALIDATION", `status=${mv.status}`);
+    // ANALYST scope (BR-15): read only, 200 with a list. Anonymous read refused.
+    const oos = await api("GET", "/api/v1/wf3/oos", { token: analyst });
+    check("AT-07", "W3-oos-analyst-read", "ANALYST reads OOS list within scope (200, list)", oos.status === 200 && Array.isArray(oos.json?.data), `status=${oos.status}`);
+  } else rec("AT-02", "W3-strict", "SKIPPED", "demo analyst sign-in unavailable", "NO_TEST_ACCOUNT");
+  const oosAnon = await api("GET", "/api/v1/wf3/oos");
+  check("AT-07", "W3-oos-anon", "anonymous OOS read refused (401)", oosAnon.status === 401, `status=${oosAnon.status}`);
+}
+
+// Gated: refusals that write one refusal audit row each (SIMULATED, OQ-W3 prefix). No 2xx may come back on refusal.
+const W3_RUN_IDS = [];
+if (W3_GATED && reachable && analyst) {
+  const notOk = (r) => r.status >= 400 && r.json?.ok === false;
+  const g = [
+    ["AT-07", "W3-G-approve-spec-analyst", "ANALYST cannot approve a spec version (refused, not 2xx)", () => api("POST", `/api/v1/wf3/spec-versions/${NIL}/approve`, { token: analyst, body: { reason: `${W3_PREFIX} refusal probe` } })],
+    ["AT-07", "W3-G-oos-advance-analyst", "ANALYST cannot advance an OOS case (refused, not 2xx)", () => api("POST", `/api/v1/wf3/oos/${NIL}/advance`, { token: analyst, body: { phase: "Closed", root_cause: `${W3_PREFIX} probe`, disposition: "probe" } })],
+    ["AT-08", "W3-G-retest-approve-analyst", "ANALYST cannot approve a retest (refused, not 2xx)", () => api("POST", `/api/v1/wf3/runs/${NIL}/retest-approval`, { token: analyst, body: { reason: `${W3_PREFIX} probe` } })],
+    ["AT-06", "W3-G-result-missing-run", "result on a missing run refused (not 2xx, no write)", () => api("POST", "/api/v1/wf3/results", { token: analyst, body: { run_id: NIL, test_definition_id: NIL, value_numeric: 1 } })],
+    ["AT-08", "W3-G-lot-movement-missing", "ledger movement on a missing lot refused (not 2xx)", () => api("POST", `/api/v1/wf3/lots/reagent/${NIL}/movements`, { token: analyst, body: { direction: "OUT", quantity: 1, reason: `${W3_PREFIX} probe` } })],
+    ["AT-08", "W3-G-lot-status-analyst", "ANALYST cannot change lot release status (refused, not 2xx)", () => api("POST", `/api/v1/wf3/lots/reagent/${NIL}/status`, { token: analyst, body: { status: "Released", reason: `${W3_PREFIX} probe` } })],
+    ["AT-08", "W3-G-protocol-analyst", "ANALYST cannot create a stability protocol (refused, not 2xx)", () => api("POST", "/api/v1/wf3/stability/protocols", { token: analyst, body: { code: `${W3_PREFIX}-P`, title: "probe", study_type: "Long_Term" } })],
+    ["AT-08", "W3-G-chamber-analyst", "ANALYST cannot change a stability chamber status (refused, not 2xx)", () => api("POST", `/api/v1/wf3/stability/chambers/${NIL}/status`, { token: analyst, body: { status: "Active", reason: `${W3_PREFIX} probe` } })],
+    ["AT-08", "W3-G-pull-missing", "pulling a missing timepoint refused (not 2xx)", () => api("POST", `/api/v1/wf3/stability/timepoints/${NIL}/pull`, { token: analyst, body: { sample_id: NIL } })],
+  ];
+  for (const [at, id, desc, run] of g) {
+    const r = await run();
+    check(at, id, desc, notOk(r), `status=${r.status} code=${errCode(r)}`);
+  }
+  // The DB suite (station3a_tests) owns the positive and balance chains. The run id goes into the output for traceability.
+  W3_RUN_IDS.push(W3_PREFIX);
+} else if (!W3_GATED) {
+  for (const [at, id] of [["AT-06", "W3-G-results"], ["AT-07", "W3-G-oos"], ["AT-08", "W3-G-retest"], ["AT-08", "W3-G-lots"], ["AT-08", "W3-G-stability"]]) {
+    rec(at, id, "SKIPPED", "gated refusal checks: run with RUN_MUTATING_OQ=1 (SIMULATED, OQ-W3 prefix)");
+  }
+}
+// AT-07 is PARTIAL in Wave 3 (approval block and CoA issuance wait for Wave 4, M11/M12). AT-08 is complete within Wave 3.
+rec("AT-07", "W3-scope", "PARTIAL", "OOS full cycle built in Wave 3; approval block and CoA issuance (M11/M12) are Wave 4");
+rec("AT-03", "W3-scope", "PARTIAL", "AT-03/04/05 remain PARTIAL until Wave 3 screens exist (3C)");
+
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(results, null, 2));
 // Wave 2 run record (prefix and the SIMULATED run IDs created by gated checks). Kept beside the results, no secrets.
 fs.writeFileSync(path.join(path.dirname(OUT), "w2-run-info.json"), JSON.stringify({ run_prefix: GATED ? W2_PREFIX : null, gated: GATED, simulated_run_ids: W2_RUN_IDS }, null, 2));
+fs.writeFileSync(path.join(path.dirname(OUT), "w3-run-info.json"), JSON.stringify({ run_prefix: W3_GATED ? W3_PREFIX : null, gated: W3_GATED, simulated_run_ids: W3_RUN_IDS }, null, 2));
 const c = results.reduce((m, r) => ((m[r.status] = (m[r.status] ?? 0) + 1), m), {});
 console.log("SUMMARY", JSON.stringify(c));
 process.exit(results.some((r) => r.status === "FAIL") ? 1 : 0);

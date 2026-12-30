@@ -52,3 +52,11 @@ Updated with every push (DEC-72). A new session can resume from here without the
 - This handoff note was first committed on `staging/wave-2` (`bba3dda`) and carried to `staging/wave-3`. `origin/main` was not changed, so the baseline SHA stays `b39eb19`.
 - **Branch `staging/wave-3`** (from `b39eb19`). Last completed step: Wave 3 planning (analysis only, no code, no migration). Next exact step: owner reviews `docs/WAVE3_PLAN.md` and answers its section 8 questions. Then 3A-0 (read current columns, RLS and grants of the 34 Wave 3 tables). Stop before 3A until approved.
 - Wave 3 scope check: DEC-64 W3 = 43 pages (M06 15, M08 9, M09 9, M10 10; AT-06, AT-07, AT-08). Verified against `PAGE_SPEC_MASTER_APPROVED_173.csv`.
+
+## Wave 3 · Station 3B (branch `staging/wave-3`)
+- Owner file 12 accepted 3A closed (`PENDING_WAVE`, `QA_SignOff` empty, DEC-49). DEC-75 recorded in `docs/PROJECT_DECISIONS.md`. `GAP-3A-DIRECT-SELECT` added to `docs/REQUIREMENTS_GAP_REGISTER.md` (OPEN, must close inside Wave 3).
+- 3B built: 27 `wf_*` routes under `/api/v1/wf3/` (`web/app/api/v1/wf3/`), `lib/domain/wave3.ts` (refusal to status map), `lib/server/wf3.ts`. Strict zod, session-protected, `{ok:false}` never 200.
+- oq-api extended (AT-06/07/08, M08, M09). Ungated: 69 PASS, 0 FAIL (`tests/evidence/oq-ungated/`). Gated `OQ-W3-20261230-2143` (SIMULATED): 89 PASS, 0 FAIL (`tests/evidence/oq-w3-gated/`).
+- Gates: tsc 0, next build 0, smoke 33/33, DB suites 0 FAIL, AT-33 PASS, secret scan 0 hits.
+- Privileges: 25 remaining Wave 3 tables have 0 direct `authenticated` privileges. Full report: `docs/WAVE3_3B_REPORT.md`.
+- Next: Station 3C-1, after the owner accepts the 3B report. Keep the token file (mode 600). Do not delete it until the owner says so.
