@@ -75,7 +75,9 @@ const analystCookie = sessionCookies(analyst);
 r = await get("/ar/dashboard/rbac", analystCookie);
 record("T-APP-08", "analyst is denied the RBAC screen (no admin permission)", r.status === 200 && r.body.includes("لمسؤول النظام"), `status ${r.status}`);
 r = await get("/ar/dashboard/samples", analystCookie);
-record("T-APP-09", "analyst can view samples (view permission)", r.status === 200 && r.body.includes("DEMO-S-0001"), `status ${r.status}`);
+// DEC-68 addendum (Station 2C-1): ANALYST sees the sample assigned to them (SMP-2026-00510) and does NOT see the unassigned DEMO-S-0001.
+// One record with both conditions: the positive case and the negative case must both hold.
+record("T-APP-09", "analyst sees assigned sample SMP-2026-00510 and not unassigned DEMO-S-0001 (DEC-68)", r.status === 200 && r.body.includes("SMP-2026-00510") && !r.body.includes("DEMO-S-0001"), `status ${r.status} assigned=${r.body.includes("SMP-2026-00510")} unassigned_visible=${r.body.includes("DEMO-S-0001")}`);
 
 // 3b. Phase 7 additions
 const qa = await signIn("demo.qa@example.com");
@@ -134,6 +136,23 @@ const leaked = (process.env.SUPABASE_SERVICE_ROLE_KEY ?? "").length > 20 && r.bo
 r = await get("/ar/dashboard/pages", adminCookie);
 const leaked2 = (process.env.SUPABASE_SERVICE_ROLE_KEY ?? "").length > 20 && r.body.includes(process.env.SUPABASE_SERVICE_ROLE_KEY);
 record("T-APP-10", "service role key is not present in served HTML", !leaked && !leaked2);
+
+// 5. Wave 2 Station 2C-2 forbidden states and BR-15 blinding (M03, M04)
+const FORBID = "لا تملك صلاحية عرض هذه الصفحة";
+r = await get("/ar/prd/manuf", analystCookie);
+record("T-W2-01", "manufacturers page is forbidden for analyst (BR-15)", r.status === 200 && r.body.includes(FORBID) && !r.body.includes("سجل المصنّعين</th>"), `status ${r.status}`);
+r = await get("/ar/prd/import", analystCookie);
+record("T-W2-02", "importers and requesters page is forbidden for analyst", r.status === 200 && r.body.includes(FORBID), `status ${r.status}`);
+r = await get("/ar/prd/catalog", analystCookie);
+record("T-W2-03", "product catalogue for analyst has no manufacturer_id or manufacturer column", r.status === 200 && !r.body.includes("manufacturer_id") && !r.body.includes(">المصنّع<") && !r.body.includes("manufacturer_name"), `status ${r.status}`);
+r = await get("/ar/prd/test-matrix", analystCookie);
+record("T-W2-04", "product-test matrix is forbidden for analyst", r.status === 200 && r.body.includes(FORBID), `status ${r.status}`);
+r = await get("/ar/prd/import", adminCookie);
+record("T-W2-05", "importer page has no delete control (soft disable only)", r.status === 200 && !/حذف|>Delete</.test(r.body), `status ${r.status}`);
+r = await get("/ar/dept/dir", analystCookie);
+record("T-W2-06", "department directory is readable (view for all roles)", r.status === 200 && !r.body.includes(FORBID), `status ${r.status}`);
+r = await get("/ar/prd/catalog");
+record("T-W2-07", "anonymous product catalogue redirects to login", r.status >= 300 && r.status < 400 && (r.location ?? "").includes("/ar/auth/login"), `status ${r.status}`);
 
 const failed = results.filter((x) => !x.ok).length;
 console.log(`\n${results.length - failed}/${results.length} passed`);

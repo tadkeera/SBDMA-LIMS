@@ -30,12 +30,32 @@ begin
   reset role;
   return query select 'T-RLS-02', 'authenticated without a session sees 0 samples', n = 0, 'rows=' || n;
 
-  -- T-RLS-03 analyst (view permission) can read samples
+  -- T-RLS-03 (DEC-68, positive) analyst reads a sample assigned to them.
+  -- Needs the Wave 2 fixture (tools/seed_w2_fixture.sql) to have created an assignment for demo.analyst.
+  select id into app_analyst from public.users where auth_user_id = uid_analyst;
+  select count(*) into c_an from public.test_assignments ta where ta.analyst_id = app_analyst;
   perform set_config('request.jwt.claims', json_build_object('sub', uid_analyst::text, 'role', 'authenticated')::text, true);
   set role authenticated;
-  select count(*) into n from public.samples;
+  select count(*) into n from public.samples s
+    where exists (select 1 from public.test_assignments ta where ta.sample_id = s.id and ta.analyst_id = app_analyst);
   reset role;
-  return query select 'T-RLS-03', 'analyst (view) reads samples', n >= 1, 'rows=' || n;
+  return query select 'T-RLS-03', 'analyst (view) reads a sample assigned to them (DEC-68 positive)',
+    c_an >= 1 and n >= 1, 'assigned=' || c_an || ' visible_assigned=' || n;
+
+  -- T-RLS-03b (DEC-68, negative) analyst cannot read a sample that is not assigned to them and has no custody link.
+  select count(*) into c_adm from public.samples s
+    where not exists (select 1 from public.test_assignments ta where ta.sample_id = s.id and ta.analyst_id = app_analyst)
+      and not exists (select 1 from public.custody_events ce where ce.sample_id = s.id
+                      and (ce.from_user_id = app_analyst or ce.to_user_id = app_analyst));
+  perform set_config('request.jwt.claims', json_build_object('sub', uid_analyst::text, 'role', 'authenticated')::text, true);
+  set role authenticated;
+  select count(*) into n from public.samples s
+    where not exists (select 1 from public.test_assignments ta where ta.sample_id = s.id and ta.analyst_id = app_analyst)
+      and not exists (select 1 from public.custody_events ce where ce.sample_id = s.id
+                      and (ce.from_user_id = app_analyst or ce.to_user_id = app_analyst));
+  reset role;
+  return query select 'T-RLS-03b', 'analyst cannot read an unassigned sample without custody link (DEC-68 negative)',
+    c_adm >= 1 and n = 0, 'unassigned_in_db=' || c_adm || ' visible_unassigned=' || n;
 
   -- T-RLS-04 analyst sees only own user profile
   perform set_config('request.jwt.claims', json_build_object('sub', uid_analyst::text, 'role', 'authenticated')::text, true);

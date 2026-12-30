@@ -1,9 +1,12 @@
 // OQ API-layer checks (SBDMA-LIMS-VAL-OQ-001). Node 18+, no dependencies.
 // Demo checks call the Supabase REST layer (PostgREST) directly. Wave 1 checks call the app routes under /api/v1 at APP_BASE_URL.
 // Every request is read-only, or a refusal/validation call that writes nothing.
-// Wave 1 happy-path writes (AT-01, 02, 30, 31, 32, including 409 and SHA-256 upload) are NOT run here. They are
+// Wave 1 happy-path writes (AT-01, 02, 30, 31, 32, including 409 and SHA-256 upload) are NOT run here.
+// Wave 2 (Station 2B): refusal calls that only write an audit row, and the positive evidence uploads, run only with
+// RUN_MUTATING_OQ=1. Their rows are tagged SIMULATED with the run prefix OQ-W2-<YYYYMMDD-HHMM>. Run IDs go in the output. They are
 // gated Playwright tests in tests/e2e/oq/01-samples-and-custody.spec.ts, run only with RUN_MUTATING_OQ=1 (Station 1C).
-// Output: tests/evidence/oq-latest/api-results.json (no tokens, no keys).
+// Output: tests/evidence/oq-latest/api-results.json for gated runs; tests/evidence/oq-ungated/api-results.json for ungated runs.
+// Override with --out=<file> (a separate output path for ungated runs). No tokens, no keys in output.
 // Requires env: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY; DEMO_CREDENTIALS_FILE (default below).
 import fs from "node:fs";
 import path from "node:path";
@@ -13,7 +16,16 @@ const SUPA = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const CREDS = process.env.DEMO_CREDENTIALS_FILE ?? "/home/user/work/demo_credentials.txt";
 const here = path.dirname(fileURLToPath(import.meta.url));
-const OUT = path.join(here, "..", "..", "tests", "evidence", "oq-latest", "api-results.json");
+// Output path. The gated run (RUN_MUTATING_OQ=1) writes the protected evidence folder oq-latest. An ungated run
+// writes to its own folder oq-ungated, so it can never overwrite the gated evidence. Both can be overridden with
+// --out=<file> (argument) or OQ_OUTPUT=<file> (env). An ungated run that targets oq-latest is refused.
+const EVIDENCE_DIR = path.join(here, "..", "..", "tests", "evidence");
+const GATED_RUN = process.env.RUN_MUTATING_OQ === "1";
+const outArg = process.argv.find((a) => a.startsWith("--out="))?.slice("--out=".length);
+const OUT = path.resolve(outArg ?? process.env.OQ_OUTPUT ?? path.join(EVIDENCE_DIR, GATED_RUN ? "oq-latest" : "oq-ungated", "api-results.json"));
+if (!GATED_RUN && OUT.startsWith(path.join(EVIDENCE_DIR, "oq-latest") + path.sep)) {
+  console.error("refused: an ungated run cannot write to tests/evidence/oq-latest (gated evidence). Use --out=<file>."); process.exit(2);
+}
 if (!SUPA || !ANON) { console.error("missing NEXT_PUBLIC_SUPABASE_URL / ANON_KEY"); process.exit(2); }
 
 const results = [];
@@ -172,12 +184,15 @@ if (reachable) {
   } else rec("AT-02", "W1-reception", "SKIPPED", "reception test sign-in unavailable", "NO_TEST_ACCOUNT");
 
   // AT-33: BR-15 blinding on the sample read. The analyst must not see requester identity; admin may.
-  if (analyst && admin && demoSampleId) {
-    const a = await api("GET", `/api/v1/samples/${demoSampleId}`, { token: analyst });
+  // W2 (DEC-68): the analyst can only read a sample assigned to them, so the blinding check uses the assigned
+  // SIMULATED sample SMP-2026-00510 (was DEMO-S-0001, which is correctly hidden from the analyst since migration 0020).
+  const blindSampleId = (await rest(admin, "GET", "samples", "?select=id&sample_no=eq.SMP-2026-00510")).json?.[0]?.id ?? null;
+  if (analyst && admin && blindSampleId) {
+    const a = await api("GET", `/api/v1/samples/${blindSampleId}`, { token: analyst });
     const aData = a.json?.data ?? {};
     const hidden = !("requester_id" in aData) && !("requester_name" in aData);
     check("AT-33", "W1-blind-analyst", "analyst sample read: requester fields removed (BR-15)", a.status === 200 && hidden, `status=${a.status} keys=${Object.keys(aData).join(",")}`);
-    const b = await api("GET", `/api/v1/samples/${demoSampleId}`, { token: admin });
+    const b = await api("GET", `/api/v1/samples/${blindSampleId}`, { token: admin });
     check("AT-33", "W1-blind-admin", "admin sample read: requester_id key present", b.status === 200 && "requester_id" in (b.json?.data ?? {}), `status=${b.status}`);
   }
 
@@ -202,20 +217,251 @@ async function uploadEvidence(token, id) {
   return { status: r.status, json };
 }
 
+
+// ---- Wave 2 (Station 2B): /api/v1 routes for M03, M04, M05, M07, M13 and DEC-68 scope -----------------------------
+// Read-only and pre-write refusals run always. Refusals that write only a refusal audit row, and positive writes,
+// run only with RUN_MUTATING_OQ=1 (SIMULATED rows, prefix OQ-W2-<stamp>). Expected codes match lib/domain/wave2.ts.
+const GATED = process.env.RUN_MUTATING_OQ === "1";
+const W2_STAMP = new Date().toISOString().slice(0, 16).replace(/-/g, "").replace("T", "-").replace(":", "");
+const W2_PREFIX = `OQ-W2-${W2_STAMP}`;
+const W2_RUN_IDS = [];
+const dmTok = await signIn("dept-manager.test@sbdma-lims.invalid");
+const ioTok = await signIn("instrument-officer.test@sbdma-lims.invalid");
+const tcTok = await signIn("training-coordinator.test@sbdma-lims.invalid");
+const usersRows = await rest(admin, "GET", "users", "?select=id,username,auth_user_id&username=in.(test.training-coordinator,test.instrument-officer,test.dept-manager,demo.analyst)");
+const uid = (name) => (Array.isArray(usersRows.json) ? usersRows.json.find((u) => u.username === name)?.id : null) ?? null;
+const simRows = await rest(admin, "GET", "samples", "?select=id,version&sample_no=eq.SMP-2026-00510");
+const simSample = simRows.json?.[0] ?? null;
+const simAssign = simSample ? await rest(admin, "GET", "test_assignments", `?select=id,analyst_id,test_id,instrument_id&sample_id=eq.${simSample.id}`) : null;
+const simAssignment = simAssign?.json?.[0] ?? null;
+// Reference lookups go through the role-checked read RPCs (these tables have no SELECT grant, T-DB-09).
+async function adminRpcList(fn) {
+  if (!admin) return null;
+  const r = await fetch(`${SUPA}/rest/v1/rpc/${fn}`, { method: "POST", headers: { apikey: ANON, Authorization: `Bearer ${admin}`, "Content-Type": "application/json" }, body: "{}" });
+  return r.ok ? await r.json() : null;
+}
+const testIdOf = async (code) => (await adminRpcList("wf_list_test_definitions"))?.find((t) => t.code === code)?.id ?? null;
+const T_TEXT = await testIdOf("DEMO-TST-TEXT");
+const T_ASSAY = await testIdOf("DEMO-TST-ASSAY");
+const SPEC_DRAFT = (await adminRpcList("wf_list_spec_versions"))?.find((v) => v.version_label === "SIM-W2-v2-DRAFT")?.id ?? null;
+const SPEC_OK = (await adminRpcList("wf_list_spec_versions"))?.find((v) => v.version_label === "SIM-W2-v1")?.id ?? null;
+const METHOD_OK = (await adminRpcList("wf_list_method_versions"))?.find((v) => v.version_label === "SIM-W2-v1")?.id ?? null;
+const INST_OK = (await rest(admin, "GET", "instruments", "?select=id&asset_code=eq.SIM-W2-OK-01")).json?.[0]?.id ?? null;
+const INST_EXP = (await rest(admin, "GET", "instruments", "?select=id&asset_code=eq.SIM-W2-EXP-01")).json?.[0]?.id ?? null;
+const QC_DEPT = (await rest(admin, "GET", "departments", "?select=id,version&code=eq.DEMO-QC")).json?.[0] ?? null;
+const DEMO_SAMPLE = demoSampleId;
+const SIM_ID = simSample?.id ?? NIL;
+
+if (reachable) {
+  // Read-only: scope (GAP-W1-ANALYST-SAMPLES-SCOPE, DEC-68) — positive and negative.
+  if (analyst) {
+    const pos = await api("GET", `/api/v1/samples/${SIM_ID}`, { token: analyst });
+    check("AT-33", "W2-scope-pos", "DEC-68 positive: ANALYST reads the sample assigned to them (200)", pos.status === 200, `status=${pos.status}`);
+    const neg = await api("GET", `/api/v1/samples/${DEMO_SAMPLE ?? NIL}`, { token: analyst });
+    check("AT-33", "W2-scope-neg", "DEC-68 negative: ANALYST is blocked from an unassigned sample (404)", neg.status === 404 || neg.status === 403, `status=${neg.status}`);
+    // BR-15 (M03): manufacturers are closed to ANALYST, and the product projection hides manufacturer_id.
+    const ml = await api("GET", "/api/v1/manufacturers", { token: analyst });
+    check("AT-33", "W2-br15-manuf-analyst", "ANALYST refused the manufacturer list (403 FORBIDDEN_ROLE)", ml.status === 403 && errCode(ml) === "FORBIDDEN_ROLE", `status=${ml.status} code=${errCode(ml)}`);
+    const pa = await api("GET", "/api/v1/products", { token: analyst });
+    const paRows = Array.isArray(pa.json?.data) ? pa.json.data : [];
+    check("AT-33", "W2-br15-products-analyst", "BR-15: ANALYST product rows carry no manufacturer_id", pa.status === 200 && paRows.every((r) => !("manufacturer_id" in r)), `status=${pa.status} rows=${paRows.length}`);
+    // The analyst evidence refusal happens before any upload (role pre-check, no object written).
+    const ea = await w2Upload(analyst, "SOP", "W2 analyst SOP");
+    check("AT-33", "W2-evidence-analyst", "ANALYST refused SOP upload (403 FORBIDDEN_ROLE, no upload)", ea.status === 403 && errCode(ea) === "FORBIDDEN_ROLE", `status=${ea.status} code=${errCode(ea)}`);
+    const aa = await api("POST", `/api/v1/samples/${SIM_ID}/assignments`, { token: analyst, body: { expected_version: simSample?.version ?? 1, test_id: T_TEXT ?? NIL, method_version_id: METHOD_OK ?? NIL, spec_version_id: SPEC_OK ?? NIL, analyst_id: uid("demo.analyst") ?? NIL } });
+    check("AT-03", "W2-assign-analyst", "ANALYST refused to assign a test (403)", aa.status === 403, `status=${aa.status} code=${errCode(aa)}`);
+  } else rec("AT-33", "W2-analyst", "SKIPPED", "demo analyst sign-in unavailable", "NO_TEST_ACCOUNT");
+
+  // Anonymous: every Wave 2 write is refused before the body is read (AT-13).
+  {
+    const a1 = await api("POST", `/api/v1/samples/${NIL}/assignments`, { body: {} });
+    check("AT-13", "W2-anon-assign", "anonymous assignment refused (401)", a1.status === 401 && errCode(a1) === "UNAUTHENTICATED", `status=${a1.status}`);
+    const a2 = await api("POST", "/api/v1/evidence", { body: {} });
+    check("AT-13", "W2-anon-evidence", "anonymous evidence upload refused (401)", a2.status === 401, `status=${a2.status}`);
+  }
+
+  // Validation: refused by zod before any database call (422 VALIDATION with a field path).
+  if (dmTok) {
+    const v1 = await api("POST", `/api/v1/samples/${NIL}/assignments`, { token: dmTok, body: {} });
+    check("AT-02", "W2-validate-assign", "assignment with an empty body refused (422 VALIDATION)", v1.status === 422 && errCode(v1) === "VALIDATION", `status=${v1.status}`);
+    const v2 = await api("POST", `/api/v1/test-assignments/${NIL}/runs`, { token: dmTok, body: { instrument_id: "not-a-uuid" } });
+    check("AT-02", "W2-validate-run", "start-run with a non-UUID instrument refused (422)", v2.status === 422, `status=${v2.status}`);
+    const v3 = await api("PATCH", `/api/v1/departments/${QC_DEPT?.id ?? NIL}`, { token: dmTok, body: { expected_version: 1, manager_user_id: null } });
+    check("AT-02", "W2-validate-dept", "department update without a reason refused (422)", v3.status === 422, `status=${v3.status}`);
+    // Stale version on a department: refused before any change (409 VERSION_CONFLICT, nothing written).
+    const v4 = await api("PATCH", `/api/v1/departments/${QC_DEPT?.id ?? NIL}`, { token: dmTok, body: { expected_version: 999999, manager_user_id: null, reason: "OQ-W2 stale version probe" } });
+    check("AT-02", "W2-dept-version", "stale department version refused (409 VERSION_CONFLICT)", v4.status === 409 && errCode(v4) === "VERSION_CONFLICT", `status=${v4.status} code=${errCode(v4)}`);
+  } else rec("AT-03", "W2-dept-manager", "SKIPPED", "dept-manager test sign-in unavailable", "NO_TEST_ACCOUNT");
+
+  // AT-03 read: the specification and method versions the assignment depends on (Approved and Draft, seeded).
+  if (dmTok) {
+    const sv = await api("GET", "/api/v1/specification-versions", { token: dmTok });
+    const svRows = Array.isArray(sv.json?.data) ? sv.json.data : [];
+    const okRow = svRows.find((r) => r.version_label === "SIM-W2-v1");
+    const drRow = svRows.find((r) => r.version_label === "SIM-W2-v2-DRAFT");
+    check("AT-03", "W2-spec-read", "specification versions: SIM-W2-v1 approved, SIM-W2-v2-DRAFT not approved", sv.status === 200 && !!okRow?.approved_by && !!drRow && !drRow.approved_by, `status=${sv.status} n=${svRows.length}`);
+    const mv = await api("GET", "/api/v1/method-versions", { token: dmTok });
+    const mvRows = Array.isArray(mv.json?.data) ? mv.json.data : [];
+    check("AT-03", "W2-method-read", "method versions: SIM-W2-v1 Effective and a Draft version present", mv.status === 200 && mvRows.some((r) => r.version_label === "SIM-W2-v1" && r.approval_status === "Effective") && mvRows.some((r) => r.approval_status === "Draft"), `status=${mv.status} n=${mvRows.length}`);
+    const dp = await api("GET", "/api/v1/departments", { token: dmTok });
+    check("AT-03", "W2-dept-read", "department directory readable by DEPT_MANAGER (200)", dp.status === 200, `status=${dp.status}`);
+    const df = await api("GET", "/api/v1/dosage-forms", { token: dmTok });
+    check("AT-03", "W2-dosage-read", "pharmaceutical forms readable by DEPT_MANAGER (200)", df.status === 200 && Array.isArray(df.json?.data), `status=${df.status}`);
+    const tl = await api("GET", "/api/v1/tests", { token: dmTok });
+    const tlRows = Array.isArray(tl.json?.data) ? tl.json.data : [];
+    check("AT-03", "W2-test-read", "test catalogue readable by DEPT_MANAGER (DEMO-TST-TEXT listed)", tl.status === 200 && tlRows.some((t) => t.code === "DEMO-TST-TEXT"), `status=${tl.status} n=${tlRows.length}`);
+  }
+
+  // AT-04 read: the fixture instruments show the expected calibration state.
+  if (ioTok) {
+    const ins = await api("GET", "/api/v1/instruments", { token: ioTok });
+    const insRows = Array.isArray(ins.json?.data) ? ins.json.data : [];
+    const ok1 = insRows.find((r) => r.asset_code === "SIM-W2-OK-01");
+    const ex1 = insRows.find((r) => r.asset_code === "SIM-W2-EXP-01");
+    check("AT-04", "W2-inst-read", "instruments: SIM-W2-OK-01 Active, SIM-W2-EXP-01 Calibration_Expired", ins.status === 200 && ok1?.status === "Active" && ex1?.status === "Calibration_Expired", `status=${ins.status} ok=${ok1?.status} exp=${ex1?.status}`);
+    // Calibration evidence without a certificate document is refused (422 VALIDATION from zod, before the database).
+    const cal = await api("POST", `/api/v1/instruments/${INST_OK ?? NIL}/calibrations`, { token: ioTok, body: { performed_at: "2026-12-30T00:00:00Z", due_at: "2027-12-30T00:00:00Z", outcome: "PASS" } });
+    check("AT-04", "W2-cal-validate", "calibration without a certificate refused (422 VALIDATION)", cal.status === 422, `status=${cal.status}`);
+  } else rec("AT-04", "W2-instrument-officer", "SKIPPED", "instrument-officer test sign-in unavailable", "NO_TEST_ACCOUNT");
+
+  // Correlation id on a refusal (AT-13, NFR-07): echoed in the header and the body.
+  if (dmTok) {
+    const want = "7c1e2d3f-4a5b-4c6d-8e7f-9a0b1c2d3e4f";
+    const r = await api("POST", `/api/v1/samples/${NIL}/assignments`, { token: dmTok, body: {}, headers: { "x-correlation-id": want } });
+    check("AT-33", "W2-corr", "correlation id echoed on a Wave 2 refusal", r.headers.get("x-correlation-id") === want && r.json?.correlation_id === want, `header=${r.headers.get("x-correlation-id")}`);
+  }
+
+  // ---- gated: refusals that write one audit row each, and positive evidence uploads (SIMULATED) ----------------
+  if (!GATED) {
+    for (const [at, id, desc] of [
+      ["AT-03", "W2-G-spec-draft", "assign with a Draft spec version refused (422) [gated]"],
+      ["AT-03", "W2-G-dup", "assign a test already assigned refused (409) [gated]"],
+      ["AT-04", "W2-G-cal-expired", "start run on an expired instrument refused (422 CALIBRATION_EXPIRED) [gated]"],
+      ["AT-04", "W2-G-run-ok", "start run on a valid instrument allowed (201) [gated]"],
+      ["AT-05", "W2-G-self-assess", "self-assessment refused (403) [gated]"],
+      ["AT-05", "W2-G-self-auth", "self method-authorization refused (403) [gated]"],
+      ["AT-05", "W2-G-self-inst", "self instrument-authorization refused (403) [gated]"],
+      ["AT-33", "W2-G-evidence-cal", "INSTRUMENT_OFFICER uploads a calibration certificate (201) [gated]"],
+      ["AT-33", "W2-G-evidence-tr", "TRAINING_COORDINATOR uploads a training record (201) [gated]"],
+    ]) rec(at, id, "SKIPPED", desc, "RUN_MUTATING_OQ not set");
+  } else {
+    const tag = (t) => `${W2_PREFIX} ${t}`;
+    // AT-03: unapproved spec version refused (422); the refusal audit row is written.
+    if (!(SPEC_DRAFT && T_TEXT && METHOD_OK && SPEC_OK && simSample && dmTok)) {
+      check("AT-03", "W2-G-prereq", tag("fixture lookup for the AT-03 refusal (spec, method, test, sample)"), false, `spec_draft=${!!SPEC_DRAFT} test_text=${!!T_TEXT} method=${!!METHOD_OK} spec_ok=${!!SPEC_OK}`);
+    }
+    if (dmTok && SPEC_DRAFT && T_TEXT && METHOD_OK && SPEC_OK && simSample) {
+      const r = await api("POST", `/api/v1/samples/${SIM_ID}/assignments`, { token: dmTok, body: { expected_version: simSample.version, test_id: T_TEXT, method_version_id: METHOD_OK, spec_version_id: SPEC_DRAFT, analyst_id: uid("demo.analyst") } });
+      check("AT-03", "W2-G-spec-draft", tag("assign with a Draft spec refused (422 SPEC_VERSION_NOT_APPROVED)"), r.status === 422 && errCode(r) === "SPEC_VERSION_NOT_APPROVED", `status=${r.status} code=${errCode(r)}`);
+    }
+    // AT-03: a test already assigned to the sample is refused (409), with the sample version read just before.
+    if (!(T_ASSAY && METHOD_OK && SPEC_OK && simSample && dmTok)) {
+      check("AT-03", "W2-G-dup-prereq", tag("fixture lookup for the duplicate-assignment refusal"), false, `test_assay=${!!T_ASSAY}`);
+    }
+    if (dmTok && T_ASSAY && METHOD_OK && SPEC_OK && simSample) {
+      const cur = (await rest(admin, "GET", "samples", `?select=version&id=eq.${SIM_ID}`)).json?.[0]?.version ?? simSample.version;
+      const r = await api("POST", `/api/v1/samples/${SIM_ID}/assignments`, { token: dmTok, body: { expected_version: cur, test_id: T_ASSAY, method_version_id: METHOD_OK, spec_version_id: SPEC_OK, analyst_id: uid("demo.analyst") } });
+      check("AT-03", "W2-G-dup", tag("assign of an already-assigned test refused (409 ALREADY_ASSIGNED)"), r.status === 409 && errCode(r) === "ALREADY_ASSIGNED", `status=${r.status} code=${errCode(r)}`);
+    }
+    // AT-04: the analyst starts a run on the fixture assignment with the expired instrument (422 CALIBRATION_EXPIRED).
+    if (analyst && simAssignment && INST_EXP) {
+      const r = await api("POST", `/api/v1/test-assignments/${simAssignment.id}/runs`, { token: analyst, body: { instrument_id: INST_EXP } });
+      check("AT-04", "W2-G-cal-expired", tag("start run on expired instrument refused (422 CALIBRATION_EXPIRED)"), r.status === 422 && errCode(r) === "CALIBRATION_EXPIRED", `status=${r.status} code=${errCode(r)}`);
+    }
+    // AT-04 positive: the valid instrument allows the start; the run ID goes into the evidence.
+    if (analyst && simAssignment && INST_OK) {
+      const r = await api("POST", `/api/v1/test-assignments/${simAssignment.id}/runs`, { token: analyst, body: { instrument_id: INST_OK } });
+      const runId = r.json?.data?.run_id ?? null;
+      if (runId) W2_RUN_IDS.push(runId);
+      check("AT-04", "W2-G-run-ok", tag("start run on valid instrument allowed (201)") , r.status === 201 && !!runId, `status=${r.status} run=${runId ?? "none"} code=${errCode(r)}`);
+    }
+    // AT-05: self-assessment and self-authorization refused (403). Each refusal writes one audit row.
+    const tcId = uid("test.training-coordinator");
+    const ioId = (await rest(admin, "GET", "users", "?select=id&username=eq.test.instrument-officer")).json?.[0]?.id ?? null;
+    if (tcTok && tcId) {
+      const r1 = await api("POST", "/api/v1/competencies", { token: tcTok, body: { user_id: tcId, assessment_type: "WRITTEN", outcome: "COMPETENT" } });
+      check("AT-05", "W2-G-self-assess", tag("self-assessment refused (403 SELF_ASSESSMENT)"), r1.status === 403 && errCode(r1) === "SELF_ASSESSMENT", `status=${r1.status} code=${errCode(r1)}`);
+      const r2 = await api("POST", "/api/v1/method-authorizations", { token: tcTok, body: { user_id: tcId, method_version_id: METHOD_OK ?? NIL, valid_from: "2026-12-30" } });
+      check("AT-05", "W2-G-self-auth", tag("self method-authorization refused (403 SELF_AUTHORIZATION)"), r2.status === 403 && errCode(r2) === "SELF_AUTHORIZATION", `status=${r2.status} code=${errCode(r2)}`);
+    }
+    if (ioTok && ioId && INST_OK) {
+      const ioSelf = (await rest(admin, "GET", "users", "?select=id&username=eq.test.instrument-officer")).json?.[0]?.id;
+      const r3 = await api("POST", "/api/v1/instrument-authorizations", { token: ioTok, body: { user_id: ioSelf, instrument_id: INST_OK, valid_from: "2026-12-30" } });
+      check("AT-05", "W2-G-self-inst", tag("self instrument-authorization refused (403 SELF_AUTHORIZATION)"), r3.status === 403 && errCode(r3) === "SELF_AUTHORIZATION", `status=${r3.status} code=${errCode(r3)}`);
+
+      // DEPT_SCOPE_MISMATCH over HTTP (DEC-70, owner 2C-1 item 4). The account is DEPT_MANAGER scoped to DEMO-MICRO only.
+      // A PATCH on DEMO-QC uses the current version and a valid reason, so only the scope check can refuse it.
+      // Expected: 403 DEPT_SCOPE_MISMATCH and one refusal audit row. Gated: the refusal writes an audit row (SIMULATED run).
+      const scopedTok = await signIn("dept-manager-micro.test@sbdma-lims.invalid");
+      if (!scopedTok || !QC_DEPT?.id) {
+        check("AT-03", "W2-G-dept-scope-prereq", tag("fixture lookup for the scoped DEPT_MANAGER refusal (DEMO-MICRO account, DEMO-QC department)"), false, `scoped_token=${!!scopedTok} qc=${!!QC_DEPT?.id}`);
+      } else {
+        const rs = await api("PATCH", `/api/v1/departments/${QC_DEPT.id}`, { token: scopedTok, body: { expected_version: QC_DEPT.version, manager_user_id: null, reason: tag("scope probe") } });
+        check("AT-03", "W2-G-dept-scope", tag("DEPT_MANAGER scoped to DEMO-MICRO refused on DEMO-QC (403 DEPT_SCOPE_MISMATCH)"), rs.status === 403 && errCode(rs) === "DEPT_SCOPE_MISMATCH", `status=${rs.status} code=${errCode(rs)}`);
+      }
+    }
+    // AT-33 / evidence: positive uploads for the two Wave 2 folders (SIMULATED PDFs; document IDs go into the evidence).
+    if (ioTok) {
+      const e1 = await w2Upload(ioTok, "CALIBRATION_CERT", `${W2_PREFIX} calibration certificate (SIMULATED)`);
+      check("AT-33", "W2-G-evidence-cal", tag("INSTRUMENT_OFFICER uploads a calibration certificate (201)"), e1.status === 201 && /^[0-9a-f]{64}$/.test(e1.json?.data?.content_hash ?? ""), `status=${e1.status} code=${errCode(e1)} doc=${e1.json?.data?.document_id ?? "none"}`);
+      const e3 = await w2Upload(ioTok, "TRAINING_RECORD", `${W2_PREFIX} training record (SIMULATED)`);
+      check("AT-33", "W2-G-evidence-io-tr", tag("INSTRUMENT_OFFICER refused for a training record (403)"), e3.status === 403, `status=${e3.status} code=${errCode(e3)}`);
+    }
+    if (tcTok) {
+      const e2 = await w2Upload(tcTok, "TRAINING_RECORD", `${W2_PREFIX} training record (SIMULATED)`);
+      check("AT-33", "W2-G-evidence-tr", tag("TRAINING_COORDINATOR uploads a training record (201)"), e2.status === 201, `status=${e2.status} code=${errCode(e2)} doc=${e2.json?.data?.document_id ?? "none"}`);
+    }
+  }
+}
+
+async function w2Upload(token, kind, title) {
+  const form = new FormData();
+  form.append("kind", kind);
+  form.append("title", title);
+  form.append("file", new Blob([Buffer.from("%PDF-1.4 SIMULATED W2")], { type: "application/pdf" }), "simulated.pdf");
+  const r = await fetch(`${APP}/api/v1/evidence`, { method: "POST", headers: { Authorization: `Bearer ${token}` }, body: form });
+  const text = await r.text(); let json = null; try { json = JSON.parse(text); } catch { /* */ }
+  return { status: r.status, json };
+}
+
 // Accounts that the Demo does not have. Recorded as skipped, never as passed.
-for (const [at, role] of [["AT-20", "AI_SERVICE"], ["AT-09", "TECH_REVIEWER / AUTHORIZED_APPROVER"], ["AT-05", "TRAINING_COORDINATOR"], ["AT-04", "INSTRUMENT_OFFICER"], ["AT-34", "IT_INFRA_LEAD"]]) {
+for (const [at, role] of [["AT-20", "AI_SERVICE"], ["AT-09", "TECH_REVIEWER / AUTHORIZED_APPROVER"], ["AT-34", "IT_INFRA_LEAD"]]) {
   rec(at, `API-${role}`, "SKIPPED", `role ${role} has no Demo test account`, "NO_TEST_ACCOUNT");
 }
 
 // Not built in the Demo (no API surface to test).
-for (const at of ["AT-03", "AT-07", "AT-08", "AT-11", "AT-12", "AT-15", "AT-16", "AT-17", "AT-18", "AT-19", "AT-21", "AT-22", "AT-23", "AT-25", "AT-26", "AT-27", "AT-28", "AT-29"]) {
+for (const at of ["AT-07", "AT-08", "AT-11", "AT-12", "AT-15", "AT-16", "AT-17", "AT-18", "AT-19", "AT-21", "AT-22", "AT-23", "AT-25", "AT-26", "AT-27", "AT-28", "AT-29"]) {
   rec(at, "API-surface", "SKIPPED", "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)");
 }
 rec("AT-14", "API-restore", "SKIPPED", "DEFERRED: restore test is tied to the backup work (DEC-55)");
 rec("AT-24", "API-sync", "SKIPPED", "NOT_IN_DEMO: offline sync endpoints not built (DB idempotency is checked in oq_db_checks)");
 
+// Station 2C-2 (M03/M04) read-only checks: role refusals and one validation refusal. No write reaches the database.
+if (reachable && analyst) {
+  for (const route of ["/api/v1/requesters", "/api/v1/batches", "/api/v1/matrix-links"]) {
+    const r = await api("GET", route, { token: analyst });
+    check("AT-33", `W2C2-analyst-${route.split("/").pop()}`, `ANALYST refused ${route} (403 FORBIDDEN_ROLE)`, r.status === 403 && errCode(r) === "FORBIDDEN_ROLE", `status=${r.status} code=${errCode(r)}`);
+  }
+  const an = await api("PATCH", `/api/v1/requesters/${NIL}`, { token: analyst, body: { expected_version: 1, code: "X", name: "X", active: false } });
+  check("AT-33", "W2C2-analyst-requester-patch", "ANALYST refused to disable a requester (403, no soft-disable by analyst)", an.status === 403, `status=${an.status} code=${errCode(an)}`);
+}
+if (reachable) {
+  const anon = await api("GET", "/api/v1/requesters");
+  check("AT-33", "W2C2-anon-requesters", "anonymous requester list refused (401)", anon.status === 401 && errCode(anon) === "UNAUTHENTICATED", `status=${anon.status}`);
+  if (qa) {
+    const mx = await api("GET", "/api/v1/matrix-links", { token: qa });
+    check("AT-16", "W2C2-qa-matrix-read", "QA_OFFICER reads the product-test matrix (200, list)", mx.status === 200 && Array.isArray(mx.json?.data), `status=${mx.status}`);
+    const bt = await api("GET", "/api/v1/batches", { token: qa });
+    check("AT-33", "W2C2-qa-batches-read", "QA_OFFICER reads batches (200, list)", bt.status === 200 && Array.isArray(bt.json?.data), `status=${bt.status}`);
+  }
+  const vd = await api("PATCH", `/api/v1/requesters/${NIL}`, { token: qa ?? analyst, body: { name: "X" } });
+  check("AT-02", "W2C2-requester-validate", "requester PATCH without expected_version refused (422 VALIDATION, no write)", vd.status === 422 && errCode(vd) === "VALIDATION", `status=${vd.status} code=${errCode(vd)}`);
+}
+
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(results, null, 2));
+// Wave 2 run record (prefix and the SIMULATED run IDs created by gated checks). Kept beside the results, no secrets.
+fs.writeFileSync(path.join(path.dirname(OUT), "w2-run-info.json"), JSON.stringify({ run_prefix: GATED ? W2_PREFIX : null, gated: GATED, simulated_run_ids: W2_RUN_IDS }, null, 2));
 const c = results.reduce((m, r) => ((m[r.status] = (m[r.status] ?? 0) + 1), m), {});
 console.log("SUMMARY", JSON.stringify(c));
 process.exit(results.some((r) => r.status === "FAIL") ? 1 : 0);

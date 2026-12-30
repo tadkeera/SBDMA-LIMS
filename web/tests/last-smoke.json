@@ -49,9 +49,9 @@
   },
   {
     "id": "T-APP-09",
-    "desc": "analyst can view samples (view permission)",
+    "desc": "analyst sees assigned sample SMP-2026-00510 and not unassigned DEMO-S-0001 (DEC-68)",
     "ok": true,
-    "detail": "status 200"
+    "detail": "status 200 assigned=true unassigned_visible=false"
   },
   {
     "id": "T-APP-11",
@@ -154,5 +154,47 @@
     "desc": "service role key is not present in served HTML",
     "ok": true,
     "detail": ""
+  },
+  {
+    "id": "T-W2-01",
+    "desc": "manufacturers page is forbidden for analyst (BR-15)",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-W2-02",
+    "desc": "importers and requesters page is forbidden for analyst",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-W2-03",
+    "desc": "product catalogue for analyst has no manufacturer_id or manufacturer column",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-W2-04",
+    "desc": "product-test matrix is forbidden for analyst",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-W2-05",
+    "desc": "importer page has no delete control (soft disable only)",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-W2-06",
+    "desc": "department directory is readable (view for all roles)",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-W2-07",
+    "desc": "anonymous product catalogue redirects to login",
+    "ok": true,
+    "detail": "status 307"
   }
 ]
