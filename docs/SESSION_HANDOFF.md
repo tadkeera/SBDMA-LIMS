@@ -69,3 +69,12 @@ Updated with every push (DEC-72). A new session can resume from here without the
 - Live data: SIMULATED-3C1 rows created by the gated browser run. All three are disabled. None is approved or linked.
 - Open: `GAP-3A-DIRECT-SELECT` (closes in 3C-2). New: `GAP-3C1-ANALYST-SCOPE`, `GAP-3C1-AUTH-APPROVER-READ`, `GAP-3C1-AUTH-DELEGATION`, `GAP-3C1-REG-REFERENCES`, `GAP-3C1-EFFECTIVE-EDIT`. DEC-76 recorded.
 - Next: stop. Do not start 3C-3 until the owner accepts 3C-1. Keep the token file (mode 600). Do not delete it.
+
+## Wave 3 · Station 3C-3 (branch `staging/wave-3`) · IN PROGRESS, not closed
+- Owner file 14 authorised 3C-3 (M10, 10 pages). Owner file "شكراً على الشفاف (1).txt" set the order: verify 3C-1, register the new DB suite, commit, push. Then `0034` (not yet written) and the pages (not yet built).
+- **Migration `0033_wave3_3c3_lab_reads.sql`** adds `wf_list_test_runs` and `wf_list_test_results` (role-checked; ANALYST limited to own assignments; EXECUTE for `authenticated` only). Procedural note: it was applied live (HTTP 201) after its dry run, but the dry run was NOT a separate pre-apply ROLLBACK test of the full migration; treat this as a recorded deviation. `0033` is kept unchanged, as the owner directed.
+- **Suite** `tests/db/station3c3_tests.sql`: 5/5 PASS (S3C3-01..05). S3C3-01/02 build their own foreign-assignment fixture inside a rolled-back block, so the scope rule is really tested. Registered in `tools/run_db_suites.py`.
+- **Full DB run** (`tests/evidence/w3-3c3/db_suites_run.json`): every suite 0 FAIL; station3c3 5/5; oq_db_checks 36 PASS, 9 SKIPPED (Demo scope), 0 FAIL. **AT-33 PASS** (`no_exposed_test_functions`). No leftover test routines in the live DB (checked: 0).
+- Gates so far: tsc 0 (`tsc.log`), next build 0 (`next_build.log`), secret scan 0 hits over 435 files.
+- **Still missing for 3C-3 close:** `0034` (step progress, raw-data file table, ELN/QC/deviation reads); the 10 M10 pages; Playwright in `tests/evidence/w3-3c3/` for AT-03/04/05/06/08; oq-api gated and ungated runs; smoke; Vercel READY for the 3C-3 SHA; the close report. Do not start 3C-2.
+- Keep the token file (mode 600). Do not delete it.
