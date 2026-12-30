@@ -6,8 +6,11 @@
 - Done in 3A: `3A-0` gap note (`docs/WAVE3_3A0_GAP_NOTE.md`, stop condition NOT triggered); DEC-74 recorded; migrations `0027` (M06), `0028` (M10), `0029` (M08), `0030` (M09) dry-run in ROLLBACK, then applied to the live project; `tests/db/station3a_tests.sql` (13 checks, 13 PASS) registered in `tools/run_db_suites.py`.
 - DB gates on the live project after 3A: rls 25/25, integrity+wave1 64/64, wave2 31/31, 2C 16/16, 2C2 4/4, 2C3 4/4, 2C4b 5/5, 3A 13/13. 0 FAIL. AT-33 `no_exposed_test_functions` PASS.
 - DEC-67 on the live DB: `authenticated` has 0 non-SELECT grants on the Wave 3 tables.
-- Open for the owner: `test_results_validate` (migration 0011, a trigger function) matches the `test_%` name pattern. It is not a test helper and is not renamed. Decide whether AT-33's name filter should exclude trigger functions.
-- Not done yet in 3A: `npx tsc --noEmit` and the final push of this section (see the last commit); Vercel check of the new SHA; deletion of the uploaded token file and session env vars (waiting for the Vercel check, per owner file).
+- AT-33: `tests/db/oq_db_checks.sql` now also counts `test_%` routines. Exception: `prorettype = 'trigger'::regtype` only, which covers `test_results_validate` (migration 0011, production trigger, not renamed). Owner-approved (file 11). Live result: 0 exposed, PASS.
+- Migration `0031_wave3_dec67_select_hardening.sql` (owner file 11): revoked direct SELECT for `authenticated` on `documents`, `test_results`, `test_runs`. Kept SELECT, with RLS, on six Wave 3 tables that Wave 1/2 pages read directly: `calculation_versions` (dash/kpi), `capa_actions`, `deviations`, `oos_cases`, `quality_events` (dash/oos, dash/exec), `units_of_measure` (w1 options). Removing these would break existing pages. Owner decision needed: move those reads to `wf_*` in a Wave 3 page task.
+- Final gates after 0031 (live): all DB suites 0 FAIL (rls 25, integrity+wave1 64, wave2 31, 2C 16, 2C2 4, 2C3 4, 2C4b 5, 3A 13); AT-33 PASS; smoke 33/33 (`web/tests/smoke.mjs` on `next start`, port 3100); `tsc --noEmit` PASS.
+- Tokens: kept in `uploads/` (mode 600) for the rest of the system build, per owner file 11. Delete only on the owner's explicit instruction, at the end of the system.
+- Vercel: the preview of `5ac8a72` was still BUILDING at the last check. The final SHA's preview must reach READY and its URL is recorded here.
 - Next station: 3B. Stop after the 3A report, before 3B.
 
 ---
