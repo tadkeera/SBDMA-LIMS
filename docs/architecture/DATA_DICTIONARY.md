@@ -206,8 +206,8 @@ The 21 Phase 7 tables keep their 0007 and 0009 policies, except `test_requests`,
 
 - No new tables are created by 0020–0025. The Wave 2 data model comes from the 0014 normalisation and the Phase 7 tables.
 - Columns added: `requesters.active` (0023, soft disable, DEC-09), `test_runs.instrument_id` (0020, FK to `instruments`).
-- Policies: 14 `create policy` statements in 0020–0022 (RLS for the Wave 2 read and write paths).
-- Functions: 41 distinct `public.wf_*` functions. Writes run as `SECURITY DEFINER` with `wf_require_role`; `revoke … from public, anon`; `grant execute … to authenticated`. Reads go through `wf_list_*` RPCs (0020, 0024, 0025). `wf_record_training` is redefined in 0023 (status Completed/Expired).
+- Policies: 15 `create policy` statements in 0020–0022 (RLS for the Wave 2 read and write paths). Verified in 2C-4 by grep of the migration files.
+- Functions: 36 distinct `public.wf_*` functions defined in 0020–0025 (44 definitions; `wf_assign_test`, `wf_record_competency`, `wf_record_training` and others are redefined in later migrations). Writes run as `SECURITY DEFINER` with `wf_require_role`; `revoke … from public, anon`; `grant execute … to authenticated`. Reads go through `wf_list_*` RPCs (0020, 0024, 0025). `wf_record_training` is redefined in 0023 (status Completed/Expired).
 - Helper: `wf_is_analyst_only()` (0025).
-- Test-only functions are not kept in the live database. `run_station2c3_db_tests()` was created for the 2C-3 run and removed (verified 0 left behind).
+- Test-only functions are not kept in the live database. The DB test harness (`tests/db/*.sql`) installs `run_*_tests` and `rls_test_count` functions for each run. In 2C-4 these were executed (0 FAIL) and then dropped: `rls_test_count(uuid, text)`, `run_db_integrity_tests`, `run_rls_tests`, `run_rls_tests_0017`, `run_wave1_db_tests`, `run_wave2_db_tests`, `run_station2c_db_tests`, `run_station2c2_db_tests`, `run_station2c3_db_tests`. Verified: no `run_*` or `rls_test_count` routines remain. The harness files reinstall them for the next run.
 - Gaps (no table exists, none invented): schedules, qualifications (IQ/OQ/PQ), column usage, maintenance work orders, SOP links, test parameters, training requirements, user picker (GAP-2C3-*).

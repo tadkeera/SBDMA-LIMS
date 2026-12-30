@@ -1,0 +1,412 @@
+{
+ "run": "OQ-W1-20261230-1801",
+ "marker": "SIMULATED",
+ "gate": "RUN_MUTATING_OQ=1",
+ "entries": [
+  {
+   "at": "AT-03",
+   "step": "test assignment: no Registered sample available in the form (open)",
+   "outcome": "FAIL",
+   "note": "no Registered samples in the database",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:01:29.176Z"
+  },
+  {
+   "at": "AT-01",
+   "step": "create request in Draft",
+   "method": "POST",
+   "path": "/api/v1/requests",
+   "status": 201,
+   "outcome": "PASS",
+   "when": "2026-12-30T18:01:54.534Z"
+  },
+  {
+   "at": "AT-01",
+   "step": "stale submit refused (optimistic lock)",
+   "method": "POST",
+   "path": "/api/v1/requests/5b74c346-e711-4a54-9fa7-2ca826b73ea1/submit",
+   "status": 409,
+   "outcome": "PASS",
+   "note": "VERSION_CONFLICT",
+   "when": "2026-12-30T18:01:55.223Z"
+  },
+  {
+   "at": "AT-01",
+   "step": "submit with current version",
+   "method": "POST",
+   "path": "/api/v1/requests/5b74c346-e711-4a54-9fa7-2ca826b73ea1/submit",
+   "status": 200,
+   "outcome": "PASS",
+   "when": "2026-12-30T18:01:56.111Z"
+  },
+  {
+   "at": "AT-01",
+   "step": "receive sample (sample_no assigned)",
+   "method": "POST",
+   "path": "/api/v1/requests/5b74c346-e711-4a54-9fa7-2ca826b73ea1/receive",
+   "status": 201,
+   "outcome": "PASS",
+   "note": "SMP-2026-00686",
+   "when": "2026-12-30T18:01:56.798Z"
+  },
+  {
+   "at": "AT-01",
+   "step": "evidence upload (PNG) registered with SHA-256",
+   "method": "POST",
+   "path": "/api/v1/samples/f69cd56f-ead5-439a-a318-a1d80621e6e0/evidence",
+   "status": 201,
+   "outcome": "PASS",
+   "note": "hash_match=true",
+   "when": "2026-12-30T18:01:58.278Z"
+  },
+  {
+   "at": "AT-02",
+   "step": "move to Under_Accession",
+   "method": "POST",
+   "path": "/api/v1/samples/0c7cded3-7054-4c03-a6a1-c70c89added3/status",
+   "status": 200,
+   "outcome": "PASS",
+   "when": "2026-12-30T18:02:05.354Z"
+  },
+  {
+   "at": "AT-02",
+   "step": "rejection without a reason refused",
+   "method": "POST",
+   "path": "/api/v1/samples/0c7cded3-7054-4c03-a6a1-c70c89added3/status",
+   "status": 422,
+   "outcome": "PASS",
+   "note": "VALIDATION",
+   "when": "2026-12-30T18:02:05.975Z"
+  },
+  {
+   "at": "AT-02",
+   "step": "stale version refused (optimistic lock)",
+   "method": "POST",
+   "path": "/api/v1/samples/0c7cded3-7054-4c03-a6a1-c70c89added3/status",
+   "status": 409,
+   "outcome": "PASS",
+   "note": "VERSION_CONFLICT",
+   "when": "2026-12-30T18:02:06.589Z"
+  },
+  {
+   "at": "AT-02",
+   "step": "rejection with reason recorded",
+   "method": "POST",
+   "path": "/api/v1/samples/0c7cded3-7054-4c03-a6a1-c70c89added3/status",
+   "status": 200,
+   "outcome": "PASS",
+   "when": "2026-12-30T18:02:07.241Z"
+  },
+  {
+   "at": "AT-30",
+   "step": "handover to ANALYST recorded",
+   "method": "POST",
+   "path": "/api/v1/samples/59fbd4c0-089f-47cc-a713-a78cb7b23e2a/handover",
+   "status": 201,
+   "outcome": "PASS",
+   "when": "2026-12-30T18:02:21.891Z"
+  },
+  {
+   "at": "AT-30",
+   "step": "recipient acknowledges receipt",
+   "method": "POST",
+   "path": "/api/v1/custody/623538f6-27af-47ad-8014-5234f49c2c71/acknowledge",
+   "status": 201,
+   "outcome": "PASS",
+   "when": "2026-12-30T18:02:25.264Z"
+  },
+  {
+   "at": "AT-30",
+   "step": "second acknowledgement refused (409)",
+   "method": "POST",
+   "path": "/api/v1/custody/623538f6-27af-47ad-8014-5234f49c2c71/acknowledge",
+   "status": 409,
+   "outcome": "PASS",
+   "note": "ALREADY_ACKNOWLEDGED",
+   "when": "2026-12-30T18:02:25.919Z"
+  },
+  {
+   "at": "AT-31",
+   "step": "direct UPDATE on custody_events refused (reception)",
+   "method": "PATCH",
+   "path": "rest/v1/custody_events",
+   "status": 403,
+   "outcome": "PASS",
+   "when": "2026-12-30T18:02:47.129Z"
+  },
+  {
+   "at": "AT-31",
+   "step": "direct DELETE on custody_events refused (reception)",
+   "method": "DELETE",
+   "path": "rest/v1/custody_events",
+   "status": 403,
+   "outcome": "PASS",
+   "when": "2026-12-30T18:02:47.377Z"
+  },
+  {
+   "at": "AT-31",
+   "step": "direct UPDATE on custody_events refused (qa)",
+   "method": "PATCH",
+   "path": "rest/v1/custody_events",
+   "status": 403,
+   "outcome": "PASS",
+   "when": "2026-12-30T18:02:49.962Z"
+  },
+  {
+   "at": "AT-31",
+   "step": "direct DELETE on custody_events refused (qa)",
+   "method": "DELETE",
+   "path": "rest/v1/custody_events",
+   "status": 403,
+   "outcome": "PASS",
+   "when": "2026-12-30T18:02:50.173Z"
+  },
+  {
+   "at": "AT-31",
+   "step": "QA correction creates a linked event",
+   "method": "POST",
+   "path": "/api/v1/custody/bbd74756-a542-4379-9f51-8716bf15269f/correct",
+   "status": 201,
+   "outcome": "PASS",
+   "note": "original_kept=true",
+   "when": "2026-12-30T18:02:56.031Z"
+  },
+  {
+   "at": "AT-32",
+   "step": "handover recorded with Seal_Intact",
+   "method": "POST",
+   "path": "/api/v1/samples/d6dd80f8-44a3-4621-bb58-f4e2df3b44a6/handover",
+   "status": 201,
+   "outcome": "PASS",
+   "when": "2026-12-30T18:03:09.509Z"
+  },
+  {
+   "at": "AT-32",
+   "step": "mismatched seal acknowledged (Seal_Broken vs Seal_Intact)",
+   "method": "POST",
+   "path": "/api/v1/custody/ae753dd2-ebb6-42bf-a590-526346cf1932/acknowledge",
+   "status": 201,
+   "outcome": "PASS",
+   "when": "2026-12-30T18:03:15.088Z"
+  },
+  {
+   "at": "AT-32",
+   "step": "quality event CUSTODY_NONCONFORMANCE opened (QA view)",
+   "outcome": "PASS",
+   "note": "rows=1",
+   "when": "2026-12-30T18:03:20.616Z"
+  },
+  {
+   "at": "AT-32",
+   "step": "intake blocked while the sample is On_Hold (reception)",
+   "method": "POST",
+   "path": "/api/v1/samples/d6dd80f8-44a3-4621-bb58-f4e2df3b44a6/status",
+   "status": 403,
+   "outcome": "PASS",
+   "note": "FORBIDDEN",
+   "when": "2026-12-30T18:03:23.874Z"
+  },
+  {
+   "at": "AT-13",
+   "step": "forbidden state for ANALYST: /dash/exec",
+   "method": "GET",
+   "path": "/ar/dash/exec",
+   "status": 200,
+   "outcome": "PASS",
+   "note": "permission_message=true tables=0",
+   "when": "2026-12-30T18:03:35.930Z"
+  },
+  {
+   "at": "AT-13",
+   "step": "forbidden state for ANALYST: /dash/kpi",
+   "method": "GET",
+   "path": "/ar/dash/kpi",
+   "status": 200,
+   "outcome": "PASS",
+   "note": "permission_message=true tables=0",
+   "when": "2026-12-30T18:03:39.215Z"
+  },
+  {
+   "at": "AT-13",
+   "step": "forbidden state for ANALYST: /dash/dept",
+   "method": "GET",
+   "path": "/ar/dash/dept",
+   "status": 200,
+   "outcome": "PASS",
+   "note": "permission_message=true tables=0",
+   "when": "2026-12-30T18:03:42.482Z"
+  },
+  {
+   "at": "AT-13",
+   "step": "forbidden state for ANALYST: /dash/oos",
+   "method": "GET",
+   "path": "/ar/dash/oos",
+   "status": 200,
+   "outcome": "PASS",
+   "note": "permission_message=true tables=0",
+   "when": "2026-12-30T18:03:46.105Z"
+  },
+  {
+   "at": "AT-13",
+   "step": "forbidden state for ANALYST: /dash/workload",
+   "method": "GET",
+   "path": "/ar/dash/workload",
+   "status": 200,
+   "outcome": "PASS",
+   "note": "permission_message=true tables=0",
+   "when": "2026-12-30T18:03:49.493Z"
+  },
+  {
+   "at": "AT-13",
+   "step": "forbidden state for ANALYST: /smp/req-list",
+   "method": "GET",
+   "path": "/ar/smp/req-list",
+   "status": 200,
+   "outcome": "PASS",
+   "note": "permission_message=true tables=0",
+   "when": "2026-12-30T18:03:53.960Z"
+  },
+  {
+   "at": "AT-13",
+   "step": "forbidden state for ANALYST: /smp/req-new",
+   "method": "GET",
+   "path": "/ar/smp/req-new",
+   "status": 200,
+   "outcome": "PASS",
+   "note": "permission_message=true tables=0",
+   "when": "2026-12-30T18:03:57.518Z"
+  },
+  {
+   "at": "AT-13",
+   "step": "forbidden state for ANALYST: /smp/intake",
+   "method": "GET",
+   "path": "/ar/smp/intake",
+   "status": 200,
+   "outcome": "PASS",
+   "note": "permission_message=true tables=0",
+   "when": "2026-12-30T18:04:00.807Z"
+  },
+  {
+   "at": "AT-13",
+   "step": "forbidden state for ANALYST: /smp/accession",
+   "method": "GET",
+   "path": "/ar/smp/accession",
+   "status": 200,
+   "outcome": "PASS",
+   "note": "permission_message=true tables=0",
+   "when": "2026-12-30T18:04:04.145Z"
+  },
+  {
+   "at": "AT-13",
+   "step": "forbidden state for ANALYST: /smp/locations",
+   "method": "GET",
+   "path": "/ar/smp/locations",
+   "status": 200,
+   "outcome": "PASS",
+   "note": "permission_message=true tables=0",
+   "when": "2026-12-30T18:04:07.393Z"
+  },
+  {
+   "at": "AT-13",
+   "step": "forbidden state for ANALYST: /smp/reject",
+   "method": "GET",
+   "path": "/ar/smp/reject",
+   "status": 200,
+   "outcome": "PASS",
+   "note": "permission_message=true tables=0",
+   "when": "2026-12-30T18:04:10.679Z"
+  },
+  {
+   "at": "AT-13",
+   "step": "forbidden state for ANALYST: /rpt/custody",
+   "method": "GET",
+   "path": "/ar/rpt/custody",
+   "status": 200,
+   "outcome": "PASS",
+   "note": "permission_message=true tables=0",
+   "when": "2026-12-30T18:04:13.993Z"
+  },
+  {
+   "at": "W1-UI",
+   "step": "reception saves a request through the form (success shown)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:04:35.161Z"
+  },
+  {
+   "at": "W1-UI",
+   "step": "too-short reason refused by the server and shown (VALIDATION)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:04:37.219Z"
+  },
+  {
+   "at": "AT-05",
+   "step": "self-assessment refused in the form (SELF_ASSESSMENT)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:04:44.816Z"
+  },
+  {
+   "at": "AT-05",
+   "step": "competency assessment of another analyst saved through the form",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:04:45.672Z"
+  },
+  {
+   "at": "AT-05",
+   "step": "self method authorization refused in the form (SELF_AUTHORIZATION)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:04:48.078Z"
+  },
+  {
+   "at": "AT-05",
+   "step": "self instrument authorization refused in the form (SELF_AUTHORIZATION)",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:04:53.122Z"
+  },
+  {
+   "at": "AT-04",
+   "step": "instrument OQ-W1-20261230-1801-INST registered through the form",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:04:58.077Z"
+  },
+  {
+   "at": "AT-04",
+   "step": "FAIL calibration recorded with certificate through the form",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:05:02.009Z"
+  },
+  {
+   "at": "AT-04",
+   "step": "register shows the instrument out of service after the FAIL calibration",
+   "outcome": "PASS",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:05:23.471Z"
+  },
+  {
+   "at": "AT-03",
+   "step": "test assignment: no Registered sample available in the form (open)",
+   "outcome": "FAIL",
+   "note": "no Registered samples in the database",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:05:31.311Z"
+  }
+ ]
+}

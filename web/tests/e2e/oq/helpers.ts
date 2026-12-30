@@ -10,7 +10,7 @@ export const SUPA = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
 export const ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '';
 
 export type Role = 'admin' | 'analyst' | 'qa';
-export type Persona = Role | 'reception' | 'dept';
+export type Persona = Role | 'reception' | 'dept' | 'trainco' | 'instoff';
 
 const ACCOUNTS: Record<Persona, string> = {
   admin: 'demo.admin@example.com',
@@ -18,6 +18,8 @@ const ACCOUNTS: Record<Persona, string> = {
   qa: 'demo.qa@example.com',
   reception: 'reception.test@sbdma-lims.invalid',
   dept: 'dept-manager.test@sbdma-lims.invalid',
+  trainco: 'training-coordinator.test@sbdma-lims.invalid',
+  instoff: 'instrument-officer.test@sbdma-lims.invalid',
 };
 
 function passwordFor(email: string): string {

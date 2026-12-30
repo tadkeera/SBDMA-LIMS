@@ -1,0 +1,16 @@
+{
+ "run": "OQ-W1-20261230-1800",
+ "marker": "SIMULATED",
+ "gate": "RUN_MUTATING_OQ=1",
+ "entries": [
+  {
+   "at": "AT-03",
+   "step": "department manager assigns a test through the form (server refused)",
+   "outcome": "FAIL",
+   "note": "SAMPLE_NOT_ASSIGNABLE: The sample is not in a state that accepts assignments.\nرمز التتبع: 883631ec-c256-4a9d-8ae3-5c8091",
+   "method": "UI",
+   "path": "browser",
+   "when": "2026-12-30T18:01:00.246Z"
+  }
+ ]
+}

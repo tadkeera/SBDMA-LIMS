@@ -1,6 +1,6 @@
 # OQ baseline run (AT-01 .. AT-34), SBDMA-LIMS-VAL-OQ-001 v1.0
 
-Run time: 2026-12-30 17:24 UTC. Project: SBDMA-LIMS (`fuibcbzujdhrbwrnkzxu`). Data: synthetic, DEMO/SIMULATED (DEC-07). Free plan (DEC-19).
+Run time: 2026-12-30 18:09 UTC. Project: SBDMA-LIMS (`fuibcbzujdhrbwrnkzxu`). Data: synthetic, DEMO/SIMULATED (DEC-07). Free plan (DEC-19).
 
 This is an automated baseline run. It is **not** the formal OQ execution: the OQ master still needs an executed/QA sign-off per row (`QA_SignOff` is empty). No lab or third-party sign-off is recorded here (DEC-49, MBS §20).
 
@@ -16,7 +16,7 @@ This is an automated baseline run. It is **not** the formal OQ execution: the OQ
 
 Owner decision (2026-12-28): DEFERRED (AT-14, AT-34) is reported as its own category. Their DB config check passes, but that is not a restore or portability test, so it does not make them PARTIAL.
 
-Evidence items: DB catalog checks 44, API checks 83, browser tests 52.
+Evidence items: DB catalog checks 44, API checks 83, browser tests 56.
 
 Roll-up rule: FAIL if any item fails; DEFERRED if any item is deferred by decision (DEC-55) and not failed; PASS only if every item passes with no partial or skipped part; PARTIAL if some part passes and some part is skipped or partial; DEFERRED or SKIPPED if nothing passes (reason shown).
 
@@ -27,8 +27,8 @@ Roll-up rule: FAIL if any item fails; DEFERRED if any item is deferred by decisi
 | AT-01 | إدارة العينات (M02) | P0 - High | PARTIAL | **PARTIAL** | PASS | PASS | mixed (PARTIAL,PASS) |
 | AT-02 | إدارة العينات (M02) | P0 - High | NOT_IN_DEMO | **PASS** | PASS | PASS | PASS |
 | AT-03 | إدارة الاختبارات (M05) | P0 - High | NOT_IN_DEMO | **PARTIAL** | skip (NOT_IN_DEMO) | PASS | skip (NOT_IN_DEMO) |
-| AT-04 | إدارة الأجهزة والمعايرة (M07) | P0 - High | NOT_IN_DEMO | **PARTIAL** | PASS | PASS | skip (NOT_IN_DEMO) |
-| AT-05 | التدريب وكفاءة المحللين (M13) | P0 - High | NOT_IN_DEMO | **PARTIAL** | PASS | PASS | skip (NOT_IN_DEMO) |
+| AT-04 | إدارة الأجهزة والمعايرة (M07) | P0 - High | NOT_IN_DEMO | **PARTIAL** | PASS | PASS | mixed (PASS,skip) |
+| AT-05 | التدريب وكفاءة المحللين (M13) | P0 - High | NOT_IN_DEMO | **PARTIAL** | PASS | PASS | mixed (PASS,skip) |
 | AT-06 | تسجيل النتائج والمواصفات (M10/M06) | P0 - High | NOT_IN_DEMO | **PARTIAL** | PASS | - | skip (NOT_IN_DEMO) |
 | AT-07 | إدارة نتائج خارج المواصفة OOS (M06) | P0 - High | NOT_IN_DEMO | **PARTIAL** | PASS | skip (NOT_IN_DEMO) | skip (NOT_IN_DEMO) |
 | AT-08 | إعادة الاختبار (M10/M06) | P0 - High | NOT_IN_DEMO | **PENDING_WAVE** | skip (NOT_IN_DEMO) | skip (NOT_IN_DEMO) | skip (NOT_IN_DEMO) |
@@ -91,26 +91,29 @@ Roll-up rule: FAIL if any item fails; DEFERRED if any item is deferred by decisi
 - [API] `PASS` W2-dept-read: department directory readable by DEPT_MANAGER (200) — status=200
 - [API] `PASS` W2-dosage-read: pharmaceutical forms readable by DEPT_MANAGER (200) — status=200
 - [API] `PASS` W2-test-read: test catalogue readable by DEPT_MANAGER (DEMO-TST-TEXT listed) — status=200 n=4
-- [API] `PASS` W2-G-spec-draft: OQ-W2-20261230-1720 assign with a Draft spec refused (422 SPEC_VERSION_NOT_APPROVED) — status=422 code=SPEC_VERSION_NOT_APPROVED
-- [API] `PASS` W2-G-dup: OQ-W2-20261230-1720 assign of an already-assigned test refused (409 ALREADY_ASSIGNED) — status=409 code=ALREADY_ASSIGNED
-- [API] `PASS` W2-G-dept-scope: OQ-W2-20261230-1720 DEPT_MANAGER scoped to DEMO-MICRO refused on DEMO-QC (403 DEPT_SCOPE_MISMATCH) — status=403 code=DEPT_SCOPE_MISMATCH
+- [API] `PASS` W2-G-spec-draft: OQ-W2-20261230-1758 assign with a Draft spec refused (422 SPEC_VERSION_NOT_APPROVED) — status=422 code=SPEC_VERSION_NOT_APPROVED
+- [API] `PASS` W2-G-dup: OQ-W2-20261230-1758 assign of an already-assigned test refused (409 ALREADY_ASSIGNED) — status=409 code=ALREADY_ASSIGNED
+- [API] `PASS` W2-G-dept-scope: OQ-W2-20261230-1758 DEPT_MANAGER scoped to DEMO-MICRO refused on DEMO-QC (403 DEPT_SCOPE_MISMATCH) — status=403 code=DEPT_SCOPE_MISMATCH
 - [E2E] `SKIP:NOT_IN_DEMO` AT-03 OQ scenario (إدارة الاختبارات (M05)): browser test (not executed) — NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.
+- [E2E] `SKIP:NOT_IN_DEMO` AT-03 UI: department manager assigns a test to a sample through the form (saved, or refused with the server code): browser test (not executed) — skipped
 
 ### AT-04 — PARTIAL
 - [DB] `PASS` ck_instruments_status_values: DB catalog check — calibration and out-of-service states (0014)
 - [API] `PASS` W2-inst-read: instruments: SIM-W2-OK-01 Active, SIM-W2-EXP-01 Calibration_Expired — status=200 ok=Active exp=Calibration_Expired
 - [API] `PASS` W2-cal-validate: calibration without a certificate refused (422 VALIDATION) — status=422
-- [API] `PASS` W2-G-cal-expired: OQ-W2-20261230-1720 start run on expired instrument refused (422 CALIBRATION_EXPIRED) — status=422 code=CALIBRATION_EXPIRED
-- [API] `PASS` W2-G-run-ok: OQ-W2-20261230-1720 start run on valid instrument allowed (201) — status=201 run=051582bc-7106-4608-b97b-8e20b8ed0035 code=null
+- [API] `PASS` W2-G-cal-expired: OQ-W2-20261230-1758 start run on expired instrument refused (422 CALIBRATION_EXPIRED) — status=422 code=CALIBRATION_EXPIRED
+- [API] `PASS` W2-G-run-ok: OQ-W2-20261230-1758 start run on valid instrument allowed (201) — status=201 run=b1393036-7f87-4509-9fda-8a223b1939a6 code=null
 - [E2E] `SKIP:NOT_IN_DEMO` AT-04 OQ scenario (إدارة الأجهزة والمعايرة (M07)): browser test (not executed) — NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.
+- [E2E] `PASS` AT-04 UI: a SIMULATED instrument is registered, a FAIL calibration with certificate is recorded, and the register shows it out of service: browser test
 
 ### AT-05 — PARTIAL
 - [DB] `PASS` competency_assessor_not_self: DB catalog check — 0014
 - [DB] `PASS` instrument_auth_not_self: DB catalog check — 0014
-- [API] `PASS` W2-G-self-assess: OQ-W2-20261230-1720 self-assessment refused (403 SELF_ASSESSMENT) — status=403 code=SELF_ASSESSMENT
-- [API] `PASS` W2-G-self-auth: OQ-W2-20261230-1720 self method-authorization refused (403 SELF_AUTHORIZATION) — status=403 code=SELF_AUTHORIZATION
-- [API] `PASS` W2-G-self-inst: OQ-W2-20261230-1720 self instrument-authorization refused (403 SELF_AUTHORIZATION) — status=403 code=SELF_AUTHORIZATION
+- [API] `PASS` W2-G-self-assess: OQ-W2-20261230-1758 self-assessment refused (403 SELF_ASSESSMENT) — status=403 code=SELF_ASSESSMENT
+- [API] `PASS` W2-G-self-auth: OQ-W2-20261230-1758 self method-authorization refused (403 SELF_AUTHORIZATION) — status=403 code=SELF_AUTHORIZATION
+- [API] `PASS` W2-G-self-inst: OQ-W2-20261230-1758 self instrument-authorization refused (403 SELF_AUTHORIZATION) — status=403 code=SELF_AUTHORIZATION
 - [E2E] `SKIP:NOT_IN_DEMO` AT-05 OQ scenario (التدريب وكفاءة المحللين (M13)): browser test (not executed) — NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.
+- [E2E] `PASS` AT-05 UI: self-assessment refused; another analyst assessed; self-authorization refused (method and instrument): browser test
 
 ### AT-06 — PARTIAL
 - [DB] `PASS` rounding_rule_list: DB catalog check — DEC-57 list (0014)
@@ -290,9 +293,9 @@ Roll-up rule: FAIL if any item fails; DEFERRED if any item is deferred by decisi
 - [API] `PASS` W2-br15-products-analyst: BR-15: ANALYST product rows carry no manufacturer_id — status=200 rows=1
 - [API] `PASS` W2-evidence-analyst: ANALYST refused SOP upload (403 FORBIDDEN_ROLE, no upload) — status=403 code=FORBIDDEN_ROLE
 - [API] `PASS` W2-corr: correlation id echoed on a Wave 2 refusal — header=7c1e2d3f-4a5b-4c6d-8e7f-9a0b1c2d3e4f
-- [API] `PASS` W2-G-evidence-cal: OQ-W2-20261230-1720 INSTRUMENT_OFFICER uploads a calibration certificate (201) — status=201 code=null doc=39a1731a-ac3c-4ff5-bcf6-c8ec5c8ae675
-- [API] `PASS` W2-G-evidence-io-tr: OQ-W2-20261230-1720 INSTRUMENT_OFFICER refused for a training record (403) — status=403 code=FORBIDDEN_ROLE
-- [API] `PASS` W2-G-evidence-tr: OQ-W2-20261230-1720 TRAINING_COORDINATOR uploads a training record (201) — status=201 code=null doc=58f19049-23f3-48d5-b52d-0a66a31e491a
+- [API] `PASS` W2-G-evidence-cal: OQ-W2-20261230-1758 INSTRUMENT_OFFICER uploads a calibration certificate (201) — status=201 code=null doc=0545fea6-1195-4d6d-ab28-02dcdc9bd846
+- [API] `PASS` W2-G-evidence-io-tr: OQ-W2-20261230-1758 INSTRUMENT_OFFICER refused for a training record (403) — status=403 code=FORBIDDEN_ROLE
+- [API] `PASS` W2-G-evidence-tr: OQ-W2-20261230-1758 TRAINING_COORDINATOR uploads a training record (201) — status=201 code=null doc=650858b4-b7e9-4cec-a660-1d68e229c1a5
 - [API] `PASS` W2C2-analyst-requesters: ANALYST refused /api/v1/requesters (403 FORBIDDEN_ROLE) — status=403 code=FORBIDDEN_ROLE
 - [API] `PASS` W2C2-analyst-batches: ANALYST refused /api/v1/batches (403 FORBIDDEN_ROLE) — status=403 code=FORBIDDEN_ROLE
 - [API] `PASS` W2C2-analyst-matrix-links: ANALYST refused /api/v1/matrix-links (403 FORBIDDEN_ROLE) — status=403 code=FORBIDDEN_ROLE

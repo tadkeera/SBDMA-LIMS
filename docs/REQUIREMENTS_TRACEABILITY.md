@@ -202,7 +202,7 @@ Note: module M06 also carries OOS/Quality pages (QLT) and M10 carries LES pages.
 
 ## Wave 2 status (Station 2C-4, 2026-12-30)
 - Roll-up for AT-01..AT-34: `docs/validation/OQ_RUN_WAVE2_2C4_PENDING_WAVE.md` (status **PENDING_WAVE**; not a QA sign-off, `QA_SignOff` empty, DEC-49). Coverage map: `docs/architecture/AT_COVERAGE_MAP_WAVE2_2C4.csv`.
-- AT-03, AT-04, AT-05: **PARTIAL**. The DB and API layers pass. The browser (E2E) layer is still a `test.fixme` skeleton in `web/tests/e2e/oq/02-testing-instruments-training.spec.ts` and is not closed.
-- GAP-W1-UI-FORM-E2E: **open**. The Wave 1 browser specs drive the API, not the React forms. Click-and-submit form tests are not written yet.
+- AT-03, AT-04, AT-05: **PARTIAL** (2C-4). DB and API layers pass. AT-04 and AT-05 UI form tests pass (`web/tests/e2e/oq/08-ui-forms-wave1-wave2.spec.ts`, evidence `w1-OQ-W1-20261230-1805.json`). AT-03 UI is open: it needs a `Registered` sample (accession not yet run). Other `test.fixme` items in `02-testing-instruments-training.spec.ts` stay skipped.
+- GAP-W1-UI-FORM-E2E: **PARTIAL** (2C-4). The Wave 1 registration form is clicked through (save and VALIDATION refusal, PASS). The other Wave 1 forms are not yet covered by UI tests.
 - Gated OQ runs: API 61 PASS, 0 FAIL (`tests/evidence/oq-latest/api-results.json`). Playwright 24 passed, 0 failed, 28 skipped (fixme skeletons and ungated-only).
 - DB suites (live): RLS 25/25, Integrity + Wave 1 64/64, Wave 2 31/31, Station 2C 16/16, OQ DB checks 35 PASS, 0 FAIL, 9 SKIPPED (NOT_IN_DEMO / DEFERRED / no check defined). 2C-3 DB 4/4.

@@ -1,9 +1,9 @@
 at,area,phase9_status,status,evidence,gap_note
 AT-01,إدارة العينات (M02),PARTIAL,PARTIAL,API-AT01-a; AT-01 read: synthetic sample visible to SUPER_ADMIN; samples_request_fk; samples_sample_no_unique; samples_status_chk_lifecycle,OQ run 2026-12-28; see docs/validation/OQ_BASELINE_RUN_2026-12-28.md
 AT-02,إدارة العينات (M02),NOT_IN_DEMO,PARTIAL,samples_status_chk_exists,OQ run 2026-12-28; see docs/validation/OQ_BASELINE_RUN_2026-12-28.md
-AT-03,إدارة الاختبارات (M05),NOT_IN_DEMO,SKIPPED (NOT_IN_DEMO),(none executed),OQ run 2026-12-28; see docs/validation/OQ_BASELINE_RUN_2026-12-28.md
-AT-04,إدارة الأجهزة والمعايرة (M07),NOT_IN_DEMO,PARTIAL,ck_instruments_status_values,OQ run 2026-12-28; see docs/validation/OQ_BASELINE_RUN_2026-12-28.md
-AT-05,التدريب وكفاءة المحللين (M13),NOT_IN_DEMO,PARTIAL,competency_assessor_not_self; instrument_auth_not_self,OQ run 2026-12-28; see docs/validation/OQ_BASELINE_RUN_2026-12-28.md
+AT-03,إدارة الاختبارات (M05),NOT_IN_DEMO,PARTIAL,AT-03 UI open (no Registered sample; SAMPLE_NOT_ASSIGNABLE is the correct refusal). API PASS (2C-4 OQ-W1-20261230-1805 and api-results.json). DB suite wave2 PASS 31/31.,OQ 2C-4 (PENDING_WAVE): UI test needs accession to Registered; see tests/evidence/oq-latest/W2_STATION_2C4_REPORT.md
+AT-04,إدارة الأجهزة والمعايرة (M07),NOT_IN_DEMO,PARTIAL,"AT-04 UI PASS: instrument registered, FAIL calibration with certificate, out of service (w1-OQ-W1-20261230-1805). DB PASS. API PASS. Other fixme items still skipped (02-testing-instruments-training.spec.ts).",OQ 2C-4 (PENDING_WAVE): mixed PASS/skip in E2E; see W2_STATION_2C4_REPORT.md
+AT-05,التدريب وكفاءة المحللين (M13),NOT_IN_DEMO,PARTIAL,"AT-05 UI PASS: self-assessment refused, other analyst assessed, self method and instrument authorization refused (w1-OQ-W1-20261230-1805). DB PASS. API PASS. Other fixme items still skipped.",OQ 2C-4 (PENDING_WAVE): mixed PASS/skip in E2E; see W2_STATION_2C4_REPORT.md
 AT-06,تسجيل النتائج والمواصفات (M10/M06),NOT_IN_DEMO,PARTIAL,rounding_rule_list; significant_figures_range,OQ run 2026-12-28; see docs/validation/OQ_BASELINE_RUN_2026-12-28.md
 AT-07,إدارة نتائج خارج المواصفة OOS (M06),NOT_IN_DEMO,PARTIAL,oos_phase_list,OQ run 2026-12-28; see docs/validation/OQ_BASELINE_RUN_2026-12-28.md
 AT-08,إعادة الاختبار (M10/M06),NOT_IN_DEMO,SKIPPED (NOT_IN_DEMO),(none executed),OQ run 2026-12-28; see docs/validation/OQ_BASELINE_RUN_2026-12-28.md
