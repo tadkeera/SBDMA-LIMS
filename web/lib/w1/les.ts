@@ -33,3 +33,10 @@ export const OWNER_LABEL = {
   ar: "معتمدة من المالك — غير مؤكدة من المختبر",
   en: "Owner-approved, not yet confirmed by the lab",
 };
+
+// Batch 2 shapes (Station 3C-3): ELN entries and steps, run documents, QC runs, deviations.
+export type ElnStep = { step_no: number; content: string; recorded_at: string };
+export type ElnEntry = { id: string; run_id: string; status: string | null; signed_at: string | null; created_at: string; steps: ElnStep[] };
+export type RunDoc = { id: string; run_id: string; kind: string; title: string; content_hash: string; status: string | null; created_at: string };
+export type QcRun = { id: string; run_id: string; qc_type: string; control_lot_id: string | null; outcome: string | null; reviewer: string | null; created_at: string };
+export type Deviation = { id: string; quality_event_id: string | null; description: string; severity: string | null; status: string | null; created_at: string };

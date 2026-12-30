@@ -42,6 +42,11 @@ export const NAV: NavItem[] = [
   { key: "lesMyWork", href: "/les/my-work", perm: null, role: null, roles: ["ANALYST", "DEPT_MANAGER", "TECH_REVIEWER"], label: { ar: "مهامي اليومية", en: "My tasks" } },
   { key: "lesAssigned", href: "/les/assigned", perm: null, role: null, roles: ["ANALYST", "DEPT_MANAGER", "TECH_REVIEWER", "QA_OFFICER"], label: { ar: "العينات المسندة للمحلل", en: "Assigned samples" } },
   { key: "lesHistory", href: "/les/history", perm: null, role: null, roles: ["ANALYST", "TECH_REVIEWER", "DEPT_MANAGER", "QA_OFFICER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR"], label: { ar: "سجل وتاريخ الاختبارات", en: "Testing history" } },
+  { key: "lesSteps", href: "/les/steps", perm: null, role: null, roles: ["ANALYST", "TECH_REVIEWER", "QA_OFFICER", "AUDITOR"], label: { ar: "خطوات التنفيذ", en: "LES steps" } },
+  { key: "lesEln", href: "/les/eln", perm: null, role: null, roles: ["ANALYST", "TECH_REVIEWER", "QA_OFFICER", "LAB_DIRECTOR", "AUDITOR"], label: { ar: "دفتر المختبر", en: "ELN notebook" } },
+  { key: "lesRaw", href: "/les/raw", perm: null, role: null, roles: ["ANALYST", "TECH_REVIEWER", "QA_OFFICER", "AUTH_APPROVER", "AUDITOR"], label: { ar: "البيانات الخام", en: "Raw data" } },
+  { key: "lesQc", href: "/les/qc", perm: null, role: null, roles: ["ANALYST", "TECH_REVIEWER", "QA_OFFICER", "AUDITOR"], label: { ar: "ضبط الجودة", en: "QC entry" } },
+  { key: "lesDeviation", href: "/les/deviation", perm: null, role: null, roles: ["ANALYST", "TECH_REVIEWER", "DEPT_MANAGER", "QA_OFFICER", "AUDITOR"], label: { ar: "رصد الانحرافات", en: "Deviations" } },
 ];
 
 /**

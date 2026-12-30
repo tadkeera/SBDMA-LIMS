@@ -86,6 +86,11 @@ export const W1_PAGES: W1Page[] = [
   { id: "PG-LES-RUN", module: "M10", route: "/les/run", ar: "مساحة تنفيذ التشغيل المختبري", en: "Test run workspace", roles: ["ANALYST", "DEPT_MANAGER", "TECH_REVIEWER", "QA_OFFICER", "AUDITOR"] },
   { id: "PG-LES-RESULTS", module: "M10", route: "/les/results", ar: "إدخال النتائج المختبرية", en: "Result entry", roles: ["ANALYST", "TECH_REVIEWER", "QA_OFFICER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR"] },
   { id: "PG-LES-HISTORY", module: "M10", route: "/les/history", ar: "سجل وتاريخ الاختبارات", en: "Testing history", roles: ["ANALYST", "TECH_REVIEWER", "DEPT_MANAGER", "QA_OFFICER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-LES-STEPS", module: "M10", route: "/les/steps", ar: "خطوات التنفيذ المعيارية", en: "LES steps", roles: ["ANALYST", "TECH_REVIEWER", "QA_OFFICER", "AUDITOR"] },
+  { id: "PG-LES-ELN", module: "M10", route: "/les/eln", ar: "دفتر المختبر الإلكتروني", en: "ELN notebook", roles: ["ANALYST", "TECH_REVIEWER", "QA_OFFICER", "LAB_DIRECTOR", "AUDITOR"] },
+  { id: "PG-LES-RAW", module: "M10", route: "/les/raw", ar: "رفع وإدارة البيانات الخام", en: "Raw data", roles: ["ANALYST", "TECH_REVIEWER", "QA_OFFICER", "AUTH_APPROVER", "AUDITOR"] },
+  { id: "PG-LES-QC", module: "M10", route: "/les/qc", ar: "إدخال ونتائج ضبط الجودة", en: "QC entry", roles: ["ANALYST", "TECH_REVIEWER", "QA_OFFICER", "AUDITOR"] },
+  { id: "PG-LES-DEVIATION", module: "M10", route: "/les/deviation", ar: "رصد الانحرافات أثناء التنفيذ", en: "Deviation capture", roles: ["ANALYST", "TECH_REVIEWER", "DEPT_MANAGER", "QA_OFFICER", "AUDITOR"] },
 ];
 
 export const pageByRoute = (route: string) => W1_PAGES.find((p) => p.route === route);

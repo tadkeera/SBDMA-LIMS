@@ -4,8 +4,7 @@
       "/usr/bin/node",
       "/home/user/repo/web/node_modules/.bin/playwright",
       "test",
-      "-c",
-      "playwright.3c3.config.ts"
+      "--config=playwright.3c3.config.ts"
     ],
     "configFile": "/home/user/repo/web/playwright.3c3.config.ts",
     "rootDir": "/home/user/repo/web/tests/e2e/3c3",
@@ -96,6 +95,363 @@
   },
   "suites": [
     {
+      "title": "m10-lab-screens-batch2.spec.ts",
+      "file": "m10-lab-screens-batch2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Station 3C-3 · M10 batch 2 (read and role checks)",
+          "file": "m10-lab-screens-batch2.spec.ts",
+          "line": 22,
+          "column": 6,
+          "specs": [
+            {
+              "title": "AR RTL and EN LTR on the five batch-2 pages with zero /rest/v1 requests",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 18039,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-30T23:48:45.436Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "705f2ce2bb725b711ca1-f778c67186a7c75ebef9",
+              "file": "m10-lab-screens-batch2.spec.ts",
+              "line": 23,
+              "column": 3
+            },
+            {
+              "title": "RAW shows metadata and hash only, states that upload is deferred, and has no file input",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5081,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-30T23:49:03.673Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "705f2ce2bb725b711ca1-3a3909215bc8e70f7907",
+              "file": "m10-lab-screens-batch2.spec.ts",
+              "line": 41,
+              "column": 3
+            },
+            {
+              "title": "QC and ELN say they are read-only in this station and show no write form",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6522,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-30T23:49:08.760Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "705f2ce2bb725b711ca1-616c6cde24f6591b1895",
+              "file": "m10-lab-screens-batch2.spec.ts",
+              "line": 51,
+              "column": 3
+            },
+            {
+              "title": "Deviation page: analysts see no deviations (DB returns none for ANALYST-only)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3757,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-30T23:49:15.287Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "705f2ce2bb725b711ca1-4b933af4325040a5f4ba",
+              "file": "m10-lab-screens-batch2.spec.ts",
+              "line": 63,
+              "column": 3
+            },
+            {
+              "title": "TRAINING_COORDINATOR is refused on the steps page",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3359,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-30T23:49:19.050Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "705f2ce2bb725b711ca1-93e975e731610f3c38f1",
+              "file": "m10-lab-screens-batch2.spec.ts",
+              "line": 70,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Station 3C-3 · M10 batch 2 (writes, RUN_MUTATING_OQ=1, SIMULATED-3C3)",
+          "file": "m10-lab-screens-batch2.spec.ts",
+          "line": 78,
+          "column": 6,
+          "specs": [
+            {
+              "title": "ELN step: recorded through the form with SIMULATED-3C3 text (DB enforces order and uniqueness)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "GATED: RUN_MUTATING_OQ=1 not set.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/3c3/m10-lab-screens-batch2.spec.ts",
+                        "line": 79,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-30T23:49:22.421Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "GATED: RUN_MUTATING_OQ=1 not set.",
+                          "location": {
+                            "file": "/home/user/repo/web/tests/e2e/3c3/m10-lab-screens-batch2.spec.ts",
+                            "line": 79,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "705f2ce2bb725b711ca1-5808e6976531b3a5e322",
+              "file": "m10-lab-screens-batch2.spec.ts",
+              "line": 81,
+              "column": 3
+            },
+            {
+              "title": "RAW metadata: a non-hex hash is refused by the API with 422 and the UI shows the refusal",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "GATED: RUN_MUTATING_OQ=1 not set.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/3c3/m10-lab-screens-batch2.spec.ts",
+                        "line": 79,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-30T23:49:22.421Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "GATED: RUN_MUTATING_OQ=1 not set.",
+                          "location": {
+                            "file": "/home/user/repo/web/tests/e2e/3c3/m10-lab-screens-batch2.spec.ts",
+                            "line": 79,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "705f2ce2bb725b711ca1-ec6bc03bb34ed123ec79",
+              "file": "m10-lab-screens-batch2.spec.ts",
+              "line": 98,
+              "column": 3
+            },
+            {
+              "title": "RAW metadata: a valid SHA-256 registers the metadata (201) with a SIMULATED-3C3 title",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "GATED: RUN_MUTATING_OQ=1 not set.",
+                      "location": {
+                        "file": "/home/user/repo/web/tests/e2e/3c3/m10-lab-screens-batch2.spec.ts",
+                        "line": 79,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-30T23:49:22.421Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "GATED: RUN_MUTATING_OQ=1 not set.",
+                          "location": {
+                            "file": "/home/user/repo/web/tests/e2e/3c3/m10-lab-screens-batch2.spec.ts",
+                            "line": 79,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "705f2ce2bb725b711ca1-dc38842c92ca102ce76c",
+              "file": "m10-lab-screens-batch2.spec.ts",
+              "line": 115,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
       "title": "m10-lab-screens.spec.ts",
       "file": "m10-lab-screens.spec.ts",
       "column": 0,
@@ -124,12 +480,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5569,
+                      "duration": 4039,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-30T23:23:47.053Z",
+                      "startTime": "2026-12-30T23:49:22.440Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -158,12 +514,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5806,
+                      "duration": 5337,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-30T23:23:53.034Z",
+                      "startTime": "2026-12-30T23:49:26.485Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -192,12 +548,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 4341,
+                      "duration": 3189,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-30T23:23:58.851Z",
+                      "startTime": "2026-12-30T23:49:31.832Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -226,12 +582,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3294,
+                      "duration": 3323,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-30T23:24:03.200Z",
+                      "startTime": "2026-12-30T23:49:35.027Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -260,12 +616,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3990,
+                      "duration": 3857,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-30T23:24:06.499Z",
+                      "startTime": "2026-12-30T23:49:38.356Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -293,30 +649,46 @@
                   "tests": [
                     {
                       "timeout": 120000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "GATED: RUN_MUTATING_OQ=1 not set. Writes run only in a controlled run (DEC-64).",
+                          "location": {
+                            "file": "/home/user/repo/web/tests/e2e/3c3/m10-lab-screens.spec.ts",
+                            "line": 68,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "expectedStatus": "skipped",
                       "projectId": "chromium",
                       "projectName": "chromium",
                       "results": [
                         {
                           "workerIndex": 0,
                           "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 9535,
+                          "status": "skipped",
+                          "duration": 0,
                           "errors": [],
-                          "stdout": [
-                            {
-                              "text": "AT-03/04 start-run HTTP outcomes: 201, 201, 201\n"
-                            }
-                          ],
+                          "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-12-30T23:24:10.497Z",
-                          "annotations": [],
+                          "startTime": "2026-12-30T23:49:42.224Z",
+                          "annotations": [
+                            {
+                              "type": "skip",
+                              "description": "GATED: RUN_MUTATING_OQ=1 not set. Writes run only in a controlled run (DEC-64).",
+                              "location": {
+                                "file": "/home/user/repo/web/tests/e2e/3c3/m10-lab-screens.spec.ts",
+                                "line": 68,
+                                "column": 10
+                              }
+                            }
+                          ],
                           "attachments": []
                         }
                       ],
-                      "status": "expected"
+                      "status": "skipped"
                     }
                   ],
                   "id": "45cddd4ade425e880536-219a96fc4a8c719e083a",
@@ -334,11 +706,11 @@
                       "annotations": [
                         {
                           "type": "skip",
-                          "description": "no foreign assignment exists in the demo data",
+                          "description": "GATED: RUN_MUTATING_OQ=1 not set. Writes run only in a controlled run (DEC-64).",
                           "location": {
                             "file": "/home/user/repo/web/tests/e2e/3c3/m10-lab-screens.spec.ts",
-                            "line": 106,
-                            "column": 12
+                            "line": 68,
+                            "column": 10
                           }
                         }
                       ],
@@ -350,20 +722,20 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "skipped",
-                          "duration": 5993,
+                          "duration": 0,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-12-30T23:24:20.037Z",
+                          "startTime": "2026-12-30T23:49:42.225Z",
                           "annotations": [
                             {
                               "type": "skip",
-                              "description": "no foreign assignment exists in the demo data",
+                              "description": "GATED: RUN_MUTATING_OQ=1 not set. Writes run only in a controlled run (DEC-64).",
                               "location": {
                                 "file": "/home/user/repo/web/tests/e2e/3c3/m10-lab-screens.spec.ts",
-                                "line": 106,
-                                "column": 12
+                                "line": 68,
+                                "column": 10
                               }
                             }
                           ],
@@ -385,26 +757,46 @@
                   "tests": [
                     {
                       "timeout": 120000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "GATED: RUN_MUTATING_OQ=1 not set. Writes run only in a controlled run (DEC-64).",
+                          "location": {
+                            "file": "/home/user/repo/web/tests/e2e/3c3/m10-lab-screens.spec.ts",
+                            "line": 68,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "expectedStatus": "skipped",
                       "projectId": "chromium",
                       "projectName": "chromium",
                       "results": [
                         {
                           "workerIndex": 0,
                           "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 8235,
+                          "status": "skipped",
+                          "duration": 0,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-12-30T23:24:26.037Z",
-                          "annotations": [],
+                          "startTime": "2026-12-30T23:49:42.225Z",
+                          "annotations": [
+                            {
+                              "type": "skip",
+                              "description": "GATED: RUN_MUTATING_OQ=1 not set. Writes run only in a controlled run (DEC-64).",
+                              "location": {
+                                "file": "/home/user/repo/web/tests/e2e/3c3/m10-lab-screens.spec.ts",
+                                "line": 68,
+                                "column": 10
+                              }
+                            }
+                          ],
                           "attachments": []
                         }
                       ],
-                      "status": "expected"
+                      "status": "skipped"
                     }
                   ],
                   "id": "45cddd4ade425e880536-9a37f67449723f6242fc",
@@ -419,26 +811,46 @@
                   "tests": [
                     {
                       "timeout": 120000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "GATED: RUN_MUTATING_OQ=1 not set. Writes run only in a controlled run (DEC-64).",
+                          "location": {
+                            "file": "/home/user/repo/web/tests/e2e/3c3/m10-lab-screens.spec.ts",
+                            "line": 68,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "expectedStatus": "skipped",
                       "projectId": "chromium",
                       "projectName": "chromium",
                       "results": [
                         {
                           "workerIndex": 0,
                           "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 7779,
+                          "status": "skipped",
+                          "duration": 0,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-12-30T23:24:34.283Z",
-                          "annotations": [],
+                          "startTime": "2026-12-30T23:49:42.225Z",
+                          "annotations": [
+                            {
+                              "type": "skip",
+                              "description": "GATED: RUN_MUTATING_OQ=1 not set. Writes run only in a controlled run (DEC-64).",
+                              "location": {
+                                "file": "/home/user/repo/web/tests/e2e/3c3/m10-lab-screens.spec.ts",
+                                "line": 68,
+                                "column": 10
+                              }
+                            }
+                          ],
                           "attachments": []
                         }
                       ],
-                      "status": "expected"
+                      "status": "skipped"
                     }
                   ],
                   "id": "45cddd4ade425e880536-92c7995021c144937214",
@@ -455,10 +867,10 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-30T23:23:46.429Z",
-    "duration": 55699.551,
-    "expected": 8,
-    "skipped": 1,
+    "startTime": "2026-12-30T23:48:44.732Z",
+    "duration": 57563.633,
+    "expected": 10,
+    "skipped": 7,
     "unexpected": 0,
     "flaky": 0
   }

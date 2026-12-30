@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { prepare, prepareRead, uuid, text, optText, isoDate, isoDateTime, quantity, sealStatus } from "@/lib/server/api";
+import { fromDbError, ok, prepare, prepareRead, uuid, text, optText, isoDate, isoDateTime, quantity, sealStatus } from "@/lib/server/api";
 import { wf3Call } from "@/lib/server/wf3";
 
 const body = z.object({
@@ -17,4 +17,13 @@ export async function POST(req: Request) {
     p_severity: p.body.severity,
     p_correlation: p.corr,
   }, p.corr);
+}
+
+// GET /api/v1/wf3/deviations: deviations visible to the caller (PG-LES-DEVIATION).
+export async function GET(req: Request) {
+  const p = await prepareRead(req);
+  if (p.early) return p.early;
+  const { data, error } = await p.client.rpc("wf_list_deviations", {});
+  if (error) return fromDbError(error, p.corr);
+  return ok(data ?? [], p.corr);
 }

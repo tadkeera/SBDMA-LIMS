@@ -1,0 +1,24 @@
+
+Running 17 tests using 1 worker
+
+  ✓   1 [chromium] › tests/e2e/3c3/m10-lab-screens-batch2.spec.ts:23:3 › Station 3C-3 · M10 batch 2 (read and role checks) › AR RTL and EN LTR on the five batch-2 pages with zero /rest/v1 requests (18.4s)
+  ✓   2 [chromium] › tests/e2e/3c3/m10-lab-screens-batch2.spec.ts:41:3 › Station 3C-3 · M10 batch 2 (read and role checks) › RAW shows metadata and hash only, states that upload is deferred, and has no file input (5.1s)
+  ✓   3 [chromium] › tests/e2e/3c3/m10-lab-screens-batch2.spec.ts:51:3 › Station 3C-3 · M10 batch 2 (read and role checks) › QC and ELN say they are read-only in this station and show no write form (6.5s)
+  ✓   4 [chromium] › tests/e2e/3c3/m10-lab-screens-batch2.spec.ts:63:3 › Station 3C-3 · M10 batch 2 (read and role checks) › Deviation page: analysts see no deviations (DB returns none for ANALYST-only) (3.9s)
+  ✓   5 [chromium] › tests/e2e/3c3/m10-lab-screens-batch2.spec.ts:70:3 › Station 3C-3 · M10 batch 2 (read and role checks) › TRAINING_COORDINATOR is refused on the steps page (3.6s)
+  ✓   6 [chromium] › tests/e2e/3c3/m10-lab-screens-batch2.spec.ts:81:3 › Station 3C-3 · M10 batch 2 (writes, RUN_MUTATING_OQ=1, SIMULATED-3C3) › ELN step: recorded through the form with SIMULATED-3C3 text (DB enforces order and uniqueness) (6.3s)
+  ✓   7 [chromium] › tests/e2e/3c3/m10-lab-screens-batch2.spec.ts:98:3 › Station 3C-3 · M10 batch 2 (writes, RUN_MUTATING_OQ=1, SIMULATED-3C3) › RAW metadata: a non-hex hash is refused by the API with 422 and the UI shows the refusal (5.7s)
+  ✓   8 [chromium] › tests/e2e/3c3/m10-lab-screens-batch2.spec.ts:115:3 › Station 3C-3 · M10 batch 2 (writes, RUN_MUTATING_OQ=1, SIMULATED-3C3) › RAW metadata: a valid SHA-256 registers the metadata (201) with a SIMULATED-3C3 title (5.7s)
+  ✓   9 [chromium] › tests/e2e/3c3/m10-lab-screens.spec.ts:20:3 › Station 3C-3 · M10 lab execution (batch 1) › AR default renders RTL and My tasks loads for the analyst (4.0s)
+  ✓  10 [chromium] › tests/e2e/3c3/m10-lab-screens.spec.ts:31:3 › Station 3C-3 · M10 lab execution (batch 1) › EN renders LTR on My tasks and Assigned samples (5.4s)
+  ✓  11 [chromium] › tests/e2e/3c3/m10-lab-screens.spec.ts:41:3 › Station 3C-3 · M10 lab execution (batch 1) › TRAINING_COORDINATOR is refused on result entry (403 page) (3.7s)
+  ✓  12 [chromium] › tests/e2e/3c3/m10-lab-screens.spec.ts:48:3 › Station 3C-3 · M10 lab execution (batch 1) › ANALYST sees no approval or retest-approval form (DEC-71, AT-08 approval is DEPT_MANAGER) (3.3s)
+  ✓  13 [chromium] › tests/e2e/3c3/m10-lab-screens.spec.ts:56:3 › Station 3C-3 · M10 lab execution (batch 1) › ANALYST cannot see another analyst’s run through the run workspace (BR-15) (3.8s)
+AT-03/04 start-run HTTP outcomes: 201, 201, 201
+  ✓  14 [chromium] › tests/e2e/3c3/m10-lab-screens.spec.ts:76:5 › Station 3C-3 · M10 lab execution (batch 1) › writes (RUN_MUTATING_OQ=1, SIMULATED demo data only) › AT-03/AT-04: start run on own assignments; DB outcome is shown and no 5xx (9.2s)
+  -  15 [chromium] › tests/e2e/3c3/m10-lab-screens.spec.ts:99:5 › Station 3C-3 · M10 lab execution (batch 1) › writes (RUN_MUTATING_OQ=1, SIMULATED demo data only) › AT-05: analyst cannot start a run on a foreign assignment
+  ✓  16 [chromium] › tests/e2e/3c3/m10-lab-screens.spec.ts:118:5 › Station 3C-3 · M10 lab execution (batch 1) › writes (RUN_MUTATING_OQ=1, SIMULATED demo data only) › AT-08: retest request from the UI sends {} and the original run stays in history (8.9s)
+  ✓  17 [chromium] › tests/e2e/3c3/m10-lab-screens.spec.ts:144:5 › Station 3C-3 · M10 lab execution (batch 1) › writes (RUN_MUTATING_OQ=1, SIMULATED demo data only) › AT-06: result entry through the form returns HTTP 200 and shows the owner-approved label (8.1s)
+
+  1 skipped
+  16 passed (1.8m)
