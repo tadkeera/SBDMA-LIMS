@@ -1,5 +1,5 @@
-// Maps database error codes raised by the Wave 1 RPCs to HTTP responses.
-// The RPCs raise "CODE" or "CODE:detail" messages with a SQLSTATE (see 0015_wave1_write_path.sql).
+// Maps errors raised by the Wave 1 RPCs (0015, 0016) to HTTP responses.
+// The RPCs raise "CODE" or "CODE:detail" with a SQLSTATE. The named code is checked first, then the SQLSTATE.
 
 export type ApiError = { status: number; code: string; message: string };
 
@@ -8,14 +8,20 @@ const CODE_STATUS: Record<string, number> = {
   DUPLICATE_INTAKE: 409,
   ALREADY_ACKNOWLEDGED: 409,
   FORBIDDEN: 403,
+  FORBIDDEN_ROLE: 403,
   NOT_RECIPIENT: 403,
   NOT_CUSTODIAN: 403,
   UNAUTHENTICATED: 401,
   NOT_FOUND: 404,
+  OBJECT_NOT_FOUND: 404,
   VERSION_REQUIRED: 422,
   REASON_REQUIRED: 422,
+  TITLE_REQUIRED: 422,
+  INVALID_HASH: 422,
+  KEY_OUTSIDE_SAMPLE: 422,
   INVALID_QUANTITY: 422,
   UNKNOWN_UNIT: 422,
+  UNKNOWN_CONDITION_CODE: 422,
   UNIT_MISMATCH: 422,
   INSUFFICIENT_QUANTITY: 422,
   TYPE_REQUIRED: 422,
@@ -31,13 +37,17 @@ const CODE_STATUS: Record<string, number> = {
   NO_CONTAINER: 422,
 };
 
-/** Converts a Postgres/PostgREST error to an API error. Unknown errors are 500 and do not leak the message. */
+/** Converts a PostgREST/RPC error to an API error. Unknown errors are 500 and never echo the database message. */
 export function toApiError(err: { code?: string; message?: string } | null | undefined): ApiError {
-  const raw = err?.message ?? "";
-  const code = raw.split(":")[0].split(" ")[0].trim();
-  if (err?.code === "40001") return { status: 409, code: "VERSION_CONFLICT", message: "The record changed. Reload and retry." };
-  if (err?.code === "23505") return { status: 409, code: "DUPLICATE", message: "Duplicate record." };
-  if (err?.code === "42501") return { status: 403, code: "FORBIDDEN", message: "Not allowed for this role." };
-  if (CODE_STATUS[code]) return { status: CODE_STATUS[code], code, message: raw };
-  return { status: 500, code: "INTERNAL", message: "Unexpected server error." };
+  const raw = (err?.message ?? "").trim();
+  const named = raw.split(/[:\s]/)[0];
+  if (CODE_STATUS[named]) return { status: CODE_STATUS[named], code: named, message: raw };
+  switch (err?.code) {
+    case "40001": return { status: 409, code: "VERSION_CONFLICT", message: "The record changed. Reload and retry." };
+    case "23505": return { status: 409, code: "DUPLICATE", message: "Duplicate record." };
+    case "42501": return { status: 403, code: "FORBIDDEN", message: "Not allowed for this role." };
+    case "P0002": return { status: 404, code: "NOT_FOUND", message: "Record not found." };
+    case "22023": return { status: 422, code: "INVALID_STATE", message: "The request cannot be applied in the current state." };
+    default: return { status: 500, code: "INTERNAL", message: "Unexpected server error." };
+  }
 }

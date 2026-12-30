@@ -278,3 +278,13 @@ Vercel production deployments created by pushes to `main` (all READY, target pro
 - Not pushed.
 - Security fix (same day): the test helpers (`w1_as`, `w1_new_request`, `run_wave1_db_tests`) were executable by PUBLIC. Revoked from anon and authenticated; `w1_reset` stays executable by authenticated (it only drops privileges). Test runner (postgres) granted explicitly. Final: Wave 1 13/13, combined 52/52, RLS 14/14.
 - Known follow-up before go-live: the `w1_*` test helpers live in the database `public` schema (created by the test file, not by a migration). Remove them with the cutover, together with the test accounts (TEST_ACCOUNTS.md section 4).
+
+## 10z-1B: Wave 1 Station 1B (API routes, local, not pushed)
+- Migration 0016 applied live (HTTP 201, three runs; last after the authorisation-order fix). Contents: audit correlation_id (DEC-14 clarification in DEC-65), PROVISIONAL condition codes, wf_notify_qa, sample_evidence_links, role gates, storage policies on sbdma-files (evidence/ only), wf_create_request, wf_submit_request, wf_attach_evidence.
+- Fix: wf_set_sample_status checks role/permission before the transition state. An analyst now gets FORBIDDEN_ROLE in any state.
+- Repo check: all 19 wf_* bodies in live match the repo files 0015 and 0016 (0016 takes precedence where it replaces 0015).
+- Database: run_db_integrity_tests + run_wave1_db_tests = 61/61; run_rls_tests = 14/14; no leftover test rows.
+- API: web/app/api/v1 routes (11 routes): requests, requests/{id}/submit, requests/{id}/receive, samples/{id} (GET, BR-15 blinding), samples/{id}/status, /move, /handover, /aliquots, /evidence (multipart, server SHA-256), custody/{id}/acknowledge, custody/{id}/correct. Shared lib: web/lib/server/{api,errors,audit,blinding}.ts. zod 3.25.76 added.
+- oq-api.mjs: Wave 1 section (APP_BASE_URL). Result: 22 PASS, 0 FAIL, 25 SKIPPED (out-of-wave, as before). Writes nothing.
+- Open: evidence gate (RECEPTION_OFFICER, QA_OFFICER) differs from PG-VAL-EVIDENCE in the spec (validation executors). The validation evidence page is not in Wave 1; flagged for owner review.
+- Not done yet (1C): DATA_DICTIONARY, smoke, Playwright, typecheck and build gate for the UI, evidence pack. No git push.

@@ -63,6 +63,97 @@
     "detail": "status=403"
   },
   {
+    "at": "AT-13",
+    "id": "W1-anon-write",
+    "status": "PASS",
+    "desc": "anonymous POST /requests refused (401)",
+    "detail": "status=401"
+  },
+  {
+    "at": "AT-13",
+    "id": "W1-anon-read",
+    "status": "PASS",
+    "desc": "anonymous GET sample refused (401)",
+    "detail": "status=401"
+  },
+  {
+    "at": "AT-33",
+    "id": "W1-analyst-receive",
+    "status": "PASS",
+    "desc": "ANALYST refused receiving (403 FORBIDDEN_ROLE)",
+    "detail": "status=403 code=FORBIDDEN_ROLE"
+  },
+  {
+    "at": "AT-33",
+    "id": "W1-analyst-accession",
+    "status": "PASS",
+    "desc": "ANALYST refused accession (403 FORBIDDEN_ROLE)",
+    "detail": "status=403 code=FORBIDDEN_ROLE"
+  },
+  {
+    "at": "AT-33",
+    "id": "W1-analyst-evidence",
+    "status": "PASS",
+    "desc": "ANALYST refused evidence upload (403)",
+    "detail": "status=403 code=FORBIDDEN"
+  },
+  {
+    "at": "AT-02",
+    "id": "W1-validate-receive",
+    "status": "PASS",
+    "desc": "receive with empty body refused (422 VALIDATION)",
+    "detail": "status=422"
+  },
+  {
+    "at": "AT-02",
+    "id": "W1-bad-uuid",
+    "status": "PASS",
+    "desc": "non-UUID sample id refused (422)",
+    "detail": "status=422"
+  },
+  {
+    "at": "AT-02",
+    "id": "W1-bad-json",
+    "status": "PASS",
+    "desc": "malformed JSON refused (400 BAD_JSON)",
+    "detail": "status=400"
+  },
+  {
+    "at": "AT-02",
+    "id": "W1-enum",
+    "status": "PASS",
+    "desc": "status outside the allowed list refused (422)",
+    "detail": "status=422"
+  },
+  {
+    "at": "AT-02",
+    "id": "W1-version",
+    "status": "PASS",
+    "desc": "stale expected_version refused (409 VERSION_CONFLICT)",
+    "detail": "status=409 code=VERSION_CONFLICT"
+  },
+  {
+    "at": "AT-33",
+    "id": "W1-blind-analyst",
+    "status": "PASS",
+    "desc": "analyst sample read: requester fields removed (BR-15)",
+    "detail": "status=200 keys=id,sample_no,status,version,type,product_id,batch_id,request_id,request_no"
+  },
+  {
+    "at": "AT-33",
+    "id": "W1-blind-admin",
+    "status": "PASS",
+    "desc": "admin sample read: requester_id key present",
+    "detail": "status=200"
+  },
+  {
+    "at": "AT-33",
+    "id": "W1-corr",
+    "status": "PASS",
+    "desc": "client correlation id echoed in header and body",
+    "detail": "header=9b1f2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d"
+  },
+  {
     "at": "AT-20",
     "id": "API-AI_SERVICE",
     "status": "SKIPPED",
@@ -96,13 +187,6 @@
     "status": "SKIPPED",
     "desc": "role IT_INFRA_LEAD has no Demo test account",
     "detail": "NO_TEST_ACCOUNT"
-  },
-  {
-    "at": "AT-02",
-    "id": "API-surface",
-    "status": "SKIPPED",
-    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
-    "detail": ""
   },
   {
     "at": "AT-03",
@@ -225,20 +309,6 @@
   },
   {
     "at": "AT-29",
-    "id": "API-surface",
-    "status": "SKIPPED",
-    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
-    "detail": ""
-  },
-  {
-    "at": "AT-30",
-    "id": "API-surface",
-    "status": "SKIPPED",
-    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
-    "detail": ""
-  },
-  {
-    "at": "AT-32",
     "id": "API-surface",
     "status": "SKIPPED",
     "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
