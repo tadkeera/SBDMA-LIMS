@@ -59,4 +59,5 @@ Updated with every push (DEC-72). A new session can resume from here without the
 - oq-api extended (AT-06/07/08, M08, M09). Ungated: 69 PASS, 0 FAIL (`tests/evidence/oq-ungated/`). Gated `OQ-W3-20261230-2143` (SIMULATED): 89 PASS, 0 FAIL (`tests/evidence/oq-w3-gated/`).
 - Gates: tsc 0, next build 0, smoke 33/33, DB suites 0 FAIL, AT-33 PASS, secret scan 0 hits.
 - Privileges: 25 remaining Wave 3 tables have 0 direct `authenticated` privileges. Full report: `docs/WAVE3_3B_REPORT.md`.
+- Station 3B commit `d205428` pushed to `staging/wave-3`. Vercel `dpl_3vooer34ooAjSzMUNSaNZRKAKoDF` (SHA `d205428`) is READY, branch alias assigned.
 - Next: Station 3C-1, after the owner accepts the 3B report. Keep the token file (mode 600). Do not delete it until the owner says so.
