@@ -20,6 +20,15 @@ new_tables as (
     'competency_assessments','instrument_authorizations','calculation_versions',
     'validation_risk_assessments','system_settings','policy_exceptions','import_batches']) as t
 ),
+allow_list as (
+  select unnest(array['users','user_roles','roles','permissions','role_permissions','samples','test_requests','products',
+    'audit_events','notifications','documents','workflow_definitions','workflow_instances','workflow_tasks','deviations',
+    'quality_events','capa_actions','instruments','test_runs','certificates','test_results',
+    'custody_events','custody_acknowledgements','sample_movements','sample_containers','sample_aliquots',
+    'test_assignments','locations','sites','requesters','departments','batches','units_of_measure',
+    'custody_condition_codes','sync_devices','oos_cases','analyst_capacity_snapshots',
+    'resource_status_snapshots','bottleneck_observations','calculation_versions']) as t
+),
 derived_roles as (
   select unnest(array['AUDITOR','INSTRUMENT_OFFICER','INVENTORY_OFFICER','TRAINING_COORDINATOR','AI_SERVICE']) as r
 ),
@@ -58,8 +67,19 @@ checks(at_id, check_code, ok, detail) as (
   -- AT-13 RLS deny-by-default on the 11 new tables, no anon or authenticated grants
   ('AT-13', 'rls_enabled_new_tables', (select count(*) = 11 from pg_class c join pg_namespace ns on ns.oid = c.relnamespace
         where ns.nspname='public' and c.relkind='r' and c.relrowsecurity and c.relname in (select t from new_tables)), '11 tables with RLS (0014)'),
-  ('AT-13', 'no_anon_authenticated_grants_new_tables', (select count(*) = 0 from information_schema.role_table_grants
-        where table_schema='public' and grantee in ('anon','authenticated') and table_name in (select t from new_tables)), 'no grants to anon/authenticated'),
+  -- DEC-67 (split of the former check no_anon_authenticated_grants_new_tables, approved by owner):
+  -- A. no write grant to anon or authenticated, and no grant at all to anon, on the 11 Wave-0014 tables
+  ('AT-13', 'no_write_or_anon_grants_new_tables', (select count(*) = 0 from information_schema.role_table_grants
+        where table_schema='public' and table_name in (select t from new_tables)
+          and ((grantee in ('anon','authenticated') and privilege_type in ('INSERT','UPDATE','DELETE','TRUNCATE'))
+               or grantee = 'anon')), 'DEC-67 A: no INSERT/UPDATE/DELETE/TRUNCATE to anon or authenticated; no grant to anon'),
+  -- B. authenticated may hold SELECT only, and only on the approved 40-table allow-list (DEC-66, T-DB-09),
+  --    with no blanket USING (true) policy on these 11 tables
+  ('AT-13', 'authenticated_select_only_on_allowlist_new_tables', (select count(*) = 0 from information_schema.role_table_grants
+        where table_schema='public' and grantee='authenticated' and table_name in (select t from new_tables)
+          and not (privilege_type = 'SELECT' and table_name in (select t from allow_list)))
+      and (select count(*) = 0 from pg_policies where schemaname='public' and tablename in (select t from new_tables)
+          and coalesce(qual, '') in ('true', '(true)')), 'DEC-67 B: authenticated SELECT only, on the 0017/0018 allow-list; no USING (true) policy'),
   -- AT-14 backup targets (restore test itself DEFERRED)
   ('AT-14', 'rpo_rto_baseline_present', (select exists(select 1 from system_settings where setting_key='backup.rpo_rto_targets'
         and (value_jsonb->>'production_rpo_minutes')::int = 15 and (value_jsonb->>'production_rto_minutes')::int = 240)), 'DEC-61 values stored; restore test DEFERRED'),

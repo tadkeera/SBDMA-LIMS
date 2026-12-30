@@ -16,3 +16,6 @@ node_modules/
 *.partial
 SBDMA-backups/
 __pycache__/
+
+# Local agent instructions, never committed (owner decision, Station 1C)
+web/AGENTS.md

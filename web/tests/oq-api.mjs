@@ -1,6 +1,8 @@
 // OQ API-layer checks (SBDMA-LIMS-VAL-OQ-001). Node 18+, no dependencies.
 // Demo checks call the Supabase REST layer (PostgREST) directly. Wave 1 checks call the app routes under /api/v1 at APP_BASE_URL.
 // Every request is read-only, or a refusal/validation call that writes nothing.
+// Wave 1 happy-path writes (AT-01, 02, 30, 31, 32, including 409 and SHA-256 upload) are NOT run here. They are
+// gated Playwright tests in tests/e2e/oq/01-samples-and-custody.spec.ts, run only with RUN_MUTATING_OQ=1 (Station 1C).
 // Output: tests/evidence/oq-latest/api-results.json (no tokens, no keys).
 // Requires env: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY; DEMO_CREDENTIALS_FILE (default below).
 import fs from "node:fs";

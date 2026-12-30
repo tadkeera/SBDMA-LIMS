@@ -97,7 +97,7 @@ for m in master:
     ev_ids = '; '.join(sorted({x[2] for x in v['items'] if x[1] in ('PASS', 'PARTIAL', 'FAIL')}))[:400]
     rows_out.append({'at': at, 'area': v['module'], 'phase9_status': v['phase9'], 'status': v['status'],
                      'evidence': ev_ids or '(none executed)', 'gap_note': 'OQ run 2026-12-28; see docs/validation/OQ_BASELINE_RUN_2026-12-28.md'})
-with open(os.path.join(ROOT, 'docs/architecture/AT_COVERAGE_MAP.csv'), 'w', encoding='utf-8', newline='') as f:
+with open(os.path.join(ROOT, 'docs/architecture/AT_COVERAGE_MAP_STATION_1C.csv'), 'w', encoding='utf-8', newline='') as f:
     w = csv.DictWriter(f, fieldnames=['at', 'area', 'phase9_status', 'status', 'evidence', 'gap_note'])
     w.writeheader(); w.writerows(rows_out)
 
@@ -152,6 +152,7 @@ L.append('- Accounts for TECH_REVIEWER, AUTHORIZED_APPROVER, TRAINING_COORDINATO
 L.append('- Test IDs for the 0014 database checks: T-DB-23..29. T-DB-22 stays AT-31. The OQ plan hook IDs T-DB-24, T-DB-25, T-DB-28 were written for the earlier numbering; see docs/validation/TEST_ID_MAPPING.md.')
 L.append('- Restore test (AT-14) and portability PoC (AT-34) are DEFERRED with the backup work.')
 L.append('- Evidence files: tests/evidence/oq-latest/ (db-results.json, api-results.json, e2e-results.json, summary.json, screenshots).')
-open(os.path.join(ROOT, 'docs/validation/OQ_BASELINE_RUN_2026-12-28.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+# Station 1C writes its own file. The approved 2026-12-28 baseline (OQ_BASELINE_RUN_2026-12-28.md) is not overwritten.
+open(os.path.join(ROOT, 'docs/validation/OQ_RUN_STATION_1C.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 print('counts', counts)
 print('items', n_items)

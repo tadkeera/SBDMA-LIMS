@@ -15,7 +15,7 @@
     "id": "T-APP-03",
     "desc": "anonymous /dashboard redirects to /login",
     "ok": true,
-    "detail": "status 307 -> /login"
+    "detail": "status 307 -> /ar/auth/login"
   },
   {
     "id": "T-APP-04",

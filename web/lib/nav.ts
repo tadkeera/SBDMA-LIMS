@@ -13,6 +13,15 @@ export const NAV: NavItem[] = [
   { key: "settings", href: "/dashboard/settings", perm: null, role: "SUPER_ADMIN" },
 ];
 
+/**
+ * Locale-prefixed href for a nav item. Nav entries are stored locale-relative (e.g. "/dashboard/samples");
+ * this always returns "/{lang}/...". Old unprefixed /dashboard/... URLs are redirected by proxy.ts, never linked.
+ */
+export function localizedHref(lang: "ar" | "en", href: string): string {
+  if (!href.startsWith("/") || href.startsWith("//")) throw new Error("nav href must be a relative path");
+  return `/${lang}${href}`;
+}
+
 export function canSee(item: { perm: string | null; role: string | null }, user: { roles: string[]; permissions: string[] }): boolean {
   if (item.role && !user.roles.includes(item.role)) return false;
   if (item.perm && !user.permissions.includes(item.perm)) return false;

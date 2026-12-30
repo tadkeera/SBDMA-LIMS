@@ -36,6 +36,7 @@ declare
   v_s uuid; v_ver int; v_st text; v_ev uuid; v_qid uuid; v_corr jsonb; v_analyst uuid; v_qa uuid; v_q int; v_cust uuid;
   v_orig_before text; v_orig_after text; v_child text; v_user text; b boolean;
   v_rq uuid; v_corr_id uuid := gen_random_uuid(); v_qevent uuid; v_n int; v_doc uuid; v_key text; v_rq_req uuid; v_rq_ver int; v_rq_res jsonb;
+  v_cnt bigint; v_cnt2 bigint;
 begin
   begin
     select id into v_analyst from public.users where username = 'demo.analyst';
@@ -511,6 +512,51 @@ begin
       ok := false; msg := msg || ' | ' || sqlerrm;
     end;
     t := public.w1_add(t, 'T-DB-51', 'AT-33: ANALYST holds edit but is refused accepting a sample (role gate)', ok, trim(msg));
+
+    -- T-DB-52 (BR-15) an ANALYST cannot read requester identities; reception can (migration 0017)
+    ok := false; msg := null;
+    begin
+      execute 'reset role';
+      perform public.w1_as('demo.analyst');
+      select count(*) into v_cnt from public.requesters;
+      execute 'reset role';
+      perform public.w1_as('test.reception');
+      select count(*) into v_cnt2 from public.requesters;
+      execute 'reset role';
+      ok := v_cnt = 0 and v_cnt2 >= 1; msg := 'analyst=' || v_cnt || ' reception=' || v_cnt2;
+    exception when others then execute 'reset role'; ok := false; msg := sqlerrm;
+    end;
+    t := public.w1_add(t, 'T-DB-52', 'BR-15: ANALYST sees no requester rows; reception sees them (0017 policies)', ok, msg);
+
+    -- T-DB-53 an anonymous caller cannot read custody events (no grant, refused)
+    ok := false; msg := null;
+    begin
+      execute 'reset role';
+      execute 'set local role anon';
+      begin
+        perform 1 from public.custody_events limit 1;
+        msg := 'anon read succeeded';
+      exception when insufficient_privilege then ok := true; msg := 'permission denied (expected)';
+      end;
+      execute 'reset role';
+    exception when others then execute 'reset role'; ok := false; msg := msg || ' | ' || sqlerrm;
+    end;
+    t := public.w1_add(t, 'T-DB-53', 'AT-13: anonymous caller refused on custody_events (no grant)', ok, msg);
+
+    -- T-DB-54 an ANALYST sees only custody events where they are sender or recipient (0017 policy present and effective)
+    ok := false; msg := null;
+    begin
+      execute 'reset role';
+      perform public.w1_as('demo.analyst');
+      select count(*) into v_cnt from public.custody_events
+        where to_user_id is distinct from public.current_app_user_id()
+          and from_user_id is distinct from public.current_app_user_id();
+      execute 'reset role';
+      ok := v_cnt = 0 and exists (select 1 from pg_policies where schemaname='public' and tablename='custody_events' and cmd='SELECT');
+      msg := 'foreign events visible to analyst=' || v_cnt;
+    exception when others then execute 'reset role'; ok := false; msg := sqlerrm;
+    end;
+    t := public.w1_add(t, 'T-DB-54', 'AT-33: ANALYST sees no custody events of other users (0017 policy)', ok, msg);
 
     raise exception 'W1-ROLLBACK';
   exception when others then

@@ -3,7 +3,14 @@ import { z } from "zod";
 import { callRpc, optText, prepare, sampleTarget, version } from "@/lib/server/api";
 
 type Ctx = { params: Promise<{ id: string }> };
-const body = z.object({ expected_version: version, to: sampleTarget, reason: optText(500) });
+// Rejection and hold need a reason of at least 10 characters (PG-SMP-REJECT, AT-02, AT-32).
+const body = z
+  .object({ expected_version: version, to: sampleTarget, reason: optText(500) })
+  .superRefine((b, ctx) => {
+    if ((b.to === "Rejected" || b.to === "On_Hold") && (b.reason?.length ?? 0) < 10) {
+      ctx.addIssue({ code: "custom", path: ["reason"], message: "at least 10 characters required for rejection or hold" });
+    }
+  });
 
 export async function POST(req: Request, ctx: Ctx) {
   const { id } = await ctx.params;

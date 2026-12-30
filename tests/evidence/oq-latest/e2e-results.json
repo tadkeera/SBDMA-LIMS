@@ -100,6 +100,196 @@
       "line": 0,
       "specs": [
         {
+          "title": "AT-01 gated: receive a SIMULATED sample; stale submit refused (409); SHA-256 evidence upload",
+          "ok": true,
+          "tags": [
+            "AT-01",
+            "SIMULATED",
+            "OQ-W1"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7749,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T14:19:35.028Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "baad0bd70fdfc3dcae01-adf5f6eb8f8c63be2ac4",
+          "file": "01-samples-and-custody.spec.ts",
+          "line": 122,
+          "column": 1
+        },
+        {
+          "title": "AT-02 gated: intake decisions; reject needs a reason (422); stale status refused (409); rejection recorded",
+          "ok": true,
+          "tags": [
+            "AT-02",
+            "SIMULATED",
+            "OQ-W1"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7942,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T14:19:42.900Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "baad0bd70fdfc3dcae01-719a28fcb9bafc050644",
+          "file": "01-samples-and-custody.spec.ts",
+          "line": 157,
+          "column": 1
+        },
+        {
+          "title": "AT-30 gated: handover to ANALYST, recipient acknowledges, second acknowledgement refused (409)",
+          "ok": true,
+          "tags": [
+            "AT-30",
+            "SIMULATED",
+            "OQ-W1"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 19121,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T14:19:50.855Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "baad0bd70fdfc3dcae01-f5fbe67ecbf05518d564",
+          "file": "01-samples-and-custody.spec.ts",
+          "line": 176,
+          "column": 1
+        },
+        {
+          "title": "AT-31 gated: custody events cannot be changed directly; QA correction adds a linked event and leaves the original",
+          "ok": true,
+          "tags": [
+            "AT-31",
+            "SIMULATED",
+            "OQ-W1"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 47929,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T14:20:09.982Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "baad0bd70fdfc3dcae01-cb9358c807882191e53c",
+          "file": "01-samples-and-custody.spec.ts",
+          "line": 194,
+          "column": 1
+        },
+        {
+          "title": "AT-32 gated: seal mismatch at acknowledgement opens a quality event, holds the sample and blocks intake",
+          "ok": true,
+          "tags": [
+            "AT-32",
+            "SIMULATED",
+            "OQ-W1"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 34068,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T14:20:57.922Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "baad0bd70fdfc3dcae01-da092645e338103e73f9",
+          "file": "01-samples-and-custody.spec.ts",
+          "line": 219,
+          "column": 1
+        },
+        {
           "title": "AT-01 read: synthetic sample visible to SUPER_ADMIN",
           "ok": true,
           "tags": [
@@ -128,12 +318,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3504,
+                  "duration": 3690,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:17.428Z",
+                  "startTime": "2026-12-30T14:21:31.994Z",
                   "annotations": [
                     {
                       "type": "OQ_STATUS",
@@ -148,306 +338,7 @@
           ],
           "id": "baad0bd70fdfc3dcae01-0319340821810a1a3510",
           "file": "01-samples-and-custody.spec.ts",
-          "line": 6,
-          "column": 1
-        },
-        {
-          "title": "AT-01 full OQ scenario (write and workflow steps)",
-          "ok": true,
-          "tags": [
-            "AT-01",
-            "P0-High",
-            "PG-SMP-REQ-NEW",
-            "PG-SMP-INTAKE",
-            "PG-SMP-ACCESSION",
-            "PG-SMP-QR",
-            "PG-SMP-DETAIL"
-          ],
-          "tests": [
-            {
-              "timeout": 90000,
-              "annotations": [
-                {
-                  "type": "fixme",
-                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
-                  "location": {
-                    "file": "/home/user/repo/web/tests/e2e/oq/01-samples-and-custody.spec.ts",
-                    "line": 15,
-                    "column": 8
-                  }
-                }
-              ],
-              "expectedStatus": "skipped",
-              "projectId": "chromium",
-              "projectName": "chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "skipped",
-                  "duration": 50,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-28T03:32:21.186Z",
-                  "annotations": [
-                    {
-                      "type": "fixme",
-                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
-                      "location": {
-                        "file": "/home/user/repo/web/tests/e2e/oq/01-samples-and-custody.spec.ts",
-                        "line": 15,
-                        "column": 8
-                      }
-                    }
-                  ],
-                  "attachments": []
-                }
-              ],
-              "status": "skipped"
-            }
-          ],
-          "id": "baad0bd70fdfc3dcae01-3419011305beccba4b6c",
-          "file": "01-samples-and-custody.spec.ts",
-          "line": 14,
-          "column": 1
-        },
-        {
-          "title": "AT-02 OQ scenario (إدارة العينات (M02))",
-          "ok": true,
-          "tags": [
-            "AT-02",
-            "P0-High",
-            "PG-SMP-INTAKE",
-            "PG-SMP-ACCESSION",
-            "PG-SMP-REJECT"
-          ],
-          "tests": [
-            {
-              "timeout": 90000,
-              "annotations": [
-                {
-                  "type": "fixme",
-                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
-                  "location": {
-                    "file": "/home/user/repo/web/tests/e2e/oq/01-samples-and-custody.spec.ts",
-                    "line": 19,
-                    "column": 8
-                  }
-                }
-              ],
-              "expectedStatus": "skipped",
-              "projectId": "chromium",
-              "projectName": "chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "skipped",
-                  "duration": 45,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-28T03:32:21.246Z",
-                  "annotations": [
-                    {
-                      "type": "fixme",
-                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
-                      "location": {
-                        "file": "/home/user/repo/web/tests/e2e/oq/01-samples-and-custody.spec.ts",
-                        "line": 19,
-                        "column": 8
-                      }
-                    }
-                  ],
-                  "attachments": []
-                }
-              ],
-              "status": "skipped"
-            }
-          ],
-          "id": "baad0bd70fdfc3dcae01-9c8e1148b724b62c9b44",
-          "file": "01-samples-and-custody.spec.ts",
-          "line": 18,
-          "column": 1
-        },
-        {
-          "title": "AT-30 OQ scenario (سلسلة الحيازة الرقمية والتسليم (M16))",
-          "ok": true,
-          "tags": [
-            "AT-30",
-            "P0-High",
-            "PG-SMP-COC",
-            "PG-RPT-CUSTODY"
-          ],
-          "tests": [
-            {
-              "timeout": 90000,
-              "annotations": [
-                {
-                  "type": "fixme",
-                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
-                  "location": {
-                    "file": "/home/user/repo/web/tests/e2e/oq/01-samples-and-custody.spec.ts",
-                    "line": 23,
-                    "column": 8
-                  }
-                }
-              ],
-              "expectedStatus": "skipped",
-              "projectId": "chromium",
-              "projectName": "chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "skipped",
-                  "duration": 44,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-28T03:32:21.295Z",
-                  "annotations": [
-                    {
-                      "type": "fixme",
-                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
-                      "location": {
-                        "file": "/home/user/repo/web/tests/e2e/oq/01-samples-and-custody.spec.ts",
-                        "line": 23,
-                        "column": 8
-                      }
-                    }
-                  ],
-                  "attachments": []
-                }
-              ],
-              "status": "skipped"
-            }
-          ],
-          "id": "baad0bd70fdfc3dcae01-465b64b26d73342c4f0b",
-          "file": "01-samples-and-custody.spec.ts",
-          "line": 22,
-          "column": 1
-        },
-        {
-          "title": "AT-31 OQ scenario (عدم قابلية تعديل سجل الحيازة (M16))",
-          "ok": true,
-          "tags": [
-            "AT-31",
-            "P0-Critical",
-            "PG-SMP-COC"
-          ],
-          "tests": [
-            {
-              "timeout": 90000,
-              "annotations": [
-                {
-                  "type": "fixme",
-                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
-                  "location": {
-                    "file": "/home/user/repo/web/tests/e2e/oq/01-samples-and-custody.spec.ts",
-                    "line": 27,
-                    "column": 8
-                  }
-                }
-              ],
-              "expectedStatus": "skipped",
-              "projectId": "chromium",
-              "projectName": "chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "skipped",
-                  "duration": 41,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-28T03:32:21.344Z",
-                  "annotations": [
-                    {
-                      "type": "fixme",
-                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
-                      "location": {
-                        "file": "/home/user/repo/web/tests/e2e/oq/01-samples-and-custody.spec.ts",
-                        "line": 27,
-                        "column": 8
-                      }
-                    }
-                  ],
-                  "attachments": []
-                }
-              ],
-              "status": "skipped"
-            }
-          ],
-          "id": "baad0bd70fdfc3dcae01-a647c60dbe9e67d7b7bd",
-          "file": "01-samples-and-custody.spec.ts",
-          "line": 26,
-          "column": 1
-        },
-        {
-          "title": "AT-32 OQ scenario (كشف عدم تطابق حالة العينة عند الاستلام (M16/M02))",
-          "ok": true,
-          "tags": [
-            "AT-32",
-            "P1-Medium",
-            "PG-SMP-INTAKE",
-            "PG-SMP-COC",
-            "PG-SMP-REJECT"
-          ],
-          "tests": [
-            {
-              "timeout": 90000,
-              "annotations": [
-                {
-                  "type": "fixme",
-                  "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
-                  "location": {
-                    "file": "/home/user/repo/web/tests/e2e/oq/01-samples-and-custody.spec.ts",
-                    "line": 31,
-                    "column": 8
-                  }
-                }
-              ],
-              "expectedStatus": "skipped",
-              "projectId": "chromium",
-              "projectName": "chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "skipped",
-                  "duration": 44,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-28T03:32:21.390Z",
-                  "annotations": [
-                    {
-                      "type": "fixme",
-                      "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
-                      "location": {
-                        "file": "/home/user/repo/web/tests/e2e/oq/01-samples-and-custody.spec.ts",
-                        "line": 31,
-                        "column": 8
-                      }
-                    }
-                  ],
-                  "attachments": []
-                }
-              ],
-              "status": "skipped"
-            }
-          ],
-          "id": "baad0bd70fdfc3dcae01-97b74e3eb7f5b77d631f",
-          "file": "01-samples-and-custody.spec.ts",
-          "line": 30,
+          "line": 245,
           "column": 1
         }
       ]
@@ -478,7 +369,7 @@
                   "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/02-testing-instruments-training.spec.ts",
-                    "line": 7,
+                    "line": 8,
                     "column": 8
                   }
                 }
@@ -491,19 +382,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 74,
+                  "duration": 39,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:21.447Z",
+                  "startTime": "2026-12-30T14:21:35.709Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/02-testing-instruments-training.spec.ts",
-                        "line": 7,
+                        "line": 8,
                         "column": 8
                       }
                     }
@@ -516,7 +407,7 @@
           ],
           "id": "257378289e680cecf913-0aa573bf7ec24586518e",
           "file": "02-testing-instruments-training.spec.ts",
-          "line": 6,
+          "line": 7,
           "column": 1
         },
         {
@@ -539,7 +430,7 @@
                   "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/02-testing-instruments-training.spec.ts",
-                    "line": 11,
+                    "line": 12,
                     "column": 8
                   }
                 }
@@ -552,19 +443,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 45,
+                  "duration": 38,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:21.529Z",
+                  "startTime": "2026-12-30T14:21:35.753Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/02-testing-instruments-training.spec.ts",
-                        "line": 11,
+                        "line": 12,
                         "column": 8
                       }
                     }
@@ -577,7 +468,7 @@
           ],
           "id": "257378289e680cecf913-c1837c2f6af5e20a59db",
           "file": "02-testing-instruments-training.spec.ts",
-          "line": 10,
+          "line": 11,
           "column": 1
         },
         {
@@ -601,7 +492,7 @@
                   "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/02-testing-instruments-training.spec.ts",
-                    "line": 15,
+                    "line": 16,
                     "column": 8
                   }
                 }
@@ -614,19 +505,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 44,
+                  "duration": 39,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:21.579Z",
+                  "startTime": "2026-12-30T14:21:35.796Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/02-testing-instruments-training.spec.ts",
-                        "line": 15,
+                        "line": 16,
                         "column": 8
                       }
                     }
@@ -639,7 +530,7 @@
           ],
           "id": "257378289e680cecf913-8189615d2c8e6f7f1cfa",
           "file": "02-testing-instruments-training.spec.ts",
-          "line": 14,
+          "line": 15,
           "column": 1
         }
       ]
@@ -668,7 +559,7 @@
                   "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
-                    "line": 7,
+                    "line": 8,
                     "column": 8
                   }
                 }
@@ -681,19 +572,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 41,
+                  "duration": 40,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:21.634Z",
+                  "startTime": "2026-12-30T14:21:35.844Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
-                        "line": 7,
+                        "line": 8,
                         "column": 8
                       }
                     }
@@ -706,7 +597,7 @@
           ],
           "id": "e2747ae16efca20580b4-f2ee1bc2889f66fceeb1",
           "file": "03-results-oos-retest-review-coa.spec.ts",
-          "line": 6,
+          "line": 7,
           "column": 1
         },
         {
@@ -730,7 +621,7 @@
                   "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
-                    "line": 11,
+                    "line": 12,
                     "column": 8
                   }
                 }
@@ -743,19 +634,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 41,
+                  "duration": 42,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:21.683Z",
+                  "startTime": "2026-12-30T14:21:35.888Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
-                        "line": 11,
+                        "line": 12,
                         "column": 8
                       }
                     }
@@ -768,7 +659,7 @@
           ],
           "id": "e2747ae16efca20580b4-a6a234d0888bfa5e5539",
           "file": "03-results-oos-retest-review-coa.spec.ts",
-          "line": 10,
+          "line": 11,
           "column": 1
         },
         {
@@ -790,7 +681,7 @@
                   "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
-                    "line": 15,
+                    "line": 16,
                     "column": 8
                   }
                 }
@@ -803,19 +694,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 42,
+                  "duration": 43,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:21.730Z",
+                  "startTime": "2026-12-30T14:21:35.935Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
-                        "line": 15,
+                        "line": 16,
                         "column": 8
                       }
                     }
@@ -828,7 +719,7 @@
           ],
           "id": "e2747ae16efca20580b4-e3adefc4fc032134de0c",
           "file": "03-results-oos-retest-review-coa.spec.ts",
-          "line": 14,
+          "line": 15,
           "column": 1
         },
         {
@@ -851,7 +742,7 @@
                   "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
-                    "line": 19,
+                    "line": 20,
                     "column": 8
                   }
                 }
@@ -864,19 +755,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 40,
+                  "duration": 37,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:21.778Z",
+                  "startTime": "2026-12-30T14:21:35.982Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
-                        "line": 19,
+                        "line": 20,
                         "column": 8
                       }
                     }
@@ -889,7 +780,7 @@
           ],
           "id": "e2747ae16efca20580b4-76c747b753de90dc6a08",
           "file": "03-results-oos-retest-review-coa.spec.ts",
-          "line": 18,
+          "line": 19,
           "column": 1
         },
         {
@@ -920,12 +811,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3717,
+                  "duration": 4430,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:21.822Z",
+                  "startTime": "2026-12-30T14:21:36.022Z",
                   "annotations": [
                     {
                       "type": "OQ_STATUS",
@@ -940,7 +831,7 @@
           ],
           "id": "e2747ae16efca20580b4-1bb55acf4ebe1709a789",
           "file": "03-results-oos-retest-review-coa.spec.ts",
-          "line": 22,
+          "line": 23,
           "column": 1
         },
         {
@@ -963,7 +854,7 @@
                   "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
-                    "line": 31,
+                    "line": 32,
                     "column": 8
                   }
                 }
@@ -976,19 +867,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 55,
+                  "duration": 61,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:25.544Z",
+                  "startTime": "2026-12-30T14:21:40.465Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
-                        "line": 31,
+                        "line": 32,
                         "column": 8
                       }
                     }
@@ -1001,7 +892,7 @@
           ],
           "id": "e2747ae16efca20580b4-996afd1d3dc5a33ab92c",
           "file": "03-results-oos-retest-review-coa.spec.ts",
-          "line": 30,
+          "line": 31,
           "column": 1
         },
         {
@@ -1022,7 +913,7 @@
                   "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
-                    "line": 35,
+                    "line": 36,
                     "column": 8
                   }
                 }
@@ -1035,19 +926,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 44,
+                  "duration": 54,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:25.608Z",
+                  "startTime": "2026-12-30T14:21:40.532Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
-                        "line": 35,
+                        "line": 36,
                         "column": 8
                       }
                     }
@@ -1060,7 +951,7 @@
           ],
           "id": "e2747ae16efca20580b4-bf75254ac9c71663fa12",
           "file": "03-results-oos-retest-review-coa.spec.ts",
-          "line": 34,
+          "line": 35,
           "column": 1
         },
         {
@@ -1081,7 +972,7 @@
                   "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
-                    "line": 39,
+                    "line": 40,
                     "column": 8
                   }
                 }
@@ -1094,19 +985,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 41,
+                  "duration": 51,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:25.661Z",
+                  "startTime": "2026-12-30T14:21:40.590Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/03-results-oos-retest-review-coa.spec.ts",
-                        "line": 39,
+                        "line": 40,
                         "column": 8
                       }
                     }
@@ -1119,7 +1010,7 @@
           ],
           "id": "e2747ae16efca20580b4-1ae1380ef0c45c5e0f34",
           "file": "03-results-oos-retest-review-coa.spec.ts",
-          "line": 38,
+          "line": 39,
           "column": 1
         }
       ]
@@ -1130,6 +1021,462 @@
       "column": 0,
       "line": 0,
       "specs": [
+        {
+          "title": "AT-13 forbidden state for ANALYST: /dash/exec",
+          "ok": true,
+          "tags": [
+            "AT-13",
+            "FORBIDDEN-STATE",
+            "ANALYST"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3211,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T14:21:40.665Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "af39b1084b8ea41e1ab7-669cd1a9bddf4cd30fd9",
+          "file": "04-security-rbac-backup-portability.spec.ts",
+          "line": 13,
+          "column": 3
+        },
+        {
+          "title": "AT-13 forbidden state for ANALYST: /dash/kpi",
+          "ok": true,
+          "tags": [
+            "AT-13",
+            "FORBIDDEN-STATE",
+            "ANALYST"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3192,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T14:21:43.881Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "af39b1084b8ea41e1ab7-d6e69a2c0f8276f55bcd",
+          "file": "04-security-rbac-backup-portability.spec.ts",
+          "line": 13,
+          "column": 3
+        },
+        {
+          "title": "AT-13 forbidden state for ANALYST: /dash/dept",
+          "ok": true,
+          "tags": [
+            "AT-13",
+            "FORBIDDEN-STATE",
+            "ANALYST"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3173,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T14:21:47.081Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "af39b1084b8ea41e1ab7-e69a623d5096129a82cd",
+          "file": "04-security-rbac-backup-portability.spec.ts",
+          "line": 13,
+          "column": 3
+        },
+        {
+          "title": "AT-13 forbidden state for ANALYST: /dash/oos",
+          "ok": true,
+          "tags": [
+            "AT-13",
+            "FORBIDDEN-STATE",
+            "ANALYST"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3254,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T14:21:50.257Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "af39b1084b8ea41e1ab7-e65c47ec08be2d328482",
+          "file": "04-security-rbac-backup-portability.spec.ts",
+          "line": 13,
+          "column": 3
+        },
+        {
+          "title": "AT-13 forbidden state for ANALYST: /dash/workload",
+          "ok": true,
+          "tags": [
+            "AT-13",
+            "FORBIDDEN-STATE",
+            "ANALYST"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3223,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T14:21:53.517Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "af39b1084b8ea41e1ab7-4167dcfe30addbd9467b",
+          "file": "04-security-rbac-backup-portability.spec.ts",
+          "line": 13,
+          "column": 3
+        },
+        {
+          "title": "AT-13 forbidden state for ANALYST: /smp/req-list",
+          "ok": true,
+          "tags": [
+            "AT-13",
+            "FORBIDDEN-STATE",
+            "ANALYST"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3228,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T14:21:56.750Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "af39b1084b8ea41e1ab7-1fdcb00a147075db436d",
+          "file": "04-security-rbac-backup-portability.spec.ts",
+          "line": 13,
+          "column": 3
+        },
+        {
+          "title": "AT-13 forbidden state for ANALYST: /smp/req-new",
+          "ok": true,
+          "tags": [
+            "AT-13",
+            "FORBIDDEN-STATE",
+            "ANALYST"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3497,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T14:21:59.995Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "af39b1084b8ea41e1ab7-f52996a38f5ea2c3e9aa",
+          "file": "04-security-rbac-backup-portability.spec.ts",
+          "line": 13,
+          "column": 3
+        },
+        {
+          "title": "AT-13 forbidden state for ANALYST: /smp/intake",
+          "ok": true,
+          "tags": [
+            "AT-13",
+            "FORBIDDEN-STATE",
+            "ANALYST"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3257,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T14:22:03.497Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "af39b1084b8ea41e1ab7-a035d9ba2c01a22f736f",
+          "file": "04-security-rbac-backup-portability.spec.ts",
+          "line": 13,
+          "column": 3
+        },
+        {
+          "title": "AT-13 forbidden state for ANALYST: /smp/accession",
+          "ok": true,
+          "tags": [
+            "AT-13",
+            "FORBIDDEN-STATE",
+            "ANALYST"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3179,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T14:22:06.759Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "af39b1084b8ea41e1ab7-5fe5eb7b731c86cd6891",
+          "file": "04-security-rbac-backup-portability.spec.ts",
+          "line": 13,
+          "column": 3
+        },
+        {
+          "title": "AT-13 forbidden state for ANALYST: /smp/locations",
+          "ok": true,
+          "tags": [
+            "AT-13",
+            "FORBIDDEN-STATE",
+            "ANALYST"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3787,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T14:22:09.943Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "af39b1084b8ea41e1ab7-faf8b3c142e09cfc70c8",
+          "file": "04-security-rbac-backup-portability.spec.ts",
+          "line": 13,
+          "column": 3
+        },
+        {
+          "title": "AT-13 forbidden state for ANALYST: /smp/reject",
+          "ok": true,
+          "tags": [
+            "AT-13",
+            "FORBIDDEN-STATE",
+            "ANALYST"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3766,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T14:22:13.740Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "af39b1084b8ea41e1ab7-95622d3f1ecea80c72f0",
+          "file": "04-security-rbac-backup-portability.spec.ts",
+          "line": 13,
+          "column": 3
+        },
+        {
+          "title": "AT-13 forbidden state for ANALYST: /rpt/custody",
+          "ok": true,
+          "tags": [
+            "AT-13",
+            "FORBIDDEN-STATE",
+            "ANALYST"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3215,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T14:22:17.511Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "af39b1084b8ea41e1ab7-a516250d9e5386be7d02",
+          "file": "04-security-rbac-backup-portability.spec.ts",
+          "line": 13,
+          "column": 3
+        },
         {
           "title": "AT-13 anonymous access to protected screens redirects to login",
           "ok": true,
@@ -1152,12 +1499,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 308,
+                  "duration": 349,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:25.712Z",
+                  "startTime": "2026-12-30T14:22:20.733Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1167,7 +1514,7 @@
           ],
           "id": "af39b1084b8ea41e1ab7-e9a8ffa2c9298a3cf57f",
           "file": "04-security-rbac-backup-portability.spec.ts",
-          "line": 6,
+          "line": 27,
           "column": 1
         },
         {
@@ -1192,12 +1539,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3929,
+                  "duration": 4091,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:26.027Z",
+                  "startTime": "2026-12-30T14:22:21.090Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1207,7 +1554,7 @@
           ],
           "id": "af39b1084b8ea41e1ab7-425212ee79ac95d21ab4",
           "file": "04-security-rbac-backup-portability.spec.ts",
-          "line": 13,
+          "line": 34,
           "column": 1
         },
         {
@@ -1232,12 +1579,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 190,
+                  "duration": 200,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:29.972Z",
+                  "startTime": "2026-12-30T14:22:25.185Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1247,7 +1594,7 @@
           ],
           "id": "af39b1084b8ea41e1ab7-a480711b95885bf3e12f",
           "file": "04-security-rbac-backup-portability.spec.ts",
-          "line": 21,
+          "line": 42,
           "column": 1
         },
         {
@@ -1268,7 +1615,7 @@
                   "description": "DEFERRED: restore test is tied to the backup work (DEC-55); requires the backup runbook execution.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/04-security-rbac-backup-portability.spec.ts",
-                    "line": 29,
+                    "line": 50,
                     "column": 8
                   }
                 }
@@ -1281,19 +1628,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 45,
+                  "duration": 48,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:30.169Z",
+                  "startTime": "2026-12-30T14:22:25.390Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "DEFERRED: restore test is tied to the backup work (DEC-55); requires the backup runbook execution.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/04-security-rbac-backup-portability.spec.ts",
-                        "line": 29,
+                        "line": 50,
                         "column": 8
                       }
                     }
@@ -1306,7 +1653,7 @@
           ],
           "id": "af39b1084b8ea41e1ab7-f297075f5e2d5180709d",
           "file": "04-security-rbac-backup-portability.spec.ts",
-          "line": 28,
+          "line": 49,
           "column": 1
         },
         {
@@ -1330,12 +1677,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3648,
+                  "duration": 3952,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:30.220Z",
+                  "startTime": "2026-12-30T14:22:25.442Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1345,7 +1692,7 @@
           ],
           "id": "af39b1084b8ea41e1ab7-7a4210047323f1820e6a",
           "file": "04-security-rbac-backup-portability.spec.ts",
-          "line": 32,
+          "line": 53,
           "column": 1
         },
         {
@@ -1374,12 +1721,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6144,
+                  "duration": 6161,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:33.874Z",
+                  "startTime": "2026-12-30T14:22:29.405Z",
                   "annotations": [
                     {
                       "type": "OQ_STATUS",
@@ -1394,7 +1741,7 @@
           ],
           "id": "af39b1084b8ea41e1ab7-8e4ddff354d9f9bfb0c1",
           "file": "04-security-rbac-backup-portability.spec.ts",
-          "line": 39,
+          "line": 60,
           "column": 1
         },
         {
@@ -1415,7 +1762,7 @@
                   "description": "NO_TEST_ACCOUNT: no Demo account for these roles. DB check AT-33 derived_roles_no_approve_sign covers the permission data.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/04-security-rbac-backup-portability.spec.ts",
-                    "line": 51,
+                    "line": 72,
                     "column": 8
                   }
                 }
@@ -1428,19 +1775,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 37,
+                  "duration": 42,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:40.025Z",
+                  "startTime": "2026-12-30T14:22:35.570Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NO_TEST_ACCOUNT: no Demo account for these roles. DB check AT-33 derived_roles_no_approve_sign covers the permission data.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/04-security-rbac-backup-portability.spec.ts",
-                        "line": 51,
+                        "line": 72,
                         "column": 8
                       }
                     }
@@ -1453,7 +1800,7 @@
           ],
           "id": "af39b1084b8ea41e1ab7-a356d937cac41539a357",
           "file": "04-security-rbac-backup-portability.spec.ts",
-          "line": 50,
+          "line": 71,
           "column": 1
         },
         {
@@ -1475,7 +1822,7 @@
                   "description": "DEFERRED: portability proof of concept is tied to the backup and export work (DEC-55).",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/04-security-rbac-backup-portability.spec.ts",
-                    "line": 55,
+                    "line": 76,
                     "column": 8
                   }
                 }
@@ -1493,14 +1840,14 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:40.071Z",
+                  "startTime": "2026-12-30T14:22:35.635Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "DEFERRED: portability proof of concept is tied to the backup and export work (DEC-55).",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/04-security-rbac-backup-portability.spec.ts",
-                        "line": 55,
+                        "line": 76,
                         "column": 8
                       }
                     }
@@ -1513,7 +1860,7 @@
           ],
           "id": "af39b1084b8ea41e1ab7-dcfb57b5fa47dbbe096c",
           "file": "04-security-rbac-backup-portability.spec.ts",
-          "line": 54,
+          "line": 75,
           "column": 1
         }
       ]
@@ -1544,7 +1891,7 @@
                   "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
-                    "line": 7,
+                    "line": 8,
                     "column": 8
                   }
                 }
@@ -1557,19 +1904,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 50,
+                  "duration": 46,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:40.122Z",
+                  "startTime": "2026-12-30T14:22:35.685Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
-                        "line": 7,
+                        "line": 8,
                         "column": 8
                       }
                     }
@@ -1582,7 +1929,7 @@
           ],
           "id": "8363bbddf58aa2d5b467-b54e113f95a4329545a7",
           "file": "05-regulatory-ai-resources.spec.ts",
-          "line": 6,
+          "line": 7,
           "column": 1
         },
         {
@@ -1605,7 +1952,7 @@
                   "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
-                    "line": 11,
+                    "line": 12,
                     "column": 8
                   }
                 }
@@ -1618,19 +1965,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 46,
+                  "duration": 42,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:40.175Z",
+                  "startTime": "2026-12-30T14:22:35.733Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
-                        "line": 11,
+                        "line": 12,
                         "column": 8
                       }
                     }
@@ -1643,7 +1990,7 @@
           ],
           "id": "8363bbddf58aa2d5b467-436e18d4fd0613215db9",
           "file": "05-regulatory-ai-resources.spec.ts",
-          "line": 10,
+          "line": 11,
           "column": 1
         },
         {
@@ -1666,7 +2013,7 @@
                   "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
-                    "line": 15,
+                    "line": 16,
                     "column": 8
                   }
                 }
@@ -1679,19 +2026,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 41,
+                  "duration": 35,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:40.224Z",
+                  "startTime": "2026-12-30T14:22:35.778Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
-                        "line": 15,
+                        "line": 16,
                         "column": 8
                       }
                     }
@@ -1704,7 +2051,7 @@
           ],
           "id": "8363bbddf58aa2d5b467-3f6cd1a6453e273ac042",
           "file": "05-regulatory-ai-resources.spec.ts",
-          "line": 14,
+          "line": 15,
           "column": 1
         },
         {
@@ -1726,7 +2073,7 @@
                   "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
-                    "line": 19,
+                    "line": 20,
                     "column": 8
                   }
                 }
@@ -1739,19 +2086,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 48,
+                  "duration": 39,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:40.268Z",
+                  "startTime": "2026-12-30T14:22:35.820Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
-                        "line": 19,
+                        "line": 20,
                         "column": 8
                       }
                     }
@@ -1764,7 +2111,7 @@
           ],
           "id": "8363bbddf58aa2d5b467-042452a02ccb9a0c79b5",
           "file": "05-regulatory-ai-resources.spec.ts",
-          "line": 18,
+          "line": 19,
           "column": 1
         },
         {
@@ -1786,7 +2133,7 @@
                   "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
-                    "line": 23,
+                    "line": 24,
                     "column": 8
                   }
                 }
@@ -1799,19 +2146,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 59,
+                  "duration": 35,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:40.321Z",
+                  "startTime": "2026-12-30T14:22:35.863Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
-                        "line": 23,
+                        "line": 24,
                         "column": 8
                       }
                     }
@@ -1824,7 +2171,7 @@
           ],
           "id": "8363bbddf58aa2d5b467-962e196f3a89b8269278",
           "file": "05-regulatory-ai-resources.spec.ts",
-          "line": 22,
+          "line": 23,
           "column": 1
         },
         {
@@ -1846,7 +2193,7 @@
                   "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
-                    "line": 27,
+                    "line": 28,
                     "column": 8
                   }
                 }
@@ -1859,19 +2206,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 37,
+                  "duration": 49,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:40.384Z",
+                  "startTime": "2026-12-30T14:22:35.902Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
-                        "line": 27,
+                        "line": 28,
                         "column": 8
                       }
                     }
@@ -1884,7 +2231,7 @@
           ],
           "id": "8363bbddf58aa2d5b467-93869ad6811504dab62a",
           "file": "05-regulatory-ai-resources.spec.ts",
-          "line": 26,
+          "line": 27,
           "column": 1
         },
         {
@@ -1905,7 +2252,7 @@
                   "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
-                    "line": 31,
+                    "line": 32,
                     "column": 8
                   }
                 }
@@ -1918,19 +2265,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 40,
+                  "duration": 45,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:40.425Z",
+                  "startTime": "2026-12-30T14:22:35.955Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
-                        "line": 31,
+                        "line": 32,
                         "column": 8
                       }
                     }
@@ -1943,7 +2290,7 @@
           ],
           "id": "8363bbddf58aa2d5b467-8dfe666c43cd4b65d2f0",
           "file": "05-regulatory-ai-resources.spec.ts",
-          "line": 30,
+          "line": 31,
           "column": 1
         },
         {
@@ -1966,7 +2313,7 @@
                   "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
-                    "line": 35,
+                    "line": 36,
                     "column": 8
                   }
                 }
@@ -1979,19 +2326,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 38,
+                  "duration": 43,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:40.469Z",
+                  "startTime": "2026-12-30T14:22:36.007Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
-                        "line": 35,
+                        "line": 36,
                         "column": 8
                       }
                     }
@@ -2004,7 +2351,7 @@
           ],
           "id": "8363bbddf58aa2d5b467-a792f75ee11f5c90402d",
           "file": "05-regulatory-ai-resources.spec.ts",
-          "line": 34,
+          "line": 35,
           "column": 1
         },
         {
@@ -2026,7 +2373,7 @@
                   "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
-                    "line": 39,
+                    "line": 40,
                     "column": 8
                   }
                 }
@@ -2039,19 +2386,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 45,
+                  "duration": 46,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:40.510Z",
+                  "startTime": "2026-12-30T14:22:36.054Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/05-regulatory-ai-resources.spec.ts",
-                        "line": 39,
+                        "line": 40,
                         "column": 8
                       }
                     }
@@ -2064,7 +2411,7 @@
           ],
           "id": "8363bbddf58aa2d5b467-4ffcfc00039623d937a8",
           "file": "05-regulatory-ai-resources.spec.ts",
-          "line": 38,
+          "line": 39,
           "column": 1
         }
       ]
@@ -2095,7 +2442,7 @@
                   "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/06-offline-and-validation.spec.ts",
-                    "line": 7,
+                    "line": 8,
                     "column": 8
                   }
                 }
@@ -2108,19 +2455,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 37,
+                  "duration": 43,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:40.565Z",
+                  "startTime": "2026-12-30T14:22:36.108Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/06-offline-and-validation.spec.ts",
-                        "line": 7,
+                        "line": 8,
                         "column": 8
                       }
                     }
@@ -2133,7 +2480,7 @@
           ],
           "id": "841112cdf69c4fdc2523-13ec9975aac5524922a5",
           "file": "06-offline-and-validation.spec.ts",
-          "line": 6,
+          "line": 7,
           "column": 1
         },
         {
@@ -2155,7 +2502,7 @@
                   "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/06-offline-and-validation.spec.ts",
-                    "line": 11,
+                    "line": 12,
                     "column": 8
                   }
                 }
@@ -2168,19 +2515,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 49,
+                  "duration": 57,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:40.607Z",
+                  "startTime": "2026-12-30T14:22:36.155Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/06-offline-and-validation.spec.ts",
-                        "line": 11,
+                        "line": 12,
                         "column": 8
                       }
                     }
@@ -2193,7 +2540,7 @@
           ],
           "id": "841112cdf69c4fdc2523-8a4569a255c22010ba51",
           "file": "06-offline-and-validation.spec.ts",
-          "line": 10,
+          "line": 11,
           "column": 1
         },
         {
@@ -2216,7 +2563,7 @@
                   "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/06-offline-and-validation.spec.ts",
-                    "line": 15,
+                    "line": 16,
                     "column": 8
                   }
                 }
@@ -2229,19 +2576,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 38,
+                  "duration": 39,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:40.661Z",
+                  "startTime": "2026-12-30T14:22:36.216Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/06-offline-and-validation.spec.ts",
-                        "line": 15,
+                        "line": 16,
                         "column": 8
                       }
                     }
@@ -2254,7 +2601,7 @@
           ],
           "id": "841112cdf69c4fdc2523-36bea3805731601a9526",
           "file": "06-offline-and-validation.spec.ts",
-          "line": 14,
+          "line": 15,
           "column": 1
         },
         {
@@ -2277,7 +2624,7 @@
                   "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/06-offline-and-validation.spec.ts",
-                    "line": 19,
+                    "line": 20,
                     "column": 8
                   }
                 }
@@ -2290,19 +2637,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 39,
+                  "duration": 40,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:40.704Z",
+                  "startTime": "2026-12-30T14:22:36.258Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/06-offline-and-validation.spec.ts",
-                        "line": 19,
+                        "line": 20,
                         "column": 8
                       }
                     }
@@ -2315,7 +2662,7 @@
           ],
           "id": "841112cdf69c4fdc2523-f8109d7873abfd028a05",
           "file": "06-offline-and-validation.spec.ts",
-          "line": 18,
+          "line": 19,
           "column": 1
         },
         {
@@ -2338,7 +2685,7 @@
                   "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/06-offline-and-validation.spec.ts",
-                    "line": 23,
+                    "line": 24,
                     "column": 8
                   }
                 }
@@ -2351,19 +2698,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 40,
+                  "duration": 38,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:40.746Z",
+                  "startTime": "2026-12-30T14:22:36.302Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/06-offline-and-validation.spec.ts",
-                        "line": 23,
+                        "line": 24,
                         "column": 8
                       }
                     }
@@ -2376,7 +2723,7 @@
           ],
           "id": "841112cdf69c4fdc2523-e6469ecafa7d5125c134",
           "file": "06-offline-and-validation.spec.ts",
-          "line": 22,
+          "line": 23,
           "column": 1
         },
         {
@@ -2398,7 +2745,7 @@
                   "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                   "location": {
                     "file": "/home/user/repo/web/tests/e2e/oq/06-offline-and-validation.spec.ts",
-                    "line": 27,
+                    "line": 28,
                     "column": 8
                   }
                 }
@@ -2416,14 +2763,14 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T03:32:40.790Z",
+                  "startTime": "2026-12-30T14:22:36.343Z",
                   "annotations": [
                     {
                       "type": "fixme",
                       "description": "NOT_IN_DEMO: write or read flow not built in the Demo (DEC-37); test skeleton from OQ master, enable when the module is built.",
                       "location": {
                         "file": "/home/user/repo/web/tests/e2e/oq/06-offline-and-validation.spec.ts",
-                        "line": 27,
+                        "line": 28,
                         "column": 8
                       }
                     }
@@ -2436,7 +2783,7 @@
           ],
           "id": "841112cdf69c4fdc2523-2f39a23e817b81f2dfda",
           "file": "06-offline-and-validation.spec.ts",
-          "line": 26,
+          "line": 27,
           "column": 1
         }
       ]
@@ -2444,10 +2791,10 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-28T03:32:16.837Z",
-    "duration": 24064.738,
-    "expected": 7,
-    "skipped": 33,
+    "startTime": "2026-12-30T14:19:34.304Z",
+    "duration": 182112.92200000002,
+    "expected": 24,
+    "skipped": 28,
     "unexpected": 0,
     "flaky": 0
   }

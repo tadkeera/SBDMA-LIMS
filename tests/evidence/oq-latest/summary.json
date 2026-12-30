@@ -6,7 +6,7 @@
   "module": "إدارة العينات (M02)"
  },
  "AT-02": {
-  "status": "PARTIAL",
+  "status": "PASS",
   "phase9": "NOT_IN_DEMO",
   "priority": "P0 - High",
   "module": "إدارة العينات (M02)"
@@ -174,19 +174,19 @@
   "module": "إغلاق التحقق ومنع الإغلاق بانحراف مفتوح (M21)"
  },
  "AT-30": {
-  "status": "SKIPPED (NOT_IN_DEMO)",
+  "status": "PARTIAL",
   "phase9": "NOT_IN_DEMO",
   "priority": "P0 - High",
   "module": "سلسلة الحيازة الرقمية والتسليم (M16)"
  },
  "AT-31": {
-  "status": "PARTIAL",
+  "status": "PASS",
   "phase9": "COVERED",
   "priority": "P0 - Critical",
   "module": "عدم قابلية تعديل سجل الحيازة (M16)"
  },
  "AT-32": {
-  "status": "SKIPPED (NOT_IN_DEMO)",
+  "status": "PARTIAL",
   "phase9": "NOT_IN_DEMO",
   "priority": "P1 - Medium",
   "module": "كشف عدم تطابق حالة العينة عند الاستلام (M16/M02)"

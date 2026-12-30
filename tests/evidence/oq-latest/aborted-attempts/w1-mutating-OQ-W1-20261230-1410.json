@@ -1,0 +1,35 @@
+{
+ "run": "OQ-W1-20261230-1410",
+ "marker": "SIMULATED",
+ "gate": "RUN_MUTATING_OQ=1",
+ "entries": [
+  {
+   "at": "AT-01",
+   "step": "create request in Draft",
+   "method": "POST",
+   "path": "/api/v1/requests",
+   "status": 201,
+   "outcome": "PASS",
+   "when": "2026-12-30T14:10:19.902Z"
+  },
+  {
+   "at": "AT-01",
+   "step": "stale submit refused (optimistic lock)",
+   "method": "POST",
+   "path": "/api/v1/requests/7d21d8f5-609c-4b29-8cc6-0aad899a5254/submit",
+   "status": 409,
+   "outcome": "PASS",
+   "note": "VERSION_CONFLICT",
+   "when": "2026-12-30T14:10:21.038Z"
+  },
+  {
+   "at": "AT-01",
+   "step": "submit with current version",
+   "method": "POST",
+   "path": "/api/v1/requests/7d21d8f5-609c-4b29-8cc6-0aad899a5254/submit",
+   "status": 200,
+   "outcome": "FAIL",
+   "when": "2026-12-30T14:10:22.973Z"
+  }
+ ]
+}

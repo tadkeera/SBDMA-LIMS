@@ -132,3 +132,72 @@ Changed columns:
 - `validation_documents`: doc_type (CHECK: URS, FS, DS, RISK, PROTOCOL, IQ, OQ, PQ, VSR), approved_by_user_id. Old doc_type_urs..doc_pq removed.
 - `test_definitions`: significant_figures, spec_compare_mode.
 - Numeric precision: see COLUMN_REVIEW_PLAN addendum.
+
+## Addendum (Station 1C, 2026-12-30): migrations 0015 to 0019 and Wave 1 read and write surface
+
+Applied to Supabase `fuibcbzujdhrbwrnkzxu` (branch `main`). Migrations 0001 to 0014 are unchanged.
+
+| Migration | Purpose | Change type |
+|---|---|---|
+| 0015 | Wave 1 write path: sequences, helper functions, RPCs (`wf_create_request`, `wf_submit_request`, `wf_receive_sample`, `wf_set_sample_status`, `wf_move_sample`, `wf_handover_custody`, `wf_acknowledge_custody`, `wf_correct_custody_event`, `wf_attach_evidence`) and two append-only link tables | Additive |
+| 0016 | `audit_events.correlation_id` (nullable uuid, DEC-65); `wf_notify_qa`; `sample_evidence_links`; private storage policies on `sbdma-files` | Additive |
+| 0017 | Read paths for Wave 1 (19 tables added to the T-DB-09 allow-list, SELECT only, RLS on) | Grants and policies (SELECT) |
+| 0018 | Read policies narrowed: AI_SERVICE excluded from sensitive and operational tables; ANALYST and AI_SERVICE excluded from analytics tables; ANALYST sees custody events only as sender or recipient | Policies only |
+| 0019 | `test_requests` read policy: ANALYST excluded (requester_id blinding, BR-15) | Policy only |
+
+### Read policy summary after 0019
+
+| Table group | Who can read |
+|---|---|
+| `test_requests` | Holders of `view`, except ANALYST |
+| `requesters` | Holders of `view`, except ANALYST and AI_SERVICE |
+| `custody_events` | Holders of `view`, except AI_SERVICE. ANALYST only where the analyst is sender or recipient |
+| `custody_acknowledgements`, `sample_movements`, `sample_containers`, `sample_aliquots`, `test_assignments`, `oos_cases` | Holders of `view`, except AI_SERVICE |
+| `analyst_capacity_snapshots`, `resource_status_snapshots`, `bottleneck_observations`, `calculation_versions` | Holders of `view`, except ANALYST and AI_SERVICE |
+| `locations`, `sites`, `departments`, `batches`, `units_of_measure`, `custody_condition_codes` | Holders of `view` (reference lists, no personal data) |
+| `samples` | Holders of `view`. **Assigned-only rule for ANALYST not enforced: GAP-W1-ANALYST-SAMPLES-SCOPE (open, mandatory before Wave 2 exit)** |
+
+No `authenticated` or `anon` role has an INSERT, UPDATE or DELETE grant on any of these tables (T-RLS-20). Writes go through the RPCs only.
+
+### Evidence upload (entity-scoped, DEC-65)
+
+- Table `sample_evidence_links` (0016). Storage bucket `sbdma-files` (private), keys under `evidence/{sample_id}/`.
+- Insert policy on `storage.objects`: bucket `sbdma-files`, name prefix `evidence/`, caller role in `RECEPTION_OFFICER` or `QA_OFFICER`. Select: `view`.
+- The API route (`POST /api/v1/samples/{id}/evidence`) accepts PDF, PNG or JPEG up to 10 MB and computes SHA-256 on the server. On a DB failure after upload it logs `{event, storage_key, content_hash, correlation_id, error}` and returns a structured error. The orphaned object is an admin reconciliation item (Wave 5 backlog). No DELETE policy for end users (DEC-09).
+- Future waves enforce upload roles per `entity_type`. PG-VAL-EVIDENCE (validation executors and QA_OFFICER) applies from Wave 6.
+
+### Demo seed rows (not app writes)
+
+- `locations`: one row `OQ-W1-LOC-01`, type `SIMULATED`, created by `tools/seed_w1_oq_fixture.py` (idempotent). The app has no write path for locations yet; the row is for OQ tests only.
+
+### T-DB-09 allow-list (40 tables), grants and RLS (DEC-67, verified live 2026-12-30)
+
+- **40 tables** = 21 Phase 7 tables (migration 0007) + 19 Wave 1 read tables (migration 0017).
+- Live check: all 40 hold SELECT for `authenticated` only. No INSERT, UPDATE, DELETE or TRUNCATE grant to `anon` or `authenticated`. `anon` holds no grant. RLS is on for all 40. No `USING (true)` policy. No non-SELECT policy.
+- Writes to these tables go through the RPCs only (`SECURITY DEFINER`, role checks inside the RPC).
+
+Predicates of the 19 Wave 1 read tables (`has_perm('view')` is the base condition in every row; "except" means `NOT has_role(...)`):
+
+| Table | SELECT predicate after 0018 and 0019 |
+|---|---|
+| custody_events | view, except AI_SERVICE; ANALYST only where to_user_id or from_user_id = own app user |
+| custody_acknowledgements | view, except AI_SERVICE |
+| sample_movements | view, except AI_SERVICE |
+| sample_containers | view, except AI_SERVICE |
+| sample_aliquots | view, except AI_SERVICE |
+| test_assignments | view, except AI_SERVICE |
+| locations | view |
+| sites | view |
+| requesters | view, except ANALYST and AI_SERVICE (BR-15) |
+| departments | view |
+| batches | view |
+| units_of_measure | view |
+| custody_condition_codes | view |
+| sync_devices | own row (`user_id = current_app_user_id()`) or SUPER_ADMIN |
+| oos_cases | view, except AI_SERVICE |
+| analyst_capacity_snapshots | view, except ANALYST and AI_SERVICE |
+| resource_status_snapshots | view, except ANALYST and AI_SERVICE |
+| bottleneck_observations | view, except ANALYST and AI_SERVICE |
+| calculation_versions | view, except ANALYST and AI_SERVICE |
+
+The 21 Phase 7 tables keep their 0007 and 0009 policies, except `test_requests`, which 0019 narrows (ANALYST excluded). Migration 0018 changes only the 0017 tables listed above.

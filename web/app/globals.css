@@ -158,3 +158,24 @@ td.center, th.center { text-align: center; }
   .content { padding: 1rem; }
   h1 { font-size: 1.35rem; }
 }
+
+/* Wave 1 additions (Station 1C) */
+.w1-root .nav-group { margin-bottom: .75rem; }
+.w1-root .nav-head { font-size: .75rem; opacity: .7; padding: .25rem .5rem; }
+.w1-root .nav a.active { font-weight: 700; }
+.state { padding: .75rem 1rem; margin: .75rem 0; }
+.std21 { margin-bottom: .75rem; }
+.small { font-size: .85rem; }
+.hint { margin-top: .25rem; }
+.section { margin: .75rem 0; }
+.section h2 { margin-top: 0; font-size: 1.05rem; }
+.table-wrap { overflow-x: auto; padding: 0; }
+.table-wrap table { width: 100%; border-collapse: collapse; }
+.table-wrap th, .table-wrap td { padding: .5rem .6rem; border-bottom: 1px solid #e5e7eb; text-align: start; vertical-align: top; }
+.kpi-value { font-size: 1.6rem; font-weight: 700; }
+.badge { display: inline-block; padding: .1rem .5rem; border-radius: 999px; background: #e5e7eb; font-size: .8rem; }
+.badge.ok { background: #d1fae5; } .badge.warn { background: #fef3c7; } .badge.bad { background: #fee2e2; }
+.api-form .field { margin-bottom: .6rem; }
+.api-form input, .api-form select, .api-form textarea { display: block; width: 100%; max-width: 32rem; padding: .4rem; }
+.api-form .btn { margin-top: .25rem; }
+.alert { background: #fee2e2; color: #7f1d1d; }

@@ -113,10 +113,17 @@
  },
  {
   "at_id": "AT-13",
-  "check_code": "no_anon_authenticated_grants_new_tables",
+  "check_code": "authenticated_select_only_on_allowlist_new_tables",
   "layer": "DB-CATALOG",
   "status": "PASS",
-  "detail": "no grants to anon/authenticated"
+  "detail": "DEC-67 B: authenticated SELECT only, on the 0017/0018 allow-list; no USING (true) policy"
+ },
+ {
+  "at_id": "AT-13",
+  "check_code": "no_write_or_anon_grants_new_tables",
+  "layer": "DB-CATALOG",
+  "status": "PASS",
+  "detail": "DEC-67 A: no INSERT/UPDATE/DELETE/TRUNCATE to anon or authenticated; no grant to anon"
  },
  {
   "at_id": "AT-13",

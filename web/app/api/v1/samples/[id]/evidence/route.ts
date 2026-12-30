@@ -4,7 +4,7 @@
 // Known gap: if the registration fails after the upload, the object is left in the bucket (no delete policy).
 import { createHash, randomUUID } from "node:crypto";
 import { z } from "zod";
-import { callRpc, callerFor, clientFor, fail, text, UUID_RE } from "@/lib/server/api";
+import { callerFor, clientFor, fail, fromDbError, ok, text, UUID_RE } from "@/lib/server/api";
 import { correlationIdFor } from "@/lib/server/audit";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -47,8 +47,14 @@ export async function POST(req: Request, ctx: Ctx) {
       : fail(500, "UPLOAD_FAILED", "The file could not be stored.", corr);
   }
 
-  return callRpc(client, "wf_attach_evidence", {
+  const { data, error } = await client.rpc("wf_attach_evidence", {
     p_sample_id: id, p_expected_version: parsed.data.expected_version, p_title: parsed.data.title,
     p_storage_key: key, p_content_hash: hash, p_correlation: corr,
-  }, corr, 201);
+  });
+  if (error) {
+    // The object is already in the bucket and the registration failed. Log what an admin needs to reconcile it (Wave 5 backlog).
+    console.error(JSON.stringify({ event: "evidence_register_failed", storage_key: key, content_hash: hash, correlation_id: corr, error: error.message ?? error.code ?? "unknown" }));
+    return fromDbError(error, corr);
+  }
+  return ok(data, corr, 201);
 }

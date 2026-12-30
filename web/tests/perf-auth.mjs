@@ -49,7 +49,7 @@ async function get(path, cookie = "") {
 
 
 // Phase 8 open item: timing of protected pages with a real session (5 runs each, median). Synthetic accounts only.
-const pages = ["/dashboard", "/dashboard/samples", "/dashboard/pages", "/dashboard/lab-review", "/dashboard/rbac"];
+const pages = ["/ar/dashboard", "/ar/dashboard/samples", "/ar/dashboard/pages", "/ar/dashboard/lab-review", "/ar/dashboard/rbac"];
 const s = await signIn("demo.admin@example.com");
 const cookie = sessionCookies(s);
 const out = [];

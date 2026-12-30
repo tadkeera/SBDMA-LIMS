@@ -1,0 +1,202 @@
+{
+ "run": "OQ-W1-20261230-1412",
+ "marker": "SIMULATED",
+ "gate": "RUN_MUTATING_OQ=1",
+ "entries": [
+  {
+   "at": "AT-01",
+   "step": "create request in Draft",
+   "method": "POST",
+   "path": "/api/v1/requests",
+   "status": 201,
+   "outcome": "PASS",
+   "when": "2026-12-30T14:12:40.403Z"
+  },
+  {
+   "at": "AT-01",
+   "step": "stale submit refused (optimistic lock)",
+   "method": "POST",
+   "path": "/api/v1/requests/6df394f5-e466-42a9-b38e-dd6899de5a1b/submit",
+   "status": 409,
+   "outcome": "PASS",
+   "note": "VERSION_CONFLICT",
+   "when": "2026-12-30T14:12:41.074Z"
+  },
+  {
+   "at": "AT-01",
+   "step": "submit with current version",
+   "method": "POST",
+   "path": "/api/v1/requests/6df394f5-e466-42a9-b38e-dd6899de5a1b/submit",
+   "status": 200,
+   "outcome": "PASS",
+   "when": "2026-12-30T14:12:41.954Z"
+  },
+  {
+   "at": "AT-01",
+   "step": "receive sample (sample_no assigned)",
+   "method": "POST",
+   "path": "/api/v1/requests/6df394f5-e466-42a9-b38e-dd6899de5a1b/receive",
+   "status": 201,
+   "outcome": "PASS",
+   "note": "SMP-2026-00435",
+   "when": "2026-12-30T14:12:42.635Z"
+  },
+  {
+   "at": "AT-01",
+   "step": "evidence upload (PNG) registered with SHA-256",
+   "method": "POST",
+   "path": "/api/v1/samples/2325cba2-c781-4dfa-bee2-cb26b384b3ab/evidence",
+   "status": 201,
+   "outcome": "PASS",
+   "note": "hash_match=true",
+   "when": "2026-12-30T14:12:44.727Z"
+  },
+  {
+   "at": "AT-02",
+   "step": "move to Under_Accession",
+   "method": "POST",
+   "path": "/api/v1/samples/3cb97be1-85c1-48a7-9755-dca3dda8ac2a/status",
+   "status": 200,
+   "outcome": "PASS",
+   "when": "2026-12-30T14:12:51.471Z"
+  },
+  {
+   "at": "AT-02",
+   "step": "rejection without a reason refused",
+   "method": "POST",
+   "path": "/api/v1/samples/3cb97be1-85c1-48a7-9755-dca3dda8ac2a/status",
+   "status": 422,
+   "outcome": "PASS",
+   "note": "VALIDATION",
+   "when": "2026-12-30T14:12:52.140Z"
+  },
+  {
+   "at": "AT-02",
+   "step": "stale version refused (optimistic lock)",
+   "method": "POST",
+   "path": "/api/v1/samples/3cb97be1-85c1-48a7-9755-dca3dda8ac2a/status",
+   "status": 409,
+   "outcome": "PASS",
+   "note": "VERSION_CONFLICT",
+   "when": "2026-12-30T14:12:52.785Z"
+  },
+  {
+   "at": "AT-02",
+   "step": "rejection with reason recorded",
+   "method": "POST",
+   "path": "/api/v1/samples/3cb97be1-85c1-48a7-9755-dca3dda8ac2a/status",
+   "status": 200,
+   "outcome": "PASS",
+   "when": "2026-12-30T14:12:53.410Z"
+  },
+  {
+   "at": "AT-30",
+   "step": "handover to ANALYST recorded",
+   "method": "POST",
+   "path": "/api/v1/samples/4ddcc145-dd7f-4dde-bcd1-91f7afc5d0c4/handover",
+   "status": 201,
+   "outcome": "PASS",
+   "when": "2026-12-30T14:13:08.477Z"
+  },
+  {
+   "at": "AT-30",
+   "step": "recipient acknowledges receipt",
+   "method": "POST",
+   "path": "/api/v1/custody/3fe75807-243f-4d5e-b751-161c68f3d079/acknowledge",
+   "status": 201,
+   "outcome": "PASS",
+   "when": "2026-12-30T14:13:11.547Z"
+  },
+  {
+   "at": "AT-30",
+   "step": "second acknowledgement refused (409)",
+   "method": "POST",
+   "path": "/api/v1/custody/3fe75807-243f-4d5e-b751-161c68f3d079/acknowledge",
+   "status": 409,
+   "outcome": "PASS",
+   "note": "ALREADY_ACKNOWLEDGED",
+   "when": "2026-12-30T14:13:12.192Z"
+  },
+  {
+   "at": "AT-31",
+   "step": "direct UPDATE on custody_events refused (reception)",
+   "method": "PATCH",
+   "path": "rest/v1/custody_events",
+   "status": 403,
+   "outcome": "PASS",
+   "when": "2026-12-30T14:13:33.256Z"
+  },
+  {
+   "at": "AT-31",
+   "step": "direct DELETE on custody_events refused (reception)",
+   "method": "DELETE",
+   "path": "rest/v1/custody_events",
+   "status": 403,
+   "outcome": "PASS",
+   "when": "2026-12-30T14:13:33.501Z"
+  },
+  {
+   "at": "AT-31",
+   "step": "direct UPDATE on custody_events refused (qa)",
+   "method": "PATCH",
+   "path": "rest/v1/custody_events",
+   "status": 403,
+   "outcome": "PASS",
+   "when": "2026-12-30T14:13:36.096Z"
+  },
+  {
+   "at": "AT-31",
+   "step": "direct DELETE on custody_events refused (qa)",
+   "method": "DELETE",
+   "path": "rest/v1/custody_events",
+   "status": 403,
+   "outcome": "PASS",
+   "when": "2026-12-30T14:13:36.308Z"
+  },
+  {
+   "at": "AT-31",
+   "step": "QA correction creates a linked event",
+   "method": "POST",
+   "path": "/api/v1/custody/c483698f-d296-492a-8036-c09751f2e3e6/correct",
+   "status": 201,
+   "outcome": "PASS",
+   "note": "original_kept=true",
+   "when": "2026-12-30T14:13:42.210Z"
+  },
+  {
+   "at": "AT-32",
+   "step": "handover recorded with Seal_Intact",
+   "method": "POST",
+   "path": "/api/v1/samples/9738128f-a494-4adf-8aed-3242f837fa59/handover",
+   "status": 201,
+   "outcome": "PASS",
+   "when": "2026-12-30T14:13:55.321Z"
+  },
+  {
+   "at": "AT-32",
+   "step": "mismatched seal acknowledged (Seal_Broken vs Seal_Intact)",
+   "method": "POST",
+   "path": "/api/v1/custody/5fe6921d-f5f3-4547-8558-faa9368bdaeb/acknowledge",
+   "status": 201,
+   "outcome": "PASS",
+   "when": "2026-12-30T14:14:01.349Z"
+  },
+  {
+   "at": "AT-32",
+   "step": "quality event CUSTODY_NONCONFORMANCE opened (QA view)",
+   "outcome": "PASS",
+   "note": "rows=1",
+   "when": "2026-12-30T14:14:06.853Z"
+  },
+  {
+   "at": "AT-32",
+   "step": "intake blocked while the sample is On_Hold (reception)",
+   "method": "POST",
+   "path": "/api/v1/samples/9738128f-a494-4adf-8aed-3242f837fa59/status",
+   "status": 403,
+   "outcome": "PASS",
+   "note": "FORBIDDEN",
+   "when": "2026-12-30T14:14:10.155Z"
+  }
+ ]
+}

@@ -2,7 +2,8 @@
 import { z } from "zod";
 import { callRpc, prepare, optText, uuid } from "@/lib/server/api";
 
-const body = z.object({ requester_id: uuid, reason: optText(500) });
+// Reason is required and at least 5 characters (PG-SMP-REQ-NEW, FR-001).
+const body = z.object({ requester_id: uuid, reason: z.string().trim().min(5, "reason: at least 5 characters").max(500) });
 
 export async function POST(req: Request) {
   const p = await prepare(req, body);

@@ -72,13 +72,20 @@ begin
   -- T-DB-09 anon has no table privileges; authenticated has SELECT only on the Phase 7 allow-list (migration 0007)
   select count(*) into n from information_schema.table_privileges
    where table_schema = 'public' and grantee = 'anon';
+  -- Allow-list: the 21 Phase 7 tables (migration 0007) plus 19 Wave 1 read tables added by migration 0017
+  -- (RLS enabled with view-permission policies; requesters blinded for ANALYST). Owner approved conditionally (uploads/Good progress o.txt);
+  -- the condition (security verification, 0018 and 0019) was met in Station 1C. Recorded in DEC-66.
   select count(*) into m from information_schema.table_privileges
    where table_schema = 'public' and grantee = 'authenticated'
      and not (privilege_type = 'SELECT' and table_name in ('users','user_roles','roles','permissions',
        'role_permissions','samples','test_requests','products','audit_events','notifications','documents',
        'workflow_definitions','workflow_instances','workflow_tasks','deviations','quality_events','capa_actions',
-       'instruments','test_runs','certificates','test_results'));
-  return query select 'T-DB-09', 'anon has no table grants; authenticated SELECT-only on allow-list (21 tables)', n = 0 and m = 0,
+       'instruments','test_runs','certificates','test_results',
+       'custody_events','custody_acknowledgements','sample_movements','sample_containers','sample_aliquots',
+       'test_assignments','locations','sites','requesters','departments','batches','units_of_measure',
+       'custody_condition_codes','sync_devices','oos_cases','analyst_capacity_snapshots',
+       'resource_status_snapshots','bottleneck_observations','calculation_versions'));
+  return query select 'T-DB-09', 'anon has no table grants; authenticated SELECT-only on allow-list (40 tables: 21 Phase 7 + 19 Wave 1 read paths, 0017)', n = 0 and m = 0,
     'anon=' || n || ' authenticated_outside_allowlist=' || m;
 
   -- T-DB-10 storage bucket is private
