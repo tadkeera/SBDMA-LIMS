@@ -116,11 +116,11 @@ Run 5 (`…013310`) has the same refusals (409 NO_TIMEPOINTS, 403 for ANALYST an
 
 ## 9. Git and deployment
 
-- Pushed to `origin/staging/wave-3`: `f444bb0` (part 1: 0038, station3c5 tests, runner, privilege proof, DEC-80/81, gap rows). This station's web changes, 0039, S3C5-14, evidence and this report are committed in the commit that adds this file (SHA in `git log`).
+- Pushed to `origin/staging/wave-3`: `f444bb0` (part 1: 0038, station3c5 tests, runner, privilege proof, DEC-80/81, gap rows). This station's web changes, 0039, S3C5-14, evidence and this report are committed as `3cb8f25`.
 - **Vercel:** `sbdma-lims` (`prj_KR8b5HhohDtbtBXmakjKGGJ0HEb9`).
   - `b24768a` (3C-4): `dpl_Exnhru3pziKRzgEtnp2UwY7og5i6` is **READY** (confirmed this session; it was BUILDING at the last check).
   - `f444bb0` (3C-5 part 1): preview `dpl_EYQcxhfTeGuwwDqYFSGh73xRKQWg` is **READY**.
-  - New SHA for this station: confirmed after push (see §10).
+  - New SHA `3cb8f25cdb80f666641eb6b4002090f175796f69` (this station, pushed to `staging/wave-3`): deployment `dpl_AcPj2Gp9Kd1DGLfHwtoeDJghpJoe` is **READY** (confirmed after push).
 - **`origin/main` is not at `b39eb19`.** Remote `main` is at **`1726bc69f15e29ce94e4776d088b405c426aefe9`** ("Merge pull request #1 from tadkeera/staging/wave-3"). That merge contains the 3C-4 commit (`b24768a`). Nothing in this session pushed to `main`. The directive says to keep `main` at `b39eb19`. **This needs an owner decision: who merged `staging/wave-3` into `main` and whether to revert.** I have not force-pushed or reverted `main`. Vercel's production deployment of `main` is CANCELED (`dpl_Bh3UykG7WDSRCfqEZM4g9cA3MpoG`).
 
 ## 10. Not verified and limits
