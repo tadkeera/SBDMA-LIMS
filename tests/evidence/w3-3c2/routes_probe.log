@@ -1,0 +1,16 @@
+
+Running 2 tests using 1 worker
+
+[1/2] [chromium] › tests/e2e/3c2/qlt-probe.spec.ts:5:3 › probe qa
+[chromium] › tests/e2e/3c2/qlt-probe.spec.ts:5:3 › probe qa
+qa /api/v1/wf3/capa -> 200 rows=0
+qa /api/v1/wf3/quality-events -> 200 rows=12
+qa /api/v1/wf3/calculation-versions -> 200 rows=0
+
+[2/2] [chromium] › tests/e2e/3c2/qlt-probe.spec.ts:5:3 › probe analyst
+[chromium] › tests/e2e/3c2/qlt-probe.spec.ts:5:3 › probe analyst
+analyst /api/v1/wf3/capa -> 200 rows=0
+analyst /api/v1/wf3/quality-events -> 200 rows=12
+analyst /api/v1/wf3/calculation-versions -> 403 rows=FORBIDDEN
+
+  2 passed (10.7s)

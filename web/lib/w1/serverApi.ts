@@ -27,3 +27,8 @@ export async function apiGet<T>(path: string): Promise<ApiRead<T>> {
 export function rowsOf<T>(r: ApiRead<T[]>): T[] {
   return r.ok ? r.data : [];
 }
+
+/** Adapter: an /api/v1 read in the same {data, error} shape the old direct table queries returned (3C-2, GAP-3A-DIRECT-SELECT). */
+export function asQuery<T>(r: ApiRead<T>): { data: T | null; error: { code: string } | null } {
+  return r.ok ? { data: r.data, error: null } : { data: null, error: { code: r.code } };
+}

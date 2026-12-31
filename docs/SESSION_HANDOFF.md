@@ -92,3 +92,9 @@ Updated with every push (DEC-72). A new session can resume from here without the
 - `DEC-77` recorded. `GAP-3C1-ANALYST-SCOPE` assessed and kept OPEN (ANALYST has no spec read path; `spec_version_id` does not narrow reads).
 - Gated demo records are not deleted (DEC-09); IDs in report section 7. Batch 2 test text carries `SIMULATED-3C3`.
 - Stopped before 3C-2 (M06 quality, `GAP-3A-DIRECT-SELECT`).
+
+## Station 3C-2 (M06 Quality): built and gated, not closed
+- Nine `/qlt/` pages, migration `0035` (4 read RPCs, closes `GAP-3A-DIRECT-SELECT`), 4 GET routes, dashboards moved to `apiGet`. Report: `docs/WAVE3_3C2_REPORT.md`.
+- Gates: tsc 0, next build 0, smoke 33/33, DB suites 0 FAIL, browser read smoke 20/20 (qa + analyst), secret scan 0 real hits. `f854557` Vercel READY.
+- Open: page content and write paths not exercised (no OOS data); 34-table list still undefined; `GAP-3C3-QC-WRITE`; QA review decision deferred; `GAP-3C1-ANALYST-SCOPE` open.
+- Stop point: 3C-4 not started.

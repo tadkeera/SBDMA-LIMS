@@ -1,4 +1,5 @@
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { apiGet, asQuery } from "@/lib/w1/serverApi";
 import { guard, T } from "@/lib/w1/core";
 import { Frame, Kpi, Section, Std21, Table, ErrorState, Badge } from "@/lib/w1/ui";
 import { countBy, isStale } from "@/lib/w1/aggregate";
@@ -13,8 +14,8 @@ export default async function ExecPage() {
   const [samples, requests, oos, deviations, certs, instruments, snaps] = await Promise.all([
     supa.from("samples").select("status").limit(5000),
     supa.from("test_requests").select("status").limit(5000),
-    supa.from("oos_cases").select("phase").limit(5000),
-    supa.from("deviations").select("status").limit(5000),
+    apiGet<{ phase: string }[]>("/api/v1/wf3/oos").then(asQuery),
+    apiGet<{ status: string }[]>("/api/v1/wf3/deviations").then(asQuery),
     supa.from("certificates").select("status").limit(5000),
     supa.from("instruments").select("status").limit(5000),
     supa.from("resource_status_snapshots").select("utilization_pct, captured_at").order("captured_at", { ascending: false }).limit(200),

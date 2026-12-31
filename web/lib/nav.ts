@@ -47,6 +47,15 @@ export const NAV: NavItem[] = [
   { key: "lesRaw", href: "/les/raw", perm: null, role: null, roles: ["ANALYST", "TECH_REVIEWER", "QA_OFFICER", "AUTH_APPROVER", "AUDITOR"], label: { ar: "البيانات الخام", en: "Raw data" } },
   { key: "lesQc", href: "/les/qc", perm: null, role: null, roles: ["ANALYST", "TECH_REVIEWER", "QA_OFFICER", "AUDITOR"], label: { ar: "ضبط الجودة", en: "QC entry" } },
   { key: "lesDeviation", href: "/les/deviation", perm: null, role: null, roles: ["ANALYST", "TECH_REVIEWER", "DEPT_MANAGER", "QA_OFFICER", "AUDITOR"], label: { ar: "رصد الانحرافات", en: "Deviations" } },
+  { key: "qltQc", href: "/qlt/qc", perm: null, role: null, roles: ["QA_OFFICER", "TECH_REVIEWER", "DEPT_MANAGER", "LAB_DIRECTOR", "AUDITOR", "ANALYST"], label: { ar: "إدخال ونتائج ضبط الجودة (لوحة QC)", en: "QC dashboard" } },
+  { key: "qltOos", href: "/qlt/oos", perm: null, role: null, roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR", "ANALYST"], label: { ar: "سجل نتائج خارج المواصفة والاتجاه (OOS / OOT)", en: "OOS/OOT register" } },
+  { key: "qltOosInv", href: "/qlt/oos-inv", perm: null, role: null, roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "LAB_DIRECTOR", "AUTH_APPROVER", "AUDITOR"], label: { ar: "ملف التحقيق في OOS (المرحلتان الأولى والثانية)", en: "OOS investigation" } },
+  { key: "qltRoot", href: "/qlt/root", perm: null, role: null, roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"], label: { ar: "تحليل السبب الجذري (Root Cause Analysis)", en: "Root cause" } },
+  { key: "qltActions", href: "/qlt/actions", perm: null, role: null, roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "INSTRUMENT_OFFICER", "INVENTORY_OFFICER", "TRAINING_COORDINATOR", "AUDITOR"], label: { ar: "إجراءات التحقيق والمتابعة (Investigation Actions)", en: "Investigation actions" } },
+  { key: "qltDev", href: "/qlt/dev", perm: null, role: null, roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "ANALYST", "RECEPTION_OFFICER", "LAB_DIRECTOR", "AUDITOR"], label: { ar: "سجل وإدارة الانحرافات (Deviations)", en: "Deviations" } },
+  { key: "qltCapa", href: "/qlt/capa", perm: null, role: null, roles: ["QA_OFFICER", "DEPT_MANAGER", "INSTRUMENT_OFFICER", "INVENTORY_OFFICER", "TRAINING_COORDINATOR", "LAB_DIRECTOR", "AUDITOR"], label: { ar: "سجل الإجراءات التصحيحية والوقائية (CAPA)", en: "CAPA register" } },
+  { key: "qltCapaEff", href: "/qlt/capa-eff", perm: null, role: null, roles: ["QA_OFFICER", "LAB_DIRECTOR", "DEPT_MANAGER", "AUDITOR"], label: { ar: "التحقق من فعالية CAPA (CAPA Effectiveness)", en: "CAPA effectiveness" } },
+  { key: "qltQaReview", href: "/qlt/qa-review", perm: null, role: null, roles: ["QA_OFFICER", "LAB_DIRECTOR", "AUTH_APPROVER", "AUDITOR"], label: { ar: "مراجعة ضمان الجودة (QA Review)", en: "QA review" } },
 ];
 
 /**

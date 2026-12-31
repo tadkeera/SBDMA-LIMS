@@ -1,0 +1,25 @@
+
+Running 20 tests using 1 worker
+
+  ✓   1 [chromium] › tests/e2e/3c2/qlt-read.spec.ts:19:7 › 3C-2 read smoke as qa › /qlt/oos renders without browser REST calls (16.0s)
+  ✓   2 [chromium] › tests/e2e/3c2/qlt-read.spec.ts:19:7 › 3C-2 read smoke as qa › /qlt/oos-inv renders without browser REST calls (9.2s)
+  ✓   3 [chromium] › tests/e2e/3c2/qlt-read.spec.ts:19:7 › 3C-2 read smoke as qa › /qlt/root renders without browser REST calls (7.8s)
+  ✓   4 [chromium] › tests/e2e/3c2/qlt-read.spec.ts:19:7 › 3C-2 read smoke as qa › /qlt/actions renders without browser REST calls (8.8s)
+  ✓   5 [chromium] › tests/e2e/3c2/qlt-read.spec.ts:19:7 › 3C-2 read smoke as qa › /qlt/dev renders without browser REST calls (9.8s)
+  ✓   6 [chromium] › tests/e2e/3c2/qlt-read.spec.ts:19:7 › 3C-2 read smoke as qa › /qlt/capa renders without browser REST calls (7.8s)
+  ✓   7 [chromium] › tests/e2e/3c2/qlt-read.spec.ts:19:7 › 3C-2 read smoke as qa › /qlt/capa-eff renders without browser REST calls (8.3s)
+  ✓   8 [chromium] › tests/e2e/3c2/qlt-read.spec.ts:19:7 › 3C-2 read smoke as qa › /qlt/qa-review renders without browser REST calls (7.8s)
+  ✓   9 [chromium] › tests/e2e/3c2/qlt-read.spec.ts:19:7 › 3C-2 read smoke as qa › /qlt/qc renders without browser REST calls (6.8s)
+  ✓  10 [chromium] › tests/e2e/3c2/qlt-read.spec.ts:29:5 › 3C-2 read smoke as qa › GET routes answer for qa (4.5s)
+  ✓  11 [chromium] › tests/e2e/3c2/qlt-read.spec.ts:19:7 › 3C-2 read smoke as analyst › /qlt/oos renders without browser REST calls (6.7s)
+  ✓  12 [chromium] › tests/e2e/3c2/qlt-read.spec.ts:19:7 › 3C-2 read smoke as analyst › /qlt/oos-inv renders without browser REST calls (5.8s)
+  ✓  13 [chromium] › tests/e2e/3c2/qlt-read.spec.ts:19:7 › 3C-2 read smoke as analyst › /qlt/root renders without browser REST calls (6.3s)
+  ✓  14 [chromium] › tests/e2e/3c2/qlt-read.spec.ts:19:7 › 3C-2 read smoke as analyst › /qlt/actions renders without browser REST calls (6.0s)
+  ✓  15 [chromium] › tests/e2e/3c2/qlt-read.spec.ts:19:7 › 3C-2 read smoke as analyst › /qlt/dev renders without browser REST calls (7.1s)
+  ✓  16 [chromium] › tests/e2e/3c2/qlt-read.spec.ts:19:7 › 3C-2 read smoke as analyst › /qlt/capa renders without browser REST calls (5.9s)
+  ✓  17 [chromium] › tests/e2e/3c2/qlt-read.spec.ts:19:7 › 3C-2 read smoke as analyst › /qlt/capa-eff renders without browser REST calls (5.9s)
+  ✓  18 [chromium] › tests/e2e/3c2/qlt-read.spec.ts:19:7 › 3C-2 read smoke as analyst › /qlt/qa-review renders without browser REST calls (5.8s)
+  ✓  19 [chromium] › tests/e2e/3c2/qlt-read.spec.ts:19:7 › 3C-2 read smoke as analyst › /qlt/qc renders without browser REST calls (5.8s)
+  ✓  20 [chromium] › tests/e2e/3c2/qlt-read.spec.ts:29:5 › 3C-2 read smoke as analyst › GET routes answer for analyst (4.4s)
+
+  20 passed (2.5m)

@@ -20,3 +20,10 @@ export async function POST(req: Request) {
     p_correlation: p.corr,
   }, p.corr);
 }
+
+// GET /api/v1/wf3/capa: CAPA actions (wf_list_capa_actions; has_perm('view') as in the RLS policy it replaces).
+export async function GET(req: Request) {
+  const p = await prepareRead(req);
+  if (p.early) return p.early;
+  return wf3Call(p.client, "wf_list_capa_actions", {}, p.corr);
+}

@@ -91,6 +91,15 @@ export const W1_PAGES: W1Page[] = [
   { id: "PG-LES-RAW", module: "M10", route: "/les/raw", ar: "رفع وإدارة البيانات الخام", en: "Raw data", roles: ["ANALYST", "TECH_REVIEWER", "QA_OFFICER", "AUTH_APPROVER", "AUDITOR"] },
   { id: "PG-LES-QC", module: "M10", route: "/les/qc", ar: "إدخال ونتائج ضبط الجودة", en: "QC entry", roles: ["ANALYST", "TECH_REVIEWER", "QA_OFFICER", "AUDITOR"] },
   { id: "PG-LES-DEVIATION", module: "M10", route: "/les/deviation", ar: "رصد الانحرافات أثناء التنفيذ", en: "Deviation capture", roles: ["ANALYST", "TECH_REVIEWER", "DEPT_MANAGER", "QA_OFFICER", "AUDITOR"] },
+  { id: "PG-QLT-QC", module: "M06", route: "/qlt/qc", ar: "إدخال ونتائج ضبط الجودة (لوحة QC)", en: "QC dashboard", roles: ["QA_OFFICER", "TECH_REVIEWER", "DEPT_MANAGER", "LAB_DIRECTOR", "AUDITOR", "ANALYST"] },
+  { id: "PG-QLT-OOS", module: "M06", route: "/qlt/oos", ar: "سجل نتائج خارج المواصفة والاتجاه (OOS / OOT)", en: "OOS/OOT register", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR", "ANALYST"] },
+  { id: "PG-QLT-OOS-INV", module: "M06", route: "/qlt/oos-inv", ar: "ملف التحقيق في OOS (المرحلتان الأولى والثانية)", en: "OOS investigation", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "LAB_DIRECTOR", "AUTH_APPROVER", "AUDITOR"] },
+  { id: "PG-QLT-ROOT", module: "M06", route: "/qlt/root", ar: "تحليل السبب الجذري (Root Cause Analysis)", en: "Root cause", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"] },
+  { id: "PG-QLT-ACTIONS", module: "M06", route: "/qlt/actions", ar: "إجراءات التحقيق والمتابعة (Investigation Actions)", en: "Investigation actions", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "INSTRUMENT_OFFICER", "INVENTORY_OFFICER", "TRAINING_COORDINATOR", "AUDITOR"] },
+  { id: "PG-QLT-DEV", module: "M06", route: "/qlt/dev", ar: "سجل وإدارة الانحرافات (Deviations)", en: "Deviations", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "ANALYST", "RECEPTION_OFFICER", "LAB_DIRECTOR", "AUDITOR"] },
+  { id: "PG-QLT-CAPA", module: "M06", route: "/qlt/capa", ar: "سجل الإجراءات التصحيحية والوقائية (CAPA)", en: "CAPA register", roles: ["QA_OFFICER", "DEPT_MANAGER", "INSTRUMENT_OFFICER", "INVENTORY_OFFICER", "TRAINING_COORDINATOR", "LAB_DIRECTOR", "AUDITOR"] },
+  { id: "PG-QLT-CAPA-EFF", module: "M06", route: "/qlt/capa-eff", ar: "التحقق من فعالية CAPA (CAPA Effectiveness)", en: "CAPA effectiveness", roles: ["QA_OFFICER", "LAB_DIRECTOR", "DEPT_MANAGER", "AUDITOR"] },
+  { id: "PG-QLT-QA-REVIEW", module: "M06", route: "/qlt/qa-review", ar: "مراجعة ضمان الجودة (QA Review)", en: "QA review", roles: ["QA_OFFICER", "LAB_DIRECTOR", "AUTH_APPROVER", "AUDITOR"] },
 ];
 
 export const pageByRoute = (route: string) => W1_PAGES.find((p) => p.route === route);
