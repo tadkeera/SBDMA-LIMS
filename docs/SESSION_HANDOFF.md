@@ -1,5 +1,21 @@
 # Session handoff (SBDMA-LIMS, Wave 2)
 
+## Wave 4 · Station 4A-0 (planning only) · STOPPED for owner review · QA_SignOff: (empty, DEC-49)
+
+Owner file `عمل ممتاز ومنضب (19).txt`. Decision DEC-84. Branch `staging/wave-4`, created from `fff0a37`. Wave 3 stays `PENDING_WAVE`.
+
+- **DEC-84 recorded.** OQ-W3-ADMIN-VIEW closed as intended compliance behaviour (SUPER_ADMIN blocked from wave-3 screens). SIMULATED leftover rows stay (DEC-09). Owner merges `staging/wave-3` to `main` by PR; the agent does not touch `main`. `origin/main` stays `1726bc6`.
+- **Secret scan on `fff0a37`:** 0 real-secret hits (token-pattern and assignment scans).
+- **Wave 4 scope (DEC-64):** 18 pages: M11 4, M12 4, M14 10. After Wave 4: 119 of 173 pages. Remaining: W5 21, W6 33.
+- **Live read-only checks:** no database write, no migration. Core tables exist and are empty. No review, approval, signature, CoA issue/revoke/verify function exists. No function sets `Under_Technical_Review`, `Under_QA_Review` or `CoA_Issued`. `electronic_signatures` has no `record_hash`. `certificates` has no verification token and keeps baseline SELECT for `authenticated`.
+- **Documents:** `docs/WAVE4_PLAN.md` (plan, 9 owner decisions in §6), `docs/WAVE4_4A0_GAP_NOTE.md` (live evidence and gaps G1–G10).
+- **Not started:** migration `0040`, any database change, any UI code. Wave 4 stops until the owner answers `WAVE4_PLAN.md` §6.
+- **Still open:** GAP-3C4-KNOWN-DEFECTS (items 1–9, list not in repo). AT-04, AT-05, AT-07 PARTIAL. AT-07 browser proof moves to Wave 4 (4C). AT-10 needs M15 pages (Wave 5).
+- **Credentials:** token and test-account files stay mode 600, not printed. No password rotation (DEC-80).
+
+---
+
+
 ## Wave 3 · Unified close (owner directive 18) · PENDING_WAVE · QA_SignOff: (empty, DEC-49)
 
 Report: `docs/OQ_RUN_WAVE3_20261231.md`. Matrix: `docs/AT_COVERAGE_MAP_WAVE3.csv`. Decisions: DEC-83 (directive 18), DEC-82 approved retroactively. Owner directive `عمل ممتاز ومنضب (18).txt`.
