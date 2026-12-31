@@ -501,7 +501,7 @@
   "name": "QA Review",
   "module": "M06",
   "route": "/[locale]/qlt/qa-review",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-1, UI click-tested, SIMULATED-4C1)"
  },
  {
   "id": "PG-RES-INSTRUMENTS",
@@ -697,28 +697,28 @@
   "name": "Review Inbox",
   "module": "M11",
   "route": "/[locale]/rev/inbox",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-1, UI click-tested, SIMULATED-4C1)"
  },
  {
   "id": "PG-REV-TECH",
   "name": "Technical Review",
   "module": "M11",
   "route": "/[locale]/rev/tech",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-1, UI click-tested, SIMULATED-4C1)"
  },
  {
   "id": "PG-REV-APPROVAL",
   "name": "Approval Queue",
   "module": "M11",
   "route": "/[locale]/rev/approval",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-1, UI click-tested, SIMULATED-4C1)"
  },
  {
   "id": "PG-REV-SIGN",
   "name": "Signature Capture",
   "module": "M11",
   "route": "/[locale]/rev/sign",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-1, UI click-tested, SIMULATED-4C1)"
  },
  {
   "id": "PG-COA-BUILDER",

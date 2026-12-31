@@ -1,0 +1,50 @@
+
+Running 1 test using 1 worker
+
+[1/1] [chromium] › tests/e2e/w4-4c1/review-flow.spec.ts:27:1 › review flow: AT-09 cycle, AT-07 gate, AT-10 amendment (SIMULATED-4C1)
+[chromium] › tests/e2e/w4-4c1/review-flow.spec.ts:27:1 › review flow: AT-09 cycle, AT-07 gate, AT-10 amendment (SIMULATED-4C1)
+login analyst
+
+POST /api/v1/wf3/results 200
+
+POST /api/v1/wf3/results 200
+
+login tech
+
+POST /api/v1/wf3/results 200
+
+login dept
+
+login qa
+
+  1) [chromium] › tests/e2e/w4-4c1/review-flow.spec.ts:27:1 › review flow: AT-09 cycle, AT-07 gate, AT-10 amendment (SIMULATED-4C1) 
+
+    Error: Command failed: python3 tools/w4_4c1_fixture.py oos a0ba1e9f-fbb5-40cf-9809-2582786147c5 342aaeb1-8a53-4d78-8dcb-317aeb37f2d6 Under_QA_Review
+    Traceback (most recent call last):
+      File "/home/user/repo/tools/w4_4c1_fixture.py", line 73, in <module>
+        main()
+        ~~~~^^
+      File "/home/user/repo/tools/w4_4c1_fixture.py", line 65, in main
+        code, body = run(sql)
+                     ~~~^^^^^
+      File "/home/user/repo/tools/sb_query.py", line 10, in run
+        headers={"Authorization": "Bearer " + os.environ["SUPABASE_ACCESS_TOKEN"],
+                                              ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen os>", line 717, in __getitem__
+    KeyError: 'SUPABASE_ACCESS_TOKEN'
+
+
+      102 |     // 6. AT-07: open an OOS case on B (fixture helper). Approval must be blocked in the UI and refused by the server.
+      103 |     const bResult = (await getJson(qp.ctx, `/api/v1/wf4/samples/${B.sample_id}/review`)).body.data.results[0].result_id;
+    > 104 |     execFileSync('python3', ['tools/w4_4c1_fixture.py', 'oos', B.sample_id, bResult, 'Under_QA_Review'], { cwd: REPO_ROOT, stdio: 'pipe', timeout: 180_000 });
+          |     ^
+      105 |     const ap = await open('approver');
+      106 |     await ap.page.goto(`/en/rev/approval?sample=${B.sample_id}`);
+      107 |     await expect(ap.page.getByText('Approval is blocked', { exact: false })).toBeVisible({ timeout: 30_000 });
+        at /home/user/repo/web/tests/e2e/w4-4c1/review-flow.spec.ts:104:5
+
+    Error Context: ../tests/evidence/w4-4c1/pw-artifacts/e2e-w4-4c1-review-flow-rev-f0e72-10-amendment-SIMULATED-4C1--chromium/error-context.md
+
+
+  1 failed
+    [chromium] › tests/e2e/w4-4c1/review-flow.spec.ts:27:1 › review flow: AT-09 cycle, AT-07 gate, AT-10 amendment (SIMULATED-4C1) 

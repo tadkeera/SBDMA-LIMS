@@ -107,8 +107,13 @@ record("T-APP-16", "analyst dashboard shows sample KPI and no admin-only KPI", r
   const { execSync } = await import("node:child_process");
   const hits = execSync("grep -rl 'SUPABASE_SERVICE_ROLE_KEY' app lib components proxy.ts || true", { cwd: new URL("..", import.meta.url).pathname }).toString().trim().split("\n").filter(Boolean);
   const allowed = ["lib/server/wf4.ts"];
-  const ok17 = hits.every((h) => allowed.includes(h)) && !hits.some((h) => h.startsWith("components"));
-  record("T-APP-17", "service-role key only in lib/server/wf4.ts (server-only, DEC-86); no reference in components", ok17, hits.join(", ") || "none");
+  // DEC-87: the module must carry the server-only guard, and no component may import it.
+  const { readFileSync } = await import("node:fs");
+  const wf4Src = readFileSync(new URL("../lib/server/wf4.ts", import.meta.url), "utf8");
+  const guardOk = /^import "server-only";/m.test(wf4Src);
+  const importers = execSync("grep -rl 'server/wf4' components || true", { cwd: new URL("..", import.meta.url).pathname }).toString().trim();
+  const ok17 = hits.every((h) => allowed.includes(h)) && !hits.some((h) => h.startsWith("components")) && guardOk && importers === "";
+  record("T-APP-17", "service-role key only in lib/server/wf4.ts, which imports server-only; no reference in components (DEC-86/DEC-87)", ok17, `${hits.join(", ") || "none"}; server-only guard ${guardOk}; component importers ${importers || "none"}`);
 }
 
 // 3c. B2 module screens (DEC-37)

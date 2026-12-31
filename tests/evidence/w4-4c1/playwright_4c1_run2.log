@@ -1,0 +1,17 @@
+
+Running 1 test using 1 worker
+
+[1/1] [chromium] › tests/e2e/w4-4c1/review-flow.spec.ts:27:1 › review flow: AT-09 cycle, AT-07 gate, AT-10 amendment (SIMULATED-4C1)
+[chromium] › tests/e2e/w4-4c1/review-flow.spec.ts:27:1 › review flow: AT-09 cycle, AT-07 gate, AT-10 amendment (SIMULATED-4C1)
+login analyst
+
+POST /api/v1/wf3/results 200
+
+POST /api/v1/wf3/results 200
+
+login tech
+
+POST /api/v1/wf3/results 200
+
+login dept
+

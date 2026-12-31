@@ -3,7 +3,7 @@
 // and the write RPCs (wf_require_role). An empty roles list means "any signed-in user" (public pages are listed with public: true).
 export type W1Page = {
   id: string;
-  module: "CC" | "M01" | "M02" | "M03" | "M04" | "M05" | "M06" | "M07" | "M08" | "M09" | "M10" | "M13" | "M16";
+  module: "CC" | "M01" | "M02" | "M03" | "M04" | "M05" | "M06" | "M07" | "M08" | "M09" | "M10" | "M11" | "M13" | "M16";
   route: string; // path after the locale segment
   ar: string;
   en: string;
@@ -100,6 +100,11 @@ export const W1_PAGES: W1Page[] = [
   { id: "PG-QLT-CAPA", module: "M06", route: "/qlt/capa", ar: "سجل الإجراءات التصحيحية والوقائية (CAPA)", en: "CAPA register", roles: ["QA_OFFICER", "DEPT_MANAGER", "INSTRUMENT_OFFICER", "INVENTORY_OFFICER", "TRAINING_COORDINATOR", "LAB_DIRECTOR", "AUDITOR"] },
   { id: "PG-QLT-CAPA-EFF", module: "M06", route: "/qlt/capa-eff", ar: "التحقق من فعالية CAPA (CAPA Effectiveness)", en: "CAPA effectiveness", roles: ["QA_OFFICER", "LAB_DIRECTOR", "DEPT_MANAGER", "AUDITOR"] },
   { id: "PG-QLT-QA-REVIEW", module: "M06", route: "/qlt/qa-review", ar: "مراجعة ضمان الجودة (QA Review)", en: "QA review", roles: ["QA_OFFICER", "LAB_DIRECTOR", "AUTH_APPROVER", "AUDITOR"] },
+  // Station 4C-1 (DEC-87): M11 review screens. Writes go through /api/v1/wf4/ (refusals come from the database).
+  { id: "PG-REV-INBOX", module: "M11", route: "/rev/inbox", ar: "صندوق المراجعة", en: "Review inbox", roles: ["TECH_REVIEWER", "QA_OFFICER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR", "DEPT_MANAGER"], nav: true },
+  { id: "PG-REV-TECH", module: "M11", route: "/rev/tech", ar: "المراجعة الفنية", en: "Technical review", roles: ["TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"] },
+  { id: "PG-REV-APPROVAL", module: "M11", route: "/rev/approval", ar: "قائمة الاعتماد", en: "Approval list", roles: ["AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR"] },
+  { id: "PG-REV-SIGN", module: "M11", route: "/rev/sign", ar: "التوقيع الإلكتروني", en: "Signature capture", roles: ["TECH_REVIEWER", "QA_OFFICER", "AUTH_APPROVER"] },
   { id: "PG-RES-REAGENT-CAT", module: "M08", route: "/res/reagent-cat", ar: "كتالوج الكواشف والمواد الكيميائية", en: "Reagent catalog", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "ANALYST", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
   { id: "PG-RES-REAGENT-LOTS", module: "M08", route: "/res/reagent-lots", ar: "دفعات الكواشف وصلاحيتها", en: "Reagent lots", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], nav: true },
   { id: "PG-RES-STD-CAT", module: "M08", route: "/res/std-cat", ar: "كتالوج المواد القياسية المرجعية", en: "Reference standards", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "ANALYST", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"], nav: true },

@@ -91,9 +91,9 @@
   },
   {
     "id": "T-APP-17",
-    "desc": "service-role key only in lib/server/wf4.ts (server-only, DEC-86); no reference in components",
+    "desc": "service-role key only in lib/server/wf4.ts, which imports server-only; no reference in components (DEC-86/DEC-87)",
     "ok": true,
-    "detail": "lib/server/wf4.ts"
+    "detail": "lib/server/wf4.ts; server-only guard true; component importers none"
   },
   {
     "id": "T-APP-18",

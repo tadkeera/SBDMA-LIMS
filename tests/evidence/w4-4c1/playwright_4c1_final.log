@@ -1,0 +1,8 @@
+
+Running 2 tests using 1 worker
+
+[1/2] [chromium] › tests/e2e/w4-4c1/review-flow.spec.ts:34:1 › review flow: AT-09 cycle, AT-07 gate, AT-10 amendment (SIMULATED-4C1)
+[2/2] [chromium] › tests/e2e/w4-4c1/role-matrix.spec.ts:26:1 › role matrix: 9 personas x 7 screens x ar/en (SIMULATED-4C1)
+  Slow test file: [chromium] › tests/e2e/w4-4c1/role-matrix.spec.ts (8.8m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  2 passed (10.6m)

@@ -1,3 +1,4 @@
+import "server-only"; // DEC-87 (T-APP-17): the service-role client below must never reach a client bundle.
 // Wave 4 route plumbing (DEC-86, Station 4B). Every write calls a wf_* function with the caller's own session (DEC-67),
 // except the public CoA verification, which uses the service role on the server only (DEC-85, migration 0041).
 // The DB decides authorisation and business rules. This layer maps raised codes to HTTP and never echoes raw DB text.

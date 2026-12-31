@@ -1,0 +1,20 @@
+{
+  "A": {
+    "run_id": "228bf4f0-ad21-4c63-9d0b-32ba646d6a58",
+    "sample_id": "2097c076-f745-4d04-b6ed-cd501287d2c2",
+    "assignment_id": "3c1b0d86-2da6-4347-9cbb-5f71ca581e33"
+  },
+  "B": {
+    "run_id": "9e5b657a-4db5-4d6b-ae8f-cf941f52755f",
+    "sample_id": "92ab4feb-6961-4ed6-8f12-c804ef3de86a",
+    "assignment_id": "9ce1573c-b08a-4fae-ae7d-6d3adf0a199b"
+  },
+  "C": {
+    "run_id": "9ac3b90d-8ae7-4ac6-ae9a-fc0f7c121905",
+    "sample_id": "d7ad9a45-3688-4aa9-a9a0-578583771657",
+    "assignment_id": "5fea2ad0-3b61-426e-aaf5-3ffdfd32196a"
+  },
+  "unit_id": "b218173f-802a-4054-9aa4-82bad7e8d442",
+  "test_definition_id": "90347eec-8a81-4dd6-b52d-6cf2e97b41d9",
+  "tag": "SIMULATED-4C1-20261231213042"
+}

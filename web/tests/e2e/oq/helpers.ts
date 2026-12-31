@@ -11,8 +11,11 @@ export const ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '';
 
 export type Role = 'admin' | 'analyst' | 'qa';
 export type Persona = Role | 'reception' | 'dept' | 'trainco' | 'instoff' | 'inventory';
+// Station 4C-1 (DEC-87): M11 review personas. Kept apart from Persona so existing maps typed as Record<Persona, string> stay valid.
+export type ReviewPersona = 'tech' | 'approver' | 'labdir' | 'auditor';
+type AnyPersona = Persona | ReviewPersona;
 
-const ACCOUNTS: Record<Persona, string> = {
+const ACCOUNTS: Record<AnyPersona, string> = {
   admin: 'demo.admin@example.com',
   analyst: 'demo.analyst@example.com',
   qa: 'demo.qa@example.com',
@@ -21,6 +24,10 @@ const ACCOUNTS: Record<Persona, string> = {
   trainco: 'training-coordinator.test@sbdma-lims.invalid',
   instoff: 'instrument-officer.test@sbdma-lims.invalid',
   inventory: 'inventory-officer.test@sbdma-lims.invalid',
+  tech: 'tech-reviewer.test@sbdma-lims.invalid',
+  approver: 'auth-approver.test@sbdma-lims.invalid',
+  labdir: 'lab-director.test@sbdma-lims.invalid',
+  auditor: 'auditor.test@sbdma-lims.invalid',
 };
 
 function passwordFor(email: string): string {
@@ -32,7 +39,7 @@ function passwordFor(email: string): string {
   throw new Error('no credentials for ' + email);
 }
 
-export async function login(page: Page, role: Persona) {
+export async function login(page: Page, role: AnyPersona) {
   const email = ACCOUNTS[role];
   await page.goto('/ar/auth/login');
   await page.locator('#email').fill(email);
@@ -59,7 +66,7 @@ function utcStamp(): string {
 export const RUN = process.env.OQ_W1_RUN || `OQ-W1-${utcStamp()}`;
 
 /** Opens a browser context signed in as the persona. The context request object carries the same session cookies. */
-export async function personaContext(browser: Browser, who: Persona): Promise<{ ctx: BrowserContext; page: Page }> {
+export async function personaContext(browser: Browser, who: AnyPersona): Promise<{ ctx: BrowserContext; page: Page }> {
   const ctx = await browser.newContext({ baseURL: BASE });
   const page = await ctx.newPage();
   await login(page, who);
