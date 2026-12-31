@@ -4,7 +4,7 @@
 
 Owner file `عمل ممتاز ومنضب (19).txt`. Decision DEC-84. Branch `staging/wave-4`, created from `fff0a37`. Wave 3 stays `PENDING_WAVE`.
 
-- **DEC-84 recorded.** OQ-W3-ADMIN-VIEW closed as intended compliance behaviour (SUPER_ADMIN blocked from wave-3 screens). SIMULATED leftover rows stay (DEC-09). Owner merges `staging/wave-3` to `main` by PR; the agent does not touch `main`. `origin/main` stays `1726bc6`.
+- **DEC-84 recorded.** OQ-W3-ADMIN-VIEW closed as intended compliance behaviour (SUPER_ADMIN blocked from wave-3 screens). SIMULATED leftover rows stay (DEC-09). Owner merges `staging/wave-3` to `main` by PR; the agent does not touch `main`. `origin/main` was at `1726bc6` (DEC-83 PR #1). The owner then merged `staging/wave-3` by PR #2 (`a571026`, contains `fff0a37`). Production deployment `dpl_2JmtCiA2mw5tKSswNjbtREdxTKkn` for `a571026` is CANCELED by the Ignored Build Step (exit 0), the same pattern as DEC-83. Not fixed in this session; owner to decide.
 - **Secret scan on `fff0a37`:** 0 real-secret hits (token-pattern and assignment scans).
 - **Wave 4 scope (DEC-64):** 18 pages: M11 4, M12 4, M14 10. After Wave 4: 119 of 173 pages. Remaining: W5 21, W6 33.
 - **Live read-only checks:** no database write, no migration. Core tables exist and are empty. No review, approval, signature, CoA issue/revoke/verify function exists. No function sets `Under_Technical_Review`, `Under_QA_Review` or `CoA_Issued`. `electronic_signatures` has no `record_hash`. `certificates` has no verification token and keeps baseline SELECT for `authenticated`.
