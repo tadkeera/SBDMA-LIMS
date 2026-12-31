@@ -48,8 +48,8 @@ try:
                       ("station2c2", "tests/db/station2c2_tests.sql"), ("station2c3", "tests/db/station2c3_tests.sql"),
                       ("station2c4b", "tests/db/station2c4b_tests.sql"),
                       ("station3a", "tests/db/station3a_tests.sql"), ("station3c1", "tests/db/station3c1_tests.sql"),
-                      ("station3c3", "tests/db/station3c3_tests.sql"), ("station3c2", "tests/db/station3c2_tests.sql"), ("station3c4", "tests/db/station3c4_tests.sql")]:
-        call = f"select * from public.run_{key}_db_tests();" if key in ("station2c3", "station2c4b", "station3a", "station3c1", "station3c3", "station3c2", "station3c4") else None
+                      ("station3c3", "tests/db/station3c3_tests.sql"), ("station3c2", "tests/db/station3c2_tests.sql"), ("station3c4", "tests/db/station3c4_tests.sql"), ("station3c5", "tests/db/station3c5_tests.sql")]:
+        call = f"select * from public.run_{key}_db_tests();" if key in ("station2c3", "station2c4b", "station3a", "station3c1", "station3c3", "station3c2", "station3c4", "station3c5") else None
         code, rows = rows_of(path, call)
         out[key] = {"http": code, "rows": rows}
         flat = [r for r in rows if isinstance(r, dict)]
