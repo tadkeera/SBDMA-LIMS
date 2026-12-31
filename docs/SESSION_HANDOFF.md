@@ -6,7 +6,7 @@ Report: `docs/OQ_RUN_WAVE3_20261231.md`. Matrix: `docs/AT_COVERAGE_MAP_WAVE3.csv
 
 - **Status: wave 3 PENDING_WAVE.** Not closed for QA. Stopped after the unified close report. Not merged to `main`. Wave 4 (M11/M12) not started.
 - `origin/main` stays at `1726bc6` (PR #1 merge accepted by owner, DEC-83). Production deployment `dpl_Bh3UykG7WDSRCfqEZM4g9cA3MpoG` CANCELED. Not reverted, not force-pushed.
-- Vercel: `3cb8f25` `dpl_AcPj2Gp9Kd1DGLfHwtoeDJghpJoe` READY. `d919634` `dpl_BGdBogYq7XFAh4bJ2E5DodeQ9DTS` READY.
+- Vercel: `3cb8f25` `dpl_AcPj2Gp9Kd1DGLfHwtoeDJghpJoe` READY. `d919634` `dpl_BGdBogYq7XFAh4bJ2E5DodeQ9DTS` READY. **Close commit `bcfea84` `dpl_8pAEfJK1Hha7EjM3txsKZykgja6V` READY** (staging/wave-3).
 - Gates: tsc 0; next build 0; smoke 33/33 (run from `web/`; the earlier MODULE_NOT_FOUND was run from the repo root); DB suites exit 0 (`w3close` 5/5; OQ DB 36 PASS / 9 SKIPPED / 0 FAIL); OQ API ungated 69/34/2/0, gated 89/20/2/0; unit 4/4; Playwright 14/14 incl. page-role matrix; HTTP close 26/26.
 - Page-by-role matrix: 8 personas x 43 pages = 344/344 PASS, 0 HTTP 500, 0 app errors, 0 `/rest/v1/` requests. ar/RTL (QA): 43 pages, 0 errors.
 - Privilege: 29 wave-3 tables, zero direct grants (approved as the count, DEC-83). GAP-3C5-PRIV-SET closed. No 34-table proof claimed.
