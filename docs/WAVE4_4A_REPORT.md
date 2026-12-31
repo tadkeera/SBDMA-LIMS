@@ -26,7 +26,7 @@ Evidence: `tests/evidence/w4-4a/` (DB suites JSON and logs, tsc, build, smoke). 
 | # | Decision | Implementation in 4A |
 |---|---|---|
 | 1 | CoA format: server-side PDF with SHA-256 and QR (§6.1) | Schema ready: `certificate_versions.content_hash` (SHA-256 of the canonical payload), `file_id`. The PDF itself is **4B** (`GAP-W4-COA-PDF`). Storage bucket choice still open (`GAP-W4-COA-STORAGE`). |
-| 2 | QR token: random per version, stored as SHA-256 only | `wf_issue_coa_certificate` generates 256 random bits (`gen_random_uuid`), stores `verification_token_hash` only, and returns the plain token **once**. Tests S4A-19, S4A-20. |
+| 2 | QR token: random per version, stored as SHA-256 only | `wf_issue_coa_certificate` generates the token from two `gen_random_uuid()` values (about 122 random bits in total, not 256; `pgcrypto` is not installed; correction in DEC-86, gap `GAP-W4-TOKEN-ENTROPY`), stores `verification_token_hash` only, and returns the plain token **once**. Tests S4A-19, S4A-20. |
 | 3 | E-signature: meanings, `record_hash`, re-auth, MFA | Meanings enforced by CHECK. `record_hash` = SHA-256 over record type, record id, content fingerprint, signer, meaning and time. Re-auth must be within 5 minutes (`REAUTH_REQUIRED`). `auth_aal` stored. MFA is refused (`MFA_REQUIRED`) when the user has a verified factor or the control `require_mfa_aal2` is on. The control is **off** for demo accounts (`GAP-W4-MFA-DEMO-ENROLLMENT`). Tests S4A-09, S4A-12, S4A-13, S4A-31. |
 | 4 | Review state derived from `result_reviews` | No status column added to `test_results`. Derived by `wf4_all_latest_have` and the sample transitions. |
 | 5 | QA review merged into M11 (`review_type = 'QA'`) | `wf_review_result` with `QA` and `TECHNICAL` and `FINAL` types. Enforces the chain: QA needs APPROVED_TECH, FINAL needs APPROVED_QA (S4A-14). |
@@ -91,7 +91,7 @@ Name clash check: `wf_list_coa` and `wf_record_coa` (standard CoA, 3C-4) are unt
 4. **`test_results` UPDATE is refused, DELETE is not.** Integrity fixtures (`TEST-F1%`) are deleted by the existing suite, so a full append-only trigger would break it (`GAP-W4-RESULT-FIXTURE-DELETE`).
 5. **Reports:** ANALYST is refused on all ten. DEPT_MANAGER does not see per-analyst productivity, and the other reports are organisation-wide counts (`GAP-W4-REPORT-DEPT-SCOPE`).
 6. **Migration ledger:** `supabase_migrations.schema_migrations` is not maintained for waves 3 and 4. No ledger row was added (`GAP-W4-MIGRATION-LEDGER`). A row I attempted with the wrong version key did not persist.
-7. **Token generation** uses `gen_random_uuid()` because `pgcrypto` is not installed.
+7. **Token generation** uses `gen_random_uuid()` because `pgcrypto` is not installed. Correction (DEC-86): each `gen_random_uuid()` gives 122 random bits, and the token is built from two of them, so the entropy is about 122 bits, not 256 and not the 32 random bytes of the owner's specification. Upgrade tracked as `GAP-W4-TOKEN-ENTROPY` (pre-production blocker). `0040` is applied and is not edited; its SQL comment still says 256 bits and is corrected here.
 
 ## 8. Known limits (not closed in 4A)
 

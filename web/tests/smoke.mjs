@@ -102,10 +102,13 @@ r = await get("/ar/dashboard", analystCookie);
 record("T-APP-16", "analyst dashboard shows sample KPI and no admin-only KPI", r.status === 200 && !r.body.includes("سجلات التدقيق") && !r.body.includes("Audit events"), `status ${r.status}`);
 
 {
-  // Static check: the web app must not use the service-role key anywhere in its source.
+  // Static check: the service-role key is read in one server-only module (DEC-86: CoA verification route, migration 0041).
+  // Any other reference in web source (app, lib, components, proxy) fails the check, and components/ may never reference it.
   const { execSync } = await import("node:child_process");
-  const hits = execSync("grep -rl 'SUPABASE_SERVICE_ROLE_KEY' app lib components proxy.ts || true", { cwd: new URL("..", import.meta.url).pathname }).toString().trim();
-  record("T-APP-17", "no service-role key reference in web source (app, lib, components, proxy)", hits === "", hits || "none");
+  const hits = execSync("grep -rl 'SUPABASE_SERVICE_ROLE_KEY' app lib components proxy.ts || true", { cwd: new URL("..", import.meta.url).pathname }).toString().trim().split("\n").filter(Boolean);
+  const allowed = ["lib/server/wf4.ts"];
+  const ok17 = hits.every((h) => allowed.includes(h)) && !hits.some((h) => h.startsWith("components"));
+  record("T-APP-17", "service-role key only in lib/server/wf4.ts (server-only, DEC-86); no reference in components", ok17, hits.join(", ") || "none");
 }
 
 // 3c. B2 module screens (DEC-37)

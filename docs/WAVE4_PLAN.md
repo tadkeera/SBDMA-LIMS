@@ -1,6 +1,6 @@
 # Wave 4 plan · M11 Review, Approval, Signature · M12 CoA · M14 Reports
 
-**Status: plan approved (DEC-85). Station 4A (database) closed: see `docs/WAVE4_4A_REPORT.md`. Next: 4B (API `/api/v1/wf4/`), not started.** Migrations `0040` and `0041` applied; no UI or API code for wave 4 yet. Owner decisions in section 6 are answered in DEC-85.
+**Status: 4A closed (DEC-85). 4B closed (DEC-86): 19 endpoints under `/api/v1/wf4/`, migration `0042`, PDF, public verify, ten reports. HTTP 72/72. Reports: `docs/WAVE4_4A_REPORT.md`, `docs/WAVE4_4B_REPORT.md`. Next: 4C-1 (M11 screens), not started.** Migrations `0040`–`0042` applied.
 
 Branch: `staging/wave-4`, created from `fff0a37` (the Wave 3 close state). `origin/main` stays at `1726bc6`. The owner merges `staging/wave-3` to `main` by PR. The agent does not push to or merge into `main`.
 

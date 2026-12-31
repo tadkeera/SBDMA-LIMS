@@ -1,5 +1,18 @@
 # Session handoff (SBDMA-LIMS, Wave 2)
 
+## Wave 4 · Station 4B (API `/api/v1/wf4/`) · CLOSED · stopped before 4C-1 · QA_SignOff: (empty, DEC-49)
+
+Owner file `عمل ممتاز ومنضب (21).txt`. Decision DEC-86. Branch `staging/wave-4`. Report: `docs/WAVE4_4B_REPORT.md`.
+
+- **Scope built:** 10 HTTP handlers in 9 route files under `web/app/api/v1/wf4/` (M11 review, amend, technical review; M12 CoA list, issue, detail, PDF, revoke, public verify; M14 ten report names through one route). Zod validation. Errors 401/403/404/409/422 and `REAUTH_REQUIRED`; no raw DB text returned.
+- **Migration:** `0042_wave4_4b_coa_document.sql` (additive: `wf_get_coa_document`, authenticated EXECUTE only). Dry run in BEGIN/ROLLBACK, then live. `0001`–`0041` untouched. Ledger not updated (`GAP-W4-MIGRATION-LEDGER`).
+- **Tests:** HTTP suite `tests/w4-4b/http_4b.mjs` 72/72 PASS on `SIMULATED-4B-20261231033601`. AT-07, AT-09 to AT-12 proven over HTTP and DB only; not closed as PASS until 4C browser tests. AT-10 stays PARTIAL until M15 (wave 5).
+- **Gates:** `tsc` exit 0; `next build` exit 0; smoke 33/33 (T-APP-17 narrowed to `lib/server/wf4.ts`, owner to ratify, `GAP-W4-SMOKE-SERVICE-ROLE`); all DB suites 0 FAIL; AT-33 PASS; `derived_roles_no_approve_sign` PASS; `oq-api` ungated 69 PASS / 34 SKIPPED / 2 PARTIAL, gated 89 PASS / 20 SKIPPED / 2 PARTIAL, 0 FAIL each; secret scan 0 hits.
+- **Incidents:** (1) A diagnostic printed the first 60 characters of each line of `test_accounts_credentials.txt`, exposing passwords for 11 Wave 1 test accounts. Owner decision on rotation needed (`GAP-W4-CRED-EXPOSURE`; DEC-80 stands). (2) One analyst 401 in one of three HTTP runs; not reproduced (`GAP-W4-AUTH-FLAKE`).
+- **Pre-production blockers:** `GAP-W4-TOKEN-ENTROPY` (about 122 bits, not 256), `GAP-W4-RESULT-FIXTURE-DELETE`, `GAP-W4-MFA-DEMO-ENROLLMENT`.
+- **Live state:** `require_mfa_aal2` = `false` (demo). 35 SIMULATED-4B samples, 34 reviews, 4 CoA certificates, 9 OOS cases kept (DEC-09). Protected files still mode 600.
+- **Next (4C-1):** M11 screens and review inbox (`GAP-W4-REVIEW-INBOX`). Not started. Owner to merge wave 4 to `main` by PR when ready.
+
 ## Wave 4 · Station 4A (database) · CLOSED · stopped before 4B · QA_SignOff: (empty, DEC-49)
 
 Owner file `عمل ممتاز ومنضب (20).txt`. Decision DEC-85. Branch `staging/wave-4`. Report: `docs/WAVE4_4A_REPORT.md`.

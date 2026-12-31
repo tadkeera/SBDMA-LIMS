@@ -1,0 +1,441 @@
+{
+  "suite": "station4b_http",
+  "run_at": "2026-12-31T03:34:18.320Z",
+  "base_url": "http://localhost:3000",
+  "fixture_tag": "SIMULATED-4B-20261231033302",
+  "note": "No tokens, keys, or passwords in this file. Fixture rows are SIMULATED-4B (DEC-09, not deleted).",
+  "summary": {
+    "total": 71,
+    "pass": 70,
+    "fail": 1
+  },
+  "diagnostics": [],
+  "checks": [
+    {
+      "id": "AUTH-00",
+      "desc": "test accounts sign in (analyst, QA, tech, auth, auditor, lab director, super admin)",
+      "pass": true,
+      "detail": "analyst:ok qa:ok admin:ok tech:ok auth:ok auditor:ok labdir:ok"
+    },
+    {
+      "id": "FIX-01",
+      "desc": "fixture results recorded through wf_record_test_result (A, B, C, D by analyst; G by tech reviewer)",
+      "pass": true,
+      "detail": "fixture tag SIMULATED-4B-20261231033302"
+    },
+    {
+      "id": "API-01",
+      "desc": "GET /coa without a session is refused (401 UNAUTHENTICATED)",
+      "pass": true,
+      "detail": "HTTP 401 code UNAUTHENTICATED"
+    },
+    {
+      "id": "API-02",
+      "desc": "non-UUID path id is refused (422 VALIDATION)",
+      "pass": true,
+      "detail": "HTTP 422 code VALIDATION"
+    },
+    {
+      "id": "API-03",
+      "desc": "unknown body field is refused (422 VALIDATION, strict schema)",
+      "pass": true,
+      "detail": "HTTP 422 code VALIDATION"
+    },
+    {
+      "id": "AT-07-01",
+      "desc": "technical review refused for a sample with no test run (422 TESTS_INCOMPLETE, BR-08)",
+      "pass": true,
+      "detail": "HTTP 422 code TESTS_INCOMPLETE"
+    },
+    {
+      "id": "AT-09-00",
+      "desc": "analyst requests technical review on sample A (200)",
+      "pass": true,
+      "detail": "HTTP 200 code -"
+    },
+    {
+      "id": "AT-09-01",
+      "desc": "self-review refused: reviewer entered the result (403 SELF_REVIEW_FORBIDDEN)",
+      "pass": true,
+      "detail": "HTTP 403 code SELF_REVIEW_FORBIDDEN"
+    },
+    {
+      "id": "AT-09-02",
+      "desc": "review without a password refused (401 REAUTH_REQUIRED)",
+      "pass": true,
+      "detail": "HTTP 401 code REAUTH_REQUIRED"
+    },
+    {
+      "id": "AT-09-03",
+      "desc": "review with a wrong password refused (401 REAUTH_REQUIRED)",
+      "pass": true,
+      "detail": "HTTP 401 code REAUTH_REQUIRED"
+    },
+    {
+      "id": "AT-09-04",
+      "desc": "LAB_DIRECTOR refused without delegation (403 FORBIDDEN_ROLE, fail-closed)",
+      "pass": true,
+      "detail": "HTTP 403 code FORBIDDEN_ROLE"
+    },
+    {
+      "id": "AT-09-05",
+      "desc": "derived role AUDITOR refused (403 FORBIDDEN_ROLE, DEC-58)",
+      "pass": true,
+      "detail": "HTTP 403 code FORBIDDEN_ROLE"
+    },
+    {
+      "id": "AT-09-06",
+      "desc": "SUPER_ADMIN refused (403 FORBIDDEN_ROLE, BR-11)",
+      "pass": true,
+      "detail": "HTTP 403 code FORBIDDEN_ROLE"
+    },
+    {
+      "id": "AT-09-07",
+      "desc": "meaning that does not match the step refused (422 MEANING_MISMATCH)",
+      "pass": true,
+      "detail": "HTTP 422 code MEANING_MISMATCH"
+    },
+    {
+      "id": "AT-09-08",
+      "desc": "technical approval of sample A (201), e-signature recorded",
+      "pass": true,
+      "detail": "HTTP 201 code -"
+    },
+    {
+      "id": "AT-09-09",
+      "desc": "second review by the same person refused (403 SOD_PRIOR_REVIEWER, same result)",
+      "pass": true,
+      "detail": "HTTP 403 code SOD_PRIOR_REVIEWER"
+    },
+    {
+      "id": "AT-07-02",
+      "desc": "sample D: technical review requested (200)",
+      "pass": true,
+      "detail": "HTTP 200 code -"
+    },
+    {
+      "id": "AT-07-03",
+      "desc": "sample D: an open OOS case is recorded (SIMULATED fixture)",
+      "pass": true,
+      "detail": "oos_case created"
+    },
+    {
+      "id": "AT-07-04",
+      "desc": "approval refused while an OOS case is open (422 OOS_OPEN, AT-07, BR-06)",
+      "pass": true,
+      "detail": "HTTP 422 code OOS_OPEN"
+    },
+    {
+      "id": "AT-09-10",
+      "desc": "QA approval of sample A (201)",
+      "pass": true,
+      "detail": "HTTP 201 code -"
+    },
+    {
+      "id": "AT-09-11",
+      "desc": "final approval of sample A by AUTH_APPROVER (201); sample becomes Approved",
+      "pass": true,
+      "detail": "HTTP 201 status Approved"
+    },
+    {
+      "id": "AT-11-01",
+      "desc": "CoA for an unapproved sample refused (422 COA_NOT_ALLOWED_STATUS)",
+      "pass": true,
+      "detail": "HTTP 422 code COA_NOT_ALLOWED_STATUS"
+    },
+    {
+      "id": "AT-11-02",
+      "desc": "CoA issue without a password refused (401 REAUTH_REQUIRED)",
+      "pass": true,
+      "detail": "HTTP 401 code REAUTH_REQUIRED"
+    },
+    {
+      "id": "AT-11-03",
+      "desc": "CoA issued for approved sample A (201): serial number, SHA-256, one-time verification key",
+      "pass": true,
+      "detail": "HTTP 201 CoA-2026-000006"
+    },
+    {
+      "id": "AT-11-04",
+      "desc": "second CoA for the same sample refused (409 COA_ALREADY_ISSUED)",
+      "pass": false,
+      "detail": "HTTP 422 code COA_NOT_ALLOWED_STATUS"
+    },
+    {
+      "id": "AT-11-05",
+      "desc": "CoA list for sample A shows the certificate and no verification key",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "AT-11-06",
+      "desc": "CoA detail returns versions and no verification key",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "AT-11-07",
+      "desc": "PDF route returns application/pdf with %PDF- header and a SHA-256 content hash",
+      "pass": true,
+      "detail": "HTTP 200, 4610 bytes, pdf sha256 6c49339ece06"
+    },
+    {
+      "id": "AT-11-08",
+      "desc": "PDF with the matching verification key (200, QR points to /coa/verify)",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "AT-11-09",
+      "desc": "PDF with a key that belongs to no certificate refused (422 TOKEN_MISMATCH)",
+      "pass": true,
+      "detail": "HTTP 422 code TOKEN_MISMATCH"
+    },
+    {
+      "id": "AT-11-10",
+      "desc": "revoke with a reason under 15 characters refused (422 REASON_REQUIRED)",
+      "pass": true,
+      "detail": "HTTP 422 code REASON_REQUIRED"
+    },
+    {
+      "id": "AT-11-11",
+      "desc": "revoke without a password refused (401 REAUTH_REQUIRED)",
+      "pass": true,
+      "detail": "HTTP 401 code REAUTH_REQUIRED"
+    },
+    {
+      "id": "CHAIN-B",
+      "desc": "sample B: technical review, tech/QA/final approvals bring it to Approved",
+      "pass": true,
+      "detail": "request 200, tech 201, QA 201, final 201 (Approved)"
+    },
+    {
+      "id": "AT-10-01",
+      "desc": "CoA for sample B without a password refused (401 REAUTH_REQUIRED)",
+      "pass": true,
+      "detail": "HTTP 401 code REAUTH_REQUIRED"
+    },
+    {
+      "id": "AT-10-02",
+      "desc": "amendment with a reason under 15 characters refused (422 REASON_REQUIRED)",
+      "pass": true,
+      "detail": "HTTP 422 code REASON_REQUIRED"
+    },
+    {
+      "id": "AT-10-03",
+      "desc": "amendment by a role other than QA_OFFICER refused (403 FORBIDDEN_ROLE)",
+      "pass": true,
+      "detail": "HTTP 403 code FORBIDDEN_ROLE"
+    },
+    {
+      "id": "AT-10-04",
+      "desc": "amendment of an approved result creates version_no = 2 (201); sample returns to Under_Technical_Review",
+      "pass": true,
+      "detail": "HTTP 201 version 2"
+    },
+    {
+      "id": "AT-10-05",
+      "desc": "amending the superseded version refused (409 NOT_LATEST); the old row stays",
+      "pass": true,
+      "detail": "HTTP 409 code NOT_LATEST"
+    },
+    {
+      "id": "CHAIN-C",
+      "desc": "sample C: technical review, tech/QA/final approvals bring it to Approved",
+      "pass": true,
+      "detail": "request 200, tech 201, QA 201, final 201 (Approved)"
+    },
+    {
+      "id": "AT-07-05",
+      "desc": "sample C: an open OOS case is recorded after approval (SIMULATED fixture)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AT-07-06",
+      "desc": "CoA refused while an OOS case is open (422 OOS_OPEN, AT-07)",
+      "pass": true,
+      "detail": "HTTP 422 code OOS_OPEN"
+    },
+    {
+      "id": "AT-10-06",
+      "desc": "amendment of sample A result refused while its CoA is active (409 COA_ACTIVE_LOCK)",
+      "pass": true,
+      "detail": "HTTP 409 code COA_ACTIVE_LOCK"
+    },
+    {
+      "id": "AT-12-01",
+      "desc": "public verify of a valid key: status Valid, only the allowed fields, no confidential data",
+      "pass": true,
+      "detail": "HTTP 200 status Valid fields 7"
+    },
+    {
+      "id": "AT-12-02",
+      "desc": "public verify of an unknown key: status Not Found",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "AT-12-03",
+      "desc": "public verify without a token refused (422 VALIDATION)",
+      "pass": true,
+      "detail": "HTTP 422 code VALIDATION"
+    },
+    {
+      "id": "AT-11-12",
+      "desc": "revocation with a reason of at least 15 characters (200); a CoA Revoke e-signature is written",
+      "pass": true,
+      "detail": "HTTP 200 code -"
+    },
+    {
+      "id": "AT-11-13",
+      "desc": "second revocation refused (409 ALREADY_REVOKED)",
+      "pass": true,
+      "detail": "HTTP 409 code ALREADY_REVOKED"
+    },
+    {
+      "id": "AT-12-04",
+      "desc": "public verify after revocation: status Revoked with revoked_at, still no confidential data",
+      "pass": true,
+      "detail": "status Revoked"
+    },
+    {
+      "id": "M14-LD-sample-intake",
+      "desc": "report sample-intake for LAB_DIRECTOR (200, provisional true)",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "M14-LD-sample-status",
+      "desc": "report sample-status for LAB_DIRECTOR (200, provisional true)",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "M14-LD-tat",
+      "desc": "report tat for LAB_DIRECTOR (200, provisional true)",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "M14-LD-oos",
+      "desc": "report oos for LAB_DIRECTOR (200, provisional true)",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "M14-LD-qc",
+      "desc": "report qc for LAB_DIRECTOR (200, provisional true)",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "M14-LD-productivity",
+      "desc": "report productivity for LAB_DIRECTOR (200, provisional true)",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "M14-LD-instrument-utilization",
+      "desc": "report instrument-utilization for LAB_DIRECTOR (200, provisional true)",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "M14-LD-reagent-consumption",
+      "desc": "report reagent-consumption for LAB_DIRECTOR (200, provisional true)",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "M14-LD-stability",
+      "desc": "report stability for LAB_DIRECTOR (200, provisional true)",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "M14-LD-coa",
+      "desc": "report coa for LAB_DIRECTOR (200, provisional true)",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "M14-AN-sample-intake",
+      "desc": "report sample-intake refused for ANALYST (403 FORBIDDEN_ROLE, BR-15)",
+      "pass": true,
+      "detail": "HTTP 403 FORBIDDEN_ROLE"
+    },
+    {
+      "id": "M14-AN-sample-status",
+      "desc": "report sample-status refused for ANALYST (403 FORBIDDEN_ROLE, BR-15)",
+      "pass": true,
+      "detail": "HTTP 403 FORBIDDEN_ROLE"
+    },
+    {
+      "id": "M14-AN-tat",
+      "desc": "report tat refused for ANALYST (403 FORBIDDEN_ROLE, BR-15)",
+      "pass": true,
+      "detail": "HTTP 403 FORBIDDEN_ROLE"
+    },
+    {
+      "id": "M14-AN-oos",
+      "desc": "report oos refused for ANALYST (403 FORBIDDEN_ROLE, BR-15)",
+      "pass": true,
+      "detail": "HTTP 403 FORBIDDEN_ROLE"
+    },
+    {
+      "id": "M14-AN-qc",
+      "desc": "report qc refused for ANALYST (403 FORBIDDEN_ROLE, BR-15)",
+      "pass": true,
+      "detail": "HTTP 403 FORBIDDEN_ROLE"
+    },
+    {
+      "id": "M14-AN-productivity",
+      "desc": "report productivity refused for ANALYST (403 FORBIDDEN_ROLE, BR-15)",
+      "pass": true,
+      "detail": "HTTP 403 FORBIDDEN_ROLE"
+    },
+    {
+      "id": "M14-AN-instrument-utilization",
+      "desc": "report instrument-utilization refused for ANALYST (403 FORBIDDEN_ROLE, BR-15)",
+      "pass": true,
+      "detail": "HTTP 403 FORBIDDEN_ROLE"
+    },
+    {
+      "id": "M14-AN-reagent-consumption",
+      "desc": "report reagent-consumption refused for ANALYST (403 FORBIDDEN_ROLE, BR-15)",
+      "pass": true,
+      "detail": "HTTP 403 FORBIDDEN_ROLE"
+    },
+    {
+      "id": "M14-AN-stability",
+      "desc": "report stability refused for ANALYST (403 FORBIDDEN_ROLE, BR-15)",
+      "pass": true,
+      "detail": "HTTP 403 FORBIDDEN_ROLE"
+    },
+    {
+      "id": "M14-AN-coa",
+      "desc": "report coa refused for ANALYST (403 FORBIDDEN_ROLE, BR-15)",
+      "pass": true,
+      "detail": "HTTP 403 FORBIDDEN_ROLE"
+    },
+    {
+      "id": "M14-CSV-01",
+      "desc": "CSV export carries the STD-21 header and the PROVISIONAL tag (DEC-36)",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "M14-404",
+      "desc": "unknown report name refused (404 NOT_FOUND)",
+      "pass": true,
+      "detail": "HTTP 404 code NOT_FOUND"
+    },
+    {
+      "id": "RL-01",
+      "desc": "verify route: the 31st request in one minute from one client is refused (429 RATE_LIMITED)",
+      "pass": true,
+      "detail": "first 429 at request 31"
+    }
+  ]
+}

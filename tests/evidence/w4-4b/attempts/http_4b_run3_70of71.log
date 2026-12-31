@@ -1,0 +1,73 @@
+PASS AUTH-00 test accounts sign in (analyst, QA, tech, auth, auditor, lab director, super admin) - analyst:ok qa:ok admin:ok tech:ok auth:ok auditor:ok labdir:ok
+PASS FIX-01 fixture results recorded through wf_record_test_result (A, B, C, D by analyst; G by tech reviewer) - fixture tag SIMULATED-4B-20261231033302
+PASS API-01 GET /coa without a session is refused (401 UNAUTHENTICATED) - HTTP 401 code UNAUTHENTICATED
+PASS API-02 non-UUID path id is refused (422 VALIDATION) - HTTP 422 code VALIDATION
+PASS API-03 unknown body field is refused (422 VALIDATION, strict schema) - HTTP 422 code VALIDATION
+PASS AT-07-01 technical review refused for a sample with no test run (422 TESTS_INCOMPLETE, BR-08) - HTTP 422 code TESTS_INCOMPLETE
+PASS AT-09-00 analyst requests technical review on sample A (200) - HTTP 200 code -
+PASS AT-09-01 self-review refused: reviewer entered the result (403 SELF_REVIEW_FORBIDDEN) - HTTP 403 code SELF_REVIEW_FORBIDDEN
+PASS AT-09-02 review without a password refused (401 REAUTH_REQUIRED) - HTTP 401 code REAUTH_REQUIRED
+PASS AT-09-03 review with a wrong password refused (401 REAUTH_REQUIRED) - HTTP 401 code REAUTH_REQUIRED
+PASS AT-09-04 LAB_DIRECTOR refused without delegation (403 FORBIDDEN_ROLE, fail-closed) - HTTP 403 code FORBIDDEN_ROLE
+PASS AT-09-05 derived role AUDITOR refused (403 FORBIDDEN_ROLE, DEC-58) - HTTP 403 code FORBIDDEN_ROLE
+PASS AT-09-06 SUPER_ADMIN refused (403 FORBIDDEN_ROLE, BR-11) - HTTP 403 code FORBIDDEN_ROLE
+PASS AT-09-07 meaning that does not match the step refused (422 MEANING_MISMATCH) - HTTP 422 code MEANING_MISMATCH
+PASS AT-09-08 technical approval of sample A (201), e-signature recorded - HTTP 201 code -
+PASS AT-09-09 second review by the same person refused (403 SOD_PRIOR_REVIEWER, same result) - HTTP 403 code SOD_PRIOR_REVIEWER
+PASS AT-07-02 sample D: technical review requested (200) - HTTP 200 code -
+PASS AT-07-03 sample D: an open OOS case is recorded (SIMULATED fixture) - oos_case created
+PASS AT-07-04 approval refused while an OOS case is open (422 OOS_OPEN, AT-07, BR-06) - HTTP 422 code OOS_OPEN
+PASS AT-09-10 QA approval of sample A (201) - HTTP 201 code -
+PASS AT-09-11 final approval of sample A by AUTH_APPROVER (201); sample becomes Approved - HTTP 201 status Approved
+PASS AT-11-01 CoA for an unapproved sample refused (422 COA_NOT_ALLOWED_STATUS) - HTTP 422 code COA_NOT_ALLOWED_STATUS
+PASS AT-11-02 CoA issue without a password refused (401 REAUTH_REQUIRED) - HTTP 401 code REAUTH_REQUIRED
+PASS AT-11-03 CoA issued for approved sample A (201): serial number, SHA-256, one-time verification key - HTTP 201 CoA-2026-000006
+FAIL AT-11-04 second CoA for the same sample refused (409 COA_ALREADY_ISSUED) - HTTP 422 code COA_NOT_ALLOWED_STATUS
+PASS AT-11-05 CoA list for sample A shows the certificate and no verification key - HTTP 200
+PASS AT-11-06 CoA detail returns versions and no verification key - HTTP 200
+PASS AT-11-07 PDF route returns application/pdf with %PDF- header and a SHA-256 content hash - HTTP 200, 4610 bytes, pdf sha256 6c49339ece06
+PASS AT-11-08 PDF with the matching verification key (200, QR points to /coa/verify) - HTTP 200
+PASS AT-11-09 PDF with a key that belongs to no certificate refused (422 TOKEN_MISMATCH) - HTTP 422 code TOKEN_MISMATCH
+PASS AT-11-10 revoke with a reason under 15 characters refused (422 REASON_REQUIRED) - HTTP 422 code REASON_REQUIRED
+PASS AT-11-11 revoke without a password refused (401 REAUTH_REQUIRED) - HTTP 401 code REAUTH_REQUIRED
+PASS CHAIN-B sample B: technical review, tech/QA/final approvals bring it to Approved - request 200, tech 201, QA 201, final 201 (Approved)
+PASS AT-10-01 CoA for sample B without a password refused (401 REAUTH_REQUIRED) - HTTP 401 code REAUTH_REQUIRED
+PASS AT-10-02 amendment with a reason under 15 characters refused (422 REASON_REQUIRED) - HTTP 422 code REASON_REQUIRED
+PASS AT-10-03 amendment by a role other than QA_OFFICER refused (403 FORBIDDEN_ROLE) - HTTP 403 code FORBIDDEN_ROLE
+PASS AT-10-04 amendment of an approved result creates version_no = 2 (201); sample returns to Under_Technical_Review - HTTP 201 version 2
+PASS AT-10-05 amending the superseded version refused (409 NOT_LATEST); the old row stays - HTTP 409 code NOT_LATEST
+PASS CHAIN-C sample C: technical review, tech/QA/final approvals bring it to Approved - request 200, tech 201, QA 201, final 201 (Approved)
+PASS AT-07-05 sample C: an open OOS case is recorded after approval (SIMULATED fixture)
+PASS AT-07-06 CoA refused while an OOS case is open (422 OOS_OPEN, AT-07) - HTTP 422 code OOS_OPEN
+PASS AT-10-06 amendment of sample A result refused while its CoA is active (409 COA_ACTIVE_LOCK) - HTTP 409 code COA_ACTIVE_LOCK
+PASS AT-12-01 public verify of a valid key: status Valid, only the allowed fields, no confidential data - HTTP 200 status Valid fields 7
+PASS AT-12-02 public verify of an unknown key: status Not Found - HTTP 200
+PASS AT-12-03 public verify without a token refused (422 VALIDATION) - HTTP 422 code VALIDATION
+PASS AT-11-12 revocation with a reason of at least 15 characters (200); a CoA Revoke e-signature is written - HTTP 200 code -
+PASS AT-11-13 second revocation refused (409 ALREADY_REVOKED) - HTTP 409 code ALREADY_REVOKED
+PASS AT-12-04 public verify after revocation: status Revoked with revoked_at, still no confidential data - status Revoked
+PASS M14-LD-sample-intake report sample-intake for LAB_DIRECTOR (200, provisional true) - HTTP 200
+PASS M14-LD-sample-status report sample-status for LAB_DIRECTOR (200, provisional true) - HTTP 200
+PASS M14-LD-tat report tat for LAB_DIRECTOR (200, provisional true) - HTTP 200
+PASS M14-LD-oos report oos for LAB_DIRECTOR (200, provisional true) - HTTP 200
+PASS M14-LD-qc report qc for LAB_DIRECTOR (200, provisional true) - HTTP 200
+PASS M14-LD-productivity report productivity for LAB_DIRECTOR (200, provisional true) - HTTP 200
+PASS M14-LD-instrument-utilization report instrument-utilization for LAB_DIRECTOR (200, provisional true) - HTTP 200
+PASS M14-LD-reagent-consumption report reagent-consumption for LAB_DIRECTOR (200, provisional true) - HTTP 200
+PASS M14-LD-stability report stability for LAB_DIRECTOR (200, provisional true) - HTTP 200
+PASS M14-LD-coa report coa for LAB_DIRECTOR (200, provisional true) - HTTP 200
+PASS M14-AN-sample-intake report sample-intake refused for ANALYST (403 FORBIDDEN_ROLE, BR-15) - HTTP 403 FORBIDDEN_ROLE
+PASS M14-AN-sample-status report sample-status refused for ANALYST (403 FORBIDDEN_ROLE, BR-15) - HTTP 403 FORBIDDEN_ROLE
+PASS M14-AN-tat report tat refused for ANALYST (403 FORBIDDEN_ROLE, BR-15) - HTTP 403 FORBIDDEN_ROLE
+PASS M14-AN-oos report oos refused for ANALYST (403 FORBIDDEN_ROLE, BR-15) - HTTP 403 FORBIDDEN_ROLE
+PASS M14-AN-qc report qc refused for ANALYST (403 FORBIDDEN_ROLE, BR-15) - HTTP 403 FORBIDDEN_ROLE
+PASS M14-AN-productivity report productivity refused for ANALYST (403 FORBIDDEN_ROLE, BR-15) - HTTP 403 FORBIDDEN_ROLE
+PASS M14-AN-instrument-utilization report instrument-utilization refused for ANALYST (403 FORBIDDEN_ROLE, BR-15) - HTTP 403 FORBIDDEN_ROLE
+PASS M14-AN-reagent-consumption report reagent-consumption refused for ANALYST (403 FORBIDDEN_ROLE, BR-15) - HTTP 403 FORBIDDEN_ROLE
+PASS M14-AN-stability report stability refused for ANALYST (403 FORBIDDEN_ROLE, BR-15) - HTTP 403 FORBIDDEN_ROLE
+PASS M14-AN-coa report coa refused for ANALYST (403 FORBIDDEN_ROLE, BR-15) - HTTP 403 FORBIDDEN_ROLE
+PASS M14-CSV-01 CSV export carries the STD-21 header and the PROVISIONAL tag (DEC-36) - HTTP 200
+PASS M14-404 unknown report name refused (404 NOT_FOUND) - HTTP 404 code NOT_FOUND
+PASS RL-01 verify route: the 31st request in one minute from one client is refused (429 RATE_LIMITED) - first 429 at request 31
+
+SUMMARY 70/71 PASS, 1 FAIL -> tests/evidence/w4-4b/http_4b_results.json

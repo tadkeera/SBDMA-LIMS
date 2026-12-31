@@ -91,9 +91,9 @@
   },
   {
     "id": "T-APP-17",
-    "desc": "no service-role key reference in web source (app, lib, components, proxy)",
+    "desc": "service-role key only in lib/server/wf4.ts (server-only, DEC-86); no reference in components",
     "ok": true,
-    "detail": "none"
+    "detail": "lib/server/wf4.ts"
   },
   {
     "id": "T-APP-18",
