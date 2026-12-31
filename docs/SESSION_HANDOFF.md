@@ -12,7 +12,7 @@ Directive 22. Decision DEC-88. Report: `docs/WAVE4_4C2_REPORT.md`. Evidence: `te
 - **Closed by DEC-88:** `GAP-W4-AMEND-REREVIEW` (intended GxP behaviour), `GAP-W4-EXEC-CERT-ROLE` (six roles confirmed), `GAP-3A-DIRECT-SELECT` (live privilege check). Still open and deferred: `GAP-W4-SHELL-H1`, `GAP-W4-REVIEW-EMPTY-STATE`. Still open: `GAP-W4-PDF-ARABIC`, `GAP-W4-COA-STORAGE`, `GAP-W4-COA-QR-TOKEN`, `GAP-W4-AUTH-FLAKE` (no unproven claim).
 - **AT status:** AT-07, AT-09 to AT-12 stay **not PASS** until 4C-3 and wave 4 close. AT-10 stays PARTIAL until M15 (wave 5).
 - **Live state:** `SIMULATED-4C2` fixtures kept (none deleted); CoA `CoA-2026-000013` and `CoA-2026-000015` issued and revoked. `require_mfa_aal2` = `false` (demo).
-- **Delivery:** commit and push to `origin/staging/wave-4` only (no force). Vercel READY check pending for the pushed SHA (see below). `origin/main` stays `a571026`.
+- **Delivery:** commit and push to `origin/staging/wave-4` only (no force). Commit `eccb414`; Vercel `dpl_6EeKEHvw4tetmyT3KzJELR7W1i4t` READY for `eccb414` (preview of `staging/wave-4`, checked 2026-12-27). `origin/main` stays `a571026`.
 - **Next:** stop. 4C-3 (M14 reports, 10 screens) only after owner review of this station.
 
 ## Wave 4 · Station 4C-1 (M11 review, approval, e-signature) · BUILT AND TESTED, PENDING OWNER REVIEW · stopped before 4C-2 · QA_SignOff: (empty, DEC-49)
