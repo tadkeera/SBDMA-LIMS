@@ -3,7 +3,7 @@
 // and the write RPCs (wf_require_role). An empty roles list means "any signed-in user" (public pages are listed with public: true).
 export type W1Page = {
   id: string;
-  module: "CC" | "M01" | "M02" | "M03" | "M04" | "M05" | "M06" | "M07" | "M10" | "M13" | "M16";
+  module: "CC" | "M01" | "M02" | "M03" | "M04" | "M05" | "M06" | "M07" | "M08" | "M10" | "M13" | "M16";
   route: string; // path after the locale segment
   ar: string;
   en: string;
@@ -100,6 +100,15 @@ export const W1_PAGES: W1Page[] = [
   { id: "PG-QLT-CAPA", module: "M06", route: "/qlt/capa", ar: "سجل الإجراءات التصحيحية والوقائية (CAPA)", en: "CAPA register", roles: ["QA_OFFICER", "DEPT_MANAGER", "INSTRUMENT_OFFICER", "INVENTORY_OFFICER", "TRAINING_COORDINATOR", "LAB_DIRECTOR", "AUDITOR"] },
   { id: "PG-QLT-CAPA-EFF", module: "M06", route: "/qlt/capa-eff", ar: "التحقق من فعالية CAPA (CAPA Effectiveness)", en: "CAPA effectiveness", roles: ["QA_OFFICER", "LAB_DIRECTOR", "DEPT_MANAGER", "AUDITOR"] },
   { id: "PG-QLT-QA-REVIEW", module: "M06", route: "/qlt/qa-review", ar: "مراجعة ضمان الجودة (QA Review)", en: "QA review", roles: ["QA_OFFICER", "LAB_DIRECTOR", "AUTH_APPROVER", "AUDITOR"] },
+  { id: "PG-RES-REAGENT-CAT", module: "M08", route: "/res/reagent-cat", ar: "كتالوج الكواشف والمواد الكيميائية", en: "Reagent catalog", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "ANALYST", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-RES-REAGENT-LOTS", module: "M08", route: "/res/reagent-lots", ar: "دفعات الكواشف وصلاحيتها", en: "Reagent lots", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], nav: true },
+  { id: "PG-RES-STD-CAT", module: "M08", route: "/res/std-cat", ar: "كتالوج المواد القياسية المرجعية", en: "Reference standards", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "ANALYST", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-RES-STD-LOTS", module: "M08", route: "/res/std-lots", ar: "دفعات المواد القياسية وشهاداتها", en: "Standard lots and CoA", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], nav: true },
+  { id: "PG-RES-STOCK", module: "M08", route: "/res/stock", ar: "رصيد وحركة المخزون المخبري", en: "Inventory balance", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], nav: true },
+  { id: "PG-RES-RECEIPT", module: "M08", route: "/res/receipt", ar: "استلام وتوريد المخزون", en: "Receipt", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], nav: true },
+  { id: "PG-RES-ISSUE", module: "M08", route: "/res/issue", ar: "صرف واستهلاك الكواشف والمواد", en: "Issue and consumption", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], nav: true },
+  { id: "PG-RES-EXPIRY", module: "M08", route: "/res/expiry", ar: "تنبيهات انتهاء الصلاحية", en: "Expiry alerts", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], nav: true },
+  { id: "PG-RES-SDS", module: "M08", route: "/res/sds", ar: "صحائف بيانات السلامة (SDS)", en: "Safety data sheets (SDS)", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "ANALYST", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR", "INSTRUMENT_OFFICER", "RECEPTION_OFFICER"], nav: true },
 ];
 
 export const pageByRoute = (route: string) => W1_PAGES.find((p) => p.route === route);

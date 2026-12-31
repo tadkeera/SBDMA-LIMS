@@ -56,6 +56,15 @@ export const NAV: NavItem[] = [
   { key: "qltCapa", href: "/qlt/capa", perm: null, role: null, roles: ["QA_OFFICER", "DEPT_MANAGER", "INSTRUMENT_OFFICER", "INVENTORY_OFFICER", "TRAINING_COORDINATOR", "LAB_DIRECTOR", "AUDITOR"], label: { ar: "سجل الإجراءات التصحيحية والوقائية (CAPA)", en: "CAPA register" } },
   { key: "qltCapaEff", href: "/qlt/capa-eff", perm: null, role: null, roles: ["QA_OFFICER", "LAB_DIRECTOR", "DEPT_MANAGER", "AUDITOR"], label: { ar: "التحقق من فعالية CAPA (CAPA Effectiveness)", en: "CAPA effectiveness" } },
   { key: "qltQaReview", href: "/qlt/qa-review", perm: null, role: null, roles: ["QA_OFFICER", "LAB_DIRECTOR", "AUTH_APPROVER", "AUDITOR"], label: { ar: "مراجعة ضمان الجودة (QA Review)", en: "QA review" } },
+  { key: "resReagentCat", href: "/res/reagent-cat", perm: null, role: null, roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "ANALYST", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"], label: { ar: "كتالوج الكواشف", en: "Reagent catalog" } },
+  { key: "resReagentLots", href: "/res/reagent-lots", perm: null, role: null, roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], label: { ar: "دفعات الكواشف", en: "Reagent lots" } },
+  { key: "resStdCat", href: "/res/std-cat", perm: null, role: null, roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "ANALYST", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"], label: { ar: "المواد القياسية المرجعية", en: "Reference standards" } },
+  { key: "resStdLots", href: "/res/std-lots", perm: null, role: null, roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], label: { ar: "دفعات المواد القياسية والشهادات", en: "Standard lots and CoA" } },
+  { key: "resStock", href: "/res/stock", perm: null, role: null, roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], label: { ar: "رصيد المخزون", en: "Inventory balance" } },
+  { key: "resReceipt", href: "/res/receipt", perm: null, role: null, roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], label: { ar: "الاستلام", en: "Receipt" } },
+  { key: "resIssue", href: "/res/issue", perm: null, role: null, roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], label: { ar: "الصرف والاستهلاك", en: "Issue and consumption" } },
+  { key: "resExpiry", href: "/res/expiry", perm: null, role: null, roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], label: { ar: "تنبيهات الانتهاء", en: "Expiry alerts" } },
+  { key: "resSds", href: "/res/sds", perm: null, role: null, roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "ANALYST", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR", "INSTRUMENT_OFFICER", "RECEPTION_OFFICER"], label: { ar: "صحائف السلامة (SDS)", en: "Safety data sheets" } },
 ];
 
 /**

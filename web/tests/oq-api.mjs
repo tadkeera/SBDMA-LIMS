@@ -537,7 +537,7 @@ if (W3_GATED && reachable && analyst) {
 }
 // AT-07 is PARTIAL in Wave 3 (approval block and CoA issuance wait for Wave 4, M11/M12). AT-08 is complete within Wave 3.
 rec("AT-07", "W3-scope", "PARTIAL", "OOS full cycle built in Wave 3; approval block and CoA issuance (M11/M12) are Wave 4");
-rec("AT-03", "W3-scope", "PARTIAL", "AT-03/04/05 remain PARTIAL until Wave 3 screens exist (3C)");
+rec("AT-03", "W3-scope", "PARTIAL", "AT-03/04/05 stay PARTIAL: M10 screens exist (3C-3) but browser proof is incomplete, see docs/WAVE3_3C3_REPORT.md");
 
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(results, null, 2));
