@@ -16,7 +16,7 @@ export default async function ExecPage() {
     supa.from("test_requests").select("status").limit(5000),
     apiGet<{ phase: string }[]>("/api/v1/wf3/oos").then(asQuery),
     apiGet<{ status: string }[]>("/api/v1/wf3/deviations").then(asQuery),
-    supa.from("certificates").select("status").limit(5000),
+    supa.rpc("wf_coa_status_counts"), // DEC-85: counts via RPC; no direct read of certificates (DEC-67)
     supa.from("instruments").select("status").limit(5000),
     supa.from("resource_status_snapshots").select("utilization_pct, captured_at").order("captured_at", { ascending: false }).limit(200),
   ]);
@@ -33,7 +33,7 @@ export default async function ExecPage() {
 
   return (
     <Frame g={g}>
-      <Std21 lang={lang} source={T(lang, "samples، test_requests، oos_cases، deviations، certificates، instruments", "samples, test_requests, oos_cases, deviations, certificates, instruments")} />
+      <Std21 lang={lang} source={T(lang, "samples، test_requests، oos_cases، deviations، wf_coa_status_counts، instruments", "samples, test_requests, oos_cases, deviations, wf_coa_status_counts, instruments")} />
       {failed && <ErrorState text={T(lang, "تعذر تحميل بعض المؤشرات. رمز التتبع مسجّل. أعد التحميل.", "Some figures could not be loaded. The error is logged. Reload to retry.")} />}
       <div className="grid">
         <Kpi label={T(lang, "العينات الواردة", "Samples received")} value={total} />
@@ -42,7 +42,7 @@ export default async function ExecPage() {
         <Kpi label={T(lang, "طلبات الفحص", "Test requests")} value={(requests.data ?? []).length} />
         <Kpi label={T(lang, "حالات OOS المفتوحة", "Open OOS cases")} value={openOos} />
         <Kpi label={T(lang, "الانحرافات المفتوحة", "Open deviations")} value={openDev} />
-        <Kpi label={T(lang, "الشهادات الصادرة", "Certificates")} value={(certs.data ?? []).length} note={T(lang, "الملغاة تظهر بحالتها", "Cancelled ones show their status")} />
+        <Kpi label={T(lang, "الشهادات الصادرة", "Certificates")} value={Number((certs.data as { total?: number } | null)?.total ?? 0)} note={T(lang, "الملغاة تظهر بحالتها", "Cancelled ones show their status")} />
         <Kpi label={T(lang, "الأجهزة المسجّلة", "Instruments registered")} value={(instruments.data ?? []).length} />
         <Kpi label={T(lang, "متوسط استغلال الموارد", "Average resource use")} value={avgUtil === null ? "—" : `${avgUtil}%`} note={latest ? `${T(lang, "آخر لقطة", "Latest snapshot")}: ${fmtDateTime(latest, lang)}` : undefined} />
       </div>

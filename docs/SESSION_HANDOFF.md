@@ -1,5 +1,24 @@
 # Session handoff (SBDMA-LIMS, Wave 2)
 
+## Wave 4 · Station 4A (database) · CLOSED · stopped before 4B · QA_SignOff: (empty, DEC-49)
+
+Owner file `عمل ممتاز ومنضب (20).txt`. Decision DEC-85. Branch `staging/wave-4`. Report: `docs/WAVE4_4A_REPORT.md`.
+
+- **Migrations applied live:** `0040_wave4_4a_m11_m12_m14.sql` and `0041_wave4_4a_verify_grant.sql`. Both dry-run in BEGIN/ROLLBACK first. 0001–0039 untouched. `schema_migrations` not updated (GAP-W4-MIGRATION-LEDGER).
+- **Functions (DB):** review, approval, e-signature, amendment, CoA issue/revoke/verify/list/get, exec counts, and 10 `wf_report_*` reads. Names avoid `wf_list_coa` and `wf_record_coa`.
+- **Tests:** `tests/db/station4a_tests.sql` 40/40 PASS live. Registered as `station4a`. All DB suites 0 FAIL. AT-33 PASS. derived_roles_no_approve_sign PASS. `oq_db_checks` 36 PASS / 9 SKIPPED / 0 FAIL.
+- **Web:** exec dashboard and certificates module moved from direct `certificates` reads to RPCs. `tsc` exit 0. `next build` exit 0. Smoke 33/33.
+- **Secret scan:** 0 hits (tracked and new files).
+- **Protected files:** token file and `test_accounts_credentials.txt` at mode 600, not printed.
+- **Playwright 14/14:** confirmed from `tests/evidence/w3-close/playwright_w3close.log` (not rerun).
+- **Live fixtures:** SIMULATED-4A rows remain (DEC-09). `require_mfa_aal2` = `false`.
+- **Open:** GAP-W4-MFA-DEMO-ENROLLMENT, GAP-W4-COA-PDF (4B), GAP-W4-DELEGATION-MODEL, GAP-W4-REJECTED-QA-SEMANTICS, GAP-W4-REPORT-DEPT-SCOPE, GAP-W4-UI-BROWSER, GAP-3C4-KNOWN-DEFECTS. AT-07, AT-09, AT-10, AT-11, AT-12 are DB-proven only and not yet PASS in the matrix.
+- **Not started:** 4B (API `/api/v1/wf4/`), 4C (UI). Wave 3 stays `PENDING_WAVE`. `main` not touched (`origin/main` = `a571026`, owner PR #2; its production deploy is CANCELED, as with DEC-83).
+- **Next exact step:** owner reviews `WAVE4_4A_REPORT.md` §7 (decisions beyond the file) and answers. Then 4B starts.
+
+---
+
+
 ## Wave 4 · Station 4A-0 (planning only) · STOPPED for owner review · QA_SignOff: (empty, DEC-49)
 
 Owner file `عمل ممتاز ومنضب (19).txt`. Decision DEC-84. Branch `staging/wave-4`, created from `fff0a37`. Wave 3 stays `PENDING_WAVE`.

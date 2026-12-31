@@ -1,6 +1,6 @@
 # Wave 4 plan · M11 Review, Approval, Signature · M12 CoA · M14 Reports
 
-**Status: PLAN FOR OWNER REVIEW (station 4A-0).** No migration (`0040+`), no database write, and no UI code has been written. Implementation of 4A does not start until the owner approves this plan and the decisions in section 6.
+**Status: plan approved (DEC-85). Station 4A (database) closed: see `docs/WAVE4_4A_REPORT.md`. Next: 4B (API `/api/v1/wf4/`), not started.** Migrations `0040` and `0041` applied; no UI or API code for wave 4 yet. Owner decisions in section 6 are answered in DEC-85.
 
 Branch: `staging/wave-4`, created from `fff0a37` (the Wave 3 close state). `origin/main` stays at `1726bc6`. The owner merges `staging/wave-3` to `main` by PR. The agent does not push to or merge into `main`.
 

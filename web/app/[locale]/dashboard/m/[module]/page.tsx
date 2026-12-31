@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { getLang, t } from "@/lib/lang";
 import { getSessionUser } from "@/lib/session";
 import { canSee } from "@/lib/nav";
-import { moduleByKey } from "@/lib/modules";
+import { moduleByKey, rowsFromRpc } from "@/lib/modules";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 const fmt = (v: unknown) => {
@@ -24,12 +24,15 @@ export default async function ModulePage({ params }: { params: Promise<{ module:
 
   // RLS applies to every row returned; the gate above only controls the screen.
   const supa = await createSupabaseServerClient();
-  const { data, error } = await supa
-    .from(mod.table)
-    .select(mod.select)
-    .order(mod.orderBy, { ascending: false })
-    .limit(200);
-  const rows = (data ?? []) as unknown as Record<string, unknown>[];
+  let data: unknown; let error: unknown;
+  if (mod.rpc) {
+    const r = await supa.rpc(mod.rpc);
+    data = rowsFromRpc(r.data); error = r.error;
+  } else {
+    const r = await supa.from(mod.table).select(mod.select).order(mod.orderBy, { ascending: false }).limit(200);
+    data = r.data; error = r.error;
+  }
+  const rows = (data ?? []) as Record<string, unknown>[];
   const title = lang === "ar" ? mod.ar : mod.en;
 
   return (
