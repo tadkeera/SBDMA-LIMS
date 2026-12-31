@@ -1,0 +1,36 @@
+
+Running 7 tests using 1 worker
+
+  ✓  1 [chromium] › tests/e2e/3c4/res-reagents.spec.ts:27:5 › 3C-4 read smoke › pages render for inventory without browser REST calls (32.1s)
+  ✓  2 [chromium] › tests/e2e/3c4/res-reagents.spec.ts:38:5 › 3C-4 read smoke › GET routes answer for inventory (7.6s)
+  ✓  3 [chromium] › tests/e2e/3c4/res-reagents.spec.ts:27:5 › 3C-4 read smoke › pages render for qa without browser REST calls (47.9s)
+  ✓  4 [chromium] › tests/e2e/3c4/res-reagents.spec.ts:38:5 › 3C-4 read smoke › GET routes answer for qa (7.4s)
+  ✓  5 [chromium] › tests/e2e/3c4/res-reagents.spec.ts:27:5 › 3C-4 read smoke › pages render for analyst without browser REST calls (35.6s)
+  ✓  6 [chromium] › tests/e2e/3c4/res-reagents.spec.ts:38:5 › 3C-4 read smoke › GET routes answer for analyst (7.3s)
+  ✘  7 [chromium] › tests/e2e/3c4/res-reagents.spec.ts:58:1 › write cycle SIMULATED-3C4: receive -> refuse issue (quarantine) -> QA release -> issue -> refuse over-balance -> refuse expired (8.3s)
+
+
+  1) [chromium] › tests/e2e/3c4/res-reagents.spec.ts:58:1 › write cycle SIMULATED-3C4: receive -> refuse issue (quarantine) -> QA release -> issue -> refuse over-balance -> refuse expired 
+
+    Error: locator.fill: Error: strict mode violation: locator('input[name="name"]') resolved to 2 elements:
+        1) <input id="f-name" type="text" required="" name="name"/> aka getByRole('textbox', { name: 'Name Name' })
+        2) <input id="f-name" type="text" required="" name="name"/> aka locator('form').filter({ hasText: 'Code *Name *Add' }).locator('#f-name')
+
+    Call log:
+      - waiting for locator('input[name="name"]')
+
+
+      66 |   await inv.page.goto('/en/res/reagent-cat', { waitUntil: 'networkidle' });
+      67 |   await inv.page.locator('input[name="code"]').fill(code);
+    > 68 |   await inv.page.locator('input[name="name"]').fill(`${TAG} reagent ${stamp}`);
+         |                                                ^
+      69 |   await inv.page.locator('form').filter({ has: inv.page.locator('input[name="code"]') }).locator('button[type="submit"]').click();
+      70 |   await expect(inv.page.getByText(/Saved\.|تم الحفظ بنجاح\./)).toBeVisible({ timeout: 20000 });
+      71 |
+        at /home/user/repo/web/tests/e2e/3c4/res-reagents.spec.ts:68:48
+
+    Error Context: ../tests/evidence/w3-3c4/artifacts/res-reagents-write-cycle-S-1c534-er-balance---refuse-expired-chromium/error-context.md
+
+  1 failed
+    [chromium] › tests/e2e/3c4/res-reagents.spec.ts:58:1 › write cycle SIMULATED-3C4: receive -> refuse issue (quarantine) -> QA release -> issue -> refuse over-balance -> refuse expired 
+  6 passed (2.5m)

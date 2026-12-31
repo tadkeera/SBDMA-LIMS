@@ -1,0 +1,17 @@
+import { z } from "zod";
+import { prepare, prepareRead, uuid, text, optText, isoDate, isoDateTime, quantity, sealStatus } from "@/lib/server/api";
+import { wf3Call } from "@/lib/server/wf3";
+
+type Ctx = { params: Promise<{ id: string }> };
+
+const body = z.object({}).strict();
+
+export async function POST(req: Request, ctx: Ctx) {
+  const { id } = await ctx.params;
+  const p = await prepare(req, body, id);
+  if (p.early) return p.early;
+  return wf3Call(p.client, "wf_start_retest_run", {
+    p_original_run_id: id,
+    p_correlation: p.corr,
+  }, p.corr);
+}

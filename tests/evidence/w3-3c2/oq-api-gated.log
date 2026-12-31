@@ -1,0 +1,112 @@
+PASS AT-01 API-AT01-a synthetic sample visible to SUPER_ADMIN, hidden from anon - admin=200/1 anon=401
+PASS AT-13 API-anon-test_results anon read of test_results is refused or empty - status=401
+PASS AT-13 API-anon-custody_events anon read of custody_events is refused or empty - status=401
+PASS AT-13 API-anon-audit_events anon read of audit_events is refused or empty - status=401
+PASS AT-13 API-anon-system_settings anon read of system_settings is refused or empty - status=401
+PASS AT-13 API-analyst-system_settings ANALYST cannot read system_settings - status=403
+PASS AT-33 API-analyst-audit_events ANALYST cannot read audit_events (rows returned must be 0) - status=200 rows=0
+PASS AT-33 API-analyst-write-system_settings ANALYST write to system_settings refused (filter matches no rows) - status=403
+PASS AT-31 API-qa-write-custody_events QA write to custody_events matches nothing and is refused or empty (append-only also covered by DB check) - status=403
+PASS AT-13 W1-anon-write anonymous POST /requests refused (401) - status=401
+PASS AT-13 W1-anon-read anonymous GET sample refused (401) - status=401
+PASS AT-33 W1-analyst-receive ANALYST refused receiving (403 FORBIDDEN_ROLE) - status=403 code=FORBIDDEN_ROLE
+PASS AT-33 W1-analyst-accession ANALYST refused accession (403 FORBIDDEN_ROLE) - status=403 code=FORBIDDEN_ROLE
+PASS AT-33 W1-analyst-evidence ANALYST refused evidence upload (403) - status=403 code=FORBIDDEN
+PASS AT-02 W1-validate-receive receive with empty body refused (422 VALIDATION) - status=422
+PASS AT-02 W1-bad-uuid non-UUID sample id refused (422) - status=422
+PASS AT-02 W1-bad-json malformed JSON refused (400 BAD_JSON) - status=400
+PASS AT-02 W1-enum status outside the allowed list refused (422) - status=422
+PASS AT-02 W1-version stale expected_version refused (409 VERSION_CONFLICT) - status=409 code=VERSION_CONFLICT
+PASS AT-33 W1-blind-analyst analyst sample read: requester fields removed (BR-15) - status=200 keys=id,sample_no,status,version,type,product_id,batch_id,request_id,request_no
+PASS AT-33 W1-blind-admin admin sample read: requester_id key present - status=200
+PASS AT-33 W1-corr client correlation id echoed in header and body - header=9b1f2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d
+PASS AT-33 W2-scope-pos DEC-68 positive: ANALYST reads the sample assigned to them (200) - status=200
+PASS AT-33 W2-scope-neg DEC-68 negative: ANALYST is blocked from an unassigned sample (404) - status=404
+PASS AT-33 W2-br15-manuf-analyst ANALYST refused the manufacturer list (403 FORBIDDEN_ROLE) - status=403 code=FORBIDDEN_ROLE
+PASS AT-33 W2-br15-products-analyst BR-15: ANALYST product rows carry no manufacturer_id - status=200 rows=1
+PASS AT-33 W2-evidence-analyst ANALYST refused SOP upload (403 FORBIDDEN_ROLE, no upload) - status=403 code=FORBIDDEN_ROLE
+PASS AT-03 W2-assign-analyst ANALYST refused to assign a test (403) - status=403 code=FORBIDDEN
+PASS AT-13 W2-anon-assign anonymous assignment refused (401) - status=401
+PASS AT-13 W2-anon-evidence anonymous evidence upload refused (401) - status=401
+PASS AT-02 W2-validate-assign assignment with an empty body refused (422 VALIDATION) - status=422
+PASS AT-02 W2-validate-run start-run with a non-UUID instrument refused (422) - status=422
+PASS AT-02 W2-validate-dept department update without a reason refused (422) - status=422
+PASS AT-02 W2-dept-version stale department version refused (409 VERSION_CONFLICT) - status=409 code=VERSION_CONFLICT
+PASS AT-03 W2-spec-read specification versions: SIM-W2-v1 approved, SIM-W2-v2-DRAFT not approved - status=200 n=6
+PASS AT-03 W2-method-read method versions: SIM-W2-v1 Effective and a Draft version present - status=200 n=2
+PASS AT-03 W2-dept-read department directory readable by DEPT_MANAGER (200) - status=200
+PASS AT-03 W2-dosage-read pharmaceutical forms readable by DEPT_MANAGER (200) - status=200
+PASS AT-03 W2-test-read test catalogue readable by DEPT_MANAGER (DEMO-TST-TEXT listed) - status=200 n=4
+PASS AT-04 W2-inst-read instruments: SIM-W2-OK-01 Active, SIM-W2-EXP-01 Calibration_Expired - status=200 ok=Active exp=Calibration_Expired
+PASS AT-04 W2-cal-validate calibration without a certificate refused (422 VALIDATION) - status=422
+PASS AT-33 W2-corr correlation id echoed on a Wave 2 refusal - header=7c1e2d3f-4a5b-4c6d-8e7f-9a0b1c2d3e4f
+PASS AT-03 W2-G-spec-draft OQ-W2-20261231-0022 assign with a Draft spec refused (422 SPEC_VERSION_NOT_APPROVED) - status=422 code=SPEC_VERSION_NOT_APPROVED
+PASS AT-03 W2-G-dup OQ-W2-20261231-0022 assign of an already-assigned test refused (409 ALREADY_ASSIGNED) - status=409 code=ALREADY_ASSIGNED
+PASS AT-04 W2-G-cal-expired OQ-W2-20261231-0022 start run on expired instrument refused (422 CALIBRATION_EXPIRED) - status=422 code=CALIBRATION_EXPIRED
+PASS AT-04 W2-G-run-ok OQ-W2-20261231-0022 start run on valid instrument allowed (201) - status=201 run=60341277-a287-46e3-80da-5d82ec32104d code=null
+PASS AT-05 W2-G-self-assess OQ-W2-20261231-0022 self-assessment refused (403 SELF_ASSESSMENT) - status=403 code=SELF_ASSESSMENT
+PASS AT-05 W2-G-self-auth OQ-W2-20261231-0022 self method-authorization refused (403 SELF_AUTHORIZATION) - status=403 code=SELF_AUTHORIZATION
+PASS AT-05 W2-G-self-inst OQ-W2-20261231-0022 self instrument-authorization refused (403 SELF_AUTHORIZATION) - status=403 code=SELF_AUTHORIZATION
+PASS AT-03 W2-G-dept-scope OQ-W2-20261231-0022 DEPT_MANAGER scoped to DEMO-MICRO refused on DEMO-QC (403 DEPT_SCOPE_MISMATCH) - status=403 code=DEPT_SCOPE_MISMATCH
+PASS AT-33 W2-G-evidence-cal OQ-W2-20261231-0022 INSTRUMENT_OFFICER uploads a calibration certificate (201) - status=201 code=null doc=bdc1c864-9ea0-4ede-bb31-a75cc0bb1012
+PASS AT-33 W2-G-evidence-io-tr OQ-W2-20261231-0022 INSTRUMENT_OFFICER refused for a training record (403) - status=403 code=FORBIDDEN_ROLE
+PASS AT-33 W2-G-evidence-tr OQ-W2-20261231-0022 TRAINING_COORDINATOR uploads a training record (201) - status=201 code=null doc=b8bb486c-ee18-483a-a361-c7e75f61eddf
+SKIPPED AT-20 API-AI_SERVICE role AI_SERVICE has no Demo test account - NO_TEST_ACCOUNT
+SKIPPED AT-09 API-TECH_REVIEWER / AUTHORIZED_APPROVER role TECH_REVIEWER / AUTHORIZED_APPROVER has no Demo test account - NO_TEST_ACCOUNT
+SKIPPED AT-34 API-IT_INFRA_LEAD role IT_INFRA_LEAD has no Demo test account - NO_TEST_ACCOUNT
+SKIPPED AT-11 API-surface NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)
+SKIPPED AT-12 API-surface NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)
+SKIPPED AT-15 API-surface NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)
+SKIPPED AT-16 API-surface NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)
+SKIPPED AT-17 API-surface NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)
+SKIPPED AT-18 API-surface NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)
+SKIPPED AT-19 API-surface NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)
+SKIPPED AT-21 API-surface NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)
+SKIPPED AT-22 API-surface NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)
+SKIPPED AT-23 API-surface NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)
+SKIPPED AT-25 API-surface NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)
+SKIPPED AT-26 API-surface NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)
+SKIPPED AT-27 API-surface NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)
+SKIPPED AT-28 API-surface NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)
+SKIPPED AT-29 API-surface NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)
+SKIPPED AT-14 API-restore DEFERRED: restore test is tied to the backup work (DEC-55)
+SKIPPED AT-24 API-sync NOT_IN_DEMO: offline sync endpoints not built (DB idempotency is checked in oq_db_checks)
+PASS AT-33 W2C2-analyst-requesters ANALYST refused /api/v1/requesters (403 FORBIDDEN_ROLE) - status=403 code=FORBIDDEN_ROLE
+PASS AT-33 W2C2-analyst-batches ANALYST refused /api/v1/batches (403 FORBIDDEN_ROLE) - status=403 code=FORBIDDEN_ROLE
+PASS AT-33 W2C2-analyst-matrix-links ANALYST refused /api/v1/matrix-links (403 FORBIDDEN_ROLE) - status=403 code=FORBIDDEN_ROLE
+PASS AT-33 W2C2-analyst-requester-patch ANALYST refused to disable a requester (403, no soft-disable by analyst) - status=403 code=FORBIDDEN_ROLE
+PASS AT-33 W2C2-anon-requesters anonymous requester list refused (401) - status=401
+PASS AT-16 W2C2-qa-matrix-read QA_OFFICER reads the product-test matrix (200, list) - status=200
+PASS AT-33 W2C2-qa-batches-read QA_OFFICER reads batches (200, list) - status=200
+PASS AT-02 W2C2-requester-validate requester PATCH without expected_version refused (422 VALIDATION, no write) - status=422 code=VALIDATION
+PASS AT-33 W3-anon-wf3/specifications anonymous write refused (401), no write - status=401
+PASS AT-33 W3-anon-wf3/spec-versions/:id/approve anonymous write refused (401), no write - status=401
+PASS AT-33 W3-anon-wf3/oos/:id/advance anonymous write refused (401), no write - status=401
+PASS AT-33 W3-anon-wf3/results anonymous write refused (401), no write - status=401
+PASS AT-33 W3-anon-wf3/runs/:id/retest-approval anonymous write refused (401), no write - status=401
+PASS AT-33 W3-anon-wf3/reagent-lots anonymous write refused (401), no write - status=401
+PASS AT-33 W3-anon-wf3/lots/reagent/:id/movements anonymous write refused (401), no write - status=401
+PASS AT-33 W3-anon-wf3/stability/protocols anonymous write refused (401), no write - status=401
+PASS AT-33 W3-anon-wf3/stability/studies anonymous write refused (401), no write - status=401
+PASS AT-02 W3-strict-wf3-specifications unknown field refused (422 VALIDATION, strict schema, no write) - status=422 code=VALIDATION
+PASS AT-02 W3-strict-wf3-spec-versions-00000000-0000-4000-8000-000000000000-approve unknown field refused (422 VALIDATION, strict schema, no write) - status=422 code=VALIDATION
+PASS AT-02 W3-strict-wf3-oos-00000000-0000-4000-8000-000000000000-advance unknown field refused (422 VALIDATION, strict schema, no write) - status=422 code=VALIDATION
+PASS AT-02 W3-strict-wf3-results unknown field refused (422 VALIDATION, strict schema, no write) - status=422 code=VALIDATION
+PASS AT-02 W3-uuid-path non-UUID path id refused (422 VALIDATION) - status=422
+PASS AT-08 W3-lot-kind unknown lot kind refused (422 KIND_INVALID) - status=422
+PASS AT-08 W3-lot-status-vocab lot status outside Released/On_Hold/Quarantine refused (422) - status=422
+PASS AT-08 W3-lot-qty-negative negative movement quantity refused (422, append-only ledger never receives it) - status=422
+PASS AT-07 W3-oos-analyst-read ANALYST reads OOS list within scope (200, list) - status=200
+PASS AT-07 W3-oos-anon anonymous OOS read refused (401) - status=401
+PASS AT-07 W3-G-approve-spec-analyst ANALYST cannot approve a spec version (refused, not 2xx) - status=403 code=FORBIDDEN_ROLE
+PASS AT-07 W3-G-oos-advance-analyst ANALYST cannot advance an OOS case (refused, not 2xx) - status=403 code=FORBIDDEN_ROLE
+PASS AT-08 W3-G-retest-approve-analyst ANALYST cannot approve a retest (refused, not 2xx) - status=403 code=FORBIDDEN_ROLE
+PASS AT-06 W3-G-result-missing-run result on a missing run refused (not 2xx, no write) - status=404 code=NOT_FOUND
+PASS AT-08 W3-G-lot-movement-missing QA_OFFICER: ledger movement on a missing lot refused (404 or 422, no write) - status=404 code=NOT_FOUND
+PASS AT-08 W3-G-lot-status-analyst ANALYST cannot change lot release status (refused, not 2xx) - status=403 code=FORBIDDEN_ROLE
+PASS AT-08 W3-G-protocol-analyst ANALYST cannot create a stability protocol (refused, not 2xx) - status=403 code=FORBIDDEN_ROLE
+PASS AT-08 W3-G-chamber-analyst ANALYST cannot change a stability chamber status (refused, not 2xx) - status=403 code=FORBIDDEN_ROLE
+PASS AT-08 W3-G-pull-missing pulling a missing timepoint refused (not 2xx) - status=403 code=FORBIDDEN_ROLE
+PARTIAL AT-07 W3-scope OOS full cycle built in Wave 3; approval block and CoA issuance (M11/M12) are Wave 4
+PARTIAL AT-03 W3-scope AT-03/04/05 remain PARTIAL until Wave 3 screens exist (3C)
+SUMMARY {"PASS":89,"SKIPPED":20,"PARTIAL":2}

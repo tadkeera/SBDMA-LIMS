@@ -1,4 +1,4 @@
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { apiGet, asQuery } from "@/lib/w1/serverApi";
 import { guard, T } from "@/lib/w1/core";
 import { Frame, Kpi, Section, Std21, Table, ErrorState } from "@/lib/w1/ui";
 import { countBy } from "@/lib/w1/aggregate";
@@ -8,12 +8,12 @@ export default async function OosPage() {
   const g = await guard("/dash/oos");
   const { lang } = g;
   if (!g.ok) return <Frame g={g}>{null}</Frame>;
-  const supa = await createSupabaseServerClient();
+  // 3C-2: reads go through /api/v1 (GAP-3A-DIRECT-SELECT closed by migration 0035).
   const [oos, qe, dev, capa] = await Promise.all([
-    supa.from("oos_cases").select("phase, root_cause, disposition").limit(5000),
-    supa.from("quality_events").select("type, status, severity").limit(5000),
-    supa.from("deviations").select("status, severity").limit(5000),
-    supa.from("capa_actions").select("status, due_date").limit(5000),
+    apiGet<Record<string, unknown>[]>("/api/v1/wf3/oos").then(asQuery),
+    apiGet<{ type: string; status: string; severity: string }[]>("/api/v1/wf3/quality-events").then(asQuery),
+    apiGet<{ status: string; severity: string }[]>("/api/v1/wf3/deviations").then(asQuery),
+    apiGet<{ status: string; due_date: string | null }[]>("/api/v1/wf3/capa").then(asQuery),
   ]);
   const err = oos.error || qe.error || dev.error || capa.error;
   const oosRows = (oos.data ?? []) as Record<string, unknown>[];

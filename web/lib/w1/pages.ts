@@ -3,7 +3,7 @@
 // and the write RPCs (wf_require_role). An empty roles list means "any signed-in user" (public pages are listed with public: true).
 export type W1Page = {
   id: string;
-  module: "CC" | "M01" | "M02" | "M03" | "M04" | "M05" | "M07" | "M13" | "M16";
+  module: "CC" | "M01" | "M02" | "M03" | "M04" | "M05" | "M06" | "M07" | "M08" | "M10" | "M13" | "M16";
   route: string; // path after the locale segment
   ar: string;
   en: string;
@@ -73,6 +73,42 @@ export const W1_PAGES: W1Page[] = [
   { id: "PG-TRN-METHOD-AUTH", module: "M13", route: "/trn/method-auth", ar: "تخويل المحللين على طرق التحليل", en: "Method authorization", roles: ["TRAINING_COORDINATOR", "QA_OFFICER", "DEPT_MANAGER", "ANALYST", "TECH_REVIEWER", "AUDITOR"], nav: true },
   { id: "PG-TRN-INST-AUTH", module: "M13", route: "/trn/inst-auth", ar: "تخويل المحللين على الأجهزة المختبرية", en: "Instrument authorization", roles: ["TRAINING_COORDINATOR", "INSTRUMENT_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "ANALYST", "AUDITOR"] },
   { id: "PG-TRN-EXPIRY", module: "M13", route: "/trn/expiry", ar: "تنبيهات انتهاء التدريب وإعادة الاعتماد", en: "Training expiry and recertification", roles: ["TRAINING_COORDINATOR", "QA_OFFICER", "DEPT_MANAGER", "LAB_DIRECTOR", "AUDITOR", "ANALYST"] },
+  // Wave 3, Station 3C-1 (M06 specifications). Roles = approved "Roles allowed" (PAGE_SPEC_MASTER_APPROVED_173.csv). Route convention: no locale prefix.
+  { id: "PG-TST-SPECS", module: "M06", route: "/tst/specs", ar: "قائمة المواصفات القياسية", en: "Specification list", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR", "ANALYST"], nav: true },
+  { id: "PG-TST-SPEC-VERSIONS", module: "M06", route: "/tst/spec-versions", ar: "إصدارات المواصفات واعتمادها", en: "Specification versions", roles: ["QA_OFFICER", "AUTH_APPROVER", "DEPT_MANAGER", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"] },
+  { id: "PG-SPEC-LIB", module: "M06", route: "/spec/lib", ar: "مكتبة المواصفات الدوائية الموحّدة", en: "Specification library", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR", "ANALYST"], nav: true },
+  { id: "PG-SPEC-EFFECTIVE", module: "M06", route: "/spec/effective", ar: "مراقبة تواريخ سريان المواصفات", en: "Effective dates", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-SPEC-LIMITS", module: "M06", route: "/spec/limits", ar: "حدود المواصفات والوحدات المرجعية", en: "Limits and units", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "AUTH_APPROVER", "AUDITOR", "ANALYST"] },
+  { id: "PG-SPEC-COMPARE", module: "M06", route: "/spec/compare", ar: "مقارنة إصدارات المواصفات", en: "Version comparison", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR"] },
+  // Wave 3, Station 3C-3 (M10 lab execution), batch 1. Roles = approved "Roles allowed" (PAGE_SPEC_MASTER_APPROVED_173.csv).
+  { id: "PG-LES-MY-WORK", module: "M10", route: "/les/my-work", ar: "مهامي اليومية", en: "My tasks", roles: ["ANALYST", "DEPT_MANAGER", "TECH_REVIEWER"], nav: true },
+  { id: "PG-LES-ASSIGNED", module: "M10", route: "/les/assigned", ar: "العينات المسندة للمحلل", en: "Assigned samples", roles: ["ANALYST", "DEPT_MANAGER", "TECH_REVIEWER", "QA_OFFICER"], nav: true },
+  { id: "PG-LES-RUN", module: "M10", route: "/les/run", ar: "مساحة تنفيذ التشغيل المختبري", en: "Test run workspace", roles: ["ANALYST", "DEPT_MANAGER", "TECH_REVIEWER", "QA_OFFICER", "AUDITOR"] },
+  { id: "PG-LES-RESULTS", module: "M10", route: "/les/results", ar: "إدخال النتائج المختبرية", en: "Result entry", roles: ["ANALYST", "TECH_REVIEWER", "QA_OFFICER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR"] },
+  { id: "PG-LES-HISTORY", module: "M10", route: "/les/history", ar: "سجل وتاريخ الاختبارات", en: "Testing history", roles: ["ANALYST", "TECH_REVIEWER", "DEPT_MANAGER", "QA_OFFICER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-LES-STEPS", module: "M10", route: "/les/steps", ar: "خطوات التنفيذ المعيارية", en: "LES steps", roles: ["ANALYST", "TECH_REVIEWER", "QA_OFFICER", "AUDITOR"] },
+  { id: "PG-LES-ELN", module: "M10", route: "/les/eln", ar: "دفتر المختبر الإلكتروني", en: "ELN notebook", roles: ["ANALYST", "TECH_REVIEWER", "QA_OFFICER", "LAB_DIRECTOR", "AUDITOR"] },
+  { id: "PG-LES-RAW", module: "M10", route: "/les/raw", ar: "رفع وإدارة البيانات الخام", en: "Raw data", roles: ["ANALYST", "TECH_REVIEWER", "QA_OFFICER", "AUTH_APPROVER", "AUDITOR"] },
+  { id: "PG-LES-QC", module: "M10", route: "/les/qc", ar: "إدخال ونتائج ضبط الجودة", en: "QC entry", roles: ["ANALYST", "TECH_REVIEWER", "QA_OFFICER", "AUDITOR"] },
+  { id: "PG-LES-DEVIATION", module: "M10", route: "/les/deviation", ar: "رصد الانحرافات أثناء التنفيذ", en: "Deviation capture", roles: ["ANALYST", "TECH_REVIEWER", "DEPT_MANAGER", "QA_OFFICER", "AUDITOR"] },
+  { id: "PG-QLT-QC", module: "M06", route: "/qlt/qc", ar: "إدخال ونتائج ضبط الجودة (لوحة QC)", en: "QC dashboard", roles: ["QA_OFFICER", "TECH_REVIEWER", "DEPT_MANAGER", "LAB_DIRECTOR", "AUDITOR", "ANALYST"] },
+  { id: "PG-QLT-OOS", module: "M06", route: "/qlt/oos", ar: "سجل نتائج خارج المواصفة والاتجاه (OOS / OOT)", en: "OOS/OOT register", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR", "ANALYST"] },
+  { id: "PG-QLT-OOS-INV", module: "M06", route: "/qlt/oos-inv", ar: "ملف التحقيق في OOS (المرحلتان الأولى والثانية)", en: "OOS investigation", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "LAB_DIRECTOR", "AUTH_APPROVER", "AUDITOR"] },
+  { id: "PG-QLT-ROOT", module: "M06", route: "/qlt/root", ar: "تحليل السبب الجذري (Root Cause Analysis)", en: "Root cause", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"] },
+  { id: "PG-QLT-ACTIONS", module: "M06", route: "/qlt/actions", ar: "إجراءات التحقيق والمتابعة (Investigation Actions)", en: "Investigation actions", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "INSTRUMENT_OFFICER", "INVENTORY_OFFICER", "TRAINING_COORDINATOR", "AUDITOR"] },
+  { id: "PG-QLT-DEV", module: "M06", route: "/qlt/dev", ar: "سجل وإدارة الانحرافات (Deviations)", en: "Deviations", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "ANALYST", "RECEPTION_OFFICER", "LAB_DIRECTOR", "AUDITOR"] },
+  { id: "PG-QLT-CAPA", module: "M06", route: "/qlt/capa", ar: "سجل الإجراءات التصحيحية والوقائية (CAPA)", en: "CAPA register", roles: ["QA_OFFICER", "DEPT_MANAGER", "INSTRUMENT_OFFICER", "INVENTORY_OFFICER", "TRAINING_COORDINATOR", "LAB_DIRECTOR", "AUDITOR"] },
+  { id: "PG-QLT-CAPA-EFF", module: "M06", route: "/qlt/capa-eff", ar: "التحقق من فعالية CAPA (CAPA Effectiveness)", en: "CAPA effectiveness", roles: ["QA_OFFICER", "LAB_DIRECTOR", "DEPT_MANAGER", "AUDITOR"] },
+  { id: "PG-QLT-QA-REVIEW", module: "M06", route: "/qlt/qa-review", ar: "مراجعة ضمان الجودة (QA Review)", en: "QA review", roles: ["QA_OFFICER", "LAB_DIRECTOR", "AUTH_APPROVER", "AUDITOR"] },
+  { id: "PG-RES-REAGENT-CAT", module: "M08", route: "/res/reagent-cat", ar: "كتالوج الكواشف والمواد الكيميائية", en: "Reagent catalog", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "ANALYST", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-RES-REAGENT-LOTS", module: "M08", route: "/res/reagent-lots", ar: "دفعات الكواشف وصلاحيتها", en: "Reagent lots", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], nav: true },
+  { id: "PG-RES-STD-CAT", module: "M08", route: "/res/std-cat", ar: "كتالوج المواد القياسية المرجعية", en: "Reference standards", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "ANALYST", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-RES-STD-LOTS", module: "M08", route: "/res/std-lots", ar: "دفعات المواد القياسية وشهاداتها", en: "Standard lots and CoA", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], nav: true },
+  { id: "PG-RES-STOCK", module: "M08", route: "/res/stock", ar: "رصيد وحركة المخزون المخبري", en: "Inventory balance", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], nav: true },
+  { id: "PG-RES-RECEIPT", module: "M08", route: "/res/receipt", ar: "استلام وتوريد المخزون", en: "Receipt", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], nav: true },
+  { id: "PG-RES-ISSUE", module: "M08", route: "/res/issue", ar: "صرف واستهلاك الكواشف والمواد", en: "Issue and consumption", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], nav: true },
+  { id: "PG-RES-EXPIRY", module: "M08", route: "/res/expiry", ar: "تنبيهات انتهاء الصلاحية", en: "Expiry alerts", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], nav: true },
+  { id: "PG-RES-SDS", module: "M08", route: "/res/sds", ar: "صحائف بيانات السلامة (SDS)", en: "Safety data sheets (SDS)", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "ANALYST", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR", "INSTRUMENT_OFFICER", "RECEPTION_OFFICER"], nav: true },
 ];
 
 export const pageByRoute = (route: string) => W1_PAGES.find((p) => p.route === route);

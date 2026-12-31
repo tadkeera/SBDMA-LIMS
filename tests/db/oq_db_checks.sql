@@ -33,9 +33,14 @@ derived_roles as (
   select unnest(array['AUDITOR','INSTRUMENT_OFFICER','INVENTORY_OFFICER','TRAINING_COORDINATOR','AI_SERVICE']) as r
 ),
 -- Station 2C-4b: test-only routines (run_*_tests, rls_test_count) must not be executable by anon or authenticated.
+-- Station 3A close (owner decision, file 11): functions named test_% are counted too. The one exception is
+-- test_results_validate, a production TRIGGER function (migration 0011). The exception applies only to routines with
+-- prorettype = 'trigger'::regtype, so no ordinary function with a similar name is excluded.
 exposed_tests as (
   select count(*)::int as n from pg_proc p join pg_namespace ns on ns.oid = p.pronamespace
-   where ns.nspname = 'public' and (p.proname like 'run\_%\_tests' or p.proname = 'rls_test_count')
+   where ns.nspname = 'public'
+     and (p.proname like 'run\_%\_tests' or p.proname = 'rls_test_count' or p.proname like 'test\_%')
+     and p.prorettype <> 'trigger'::regtype
      and (has_function_privilege('anon', p.oid, 'EXECUTE') or has_function_privilege('authenticated', p.oid, 'EXECUTE'))
 ),
 checks(at_id, check_code, ok, detail) as (

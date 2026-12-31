@@ -1,0 +1,51 @@
+{
+  "tag": "SIMULATED-3C4",
+  "stamp": "20261231003849",
+  "read_inventory": {
+    "/api/v1/wf3/reagents": 200,
+    "/api/v1/wf3/reference-standards": 200,
+    "/api/v1/wf3/lots/reagent": 200,
+    "/api/v1/wf3/lots/standard": 200,
+    "/api/v1/wf3/inventory-ledger": 200,
+    "/api/v1/wf3/sds": 200,
+    "/api/v1/wf3/coa": 200
+  },
+  "read_qa": {
+    "/api/v1/wf3/reagents": 200,
+    "/api/v1/wf3/reference-standards": 200,
+    "/api/v1/wf3/lots/reagent": 200,
+    "/api/v1/wf3/lots/standard": 200,
+    "/api/v1/wf3/inventory-ledger": 200,
+    "/api/v1/wf3/sds": 200,
+    "/api/v1/wf3/coa": 200
+  },
+  "read_analyst": {
+    "/api/v1/wf3/reagents": 200,
+    "/api/v1/wf3/reference-standards": 200,
+    "/api/v1/wf3/lots/reagent": 403,
+    "/api/v1/wf3/lots/standard": 403,
+    "/api/v1/wf3/inventory-ledger": 403,
+    "/api/v1/wf3/sds": 200,
+    "/api/v1/wf3/coa": 200
+  },
+  "reagent_id": "8ec5478f-8f2b-4dd9-8df9-e08082e1ca1d",
+  "reagent_code": "SIMULATED-3C4-R-20261231003849",
+  "lot_id": "fdf3e51d-c7d8-44d1-9438-f8ffcb80e91b",
+  "lot_no": "SIMULATED-3C4-L-20261231003849",
+  "receipt_balance": 10,
+  "refused_quarantine": {
+    "status": 409,
+    "code": "LOT_NOT_ISSUABLE"
+  },
+  "qa_release_status": 200,
+  "issue_3_status": 200,
+  "refused_over_balance": {
+    "status": 409,
+    "code": "INSUFFICIENT_BALANCE"
+  },
+  "refused_expired": {
+    "status": 422,
+    "code": "EXPIRY_NOT_FUTURE"
+  },
+  "ledger_rows_for_lot": 2
+}

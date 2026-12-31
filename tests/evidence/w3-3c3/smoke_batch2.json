@@ -1,0 +1,200 @@
+[
+  {
+    "id": "T-APP-01",
+    "desc": "login page renders (Arabic default, RTL)",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-02",
+    "desc": "English switch renders LTR",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-03",
+    "desc": "anonymous /dashboard redirects to /login",
+    "ok": true,
+    "detail": "status 307 -> /ar/auth/login"
+  },
+  {
+    "id": "T-APP-04",
+    "desc": "anonymous /dashboard/rbac redirects to /login",
+    "ok": true,
+    "detail": "status 307"
+  },
+  {
+    "id": "T-APP-05",
+    "desc": "super admin session reaches dashboard with demo banner",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-06",
+    "desc": "samples list shows synthetic sample DEMO-S-0001",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-07",
+    "desc": "RBAC matrix shows 13 roles and approve column for admin",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-08",
+    "desc": "analyst is denied the RBAC screen (no admin permission)",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-09",
+    "desc": "analyst sees assigned sample SMP-2026-00510 and not unassigned DEMO-S-0001 (DEC-68)",
+    "ok": true,
+    "detail": "status 200 assigned=true unassigned_visible=false"
+  },
+  {
+    "id": "T-APP-11",
+    "desc": "QA officer is denied the RBAC screen (Super Administrator only)",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-12",
+    "desc": "page index lists all 173 Page IDs from the inventory",
+    "ok": true,
+    "detail": "status 200 rows=173"
+  },
+  {
+    "id": "T-APP-13",
+    "desc": "page detail renders for a Page ID (structure only, status SPECIFIED)",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-14",
+    "desc": "unknown Page ID returns 404",
+    "ok": true,
+    "detail": "status 404"
+  },
+  {
+    "id": "T-APP-15",
+    "desc": "anonymous page index redirects to /login",
+    "ok": true,
+    "detail": "status 307"
+  },
+  {
+    "id": "T-APP-16",
+    "desc": "analyst dashboard shows sample KPI and no admin-only KPI",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-17",
+    "desc": "no service-role key reference in web source (app, lib, components, proxy)",
+    "ok": true,
+    "detail": "none"
+  },
+  {
+    "id": "T-APP-18",
+    "desc": "super admin opens the audit trail with rows",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-19",
+    "desc": "analyst is denied the audit trail",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-20",
+    "desc": "analyst opens notifications (own only, may be empty)",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-21",
+    "desc": "unknown module returns 404",
+    "ok": true,
+    "detail": "status 404"
+  },
+  {
+    "id": "T-APP-22",
+    "desc": "settings are denied to analyst",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-23",
+    "desc": "settings show read-only info and 'service key not used'",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-24",
+    "desc": "super admin dashboard shows role workspace with module links",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-APP-25",
+    "desc": "lab review page lists pending items (10), none marked confirmed",
+    "ok": true,
+    "detail": "status 200 pending=24"
+  },
+  {
+    "id": "T-APP-26",
+    "desc": "anonymous lab review page redirects to /login and shows no items",
+    "ok": true,
+    "detail": "status 307"
+  },
+  {
+    "id": "T-APP-10",
+    "desc": "service role key is not present in served HTML",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "T-W2-01",
+    "desc": "manufacturers page is forbidden for analyst (BR-15)",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-W2-02",
+    "desc": "importers and requesters page is forbidden for analyst",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-W2-03",
+    "desc": "product catalogue for analyst has no manufacturer_id or manufacturer column",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-W2-04",
+    "desc": "product-test matrix is forbidden for analyst",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-W2-05",
+    "desc": "importer page has no delete control (soft disable only)",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-W2-06",
+    "desc": "department directory is readable (view for all roles)",
+    "ok": true,
+    "detail": "status 200"
+  },
+  {
+    "id": "T-W2-07",
+    "desc": "anonymous product catalogue redirects to login",
+    "ok": true,
+    "detail": "status 307"
+  }
+]

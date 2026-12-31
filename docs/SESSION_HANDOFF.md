@@ -1,5 +1,22 @@
 # Session handoff (SBDMA-LIMS, Wave 2)
 
+## Wave 3 · Station 3A (branch `staging/wave-3`)
+
+- Branch: `staging/wave-3` (origin). `origin/main` stays `b39eb19`. No production change.
+- Done in 3A: `3A-0` gap note (`docs/WAVE3_3A0_GAP_NOTE.md`, stop condition NOT triggered); DEC-74 recorded; migrations `0027` (M06), `0028` (M10), `0029` (M08), `0030` (M09) dry-run in ROLLBACK, then applied to the live project; `tests/db/station3a_tests.sql` (13 checks, 13 PASS) registered in `tools/run_db_suites.py`.
+- DB gates on the live project after 3A: rls 25/25, integrity+wave1 64/64, wave2 31/31, 2C 16/16, 2C2 4/4, 2C3 4/4, 2C4b 5/5, 3A 13/13. 0 FAIL. AT-33 `no_exposed_test_functions` PASS.
+- DEC-67 on the live DB: `authenticated` has 0 non-SELECT grants on the Wave 3 tables.
+- AT-33: `tests/db/oq_db_checks.sql` now also counts `test_%` routines. Exception: `prorettype = 'trigger'::regtype` only, which covers `test_results_validate` (migration 0011, production trigger, not renamed). Owner-approved (file 11). Live result: 0 exposed, PASS.
+- Migration `0031_wave3_dec67_select_hardening.sql` (owner file 11): revoked direct SELECT for `authenticated` on `documents`, `test_results`, `test_runs`. Kept SELECT, with RLS, on six Wave 3 tables that Wave 1/2 pages read directly: `calculation_versions` (dash/kpi), `capa_actions`, `deviations`, `oos_cases`, `quality_events` (dash/oos, dash/exec), `units_of_measure` (w1 options). Removing these would break existing pages. Owner decision needed: move those reads to `wf_*` in a Wave 3 page task.
+- Final gates after 0031 (live): all DB suites 0 FAIL (rls 25, integrity+wave1 64, wave2 31, 2C 16, 2C2 4, 2C3 4, 2C4b 5, 3A 13); AT-33 PASS; smoke 33/33 (`web/tests/smoke.mjs` on `next start`, port 3100); `tsc --noEmit` PASS.
+- Tokens: kept in `uploads/` (mode 600) for the rest of the system build, per owner file 11. Delete only on the owner's explicit instruction, at the end of the system.
+- Vercel: `3a7ba13` (final 3A commit, 0031 included) preview `dpl_AUadaigkYg1qJ5d2SqG3R7c6Di7K` is **READY**. Branch preview: https://sbdma-lims-git-staging-wave-3-tadkeeras-projects.vercel.app (deployment https://sbdma-lims-a5qyk89u5-tadkeeras-projects.vercel.app). `5ac8a72` preview `dpl_EoWYACu73Zh3vmySgKBV5H6gFGTM` was READY too.
+- **Station 3A: closed** at `3a7ba13` (pending the owner's acceptance). Next station: 3B, not started (owner: stop after the 3A report).
+- Next station: 3B. Stop after the 3A report, before 3B.
+
+---
+
+
 Updated with every push (DEC-72). A new session can resume from here without the chat history.
 
 - Branch: `staging/wave-2` (origin: https://github.com/tadkeera/SBDMA-LIMS)
@@ -27,3 +44,57 @@ Updated with every push (DEC-72). A new session can resume from here without the
 - Push method used in this sandbox: the GitHub token is read from the uploaded token file via `source /home/user/work/load_tokens.sh` and passed through an inline credential helper for that single command. Nothing is written to `.git/config` or to the repo.
 - Vercel: production is not changed. The preview for the branch is checked after each push (state and SHA reported).
 - Open gaps: `tests/evidence/oq-latest/W2_STATION_2C3_REPORT.md` (GAP-2C3-*), `docs/REQUIREMENTS_GAP_REGISTER.md`, and the Wave 1 and Wave 2 gap lists.
+- DEC-73 pushed as `64ea0fb` on `staging/wave-2` (docs only): analyst evidence visibility keeps `analyst_can_see_sample`. Vercel preview for `64ea0fb`: `dpl_xApxJEtkMc6p2HCNBMQNMxMsWvUy` **READY** (branch alias sbdma-lims-git-staging-wave-2-tadkeeras-projects.vercel.app).
+- **Pre-Wave-3 baseline on `origin/main` = `b39eb19fc6e4ecb0ec855c00995f869da3910220`** (`--no-ff` merge of `staging/wave-2` at `64ea0fb` into `f6ea482`). Commit message: "Wave 2 stations 2A–2C-4b (PENDING_WAVE): not closed, not QA sign-off (DEC-49)". Owner approval: file 10. Pre-push scan on the merged tree: 351 files, 0 token hits, 0 secret-value hits; the only forbidden-name flag is `web/.env.example` (empty tracked template, false positive).
+- Production check for `b39eb19`: Vercel production deployment `dpl_Fgkj1V39KzcocgF8WdyLMVpAzDnD` is **CANCELED** ("Ignored Build Step command returned exit code 0"). Its production alias was not reassigned. Production stays on the earlier deployment (`dpl_Dgk9QNaELmq3eDu1tyH25wbrJ1CU` and the earlier production runs are also CANCELED by the same rule). Production was not touched (DEC-18, DEC-27, DEC-49).
+- Project Ignored Build Step (current): `[ "$VERCEL_ENV" = "production" ] && exit 0 || exit 1`. Previews still build. Note: `dpl_Dgk9…` (main, `f6ea482`) used `$VERCEL_GIT_COMMIT_REF = main`. The production branch config is still an open item.
+- Wave 3 readiness: planning only. `staging/wave-3` was created from `main` at `b39eb19` (owner file "شكراً على إتمام"). Plan: `docs/WAVE3_PLAN.md` (43 pages, 3A/3B/3C-1..5, awaiting owner approval before 3A). Wave 2 remains PENDING_WAVE and not QA-signed (DEC-49). AT-03/04/05 stay PARTIAL until Wave 3 screens exist.
+- This handoff note was first committed on `staging/wave-2` (`bba3dda`) and carried to `staging/wave-3`. `origin/main` was not changed, so the baseline SHA stays `b39eb19`.
+- **Branch `staging/wave-3`** (from `b39eb19`). Last completed step: Wave 3 planning (analysis only, no code, no migration). Next exact step: owner reviews `docs/WAVE3_PLAN.md` and answers its section 8 questions. Then 3A-0 (read current columns, RLS and grants of the 34 Wave 3 tables). Stop before 3A until approved.
+- Wave 3 scope check: DEC-64 W3 = 43 pages (M06 15, M08 9, M09 9, M10 10; AT-06, AT-07, AT-08). Verified against `PAGE_SPEC_MASTER_APPROVED_173.csv`.
+
+## Wave 3 · Station 3B (branch `staging/wave-3`)
+- Owner file 12 accepted 3A closed (`PENDING_WAVE`, `QA_SignOff` empty, DEC-49). DEC-75 recorded in `docs/PROJECT_DECISIONS.md`. `GAP-3A-DIRECT-SELECT` added to `docs/REQUIREMENTS_GAP_REGISTER.md` (OPEN, must close inside Wave 3).
+- 3B built: 27 `wf_*` routes under `/api/v1/wf3/` (`web/app/api/v1/wf3/`), `lib/domain/wave3.ts` (refusal to status map), `lib/server/wf3.ts`. Strict zod, session-protected, `{ok:false}` never 200.
+- oq-api extended (AT-06/07/08, M08, M09). Ungated: 69 PASS, 0 FAIL (`tests/evidence/oq-ungated/`). Gated `OQ-W3-20261230-2143` (SIMULATED): 89 PASS, 0 FAIL (`tests/evidence/oq-w3-gated/`).
+- Gates: tsc 0, next build 0, smoke 33/33, DB suites 0 FAIL, AT-33 PASS, secret scan 0 hits.
+- Privileges: 25 remaining Wave 3 tables have 0 direct `authenticated` privileges. Full report: `docs/WAVE3_3B_REPORT.md`.
+- Station 3B commit `d205428` pushed to `staging/wave-3`. Vercel `dpl_3vooer34ooAjSzMUNSaNZRKAKoDF` (SHA `d205428`) is READY, branch alias assigned.
+- Next: Station 3C-1, after the owner accepts the 3B report. Keep the token file (mode 600). Do not delete it until the owner says so.
+
+## Wave 3 · Station 3C-1 (branch `staging/wave-3`)
+- Owner file 13: 3B closed. 3C-1 built (six M06 pages). Full report: `docs/WAVE3_3C1_REPORT.md`. Stopped before 3C-3 (M10).
+- Migration `0032_wave3_3c1_spec_screens.sql`: dry run (ROLLBACK) and live apply, both HTTP 201. Adds the AT-16 approval link gate, BR-03 overlap gate, QA-only limit writes, disable-not-delete, and `wf_list_*` read RPCs. S3A-12 unchanged (NO_LIMITS is checked first).
+- Gates: DB `station3c1` 16/16; full DB suites 0 FAIL (oq_db_checks 36 PASS, 9 SKIPPED); smoke 33/33; oq-api ungated 69/0; gated 89/0; Playwright read-only 6/6 and with writes 11/11; tsc 0; next build 0.
+- Live data: SIMULATED-3C1 rows created by the gated browser run. All three are disabled. None is approved or linked.
+- Open: `GAP-3A-DIRECT-SELECT` (closes in 3C-2). New: `GAP-3C1-ANALYST-SCOPE`, `GAP-3C1-AUTH-APPROVER-READ`, `GAP-3C1-AUTH-DELEGATION`, `GAP-3C1-REG-REFERENCES`, `GAP-3C1-EFFECTIVE-EDIT`. DEC-76 recorded.
+- Next: stop. Do not start 3C-3 until the owner accepts 3C-1. Keep the token file (mode 600). Do not delete it.
+
+## Wave 3 · Station 3C-3 (branch `staging/wave-3`) · IN PROGRESS, not closed
+- Owner file 14 authorised 3C-3 (M10, 10 pages). Owner file "شكراً على الشفاف (1).txt" set the order: verify 3C-1, register the new DB suite, commit, push. Then `0034` (not yet written) and the pages (not yet built).
+- **Migration `0033_wave3_3c3_lab_reads.sql`** adds `wf_list_test_runs` and `wf_list_test_results` (role-checked; ANALYST limited to own assignments; EXECUTE for `authenticated` only). Order of events, corrected: a full `BEGIN ... ROLLBACK` dry run of 0033 ran first (HTTP 201, post-probe 0), then the live apply (HTTP 201). Earlier wording in this file said the dry run was not a full rollback test. That was wrong. `0033` is unchanged.
+- **Suite** `tests/db/station3c3_tests.sql`: 5/5 PASS (S3C3-01..05). S3C3-01/02 build their own foreign-assignment fixture inside a rolled-back block, so the scope rule is really tested. Registered in `tools/run_db_suites.py`.
+- **Full DB run after 0033** (`tests/evidence/w3-3c3/db_suites_run.json`): every suite 0 FAIL; station3c3 5/5; oq_db_checks 36 PASS, 9 SKIPPED (Demo scope), 0 FAIL. **AT-33 PASS** (`no_exposed_test_functions`). No leftover test routines in the live DB (checked: 0).
+- **Migration `0034_wave3_3c3_lab_exec.sql`** (additive; does not change 0033): `eln_entries.run_id` (one ELN entry per run), unique `(entry_id, step_no)` on `eln_entry_steps`, `run_documents` link table (RLS on, no grants), and SECURITY DEFINER functions `wf_list_eln_entries`, `wf_record_eln_step`, `wf_list_qc_runs`, `wf_list_run_documents`, `wf_attach_raw_data`, `wf_list_deviations`, plus helper `wf_run_in_scope`. Reuses `eln_entries`, `eln_entry_steps`, `qc_runs`, `documents`, `deviations` as the brief requires. Only `run_documents` is new, because `documents` has no run link.
+- 0034 rollback test: `tests/evidence/w3-3c3/rollback_0034.log`. Migration plus suite inside `BEGIN ... ROLLBACK`: station3c3 11/11. Post-rollback probe: 0 new columns, 0 tables, 0 functions, 0 harness routines left.
+- 0034 applied live (HTTP 201). Full DB run after 0034 (`db_suites_run_0034.json`): every suite 0 FAIL; station3c3 11/11; oq_db_checks 36 PASS, 9 SKIPPED, 0 FAIL; AT-33 PASS.
+- Gates so far: tsc 0 (`tsc.log`, `tsc_0034.log`), next build 0 (`next_build.log`, 3C-1 code unchanged since), secret scan 0 hits over 442 files (token values loaded, pattern check).
+- Vercel `dpl_DDgqxC6HGT1mgt695ZEydpnh5mUR` (SHA `88a790e`): READY, branch alias assigned.
+- **Still missing for 3C-3 close:** the 10 M10 pages (the DB layer for them is now in place via 0034); raw-data bytes upload (only metadata and hash are stored; no file storage bucket in this station); Playwright in `tests/evidence/w3-3c3/` for AT-03/04/05/06/08; oq-api gated and ungated runs; smoke; Vercel READY for the 3C-3 SHA; the close report. Do not start 3C-2.
+- Keep the token file (mode 600). Do not delete it.
+- **Batch 1 (DEC-72, pages built, browser-tested):** 5 M10 pages `PG-LES-MY-WORK`, `PG-LES-ASSIGNED`, `PG-LES-RUN`, `PG-LES-RESULTS`, `PG-LES-HISTORY` with loading states, routes `/api/v1/wf3/runs` and `/api/v1/wf3/runs/[id]/results`. Browser spec `web/tests/e2e/3c3/m10-lab-screens.spec.ts` (config `web/playwright.3c3.config.ts`), evidence `tests/evidence/w3-3c3/e2e-results.json`: 8 passed, 1 skipped (AT-05: no foreign assignment in demo data, so the foreign-start refusal is not yet proven in a browser). Gated write run (`RUN_MUTATING_OQ=1`): AT-03/04 start runs returned 201 for 3 own assignments; AT-08 retest from the UI sent `{}`; AT-06 result saved (HTTP 200) with HALF_UP and the owner-approved label. Bugs found by the browser run and fixed: duplicate headings; results form offered all tests and units (DB rejects with TEST_NOT_ON_ASSIGNMENT / unit mismatch), now limited to the assignment's test and unit; the unit select had no default, so it sent blank (DB requires the test's unit), now preselected and required. Procedural note: a stray `--list` run wrote `tests/evidence/oq-latest/e2e-results.json`; restored from git before commit. Demo data: the gated run created real RUNNING runs and results for demo analysts (not SIMULATED-tagged, since the UI has no tag field). Still open for 3C-3: `PG-LES-STEPS`, `ELN`, `RAW`, `QC`, `DEVIATION` (batch 2); `GAP-3C3-RAW-BYTES`; `DEC-77`; the `GAP-3C1-ANALYST-SCOPE` decision; full gates; close report.
+
+## Wave 3 · Station 3C-3 · batch 2 and close report (current)
+- **Status: 3C-3 NOT closed as specified.** Ten M10 pages routed. QC write and ELN templates/signing have no DB write function, and the deviation page has no capture form yet, so those screens are read-only with stated deferrals (`GAP-3C3-QC-WRITE`, `GAP-3C3-DEVIATION-CAPTURE`, `GAP-3C3-ELN-SIGN`). Needs a cumulative migration (ROLLBACK test first) for QC and ELN; deviation capture needs only a form (DB function `wf_create_deviation` exists). Owner decision on the scope.
+- Full report: `docs/WAVE3_3C3_REPORT.md` (AT status, gates, demo-record IDs, deferrals). Batch 1 pushed `d4cd371`, Vercel READY.
+- Gates (batch 2): tsc 0; next build 0; smoke 33/33; DB suites exit 0, 0 FAIL, AT-33 PASS; oq-api ungated PASS 69 / PARTIAL 2 / FAIL 0; oq-api gated PASS 89 / PARTIAL 2 / FAIL 0; Playwright gated 16 passed + 1 skipped (AT-05), ungated 10 passed + 7 skipped; `oq-latest` untouched.
+- AT status: AT-03 PASS (positive path); AT-04 PARTIAL; AT-05 PARTIAL; AT-06 PASS; AT-07 PARTIAL (OOS not proven in browser); AT-08 PASS for the `{}` body.
+- `DEC-77` recorded. `GAP-3C1-ANALYST-SCOPE` assessed and kept OPEN (ANALYST has no spec read path; `spec_version_id` does not narrow reads).
+- Gated demo records are not deleted (DEC-09); IDs in report section 7. Batch 2 test text carries `SIMULATED-3C3`.
+- Stopped before 3C-2 (M06 quality, `GAP-3A-DIRECT-SELECT`).
+
+## Station 3C-2 (M06 Quality): built and gated, not closed
+- Nine `/qlt/` pages, migration `0035` (4 read RPCs, closes `GAP-3A-DIRECT-SELECT`), 4 GET routes, dashboards moved to `apiGet`. Report: `docs/WAVE3_3C2_REPORT.md`.
+- Gates: tsc 0, next build 0, smoke 33/33, DB suites 0 FAIL, browser read smoke 20/20 (qa + analyst), secret scan 0 real hits. `f854557` Vercel READY.
+- Open: page content and write paths not exercised (no OOS data); 34-table list still undefined; `GAP-3C3-QC-WRITE`; QA review decision deferred; `GAP-3C1-ANALYST-SCOPE` open.
+- Stop point: 3C-4 not started.

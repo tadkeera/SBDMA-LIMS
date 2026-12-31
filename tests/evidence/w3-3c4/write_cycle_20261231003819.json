@@ -1,0 +1,24 @@
+{
+  "tag": "SIMULATED-3C4",
+  "stamp": "20261231003819",
+  "reagent_id": "9de5f26f-6e7f-4c01-a6cf-24834df21e38",
+  "reagent_code": "SIMULATED-3C4-R-20261231003819",
+  "lot_id": "98f3b61b-a9e8-4c8e-aff3-661447eb5ebb",
+  "lot_no": "SIMULATED-3C4-L-20261231003819",
+  "receipt_balance": 10,
+  "refused_quarantine": {
+    "status": 409,
+    "code": "LOT_NOT_ISSUABLE"
+  },
+  "qa_release_status": 200,
+  "issue_3_status": 200,
+  "refused_over_balance": {
+    "status": 409,
+    "code": "INSUFFICIENT_BALANCE"
+  },
+  "refused_expired": {
+    "status": 422,
+    "code": "EXPIRY_NOT_FUTURE"
+  },
+  "ledger_rows_for_lot": 2
+}

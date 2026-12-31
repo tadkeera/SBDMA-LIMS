@@ -1,4 +1,5 @@
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { apiGet, asQuery } from "@/lib/w1/serverApi";
 import { guard, T } from "@/lib/w1/core";
 import { Frame, Section, Std21, Table, Empty, ErrorState } from "@/lib/w1/ui";
 import { countBy } from "@/lib/w1/aggregate";
@@ -13,7 +14,7 @@ export default async function KpiPage() {
   const [samples, requests, versions] = await Promise.all([
     supa.from("samples").select("status").limit(5000),
     supa.from("test_requests").select("status").limit(5000),
-    supa.from("calculation_versions").select("code, version_no, status, approved_at").order("code").limit(200),
+    apiGet<{ code: string; version_no: number; status: string; approved_at: string | null }[]>("/api/v1/wf3/calculation-versions").then(asQuery),
   ]);
   const sCount = countBy((samples.data ?? []) as Record<string, unknown>[], "status");
   const total = (samples.data ?? []).length;

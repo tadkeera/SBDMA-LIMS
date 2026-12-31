@@ -284,14 +284,14 @@
   "name": "Specification List",
   "module": "M06",
   "route": "/[locale]/tst/specs",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 3C-1, UI click-tested)"
  },
  {
   "id": "PG-TST-SPEC-VERSIONS",
   "name": "Specification Versions",
   "module": "M06",
   "route": "/[locale]/tst/spec-versions",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 3C-1, UI click-tested)"
  },
  {
   "id": "PG-TST-ASSIGN",
@@ -319,7 +319,7 @@
   "name": "Specification Library",
   "module": "M06",
   "route": "/[locale]/spec/lib",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 3C-1, UI click-tested)"
  },
  {
   "id": "PG-REG-SOURCES",
@@ -340,21 +340,21 @@
   "name": "Effective Dates",
   "module": "M06",
   "route": "/[locale]/spec/effective",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 3C-1, UI click-tested)"
  },
  {
   "id": "PG-SPEC-LIMITS",
   "name": "Limits & Units",
   "module": "M06",
   "route": "/[locale]/spec/limits",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 3C-1, UI click-tested)"
  },
  {
   "id": "PG-SPEC-COMPARE",
   "name": "Version Comparison",
   "module": "M06",
   "route": "/[locale]/spec/compare",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 3C-1, UI click-tested)"
  },
  {
   "id": "PG-REG-REFS",

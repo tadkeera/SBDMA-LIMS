@@ -1,0 +1,12 @@
+
+Running 7 tests using 1 worker
+
+  ✓  1 [chromium] › tests/e2e/3c4/res-reagents.spec.ts:27:5 › 3C-4 read smoke › pages render for inventory without browser REST calls (27.4s)
+  ✓  2 [chromium] › tests/e2e/3c4/res-reagents.spec.ts:38:5 › 3C-4 read smoke › GET routes answer for inventory (7.0s)
+  ✓  3 [chromium] › tests/e2e/3c4/res-reagents.spec.ts:27:5 › 3C-4 read smoke › pages render for qa without browser REST calls (46.7s)
+  ✓  4 [chromium] › tests/e2e/3c4/res-reagents.spec.ts:38:5 › 3C-4 read smoke › GET routes answer for qa (8.3s)
+  ✓  5 [chromium] › tests/e2e/3c4/res-reagents.spec.ts:27:5 › 3C-4 read smoke › pages render for analyst without browser REST calls (35.0s)
+  ✓  6 [chromium] › tests/e2e/3c4/res-reagents.spec.ts:38:5 › 3C-4 read smoke › GET routes answer for analyst (7.3s)
+  ✓  7 [chromium] › tests/e2e/3c4/res-reagents.spec.ts:58:1 › write cycle SIMULATED-3C4: receive -> refuse issue (quarantine) -> QA release -> issue -> refuse over-balance -> refuse expired (13.2s)
+
+  7 passed (2.4m)
