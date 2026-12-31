@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:90:1 › write cycle SIMULATED-3C5 through the UI, with negative refusals (1.3m)
+
+  1 passed (1.3m)

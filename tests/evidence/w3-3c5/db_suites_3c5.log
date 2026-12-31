@@ -11,6 +11,6 @@ station3c1: http=201 rows=16 pass=16 fail=0
 station3c3: http=201 rows=11 pass=11 fail=0
 station3c2: http=201 rows=7 pass=7 fail=0
 station3c4: http=201 rows=14 pass=14 fail=0
-station3c5: http=201 rows=13 pass=13 fail=0
+station3c5: http=201 rows=14 pass=14 fail=0
 harness_drop: http=201 routines=19
 oq_db_checks: http=201 rows=45 pass=36 fail=0

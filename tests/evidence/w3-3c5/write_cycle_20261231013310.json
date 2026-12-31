@@ -1,0 +1,50 @@
+{
+  "tag": "SIMULATED-3C5",
+  "stamp": "20261231013310",
+  "refusals": {
+    "activate_without_timepoint": {
+      "status": 409,
+      "code": "NO_TIMEPOINTS"
+    },
+    "analyst_activate": {
+      "status": 403,
+      "code": "FORBIDDEN_ROLE"
+    },
+    "dept_approve_protocol": {
+      "status": 403,
+      "code": "FORBIDDEN_ROLE"
+    },
+    "repull_timepoint": {
+      "status": 409,
+      "code": "TIMEPOINT_NOT_SCHEDULED"
+    }
+  },
+  "chamber_id": "19d5eae6-8ded-4de5-b553-f00841cd7fbb",
+  "chamber_code": "SIMULATED-3C5-CH-20261231013310",
+  "condition_id": "0661e79a-c407-4322-8dad-fd6d22a47a8f",
+  "condition_code": "SIMULATED-3C5-K-20261231013310",
+  "protocol_id": "adb03333-aa5b-4249-b826-8ebe0e4bcf0b",
+  "protocol_code": "SIMULATED-3C5-P-20261231013310",
+  "protocol_status_before_approval": "Draft",
+  "protocol_status_after_approval": "Approved",
+  "study_id": "89e40e0d-95ba-4fd7-8aaf-13fe49e58cc7",
+  "study_status_before_activation": "Planned",
+  "timepoint_id": "c4481b4a-0c1d-406e-8859-a4fc4862a2c3",
+  "timepoint_status_before_pull": "Scheduled",
+  "activate_ui_status": 200,
+  "study_status_after_activation": "Active",
+  "pull_ui_status": 200,
+  "sample_id": "23723bc7-32de-47e0-b7e8-7d4ff1a73278",
+  "sample_no": "DEMO-S-0001",
+  "timepoint_status_after_pull": "Pulled",
+  "report": {
+    "ok": false,
+    "error": {
+      "code": "INTERNAL",
+      "message": "Unexpected server error."
+    },
+    "correlation_id": "500164da-0725-48ac-99ac-27f247f3028f"
+  },
+  "report_status": 500,
+  "trends_status": 200
+}

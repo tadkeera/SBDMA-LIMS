@@ -1,0 +1,50 @@
+
+Running 15 tests using 1 worker
+
+  ✓   1 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:33:5 › 3C-5 read smoke › pages render for qa without browser REST calls (59.1s)
+  ✓   2 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:48:5 › 3C-5 read smoke › GET routes answer for qa (8.5s)
+  ✓   3 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:33:5 › 3C-5 read smoke › pages render for dept without browser REST calls (48.6s)
+  ✓   4 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:48:5 › 3C-5 read smoke › GET routes answer for dept (7.1s)
+  ✓   5 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:33:5 › 3C-5 read smoke › pages render for instoff without browser REST calls (27.6s)
+  ✓   6 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:48:5 › 3C-5 read smoke › GET routes answer for instoff (7.5s)
+  ✓   7 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:33:5 › 3C-5 read smoke › pages render for reception without browser REST calls (38.7s)
+  ✓   8 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:48:5 › 3C-5 read smoke › GET routes answer for reception (6.9s)
+  ✓   9 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:33:5 › 3C-5 read smoke › pages render for analyst without browser REST calls (36.1s)
+  ✓  10 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:48:5 › 3C-5 read smoke › GET routes answer for analyst (7.6s)
+  ✓  11 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:33:5 › 3C-5 read smoke › pages render for inventory without browser REST calls (21.9s)
+  ✓  12 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:48:5 › 3C-5 read smoke › GET routes answer for inventory (7.3s)
+  ✓  13 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:61:3 › 3C-5 read smoke › ANALYST is blocked from the fail-closed pages and sees the permission message (23.5s)
+  ✓  14 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:71:3 › 3C-5 read smoke › ar/RTL and en/LTR render on the same page (12.6s)
+  ✘  15 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:90:1 › write cycle SIMULATED-3C5 through the UI, with negative refusals (52.6s)
+
+
+  1) [chromium] › tests/e2e/3c5/stb-stability.spec.ts:90:1 › write cycle SIMULATED-3C5 through the UI, with negative refusals 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('form').filter({ has: locator('input[name="code"]') }).filter({ has: locator('input[name="study_type"]') }).getByText(/Saved\.|تم الحفظ بنجاح\./)
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('form').filter({ has: locator('input[name="code"]') }).filter({ has: locator('input[name="study_type"]') }).getByText(/Saved\.|تم الحفظ بنجاح\./) with timeout 20000ms
+      - waiting for locator('form').filter({ has: locator('input[name="code"]') }).filter({ has: locator('input[name="study_type"]') }).getByText(/Saved\.|تم الحفظ بنجاح\./)
+
+
+      145 |   await pForm.locator('input[name="version_label"]').fill('v1');
+      146 |   await pForm.locator('button[type="submit"]').click();
+    > 147 |   await expect(pForm.getByText(/Saved\.|تم الحفظ بنجاح\./)).toBeVisible({ timeout: 20000 });
+          |                                                             ^
+      148 |   const pList = await json(qa.page.request, 'GET', '/api/v1/wf3/stability/protocols');
+      149 |   const protocol = (pList.body?.data as Array<{ id: string; protocol_code: string; status: string }>).find((p) => p.protocol_code === protoCode);
+      150 |   expect(protocol, 'protocol created').toBeTruthy();
+        at /home/user/repo/web/tests/e2e/3c5/stb-stability.spec.ts:147:61
+
+    Error Context: ../tests/evidence/w3-3c5/artifacts/stb-stability-write-cycle--4ff79-e-UI-with-negative-refusals-chromium/error-context.md
+
+  Slow test file: [chromium] › tests/e2e/3c5/stb-stability.spec.ts (6.1m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    [chromium] › tests/e2e/3c5/stb-stability.spec.ts:90:1 › write cycle SIMULATED-3C5 through the UI, with negative refusals 
+  14 passed (6.1m)

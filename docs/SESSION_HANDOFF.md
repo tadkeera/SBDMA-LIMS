@@ -1,5 +1,19 @@
 # Session handoff (SBDMA-LIMS, Wave 2)
 
+## Wave 3 · Station 3C-5 (M09 stability) · CLOSED, stop before wave-3 unified close
+
+Report: `docs/WAVE3_3C5_REPORT.md`. Owner directive `عمل ممتاز ومنضب (17).txt`. Decisions DEC-80 (3C-4 close), DEC-81 (3C-5), DEC-82 (unplanned 0039).
+
+- Built: nine PG-STB pages, nav and registry entries, GET routes, `web/lib/w1/stb.ts`, study picker. TRENDS and REPORTS are PROVISIONAL (GAP-11).
+- Migrations: `0038` (planned under the directive, 11 read RPCs, EXECUTE for authenticated only). `0039` (**UNPLANNED, flagged**: fixes `wf_stability_report` 42702 for every study). 0001–0037 unmodified.
+- Gates (final build): tsc 0; next build 0; smoke 33/33; DB suites exit 0 (station3c5 14/14, AT-33 PASS, OQ DB 36 PASS / 9 SKIPPED / 0 FAIL); OQ API ungated 69/34/2/0, gated 89/20/2/0; Playwright 15/15; secret scan 0 real-secret hits.
+- Write cycle `SIMULATED-3C5` (final run `write_cycle_20261231013726.json`), with refusals 409 NO_TIMEPOINTS, 409 TIMEPOINT_NOT_SCHEDULED, 403 FORBIDDEN_ROLE (analyst activate, dept approve).
+- Privilege: 29 wave-3 tables, zero direct grants. The owner's "34" and "33" counts are not reproducible (GAP-3C5-PRIV-SET, owner confirmation requested). No 34-table proof is claimed.
+- **Needs owner decision:** `origin/main` is at `1726bc6` (merge of staging/wave-3, containing 3C-4 `b24768a`), not `b39eb19`. Not changed here. DEC-81 items 2 and 3 (ANALYST scope, "assigned" wording). DEC-82 (0039). Gaps: GAP-3C5-STAB-ANALYST-SCOPE, GAP-3C5-PROTOCOL-AUTH-APPROVER, GAP-3C5-BATCH-DEPOSIT, GAP-3C5-SCHEDULE-DUE-DATE, GAP-SHARED-FROMDBERROR-23514.
+- Vercel: `b24768a` READY (`dpl_Exnhru3pziKRzgEtnp2UwY7og5i6`). New SHA: see §9 of the 3C-5 report.
+- Not claimed: AT-04, AT-05, AT-07. OQ PARTIAL rows AT-07 and AT-03. The 9 SKIPPED DB checks are not PASS.
+- Next: owner review. Wave-3 unified close is NOT started.
+
 ## Wave 3 · Station 3A (branch `staging/wave-3`)
 
 - Branch: `staging/wave-3` (origin). `origin/main` stays `b39eb19`. No production change.

@@ -149,5 +149,20 @@ begin
    where p.proname like 'wf_%stability%' and p.proname like '%delete%';
   insert into s3c5_results values ('S3C5-13', 'no delete routine for stability records (DEC-09)', v_n = 0, 'delete routines: ' || v_n);
 
+  -- S3C5-14 the report works for an existing study (regression for the 0038 ambiguity fixed in 0039). Passes only if a study exists.
+  select id into v_site from stability_studies order by created_at desc limit 1;
+  if v_site is null then
+    insert into s3c5_results values ('S3C5-14', 'report returns a summary for an existing study (0039 regression)', false, 'no study exists to test');
+  else
+    perform set_config('request.jwt.claims', json_build_object('sub', v_qa, 'role', 'authenticated')::text, true);
+    begin
+      set local role authenticated;
+      v_r := public.wf_stability_report(v_site);
+      reset role; v_pass := v_r->>'study_id' = v_site::text and v_r->>'rule_status' = 'PROVISIONAL_GAP11'; v_detail := 'study_status ' || coalesce(v_r->>'study_status', 'null');
+    exception when others then reset role; v_pass := false; v_detail := sqlerrm;
+    end;
+    insert into s3c5_results values ('S3C5-14', 'report returns a summary for an existing study (0039 regression)', coalesce(v_pass, false), v_detail);
+  end if;
+
   return query select * from s3c5_results order by test_id;
 end $$;

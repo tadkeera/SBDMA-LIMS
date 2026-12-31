@@ -1,0 +1,189 @@
+{
+  "tag": "SIMULATED-3C5",
+  "stamp": "20261231013726",
+  "refusals": {
+    "activate_without_timepoint": {
+      "status": 409,
+      "code": "NO_TIMEPOINTS"
+    },
+    "analyst_activate": {
+      "status": 403,
+      "code": "FORBIDDEN_ROLE"
+    },
+    "dept_approve_protocol": {
+      "status": 403,
+      "code": "FORBIDDEN_ROLE"
+    },
+    "repull_timepoint": {
+      "status": 409,
+      "code": "TIMEPOINT_NOT_SCHEDULED"
+    }
+  },
+  "pages_qa": {
+    "protocols": 200,
+    "studies": 200,
+    "batches": 200,
+    "chambers": 200,
+    "timepoints": 200,
+    "schedule": 200,
+    "results": 200,
+    "trends": 200,
+    "reports": 200
+  },
+  "routes_qa": {
+    "/api/v1/wf3/stability/protocols": 200,
+    "/api/v1/wf3/stability/studies": 200,
+    "/api/v1/wf3/stability/batches": 200,
+    "/api/v1/wf3/stability/chambers": 200,
+    "/api/v1/wf3/stability/conditions": 200,
+    "/api/v1/wf3/stability/schedule": 200,
+    "/api/v1/wf3/stability/sites": 200
+  },
+  "pages_dept": {
+    "protocols": 200,
+    "studies": 200,
+    "batches": 200,
+    "chambers": 200,
+    "timepoints": 200,
+    "schedule": 200,
+    "results": 200,
+    "trends": 200,
+    "reports": 200
+  },
+  "routes_dept": {
+    "/api/v1/wf3/stability/protocols": 200,
+    "/api/v1/wf3/stability/studies": 200,
+    "/api/v1/wf3/stability/batches": 200,
+    "/api/v1/wf3/stability/chambers": 200,
+    "/api/v1/wf3/stability/conditions": 200,
+    "/api/v1/wf3/stability/schedule": 200,
+    "/api/v1/wf3/stability/sites": 200
+  },
+  "pages_instoff": {
+    "protocols": 200,
+    "studies": 200,
+    "batches": 200,
+    "chambers": 200,
+    "timepoints": 200,
+    "schedule": 200,
+    "results": 200,
+    "trends": 200,
+    "reports": 200
+  },
+  "routes_instoff": {
+    "/api/v1/wf3/stability/protocols": 403,
+    "/api/v1/wf3/stability/studies": 403,
+    "/api/v1/wf3/stability/batches": 403,
+    "/api/v1/wf3/stability/chambers": 200,
+    "/api/v1/wf3/stability/conditions": 200,
+    "/api/v1/wf3/stability/schedule": 403,
+    "/api/v1/wf3/stability/sites": 200
+  },
+  "pages_reception": {
+    "protocols": 200,
+    "studies": 200,
+    "batches": 200,
+    "chambers": 200,
+    "timepoints": 200,
+    "schedule": 200,
+    "results": 200,
+    "trends": 200,
+    "reports": 200
+  },
+  "routes_reception": {
+    "/api/v1/wf3/stability/protocols": 403,
+    "/api/v1/wf3/stability/studies": 403,
+    "/api/v1/wf3/stability/batches": 200,
+    "/api/v1/wf3/stability/chambers": 403,
+    "/api/v1/wf3/stability/conditions": 403,
+    "/api/v1/wf3/stability/schedule": 403,
+    "/api/v1/wf3/stability/sites": 200
+  },
+  "pages_analyst": {
+    "protocols": 200,
+    "studies": 200,
+    "batches": 200,
+    "chambers": 200,
+    "timepoints": 200,
+    "schedule": 200,
+    "results": 200,
+    "trends": 200,
+    "reports": 200
+  },
+  "routes_analyst": {
+    "/api/v1/wf3/stability/protocols": 403,
+    "/api/v1/wf3/stability/studies": 403,
+    "/api/v1/wf3/stability/batches": 200,
+    "/api/v1/wf3/stability/chambers": 200,
+    "/api/v1/wf3/stability/conditions": 200,
+    "/api/v1/wf3/stability/schedule": 403,
+    "/api/v1/wf3/stability/sites": 200
+  },
+  "pages_inventory": {
+    "protocols": 200,
+    "studies": 200,
+    "batches": 200,
+    "chambers": 200,
+    "timepoints": 200,
+    "schedule": 200,
+    "results": 200,
+    "trends": 200,
+    "reports": 200
+  },
+  "routes_inventory": {
+    "/api/v1/wf3/stability/protocols": 403,
+    "/api/v1/wf3/stability/studies": 403,
+    "/api/v1/wf3/stability/batches": 403,
+    "/api/v1/wf3/stability/chambers": 403,
+    "/api/v1/wf3/stability/conditions": 403,
+    "/api/v1/wf3/stability/schedule": 403,
+    "/api/v1/wf3/stability/sites": 200
+  },
+  "analyst_blocked": [
+    "protocols",
+    "studies",
+    "timepoints",
+    "schedule",
+    "trends",
+    "reports"
+  ],
+  "direction": {
+    "ar": "rtl",
+    "en": "ltr"
+  },
+  "chamber_id": "f9ca0b75-aad9-42be-a7b9-e4073a879d59",
+  "chamber_code": "SIMULATED-3C5-CH-20261231013726",
+  "condition_id": "8551fe28-cb05-45d1-a253-c84a797071fd",
+  "condition_code": "SIMULATED-3C5-K-20261231013726",
+  "protocol_id": "0d8b3324-4b71-49c5-aaa6-4bb7973a7880",
+  "protocol_code": "SIMULATED-3C5-P-20261231013726",
+  "protocol_status_before_approval": "Draft",
+  "protocol_status_after_approval": "Approved",
+  "study_id": "4c2acd03-87d7-41cc-83fa-b3ae2efb0a5b",
+  "study_status_before_activation": "Planned",
+  "timepoint_id": "0f3dfb48-91cb-442b-986c-1e91fb10b25a",
+  "timepoint_status_before_pull": "Scheduled",
+  "activate_ui_status": 200,
+  "study_status_after_activation": "Active",
+  "pull_ui_status": 200,
+  "sample_id": "23723bc7-32de-47e0-b7e8-7d4ff1a73278",
+  "sample_no": "DEMO-S-0001",
+  "timepoint_status_after_pull": "Pulled",
+  "report": {
+    "approval": "DEFERRED_WAVE4_M11_M12",
+    "batch_no": "DEMO-B-001",
+    "study_id": "4c2acd03-87d7-41cc-83fa-b3ae2efb0a5b",
+    "rule_status": "PROVISIONAL_GAP11",
+    "product_code": "DEMO-PRD-01",
+    "study_status": "Active",
+    "protocol_code": "SIMULATED-3C5-P-20261231013726",
+    "last_pulled_at": "2026-12-31T01:43:35.157881+00:00",
+    "protocol_status": "Approved",
+    "results_numeric": 0,
+    "timepoints_total": 1,
+    "timepoints_pulled": 1,
+    "timepoints_scheduled": 0
+  },
+  "report_status": 200,
+  "trends_status": 200
+}

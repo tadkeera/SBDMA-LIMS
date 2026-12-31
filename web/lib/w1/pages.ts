@@ -3,7 +3,7 @@
 // and the write RPCs (wf_require_role). An empty roles list means "any signed-in user" (public pages are listed with public: true).
 export type W1Page = {
   id: string;
-  module: "CC" | "M01" | "M02" | "M03" | "M04" | "M05" | "M06" | "M07" | "M08" | "M10" | "M13" | "M16";
+  module: "CC" | "M01" | "M02" | "M03" | "M04" | "M05" | "M06" | "M07" | "M08" | "M09" | "M10" | "M13" | "M16";
   route: string; // path after the locale segment
   ar: string;
   en: string;
@@ -108,6 +108,15 @@ export const W1_PAGES: W1Page[] = [
   { id: "PG-RES-RECEIPT", module: "M08", route: "/res/receipt", ar: "استلام وتوريد المخزون", en: "Receipt", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], nav: true },
   { id: "PG-RES-ISSUE", module: "M08", route: "/res/issue", ar: "صرف واستهلاك الكواشف والمواد", en: "Issue and consumption", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], nav: true },
   { id: "PG-RES-EXPIRY", module: "M08", route: "/res/expiry", ar: "تنبيهات انتهاء الصلاحية", en: "Expiry alerts", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], nav: true },
+  { id: "PG-STB-PROTOCOLS", module: "M09", route: "/stb/protocols", ar: "بروتوكولات دراسات الثباتية", en: "Stability protocols", roles: ["QA_OFFICER", "DEPT_MANAGER", "AUTH_APPROVER", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-STB-STUDIES", module: "M09", route: "/stb/studies", ar: "سجل دراسات الثباتية", en: "Studies", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-STB-BATCHES", module: "M09", route: "/stb/batches", ar: "تشغيلات الثباتية والكميات المودعة", en: "Stability batches", roles: ["QA_OFFICER", "DEPT_MANAGER", "RECEPTION_OFFICER", "TECH_REVIEWER", "AUDITOR", "ANALYST"], nav: true },
+  { id: "PG-STB-CHAMBERS", module: "M09", route: "/stb/chambers", ar: "حاضنات وشروط التخزين للثباتية", en: "Chambers and conditions", roles: ["INSTRUMENT_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "ANALYST", "AUDITOR"], nav: true },
+  { id: "PG-STB-TIMEPOINTS", module: "M09", route: "/stb/timepoints", ar: "نقاط السحب الزمنية للثباتية", en: "Timepoints", roles: ["QA_OFFICER", "DEPT_MANAGER", "RECEPTION_OFFICER", "TECH_REVIEWER", "AUDITOR"], nav: true },
+  { id: "PG-STB-SCHEDULE", module: "M09", route: "/stb/schedule", ar: "جدول فحوصات الثباتية المخططة", en: "Scheduled tests", roles: ["DEPT_MANAGER", "QA_OFFICER", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-STB-RESULTS", module: "M09", route: "/stb/results", ar: "نتائج فحوصات الثباتية المجمّعة", en: "Stability results", roles: ["QA_OFFICER", "TECH_REVIEWER", "DEPT_MANAGER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR", "ANALYST"], nav: true },
+  { id: "PG-STB-TRENDS", module: "M09", route: "/stb/trends", ar: "مخططات اتجاه الثباتية (مؤقت)", en: "Trend charts (provisional)", roles: ["QA_OFFICER", "TECH_REVIEWER", "DEPT_MANAGER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-STB-REPORTS", module: "M09", route: "/stb/reports", ar: "تقارير الثباتية (مؤقت)", en: "Stability reports (provisional)", roles: ["QA_OFFICER", "AUTH_APPROVER", "DEPT_MANAGER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
   { id: "PG-RES-SDS", module: "M08", route: "/res/sds", ar: "صحائف بيانات السلامة (SDS)", en: "Safety data sheets (SDS)", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "ANALYST", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR", "INSTRUMENT_OFFICER", "RECEPTION_OFFICER"], nav: true },
 ];
 

@@ -22,3 +22,11 @@ export async function POST(req: Request, ctx: Ctx) {
     p_correlation: p.corr,
   }, p.corr);
 }
+
+// GET /api/v1/wf3/stability/studies/[id]/timepoints (wf_list_stability_timepoints). Read only (Station 3C-5, migration 0038). Role checks are in the DB.
+export async function GET(req: Request, ctx: Ctx) {
+  const { id } = await ctx.params;
+  const p = await prepareRead(req, id);
+  if (p.early) return p.early;
+  return wf3Call(p.client, "wf_list_stability_timepoints", { p_study_id: id }, p.corr);
+}

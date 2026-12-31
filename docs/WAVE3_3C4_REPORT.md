@@ -1,6 +1,6 @@
 # Wave 3, Station 3C-4: M08 Reagents, Standards, Lots and Inventory
 
-Status: **built and gated; ready for review. Station 3C-5 NOT started.**
+Status: **CLOSED under DEC-80 (owner decision, 2026-12-31). Station 3C-5 is separate (see `WAVE3_3C5_REPORT.md`).**
 Owner directive: `عمل ممتاز في ال (1).txt` (parts a to e). Decisions: DEC-78 (3C-2 close), DEC-79 (this station).
 
 ## 1. Part (a): 3C-2 close items
@@ -113,3 +113,33 @@ Branch: `staging/wave-3`. `origin/main` stays at `b39eb19` (not touched). Commit
 ## 9. Next
 
 Stop here. Station 3C-5 starts only after the owner reviews this report and decides on 0037 and the open gaps.
+
+## 10. Close under DEC-80 (owner decision)
+
+Owner file `عمل ممتاز ومنضب (17).txt`. The owner decided each DEC-79 item:
+
+| DEC-79 item | Owner decision | Status now |
+|---|---|---|
+| (1) Migration 0037 beyond the owner file | **Approved retroactively** (DEC-80 item 1). | Closed. |
+| (2) Role gap, stock/lot/expiry pages vs. CSV | Logged as **GAP-3C4-LOT-READ-ROLES**, **fail-closed** until lab confirmation (DEC-36). Read roles not widened (DEC-80 item 3). | Open (fail-closed). |
+| (3) ANALYST per-run consumption not built | Deferred. Not built in 3C-5. | Open (deferred). |
+| (4) SDS file storage not built | Deferred. Register holds metadata and SHA-256 only. | Open (deferred). |
+
+Also decided by the owner (DEC-80):
+
+- GAP-3C1-ANALYST-SCOPE stays **OPEN and fail-closed** (DEC-80 item 2).
+- Test-account passwords are **not rotated now**. All test accounts and tokens are rotated together before any production environment (DEC-80 item 4).
+- Future unplanned migrations must be flagged in the station report (DEC-80 item 5). 0039 (3C-5) is flagged on that basis.
+
+### Confirmations for the 3C-4 close
+
+| Confirmation | Result | Evidence |
+|---|---|---|
+| Privilege proof on the wave-3 table set plus 0036–0038 | 29 wave-3 tables with zero direct grants for `authenticated`/`anon` (3C-5 proof). The 29-table set comes from migrations 0027–0038, so it includes 0036 and 0037 tables (zero grants to `authenticated`, `anon`, PUBLIC). 0038 functions are EXECUTE-only for `authenticated`. The owner's "34-table list" is not defined in the repo and is not claimed. | `tests/evidence/w3-3c5/privilege_proof.md` |
+| Smoke result | **33/33 PASS** on the final build (rerun in 3C-5). | `tests/evidence/w3-3c5/smoke_final.log` |
+| Secret scan | **0 hits** for real secrets (repo, evidence, docs, code). The public Supabase project URL appears in three tool scripts; it is not a credential. | `WAVE3_3C5_REPORT.md` §8 |
+| `web/lib/w1/options.ts` does not read `calculation_versions` directly | Confirmed: `grep -c calculation_versions web/lib/w1/options.ts` returns 0. | This section |
+
+Vercel: `b24768a` is **READY** (`dpl_Exnhru3pziKRzgEtnp2UwY7og5i6`), confirmed in 3C-5.
+
+Open after 3C-4 close: GAP-3C4-LOT-READ-ROLES (fail-closed), GAP-3C1-ANALYST-SCOPE (fail-closed), 3C-4 deferrals (ANALYST consumption, SDS storage). Gaps are listed in `REQUIREMENTS_GAP_REGISTER.md`.
