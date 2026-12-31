@@ -12,6 +12,7 @@ Directive 22. Decision DEC-87. Report: `docs/WAVE4_4C1_REPORT.md`. Evidence: `te
 - **AT status:** AT-07, AT-09 to AT-12 stay **not PASS** until 4C-2, 4C-3 and wave 4 close. AT-10 stays PARTIAL until M15 (wave 5).
 - **Open for owner:** `GAP-W4-EXEC-CERT-ROLE` (certificates role list), `GAP-W4-AMEND-REREVIEW` (amendment returns to technical review), `GAP-W4-SHELL-H1` (duplicate h1, low), `GAP-W4-REVIEW-EMPTY-STATE` (low). `GAP-W4-AUTH-FLAKE` stays open with no unproven claim.
 - **Live state:** 24 SIMULATED-4C1 samples kept (none deleted), 3 OOS cases on them; `require_mfa_aal2` = `false` (demo).
+- **Delivery:** commit `e1ac8fc` pushed to `origin/staging/wave-4` (not force). Vercel `dpl_DWKRvTbh3F` READY for `e1ac8fc`. `origin/main` unchanged at `a571026`.
 - **Next:** stop. 4C-2 (CoA) only after owner review of this station.
 
 ## Wave 4 · Station 4B (API `/api/v1/wf4/`) · PENDING_WAVE (DEC-87) · stopped before 4C-1 · QA_SignOff: (empty, DEC-49)
