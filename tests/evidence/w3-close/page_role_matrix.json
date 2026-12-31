@@ -1,0 +1,3467 @@
+{
+  "pages": 43,
+  "rows": [
+    {
+      "persona": "admin",
+      "page": "PG-TST-SPECS",
+      "route": "/tst/specs",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-TST-SPEC-VERSIONS",
+      "route": "/tst/spec-versions",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-SPEC-LIB",
+      "route": "/spec/lib",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-SPEC-EFFECTIVE",
+      "route": "/spec/effective",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-SPEC-LIMITS",
+      "route": "/spec/limits",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-SPEC-COMPARE",
+      "route": "/spec/compare",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-LES-MY-WORK",
+      "route": "/les/my-work",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-LES-ASSIGNED",
+      "route": "/les/assigned",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-LES-RUN",
+      "route": "/les/run",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-LES-RESULTS",
+      "route": "/les/results",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-LES-HISTORY",
+      "route": "/les/history",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-LES-STEPS",
+      "route": "/les/steps",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-LES-ELN",
+      "route": "/les/eln",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-LES-RAW",
+      "route": "/les/raw",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-LES-QC",
+      "route": "/les/qc",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-LES-DEVIATION",
+      "route": "/les/deviation",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-QLT-QC",
+      "route": "/qlt/qc",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-QLT-OOS",
+      "route": "/qlt/oos",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-QLT-OOS-INV",
+      "route": "/qlt/oos-inv",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-QLT-ROOT",
+      "route": "/qlt/root",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-QLT-ACTIONS",
+      "route": "/qlt/actions",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-QLT-DEV",
+      "route": "/qlt/dev",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-QLT-CAPA",
+      "route": "/qlt/capa",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-QLT-CAPA-EFF",
+      "route": "/qlt/capa-eff",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-QLT-QA-REVIEW",
+      "route": "/qlt/qa-review",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-RES-REAGENT-CAT",
+      "route": "/res/reagent-cat",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-RES-REAGENT-LOTS",
+      "route": "/res/reagent-lots",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-RES-STD-CAT",
+      "route": "/res/std-cat",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-RES-STD-LOTS",
+      "route": "/res/std-lots",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-RES-STOCK",
+      "route": "/res/stock",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-RES-RECEIPT",
+      "route": "/res/receipt",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-RES-ISSUE",
+      "route": "/res/issue",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-RES-EXPIRY",
+      "route": "/res/expiry",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-STB-PROTOCOLS",
+      "route": "/stb/protocols",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-STB-STUDIES",
+      "route": "/stb/studies",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-STB-BATCHES",
+      "route": "/stb/batches",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-STB-CHAMBERS",
+      "route": "/stb/chambers",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-STB-TIMEPOINTS",
+      "route": "/stb/timepoints",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-STB-SCHEDULE",
+      "route": "/stb/schedule",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-STB-RESULTS",
+      "route": "/stb/results",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-STB-TRENDS",
+      "route": "/stb/trends",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-STB-REPORTS",
+      "route": "/stb/reports",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "admin",
+      "page": "PG-RES-SDS",
+      "route": "/res/sds",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-TST-SPECS",
+      "route": "/tst/specs",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-TST-SPEC-VERSIONS",
+      "route": "/tst/spec-versions",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-SPEC-LIB",
+      "route": "/spec/lib",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-SPEC-EFFECTIVE",
+      "route": "/spec/effective",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-SPEC-LIMITS",
+      "route": "/spec/limits",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-SPEC-COMPARE",
+      "route": "/spec/compare",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-LES-MY-WORK",
+      "route": "/les/my-work",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-LES-ASSIGNED",
+      "route": "/les/assigned",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-LES-RUN",
+      "route": "/les/run",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-LES-RESULTS",
+      "route": "/les/results",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-LES-HISTORY",
+      "route": "/les/history",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-LES-STEPS",
+      "route": "/les/steps",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-LES-ELN",
+      "route": "/les/eln",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-LES-RAW",
+      "route": "/les/raw",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-LES-QC",
+      "route": "/les/qc",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-LES-DEVIATION",
+      "route": "/les/deviation",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-QLT-QC",
+      "route": "/qlt/qc",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-QLT-OOS",
+      "route": "/qlt/oos",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-QLT-OOS-INV",
+      "route": "/qlt/oos-inv",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-QLT-ROOT",
+      "route": "/qlt/root",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-QLT-ACTIONS",
+      "route": "/qlt/actions",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-QLT-DEV",
+      "route": "/qlt/dev",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-QLT-CAPA",
+      "route": "/qlt/capa",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-QLT-CAPA-EFF",
+      "route": "/qlt/capa-eff",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-QLT-QA-REVIEW",
+      "route": "/qlt/qa-review",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-RES-REAGENT-CAT",
+      "route": "/res/reagent-cat",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-RES-REAGENT-LOTS",
+      "route": "/res/reagent-lots",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-RES-STD-CAT",
+      "route": "/res/std-cat",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-RES-STD-LOTS",
+      "route": "/res/std-lots",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-RES-STOCK",
+      "route": "/res/stock",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-RES-RECEIPT",
+      "route": "/res/receipt",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-RES-ISSUE",
+      "route": "/res/issue",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-RES-EXPIRY",
+      "route": "/res/expiry",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-STB-PROTOCOLS",
+      "route": "/stb/protocols",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-STB-STUDIES",
+      "route": "/stb/studies",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-STB-BATCHES",
+      "route": "/stb/batches",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-STB-CHAMBERS",
+      "route": "/stb/chambers",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-STB-TIMEPOINTS",
+      "route": "/stb/timepoints",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-STB-SCHEDULE",
+      "route": "/stb/schedule",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-STB-RESULTS",
+      "route": "/stb/results",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-STB-TRENDS",
+      "route": "/stb/trends",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-STB-REPORTS",
+      "route": "/stb/reports",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "analyst",
+      "page": "PG-RES-SDS",
+      "route": "/res/sds",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-TST-SPECS",
+      "route": "/tst/specs",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-TST-SPEC-VERSIONS",
+      "route": "/tst/spec-versions",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-SPEC-LIB",
+      "route": "/spec/lib",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-SPEC-EFFECTIVE",
+      "route": "/spec/effective",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-SPEC-LIMITS",
+      "route": "/spec/limits",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-SPEC-COMPARE",
+      "route": "/spec/compare",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-LES-MY-WORK",
+      "route": "/les/my-work",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-LES-ASSIGNED",
+      "route": "/les/assigned",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-LES-RUN",
+      "route": "/les/run",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-LES-RESULTS",
+      "route": "/les/results",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-LES-HISTORY",
+      "route": "/les/history",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-LES-STEPS",
+      "route": "/les/steps",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-LES-ELN",
+      "route": "/les/eln",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-LES-RAW",
+      "route": "/les/raw",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-LES-QC",
+      "route": "/les/qc",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-LES-DEVIATION",
+      "route": "/les/deviation",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-QLT-QC",
+      "route": "/qlt/qc",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-QLT-OOS",
+      "route": "/qlt/oos",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-QLT-OOS-INV",
+      "route": "/qlt/oos-inv",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-QLT-ROOT",
+      "route": "/qlt/root",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-QLT-ACTIONS",
+      "route": "/qlt/actions",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-QLT-DEV",
+      "route": "/qlt/dev",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-QLT-CAPA",
+      "route": "/qlt/capa",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-QLT-CAPA-EFF",
+      "route": "/qlt/capa-eff",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-QLT-QA-REVIEW",
+      "route": "/qlt/qa-review",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-RES-REAGENT-CAT",
+      "route": "/res/reagent-cat",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-RES-REAGENT-LOTS",
+      "route": "/res/reagent-lots",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-RES-STD-CAT",
+      "route": "/res/std-cat",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-RES-STD-LOTS",
+      "route": "/res/std-lots",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-RES-STOCK",
+      "route": "/res/stock",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-RES-RECEIPT",
+      "route": "/res/receipt",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-RES-ISSUE",
+      "route": "/res/issue",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-RES-EXPIRY",
+      "route": "/res/expiry",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-STB-PROTOCOLS",
+      "route": "/stb/protocols",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-STB-STUDIES",
+      "route": "/stb/studies",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-STB-BATCHES",
+      "route": "/stb/batches",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-STB-CHAMBERS",
+      "route": "/stb/chambers",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-STB-TIMEPOINTS",
+      "route": "/stb/timepoints",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-STB-SCHEDULE",
+      "route": "/stb/schedule",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-STB-RESULTS",
+      "route": "/stb/results",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-STB-TRENDS",
+      "route": "/stb/trends",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-STB-REPORTS",
+      "route": "/stb/reports",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "qa",
+      "page": "PG-RES-SDS",
+      "route": "/res/sds",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-TST-SPECS",
+      "route": "/tst/specs",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-TST-SPEC-VERSIONS",
+      "route": "/tst/spec-versions",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-SPEC-LIB",
+      "route": "/spec/lib",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-SPEC-EFFECTIVE",
+      "route": "/spec/effective",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-SPEC-LIMITS",
+      "route": "/spec/limits",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-SPEC-COMPARE",
+      "route": "/spec/compare",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-LES-MY-WORK",
+      "route": "/les/my-work",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-LES-ASSIGNED",
+      "route": "/les/assigned",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-LES-RUN",
+      "route": "/les/run",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-LES-RESULTS",
+      "route": "/les/results",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-LES-HISTORY",
+      "route": "/les/history",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-LES-STEPS",
+      "route": "/les/steps",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-LES-ELN",
+      "route": "/les/eln",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-LES-RAW",
+      "route": "/les/raw",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-LES-QC",
+      "route": "/les/qc",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-LES-DEVIATION",
+      "route": "/les/deviation",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-QLT-QC",
+      "route": "/qlt/qc",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-QLT-OOS",
+      "route": "/qlt/oos",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-QLT-OOS-INV",
+      "route": "/qlt/oos-inv",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-QLT-ROOT",
+      "route": "/qlt/root",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-QLT-ACTIONS",
+      "route": "/qlt/actions",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-QLT-DEV",
+      "route": "/qlt/dev",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-QLT-CAPA",
+      "route": "/qlt/capa",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-QLT-CAPA-EFF",
+      "route": "/qlt/capa-eff",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-QLT-QA-REVIEW",
+      "route": "/qlt/qa-review",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-RES-REAGENT-CAT",
+      "route": "/res/reagent-cat",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-RES-REAGENT-LOTS",
+      "route": "/res/reagent-lots",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-RES-STD-CAT",
+      "route": "/res/std-cat",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-RES-STD-LOTS",
+      "route": "/res/std-lots",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-RES-STOCK",
+      "route": "/res/stock",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-RES-RECEIPT",
+      "route": "/res/receipt",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-RES-ISSUE",
+      "route": "/res/issue",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-RES-EXPIRY",
+      "route": "/res/expiry",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-STB-PROTOCOLS",
+      "route": "/stb/protocols",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-STB-STUDIES",
+      "route": "/stb/studies",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-STB-BATCHES",
+      "route": "/stb/batches",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-STB-CHAMBERS",
+      "route": "/stb/chambers",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-STB-TIMEPOINTS",
+      "route": "/stb/timepoints",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-STB-SCHEDULE",
+      "route": "/stb/schedule",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-STB-RESULTS",
+      "route": "/stb/results",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-STB-TRENDS",
+      "route": "/stb/trends",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-STB-REPORTS",
+      "route": "/stb/reports",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "reception",
+      "page": "PG-RES-SDS",
+      "route": "/res/sds",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-TST-SPECS",
+      "route": "/tst/specs",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-TST-SPEC-VERSIONS",
+      "route": "/tst/spec-versions",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-SPEC-LIB",
+      "route": "/spec/lib",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-SPEC-EFFECTIVE",
+      "route": "/spec/effective",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-SPEC-LIMITS",
+      "route": "/spec/limits",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-SPEC-COMPARE",
+      "route": "/spec/compare",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-LES-MY-WORK",
+      "route": "/les/my-work",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-LES-ASSIGNED",
+      "route": "/les/assigned",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-LES-RUN",
+      "route": "/les/run",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-LES-RESULTS",
+      "route": "/les/results",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-LES-HISTORY",
+      "route": "/les/history",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-LES-STEPS",
+      "route": "/les/steps",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-LES-ELN",
+      "route": "/les/eln",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-LES-RAW",
+      "route": "/les/raw",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-LES-QC",
+      "route": "/les/qc",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-LES-DEVIATION",
+      "route": "/les/deviation",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-QLT-QC",
+      "route": "/qlt/qc",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-QLT-OOS",
+      "route": "/qlt/oos",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-QLT-OOS-INV",
+      "route": "/qlt/oos-inv",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-QLT-ROOT",
+      "route": "/qlt/root",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-QLT-ACTIONS",
+      "route": "/qlt/actions",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-QLT-DEV",
+      "route": "/qlt/dev",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-QLT-CAPA",
+      "route": "/qlt/capa",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-QLT-CAPA-EFF",
+      "route": "/qlt/capa-eff",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-QLT-QA-REVIEW",
+      "route": "/qlt/qa-review",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-RES-REAGENT-CAT",
+      "route": "/res/reagent-cat",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-RES-REAGENT-LOTS",
+      "route": "/res/reagent-lots",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-RES-STD-CAT",
+      "route": "/res/std-cat",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-RES-STD-LOTS",
+      "route": "/res/std-lots",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-RES-STOCK",
+      "route": "/res/stock",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-RES-RECEIPT",
+      "route": "/res/receipt",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-RES-ISSUE",
+      "route": "/res/issue",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-RES-EXPIRY",
+      "route": "/res/expiry",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-STB-PROTOCOLS",
+      "route": "/stb/protocols",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-STB-STUDIES",
+      "route": "/stb/studies",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-STB-BATCHES",
+      "route": "/stb/batches",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-STB-CHAMBERS",
+      "route": "/stb/chambers",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-STB-TIMEPOINTS",
+      "route": "/stb/timepoints",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-STB-SCHEDULE",
+      "route": "/stb/schedule",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-STB-RESULTS",
+      "route": "/stb/results",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-STB-TRENDS",
+      "route": "/stb/trends",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-STB-REPORTS",
+      "route": "/stb/reports",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "dept",
+      "page": "PG-RES-SDS",
+      "route": "/res/sds",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-TST-SPECS",
+      "route": "/tst/specs",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-TST-SPEC-VERSIONS",
+      "route": "/tst/spec-versions",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-SPEC-LIB",
+      "route": "/spec/lib",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-SPEC-EFFECTIVE",
+      "route": "/spec/effective",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-SPEC-LIMITS",
+      "route": "/spec/limits",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-SPEC-COMPARE",
+      "route": "/spec/compare",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-LES-MY-WORK",
+      "route": "/les/my-work",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-LES-ASSIGNED",
+      "route": "/les/assigned",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-LES-RUN",
+      "route": "/les/run",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-LES-RESULTS",
+      "route": "/les/results",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-LES-HISTORY",
+      "route": "/les/history",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-LES-STEPS",
+      "route": "/les/steps",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-LES-ELN",
+      "route": "/les/eln",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-LES-RAW",
+      "route": "/les/raw",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-LES-QC",
+      "route": "/les/qc",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-LES-DEVIATION",
+      "route": "/les/deviation",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-QLT-QC",
+      "route": "/qlt/qc",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-QLT-OOS",
+      "route": "/qlt/oos",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-QLT-OOS-INV",
+      "route": "/qlt/oos-inv",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-QLT-ROOT",
+      "route": "/qlt/root",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-QLT-ACTIONS",
+      "route": "/qlt/actions",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-QLT-DEV",
+      "route": "/qlt/dev",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-QLT-CAPA",
+      "route": "/qlt/capa",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-QLT-CAPA-EFF",
+      "route": "/qlt/capa-eff",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-QLT-QA-REVIEW",
+      "route": "/qlt/qa-review",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-RES-REAGENT-CAT",
+      "route": "/res/reagent-cat",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-RES-REAGENT-LOTS",
+      "route": "/res/reagent-lots",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-RES-STD-CAT",
+      "route": "/res/std-cat",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-RES-STD-LOTS",
+      "route": "/res/std-lots",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-RES-STOCK",
+      "route": "/res/stock",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-RES-RECEIPT",
+      "route": "/res/receipt",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-RES-ISSUE",
+      "route": "/res/issue",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-RES-EXPIRY",
+      "route": "/res/expiry",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-STB-PROTOCOLS",
+      "route": "/stb/protocols",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-STB-STUDIES",
+      "route": "/stb/studies",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-STB-BATCHES",
+      "route": "/stb/batches",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-STB-CHAMBERS",
+      "route": "/stb/chambers",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-STB-TIMEPOINTS",
+      "route": "/stb/timepoints",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-STB-SCHEDULE",
+      "route": "/stb/schedule",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-STB-RESULTS",
+      "route": "/stb/results",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-STB-TRENDS",
+      "route": "/stb/trends",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-STB-REPORTS",
+      "route": "/stb/reports",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "trainco",
+      "page": "PG-RES-SDS",
+      "route": "/res/sds",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-TST-SPECS",
+      "route": "/tst/specs",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-TST-SPEC-VERSIONS",
+      "route": "/tst/spec-versions",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-SPEC-LIB",
+      "route": "/spec/lib",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-SPEC-EFFECTIVE",
+      "route": "/spec/effective",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-SPEC-LIMITS",
+      "route": "/spec/limits",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-SPEC-COMPARE",
+      "route": "/spec/compare",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-LES-MY-WORK",
+      "route": "/les/my-work",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-LES-ASSIGNED",
+      "route": "/les/assigned",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-LES-RUN",
+      "route": "/les/run",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-LES-RESULTS",
+      "route": "/les/results",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-LES-HISTORY",
+      "route": "/les/history",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-LES-STEPS",
+      "route": "/les/steps",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-LES-ELN",
+      "route": "/les/eln",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-LES-RAW",
+      "route": "/les/raw",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-LES-QC",
+      "route": "/les/qc",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-LES-DEVIATION",
+      "route": "/les/deviation",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-QLT-QC",
+      "route": "/qlt/qc",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-QLT-OOS",
+      "route": "/qlt/oos",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-QLT-OOS-INV",
+      "route": "/qlt/oos-inv",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-QLT-ROOT",
+      "route": "/qlt/root",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-QLT-ACTIONS",
+      "route": "/qlt/actions",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-QLT-DEV",
+      "route": "/qlt/dev",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-QLT-CAPA",
+      "route": "/qlt/capa",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-QLT-CAPA-EFF",
+      "route": "/qlt/capa-eff",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-QLT-QA-REVIEW",
+      "route": "/qlt/qa-review",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-RES-REAGENT-CAT",
+      "route": "/res/reagent-cat",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-RES-REAGENT-LOTS",
+      "route": "/res/reagent-lots",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-RES-STD-CAT",
+      "route": "/res/std-cat",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-RES-STD-LOTS",
+      "route": "/res/std-lots",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-RES-STOCK",
+      "route": "/res/stock",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-RES-RECEIPT",
+      "route": "/res/receipt",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-RES-ISSUE",
+      "route": "/res/issue",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-RES-EXPIRY",
+      "route": "/res/expiry",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-STB-PROTOCOLS",
+      "route": "/stb/protocols",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-STB-STUDIES",
+      "route": "/stb/studies",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-STB-BATCHES",
+      "route": "/stb/batches",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-STB-CHAMBERS",
+      "route": "/stb/chambers",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-STB-TIMEPOINTS",
+      "route": "/stb/timepoints",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-STB-SCHEDULE",
+      "route": "/stb/schedule",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-STB-RESULTS",
+      "route": "/stb/results",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-STB-TRENDS",
+      "route": "/stb/trends",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-STB-REPORTS",
+      "route": "/stb/reports",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "instoff",
+      "page": "PG-RES-SDS",
+      "route": "/res/sds",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-TST-SPECS",
+      "route": "/tst/specs",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-TST-SPEC-VERSIONS",
+      "route": "/tst/spec-versions",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-SPEC-LIB",
+      "route": "/spec/lib",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-SPEC-EFFECTIVE",
+      "route": "/spec/effective",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-SPEC-LIMITS",
+      "route": "/spec/limits",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-SPEC-COMPARE",
+      "route": "/spec/compare",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-LES-MY-WORK",
+      "route": "/les/my-work",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-LES-ASSIGNED",
+      "route": "/les/assigned",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-LES-RUN",
+      "route": "/les/run",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-LES-RESULTS",
+      "route": "/les/results",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-LES-HISTORY",
+      "route": "/les/history",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-LES-STEPS",
+      "route": "/les/steps",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-LES-ELN",
+      "route": "/les/eln",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-LES-RAW",
+      "route": "/les/raw",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-LES-QC",
+      "route": "/les/qc",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-LES-DEVIATION",
+      "route": "/les/deviation",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-QLT-QC",
+      "route": "/qlt/qc",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-QLT-OOS",
+      "route": "/qlt/oos",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-QLT-OOS-INV",
+      "route": "/qlt/oos-inv",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-QLT-ROOT",
+      "route": "/qlt/root",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-QLT-ACTIONS",
+      "route": "/qlt/actions",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-QLT-DEV",
+      "route": "/qlt/dev",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-QLT-CAPA",
+      "route": "/qlt/capa",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-QLT-CAPA-EFF",
+      "route": "/qlt/capa-eff",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-QLT-QA-REVIEW",
+      "route": "/qlt/qa-review",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-RES-REAGENT-CAT",
+      "route": "/res/reagent-cat",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-RES-REAGENT-LOTS",
+      "route": "/res/reagent-lots",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-RES-STD-CAT",
+      "route": "/res/std-cat",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-RES-STD-LOTS",
+      "route": "/res/std-lots",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-RES-STOCK",
+      "route": "/res/stock",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-RES-RECEIPT",
+      "route": "/res/receipt",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-RES-ISSUE",
+      "route": "/res/issue",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-RES-EXPIRY",
+      "route": "/res/expiry",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-STB-PROTOCOLS",
+      "route": "/stb/protocols",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-STB-STUDIES",
+      "route": "/stb/studies",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-STB-BATCHES",
+      "route": "/stb/batches",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-STB-CHAMBERS",
+      "route": "/stb/chambers",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-STB-TIMEPOINTS",
+      "route": "/stb/timepoints",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-STB-SCHEDULE",
+      "route": "/stb/schedule",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-STB-RESULTS",
+      "route": "/stb/results",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-STB-TRENDS",
+      "route": "/stb/trends",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-STB-REPORTS",
+      "route": "/stb/reports",
+      "status": 200,
+      "allowed": false,
+      "forbidden_shown": true,
+      "app_error": false,
+      "pass": true
+    },
+    {
+      "persona": "inventory",
+      "page": "PG-RES-SDS",
+      "route": "/res/sds",
+      "status": 200,
+      "allowed": true,
+      "forbidden_shown": false,
+      "app_error": false,
+      "pass": true
+    }
+  ],
+  "rest_v1_hits_admin": 0,
+  "rows_admin": 43,
+  "rest_v1_hits_analyst": 0,
+  "rows_analyst": 43,
+  "rest_v1_hits_qa": 0,
+  "rows_qa": 43,
+  "rest_v1_hits_reception": 0,
+  "rows_reception": 43,
+  "rest_v1_hits_dept": 0,
+  "rows_dept": 43,
+  "rest_v1_hits_trainco": 0,
+  "rows_trainco": 43,
+  "rest_v1_hits_instoff": 0,
+  "rows_instoff": 43,
+  "rest_v1_hits_inventory": 0,
+  "rows_inventory": 43,
+  "ar_qa": {
+    "pages": 43,
+    "rtl_pages": 43,
+    "errors": [],
+    "rest_v1_hits": 0
+  }
+}

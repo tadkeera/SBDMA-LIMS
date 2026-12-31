@@ -31,13 +31,13 @@ begin
   select u.auth_user_id into v_instr from users u join user_roles ur on ur.user_id = u.id join roles r on r.id = ur.role_id
    where r.code = 'INSTRUMENT_OFFICER' and u.auth_user_id is not null order by u.username limit 1;
 
-  -- S3C5-01 no direct privilege for PUBLIC, anon or authenticated on the 33 wave-3 tables (DEC-67, privilege proof)
+  -- S3C5-01 no direct privilege for PUBLIC, anon or authenticated on the 29 wave-3 tables (DEC-67, privilege proof)
   select count(*) into v_n from pg_class c join pg_namespace n on n.oid = c.relnamespace and n.nspname = 'public'
     cross join lateral aclexplode(coalesce(c.relacl, acldefault('r', c.relowner))) a
    where c.relname = any(v_wave3)
      and (a.grantee = 0 or a.grantee in (select oid from pg_roles where rolname in ('anon', 'authenticated')));
   v_pass := v_n = 0; v_detail := 'direct grants on wave-3 tables: ' || v_n || ' (tables checked: ' || array_length(v_wave3, 1) || ')';
-  insert into s3c5_results values ('S3C5-01', 'no direct grant to PUBLIC, anon or authenticated on the 33 wave-3 tables', v_pass, v_detail);
+  insert into s3c5_results values ('S3C5-01', 'no direct grant to PUBLIC, anon or authenticated on the 29 wave-3 tables', v_pass, v_detail);
 
   -- S3C5-02 units_of_measure: authenticated holds SELECT only (F8, DEC-75)
   select count(*) into v_n from pg_class c join pg_namespace n on n.oid = c.relnamespace and n.nspname = 'public'

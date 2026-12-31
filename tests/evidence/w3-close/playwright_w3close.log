@@ -1,0 +1,21 @@
+
+Running 14 tests using 1 worker
+
+  ✓   1 [chromium] › tests/e2e/w3close/page-role-matrix.spec.ts:30:3 › wave-3 page-by-role matrix › the registry holds the 43 approved wave-3 pages (8ms)
+  ✓   2 [chromium] › tests/e2e/w3close/page-role-matrix.spec.ts:36:5 › wave-3 page-by-role matrix › matrix for admin (en) (2.0m)
+  ✓   3 [chromium] › tests/e2e/w3close/page-role-matrix.spec.ts:36:5 › wave-3 page-by-role matrix › matrix for analyst (en) (2.7m)
+  ✓   4 [chromium] › tests/e2e/w3close/page-role-matrix.spec.ts:36:5 › wave-3 page-by-role matrix › matrix for qa (en) (3.7m)
+  ✓   5 [chromium] › tests/e2e/w3close/page-role-matrix.spec.ts:36:5 › wave-3 page-by-role matrix › matrix for reception (en) (3.0m)
+  ✓   6 [chromium] › tests/e2e/w3close/page-role-matrix.spec.ts:36:5 › wave-3 page-by-role matrix › matrix for dept (en) (3.5m)
+  ✓   7 [chromium] › tests/e2e/w3close/page-role-matrix.spec.ts:36:5 › wave-3 page-by-role matrix › matrix for trainco (en) (1.8m)
+  ✓   8 [chromium] › tests/e2e/w3close/page-role-matrix.spec.ts:36:5 › wave-3 page-by-role matrix › matrix for instoff (en) (2.0m)
+  ✓   9 [chromium] › tests/e2e/w3close/page-role-matrix.spec.ts:36:5 › wave-3 page-by-role matrix › matrix for inventory (en) (1.6m)
+  ✓  10 [chromium] › tests/e2e/w3close/page-role-matrix.spec.ts:65:3 › wave-3 page-by-role matrix › ar/RTL renders the 43 pages for qa without errors (3.5m)
+  ✓  11 [chromium] › tests/unit/errors.spec.ts:6:1 › 23514 check_violation maps to 422, never 500 (5ms)
+  ✓  12 [chromium] › tests/unit/errors.spec.ts:13:1 › the database message is not echoed for 23514 (1ms)
+  ✓  13 [chromium] › tests/unit/errors.spec.ts:18:1 › unknown SQLSTATE still maps to 500 (no regression) (1ms)
+  ✓  14 [chromium] › tests/unit/errors.spec.ts:22:1 › named RPC codes still take precedence (no regression) (2ms)
+
+  Slow test file: [chromium] › tests/e2e/w3close/page-role-matrix.spec.ts (23.7m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  14 passed (23.8m)
