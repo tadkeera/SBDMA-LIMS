@@ -725,28 +725,28 @@
   "name": "CoA Builder / Preview",
   "module": "M12",
   "route": "/[locale]/coa/builder",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-2, UI click-tested, SIMULATED-4C2)"
  },
  {
   "id": "PG-COA-VERSIONS",
   "name": "CoA Versions",
   "module": "M12",
   "route": "/[locale]/coa/versions",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-2, UI click-tested, SIMULATED-4C2)"
  },
  {
   "id": "PG-COA-VERIFY",
   "name": "QR Verification",
   "module": "M12",
   "route": "/[locale]/coa/verify",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-2, UI click-tested, SIMULATED-4C2)"
  },
  {
   "id": "PG-COA-REVOKE",
   "name": "Revocation History",
   "module": "M12",
   "route": "/[locale]/coa/revoke",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-2, UI click-tested, SIMULATED-4C2)"
  },
  {
   "id": "PG-TRN-MATRIX",

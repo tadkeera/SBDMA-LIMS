@@ -13,6 +13,8 @@ export type ModuleDef = {
   orderBy: string;
   perm: string | null;
   role: string | null;
+  /** Any of these roles may see the screen (DEC-88 §1). Matches the database list in wf_list_coa_certificates. */
+  roles?: string[];
   ar: string;
   en: string;
   columns: ModuleCol[];
@@ -88,6 +90,7 @@ export const MODULES: ModuleDef[] = [
   },
   {
     key: "certificates", table: "certificates", rpc: "wf_list_coa_certificates", orderBy: "created_at", perm: "view", role: null,
+    roles: ["AUTH_APPROVER", "QA_OFFICER", "LAB_DIRECTOR", "DEPT_MANAGER", "AUDITOR", "RECEPTION_OFFICER"],
     select: "certificate_no, status, current_version, created_at",
     ar: "الشهادات", en: "Certificates",
     columns: [

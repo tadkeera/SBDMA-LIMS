@@ -5,6 +5,7 @@ import { getSessionUser } from "@/lib/session";
 import { canSee } from "@/lib/nav";
 import { moduleByKey, rowsFromRpc } from "@/lib/modules";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { Forbidden } from "@/lib/w1/ui";
 
 const fmt = (v: unknown) => {
   if (v === null || v === undefined || v === "") return "—";
@@ -20,7 +21,7 @@ export default async function ModulePage({ params }: { params: Promise<{ module:
   if (!mod) notFound();
   const lang = await getLang();
   const d = t(lang);
-  if (!canSee(mod, user)) return <p className="card">{d.common.forbidden}</p>;
+  if (!canSee(mod, user)) return <Forbidden lang={lang} />;
 
   // RLS applies to every row returned; the gate above only controls the screen.
   const supa = await createSupabaseServerClient();

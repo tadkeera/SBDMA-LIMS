@@ -10,7 +10,7 @@ import { NextResponse, type NextRequest } from "next/server";
  */
 const LANG_COOKIE = "sbdma_lang";
 const LOCALES = ["ar", "en"];
-const PUBLIC_PATHS = new Set(["/auth/login", "/auth/recovery", "/auth/lang"]);
+const PUBLIC_PATHS = new Set(["/auth/login", "/auth/recovery", "/auth/lang", "/coa/verify"]);
 
 export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;

@@ -31,13 +31,15 @@ const MODULE_LABEL: Record<string, { ar: string; en: string }> = {
   M05: { ar: "الاختبارات والطرق", en: "Tests and methods" },
   M06: { ar: "المواصفات القياسية", en: "Specifications" },
   M07: { ar: "الأجهزة والموارد", en: "Instruments and resources" },
+  M11: { ar: "المراجعة والاعتماد", en: "Review and approval" },
+  M12: { ar: "شهادات التحليل", en: "Certificates of analysis" },
   M13: { ar: "التدريب والكفاءة", en: "Training and competency" },
 };
 
 export function Shell({ lang, user, active, children }: { lang: Lang; user: SessionUser | null; active: W1Page; children: ReactNode }) {
   const roles = user?.roles ?? [];
   const visible = W1_PAGES.filter((p) => p.nav && (p.roles === "any" || p.roles.some((r) => roles.includes(r))));
-  const groups = ["CC", "M01", "M02", "M03", "M04", "M05", "M07", "M13", "M16"].map((m) => ({ m, items: visible.filter((p) => p.module === m) })).filter((g) => g.items.length);
+  const groups = ["CC", "M01", "M02", "M03", "M04", "M05", "M07", "M11", "M12", "M13", "M16"].map((m) => ({ m, items: visible.filter((p) => p.module === m) })).filter((g) => g.items.length);
   return (
     <div className="w1-root">
       <EnvBanner lang={lang} />

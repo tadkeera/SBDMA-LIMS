@@ -1,0 +1,152 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/home/user/repo/web/node_modules/.bin/playwright",
+      "test",
+      "--config=playwright.4c2.config.ts",
+      "e2e/w4-4c2/coa-flow.spec.ts"
+    ],
+    "configFile": "/home/user/repo/web/playwright.4c2.config.ts",
+    "rootDir": "/home/user/repo/web/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/user/repo/tests/evidence/w4-4c2/pw-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/user/repo/web/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "e2e/w4-4c2/**/*.spec.ts"
+        ],
+        "timeout": 1200000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/user/repo/tests/evidence/w4-4c2/pw-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/home/user/repo/web/tests",
+        "snapshotDir": "/home/user/repo/web/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "e2e/w4-4c2/**/*.spec.ts"
+        ],
+        "timeout": 1200000,
+        "use": {
+          "baseURL": "http://localhost:3000",
+          "trace": "off",
+          "actionTimeout": 30000,
+          "navigationTimeout": 60000,
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../tests/evidence/w4-4c2/playwright_4c2.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "e2e/w4-4c2/coa-flow.spec.ts",
+      "file": "e2e/w4-4c2/coa-flow.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CoA flow: AT-07 M12 gate, AT-11 issue and revoke, AT-12 public verify (SIMULATED-4C2)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 1500000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 88703,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-31T23:11:16.169Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ad6c5a3c5f35f0cc6f2d-335d2ede639059fbb4bc",
+          "file": "e2e/w4-4c2/coa-flow.spec.ts",
+          "line": 32,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-31T23:11:15.441Z",
+    "duration": 89630.32400000001,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

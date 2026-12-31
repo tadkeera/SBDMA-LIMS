@@ -52,8 +52,8 @@ def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
     if mode == "create":
         tag = sys.argv[2]
-        if not re.fullmatch(r"SIMULATED-4C1-[0-9A-Z-]{6,40}", tag):
-            sys.exit("refused: tag must start with SIMULATED-4C1-")
+        if not re.fullmatch(r"SIMULATED-4C[12]-[0-9A-Z-]{6,40}", tag):
+            sys.exit("refused: tag must start with SIMULATED-4C1- or SIMULATED-4C2-")
         sql = CREATE.replace("__TAG__", tag)
     elif mode == "oos":
         s, r, prior = sys.argv[2], sys.argv[3], sys.argv[4]

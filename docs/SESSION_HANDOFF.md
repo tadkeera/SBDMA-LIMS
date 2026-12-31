@@ -1,5 +1,20 @@
 # Session handoff (SBDMA-LIMS, Wave 2)
 
+## Wave 4 · Station 4C-2 (M12 CoA: builder, versions, revoke, public verify) · BUILT AND TESTED, PENDING OWNER REVIEW · stopped before 4C-3 · QA_SignOff: (empty, DEC-49)
+
+Directive 22. Decision DEC-88. Report: `docs/WAVE4_4C2_REPORT.md`. Evidence: `tests/evidence/w4-4c2/`. Tag `SIMULATED-4C2`.
+
+- **Built:** `PG-COA-BUILDER`, `PG-COA-VERSIONS`, `PG-COA-REVOKE` (role-gated), `PG-COA-VERIFY` (public) at `/coa/*`; `ar` (RTL) and `en` (LTR). Loading, empty, error, blocked and Forbidden states. Registered in `pages.ts`, `nav.ts`, `modules.ts`, `proxy.ts`, `page-manifest.json` (four entries IMPLEMENTED, SIMULATED-4C2).
+- **Database:** no new migration (`0044` not needed). Reuses 0040/0042 CoA functions and 0043 reads. `0001`–`0043` untouched. `tests/db/station4c2_tests.sql` 15/15 PASS, registered in `tools/run_db_suites.py`.
+- **DEC-87 applied:** service role only in `web/lib/server/wf4.ts` (`import "server-only"`, T-APP-17). No password rotation (DEC-80). Verification key returned once; only SHA-256 stored. PDF storage is `GAP-W4-COA-STORAGE` (pre-production blocker). Six pre-production blockers recorded; none blocks 4C.
+- **Browser:** AT-07 M12, AT-11 cycle and AT-12 public verify: flow 20/20 PASS on the final build (`CoA-2026-000015`). Role matrix 100 rows, 0 mismatches, 0 `/rest/v1/` requests. Excluded roles get the standard Forbidden state. Public verify shows only the seven fields.
+- **Gates:** port 3000 killed by pid and confirmed free before the final build; `tsc` 0; `next build` 0; smoke 33/33; DB suites 0 FAIL (AT-33 and derived roles PASS); `oq-api` ungated 69/34/2/0 and gated 89/20/2/0; secret scan 0 hits (777 files); protected trees untouched.
+- **Closed by DEC-88:** `GAP-W4-AMEND-REREVIEW` (intended GxP behaviour), `GAP-W4-EXEC-CERT-ROLE` (six roles confirmed), `GAP-3A-DIRECT-SELECT` (live privilege check). Still open and deferred: `GAP-W4-SHELL-H1`, `GAP-W4-REVIEW-EMPTY-STATE`. Still open: `GAP-W4-PDF-ARABIC`, `GAP-W4-COA-STORAGE`, `GAP-W4-COA-QR-TOKEN`, `GAP-W4-AUTH-FLAKE` (no unproven claim).
+- **AT status:** AT-07, AT-09 to AT-12 stay **not PASS** until 4C-3 and wave 4 close. AT-10 stays PARTIAL until M15 (wave 5).
+- **Live state:** `SIMULATED-4C2` fixtures kept (none deleted); CoA `CoA-2026-000013` and `CoA-2026-000015` issued and revoked. `require_mfa_aal2` = `false` (demo).
+- **Delivery:** commit and push to `origin/staging/wave-4` only (no force). Vercel READY check pending for the pushed SHA (see below). `origin/main` stays `a571026`.
+- **Next:** stop. 4C-3 (M14 reports, 10 screens) only after owner review of this station.
+
 ## Wave 4 · Station 4C-1 (M11 review, approval, e-signature) · BUILT AND TESTED, PENDING OWNER REVIEW · stopped before 4C-2 · QA_SignOff: (empty, DEC-49)
 
 Directive 22. Decision DEC-87. Report: `docs/WAVE4_4C1_REPORT.md`. Evidence: `tests/evidence/w4-4c1/`. Tag `SIMULATED-4C1`.
