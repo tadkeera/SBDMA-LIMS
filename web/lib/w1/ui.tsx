@@ -27,6 +27,7 @@ const MODULE_LABEL: Record<string, { ar: string; en: string }> = {
   M16: { ar: "سلسلة الحيازة", en: "Chain of custody" },
   M03: { ar: "المنتجات والمصنّعون", en: "Products and manufacturers" },
   M04: { ar: "الأقسام", en: "Departments" },
+  M09: { ar: "الثباتية", en: "Stability" },
   M05: { ar: "الاختبارات والطرق", en: "Tests and methods" },
   M06: { ar: "المواصفات القياسية", en: "Specifications" },
   M07: { ar: "الأجهزة والموارد", en: "Instruments and resources" },

@@ -1,0 +1,397 @@
+{
+  "tag": "SIMULATED-W3CLOSE",
+  "stamp": "20261231020422",
+  "total": 26,
+  "pass": 26,
+  "fail": 0,
+  "reagent_id": "9b92494e-81ef-488b-a620-876d62684267",
+  "standard_id": "d9ab029a-0ac3-41ce-8095-3a693181bd84",
+  "receipt": {
+    "ok": true,
+    "lot_id": "f7e0743c-8653-48ef-a398-afec1fabfc65",
+    "txn_id": "da59a5c4-525b-4a8a-ae83-3329c7ed2e53",
+    "balance": 10,
+    "correlation_id": "678b2adc-9efc-4d92-aa86-2d487119df14"
+  },
+  "steps": [
+    {
+      "id": "W3C-01",
+      "desc": "create reagent (INVENTORY_OFFICER)",
+      "role": "inv",
+      "method": "POST",
+      "route": "/api/v1/wf3/reagents",
+      "expect": [
+        200,
+        201
+      ],
+      "expect_code": null,
+      "status": 201,
+      "code": null,
+      "pass": true,
+      "picked": {
+        "keys": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30",
+          "31",
+          "32",
+          "33",
+          "34",
+          "35"
+        ]
+      }
+    },
+    {
+      "id": "W3C-02",
+      "desc": "analyst cannot create reagent",
+      "role": "analyst",
+      "method": "POST",
+      "route": "/api/v1/wf3/reagents",
+      "expect": 403,
+      "expect_code": "FORBIDDEN_ROLE",
+      "status": 403,
+      "code": "FORBIDDEN_ROLE",
+      "pass": true
+    },
+    {
+      "id": "W3C-03",
+      "desc": "reagent PATCH with expected_version 1",
+      "role": "inv",
+      "method": "PATCH",
+      "route": "/api/v1/wf3/reagents/9b92494e-81ef-488b-a620-876d62684267",
+      "expect": 200,
+      "expect_code": null,
+      "status": 200,
+      "code": null,
+      "pass": true
+    },
+    {
+      "id": "W3C-04",
+      "desc": "reagent PATCH with stale version is refused",
+      "role": "inv",
+      "method": "PATCH",
+      "route": "/api/v1/wf3/reagents/9b92494e-81ef-488b-a620-876d62684267",
+      "expect": 409,
+      "expect_code": "VERSION_CONFLICT",
+      "status": 409,
+      "code": "VERSION_CONFLICT",
+      "pass": true
+    },
+    {
+      "id": "W3C-05",
+      "desc": "reagent disable while no lot",
+      "role": "inv",
+      "method": "POST",
+      "route": "/api/v1/wf3/reagents/9b92494e-81ef-488b-a620-876d62684267/active",
+      "expect": 200,
+      "expect_code": null,
+      "status": 200,
+      "code": null,
+      "pass": true
+    },
+    {
+      "id": "W3C-06",
+      "desc": "reagent re-enable",
+      "role": "inv",
+      "method": "POST",
+      "route": "/api/v1/wf3/reagents/9b92494e-81ef-488b-a620-876d62684267/active",
+      "expect": 200,
+      "expect_code": null,
+      "status": 200,
+      "code": null,
+      "pass": true
+    },
+    {
+      "id": "W3C-07",
+      "desc": "create reference standard (INVENTORY_OFFICER)",
+      "role": "inv",
+      "method": "POST",
+      "route": "/api/v1/wf3/reference-standards",
+      "expect": [
+        200,
+        201
+      ],
+      "expect_code": null,
+      "status": 201,
+      "code": null,
+      "pass": true
+    },
+    {
+      "id": "W3C-08",
+      "desc": "reference standard PATCH with expected_version 1",
+      "role": "inv",
+      "method": "PATCH",
+      "route": "/api/v1/wf3/reference-standards/d9ab029a-0ac3-41ce-8095-3a693181bd84",
+      "expect": 200,
+      "expect_code": null,
+      "status": 200,
+      "code": null,
+      "pass": true
+    },
+    {
+      "id": "W3C-09",
+      "desc": "reference standard PATCH with stale version is refused",
+      "role": "inv",
+      "method": "PATCH",
+      "route": "/api/v1/wf3/reference-standards/d9ab029a-0ac3-41ce-8095-3a693181bd84",
+      "expect": 409,
+      "expect_code": "VERSION_CONFLICT",
+      "status": 409,
+      "code": "VERSION_CONFLICT",
+      "pass": true
+    },
+    {
+      "id": "W3C-10",
+      "desc": "reference standard disable by QA_OFFICER (no lot yet)",
+      "role": "qa",
+      "method": "POST",
+      "route": "/api/v1/wf3/reference-standards/d9ab029a-0ac3-41ce-8095-3a693181bd84/active",
+      "expect": 200,
+      "expect_code": null,
+      "status": 200,
+      "code": null,
+      "pass": true
+    },
+    {
+      "id": "W3C-11",
+      "desc": "reference standard re-enable by INVENTORY_OFFICER",
+      "role": "inv",
+      "method": "POST",
+      "route": "/api/v1/wf3/reference-standards/d9ab029a-0ac3-41ce-8095-3a693181bd84/active",
+      "expect": 200,
+      "expect_code": null,
+      "status": 200,
+      "code": null,
+      "pass": true
+    },
+    {
+      "id": "W3C-12",
+      "desc": "analyst cannot create reference standard",
+      "role": "analyst",
+      "method": "POST",
+      "route": "/api/v1/wf3/reference-standards",
+      "expect": 403,
+      "expect_code": "FORBIDDEN_ROLE",
+      "status": 403,
+      "code": "FORBIDDEN_ROLE",
+      "pass": true
+    },
+    {
+      "id": "W3C-13",
+      "desc": "CoA register for the reference standard",
+      "role": "inv",
+      "method": "POST",
+      "route": "/api/v1/wf3/coa",
+      "expect": [
+        200,
+        201
+      ],
+      "expect_code": null,
+      "status": 201,
+      "code": null,
+      "pass": true
+    },
+    {
+      "id": "W3C-14",
+      "desc": "CoA with a malformed SHA-256 is refused (validation)",
+      "role": "inv",
+      "method": "POST",
+      "route": "/api/v1/wf3/coa",
+      "expect": [
+        400,
+        422
+      ],
+      "expect_code": "VALIDATION",
+      "status": 422,
+      "code": "VALIDATION",
+      "pass": true
+    },
+    {
+      "id": "W3C-15",
+      "desc": "SDS record for the reagent (SHA-256 only)",
+      "role": "inv",
+      "method": "POST",
+      "route": "/api/v1/wf3/sds",
+      "expect": [
+        200,
+        201
+      ],
+      "expect_code": null,
+      "status": 201,
+      "code": null,
+      "pass": true
+    },
+    {
+      "id": "W3C-16",
+      "desc": "SDS with a malformed hash is refused (validation)",
+      "role": "inv",
+      "method": "POST",
+      "route": "/api/v1/wf3/sds",
+      "expect": [
+        400,
+        422
+      ],
+      "expect_code": "VALIDATION",
+      "status": 422,
+      "code": "VALIDATION",
+      "pass": true
+    },
+    {
+      "id": "W3C-17",
+      "desc": "standard lot registered against the reference standard",
+      "role": "inv",
+      "method": "POST",
+      "route": "/api/v1/wf3/standard-lots",
+      "expect": [
+        200,
+        201
+      ],
+      "expect_code": null,
+      "status": 200,
+      "code": null,
+      "pass": true
+    },
+    {
+      "id": "W3C-18",
+      "desc": "receipt: reagent lot IN (INVENTORY_OFFICER)",
+      "role": "inv",
+      "method": "POST",
+      "route": "/api/v1/wf3/receipts",
+      "expect": [
+        200,
+        201
+      ],
+      "expect_code": null,
+      "status": 201,
+      "code": null,
+      "pass": true
+    },
+    {
+      "id": "W3C-19",
+      "desc": "analyst cannot receive a lot",
+      "role": "analyst",
+      "method": "POST",
+      "route": "/api/v1/wf3/receipts",
+      "expect": 403,
+      "expect_code": "FORBIDDEN_ROLE",
+      "status": 403,
+      "code": "FORBIDDEN_ROLE",
+      "pass": true
+    },
+    {
+      "id": "W3C-20",
+      "desc": "receipt with a negative quantity is refused (validation)",
+      "role": "inv",
+      "method": "POST",
+      "route": "/api/v1/wf3/receipts",
+      "expect": [
+        400,
+        422
+      ],
+      "expect_code": "VALIDATION",
+      "status": 422,
+      "code": "VALIDATION",
+      "pass": true
+    },
+    {
+      "id": "W3C-21",
+      "desc": "disable a reagent that now has a lot is refused",
+      "role": "inv",
+      "method": "POST",
+      "route": "/api/v1/wf3/reagents/9b92494e-81ef-488b-a620-876d62684267/active",
+      "expect": 409,
+      "expect_code": "CATALOG_IN_USE",
+      "status": 409,
+      "code": "CATALOG_IN_USE",
+      "pass": true
+    },
+    {
+      "id": "W3C-22",
+      "desc": "read /api/v1/wf3/reagents after writes",
+      "role": "inv",
+      "method": "GET",
+      "route": "/api/v1/wf3/reagents",
+      "expect": 200,
+      "expect_code": null,
+      "status": 200,
+      "code": null,
+      "pass": true
+    },
+    {
+      "id": "W3C-23",
+      "desc": "read /api/v1/wf3/reference-standards after writes",
+      "role": "inv",
+      "method": "GET",
+      "route": "/api/v1/wf3/reference-standards",
+      "expect": 200,
+      "expect_code": null,
+      "status": 200,
+      "code": null,
+      "pass": true
+    },
+    {
+      "id": "W3C-24",
+      "desc": "read /api/v1/wf3/coa after writes",
+      "role": "inv",
+      "method": "GET",
+      "route": "/api/v1/wf3/coa",
+      "expect": 200,
+      "expect_code": null,
+      "status": 200,
+      "code": null,
+      "pass": true
+    },
+    {
+      "id": "W3C-25",
+      "desc": "read /api/v1/wf3/sds after writes",
+      "role": "inv",
+      "method": "GET",
+      "route": "/api/v1/wf3/sds",
+      "expect": 200,
+      "expect_code": null,
+      "status": 200,
+      "code": null,
+      "pass": true
+    },
+    {
+      "id": "W3C-26",
+      "desc": "read /api/v1/wf3/inventory-ledger after writes",
+      "role": "inv",
+      "method": "GET",
+      "route": "/api/v1/wf3/inventory-ledger",
+      "expect": 200,
+      "expect_code": null,
+      "status": 200,
+      "code": null,
+      "pass": true
+    }
+  ]
+}

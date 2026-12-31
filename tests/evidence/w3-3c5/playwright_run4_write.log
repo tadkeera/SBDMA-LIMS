@@ -1,0 +1,26 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:90:1 › write cycle SIMULATED-3C5 through the UI, with negative refusals (1.2m)
+
+
+  1) [chromium] › tests/e2e/3c5/stb-stability.spec.ts:90:1 › write cycle SIMULATED-3C5 through the UI, with negative refusals 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Active"
+    Received: "Planned"
+
+      213 |   const active = (sList2.body?.data as Array<{ id: string; status: string }>).find((s) => s.id === study!.id);
+      214 |   created.study_status_after_activation = active?.status;
+    > 215 |   expect(active?.status).toBe('Active');
+          |                          ^
+      216 |
+      217 |
+      218 |   // 7. RECEPTION_OFFICER: pull with a sample from the study batch (UI).
+        at /home/user/repo/web/tests/e2e/3c5/stb-stability.spec.ts:215:26
+
+    Error Context: ../tests/evidence/w3-3c5/artifacts/stb-stability-write-cycle--4ff79-e-UI-with-negative-refusals-chromium/error-context.md
+
+  1 failed
+    [chromium] › tests/e2e/3c5/stb-stability.spec.ts:90:1 › write cycle SIMULATED-3C5 through the UI, with negative refusals 

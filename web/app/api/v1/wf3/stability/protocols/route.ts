@@ -5,7 +5,7 @@ import { wf3Call } from "@/lib/server/wf3";
 const body = z.object({
   code: text(60),
   title: text(200),
-  study_type: text(60),
+  study_type: z.enum(["LONG_TERM", "ACCELERATED", "INTERMEDIATE", "IN_USE", "PHOTOVALIDATION", "OTHER"]),
   version_label: optText(40),
   document_id: uuid.nullable().optional(),
 }).strict();
@@ -21,4 +21,11 @@ export async function POST(req: Request) {
     p_document_id: p.body.document_id ?? null,
     p_correlation: p.corr,
   }, p.corr);
+}
+
+// GET /api/v1/wf3/stability/protocols (wf_list_stability_protocols). Read only (Station 3C-5, migration 0038). Role checks are in the DB.
+export async function GET(req: Request) {
+  const p = await prepareRead(req);
+  if (p.early) return p.early;
+  return wf3Call(p.client, "wf_list_stability_protocols", {}, p.corr);
 }

@@ -1,0 +1,22 @@
+
+Running 15 tests using 1 worker
+
+  ✓   1 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:33:5 › 3C-5 read smoke › pages render for qa without browser REST calls (48.9s)
+  ✓   2 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:48:5 › 3C-5 read smoke › GET routes answer for qa (7.3s)
+  ✓   3 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:33:5 › 3C-5 read smoke › pages render for dept without browser REST calls (45.7s)
+  ✓   4 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:48:5 › 3C-5 read smoke › GET routes answer for dept (6.9s)
+  ✓   5 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:33:5 › 3C-5 read smoke › pages render for instoff without browser REST calls (27.4s)
+  ✓   6 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:48:5 › 3C-5 read smoke › GET routes answer for instoff (7.6s)
+  ✓   7 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:33:5 › 3C-5 read smoke › pages render for reception without browser REST calls (39.8s)
+  ✓   8 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:48:5 › 3C-5 read smoke › GET routes answer for reception (7.8s)
+  ✓   9 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:33:5 › 3C-5 read smoke › pages render for analyst without browser REST calls (35.1s)
+  ✓  10 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:48:5 › 3C-5 read smoke › GET routes answer for analyst (7.0s)
+  ✓  11 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:33:5 › 3C-5 read smoke › pages render for inventory without browser REST calls (21.2s)
+  ✓  12 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:48:5 › 3C-5 read smoke › GET routes answer for inventory (7.2s)
+  ✓  13 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:61:3 › 3C-5 read smoke › ANALYST is blocked from the fail-closed pages and sees the permission message (23.3s)
+  ✓  14 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:71:3 › 3C-5 read smoke › ar/RTL and en/LTR render on the same page (12.5s)
+  ✓  15 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:90:1 › write cycle SIMULATED-3C5 through the UI, with negative refusals (1.2m)
+
+  Slow test file: [chromium] › tests/e2e/3c5/stb-stability.spec.ts (6.2m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  15 passed (6.2m)

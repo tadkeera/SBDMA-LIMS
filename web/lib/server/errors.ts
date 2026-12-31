@@ -48,6 +48,8 @@ export function toApiError(err: { code?: string; message?: string } | null | und
     case "42501": return { status: 403, code: "FORBIDDEN", message: "Not allowed for this role." };
     case "P0002": return { status: 404, code: "NOT_FOUND", message: "Record not found." };
     case "22023": return { status: 422, code: "INVALID_STATE", message: "The request cannot be applied in the current state." };
+    // 23514 = check_violation (a CHECK constraint refused the value). A client input problem, not a server fault (GAP-SHARED-FROMDBERROR-23514).
+    case "23514": return { status: 422, code: "CHECK_VIOLATION", message: "A value does not satisfy a database rule." };
     default: return { status: 500, code: "INTERNAL", message: "Unexpected server error." };
   }
 }

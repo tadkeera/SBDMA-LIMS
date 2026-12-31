@@ -1,0 +1,28 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests/e2e/3c5/stb-stability.spec.ts:90:1 › write cycle SIMULATED-3C5 through the UI, with negative refusals (3.0m)
+
+
+  1) [chromium] › tests/e2e/3c5/stb-stability.spec.ts:90:1 › write cycle SIMULATED-3C5 through the UI, with negative refusals 
+
+    Test timeout of 180000ms exceeded.
+
+    Error: locator.selectOption: Test ended.
+    Call log:
+      - waiting for locator('tr').filter({ hasText: '3M' }).locator('select[name="sample_id"]')
+
+
+      222 |   await reception.page.goto(`/en/stb/timepoints?study=${study!.id}`, { waitUntil: 'networkidle' });
+      223 |   const pullRow = reception.page.locator('tr', { hasText: '3M' });
+    > 224 |   await pullRow.locator('select[name="sample_id"]').selectOption(sample.id);
+          |                                                     ^
+      225 |   await pullRow.locator('button[type="submit"]').click();
+      226 |   await reception.page.waitForLoadState('networkidle');
+      227 |   const tList2 = await json(reception.page.request, 'GET', `/api/v1/wf3/stability/studies/${study!.id}/timepoints`);
+        at /home/user/repo/web/tests/e2e/3c5/stb-stability.spec.ts:224:53
+
+    Error Context: ../tests/evidence/w3-3c5/artifacts/stb-stability-write-cycle--4ff79-e-UI-with-negative-refusals-chromium/error-context.md
+
+  1 failed
+    [chromium] › tests/e2e/3c5/stb-stability.spec.ts:90:1 › write cycle SIMULATED-3C5 through the UI, with negative refusals 

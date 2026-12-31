@@ -1,0 +1,1 @@
+[{"list":"A_wave3_tables","tables":29,"existing":29,"direct_grants":"0"},{"list":"B_public_tables_with_direct_grant_to_anon_auth_public","tables":32,"existing":null,"direct_grants":"32"},{"list":"B_detail_rls_on","tables":32,"existing":null,"direct_grants":"0"}]
