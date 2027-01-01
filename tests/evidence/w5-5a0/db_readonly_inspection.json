@@ -1,0 +1,606 @@
+{
+ "station": "5A-0",
+ "mode": "READ-ONLY (SELECT only)",
+ "results": {
+  "tables_rls": {
+   "http": 201,
+   "rows": [
+    {
+     "t": "ai_chunks",
+     "rls": true
+    },
+    {
+     "t": "ai_feedback_evaluations",
+     "rls": true
+    },
+    {
+     "t": "ai_messages",
+     "rls": true
+    },
+    {
+     "t": "ai_model_registry",
+     "rls": true
+    },
+    {
+     "t": "ai_policy_events",
+     "rls": true
+    },
+    {
+     "t": "ai_retrieval_citations",
+     "rls": true
+    },
+    {
+     "t": "ai_sessions",
+     "rls": true
+    },
+    {
+     "t": "ai_sources",
+     "rls": true
+    },
+    {
+     "t": "analyst_capacity_snapshots",
+     "rls": true
+    },
+    {
+     "t": "audit_events",
+     "rls": true
+    },
+    {
+     "t": "batches",
+     "rls": true
+    },
+    {
+     "t": "bottleneck_observations",
+     "rls": true
+    },
+    {
+     "t": "calculation_versions",
+     "rls": true
+    },
+    {
+     "t": "capa_actions",
+     "rls": true
+    },
+    {
+     "t": "certificate_versions",
+     "rls": true
+    },
+    {
+     "t": "certificates",
+     "rls": true
+    },
+    {
+     "t": "change_controls",
+     "rls": true
+    },
+    {
+     "t": "chromatography_columns",
+     "rls": true
+    },
+    {
+     "t": "column_usage_events",
+     "rls": true
+    },
+    {
+     "t": "competency_assessments",
+     "rls": true
+    },
+    {
+     "t": "custody_acknowledgements",
+     "rls": true
+    },
+    {
+     "t": "custody_condition_codes",
+     "rls": true
+    },
+    {
+     "t": "custody_event_corrections",
+     "rls": true
+    },
+    {
+     "t": "custody_events",
+     "rls": true
+    },
+    {
+     "t": "custody_nonconformance_links",
+     "rls": true
+    },
+    {
+     "t": "departments",
+     "rls": true
+    },
+    {
+     "t": "deviations",
+     "rls": true
+    },
+    {
+     "t": "documents",
+     "rls": true
+    },
+    {
+     "t": "dosage_forms",
+     "rls": true
+    },
+    {
+     "t": "electronic_signatures",
+     "rls": true
+    },
+    {
+     "t": "eln_entries",
+     "rls": true
+    },
+    {
+     "t": "eln_entry_steps",
+     "rls": true
+    },
+    {
+     "t": "eln_templates",
+     "rls": true
+    },
+    {
+     "t": "import_batches",
+     "rls": true
+    },
+    {
+     "t": "instrument_authorizations",
+     "rls": true
+    },
+    {
+     "t": "instrument_calibrations",
+     "rls": true
+    },
+    {
+     "t": "instrument_maintenance",
+     "rls": true
+    },
+    {
+     "t": "instruments",
+     "rls": true
+    },
+    {
+     "t": "inventory_transactions",
+     "rls": true
+    },
+    {
+     "t": "investigation_actions",
+     "rls": true
+    },
+    {
+     "t": "locations",
+     "rls": true
+    },
+    {
+     "t": "manufacturers",
+     "rls": true
+    },
+    {
+     "t": "method_authorizations",
+     "rls": true
+    },
+    {
+     "t": "method_versions",
+     "rls": true
+    },
+    {
+     "t": "notifications",
+     "rls": true
+    },
+    {
+     "t": "offline_policy_rules",
+     "rls": true
+    },
+    {
+     "t": "oos_cases",
+     "rls": true
+    },
+    {
+     "t": "organizations",
+     "rls": true
+    },
+    {
+     "t": "permissions",
+     "rls": true
+    },
+    {
+     "t": "policy_exceptions",
+     "rls": true
+    },
+    {
+     "t": "products",
+     "rls": true
+    },
+    {
+     "t": "qc_runs",
+     "rls": true
+    },
+    {
+     "t": "quality_events",
+     "rls": true
+    },
+    {
+     "t": "reagent_lots",
+     "rls": true
+    },
+    {
+     "t": "reagents",
+     "rls": true
+    },
+    {
+     "t": "reference_standards",
+     "rls": true
+    },
+    {
+     "t": "regulatory_change_reviews",
+     "rls": true
+    },
+    {
+     "t": "regulatory_editions",
+     "rls": true
+    },
+    {
+     "t": "regulatory_references",
+     "rls": true
+    },
+    {
+     "t": "regulatory_sources",
+     "rls": true
+    },
+    {
+     "t": "regulatory_spec_links",
+     "rls": true
+    },
+    {
+     "t": "requesters",
+     "rls": true
+    },
+    {
+     "t": "resource_alerts",
+     "rls": true
+    },
+    {
+     "t": "resource_status_snapshots",
+     "rls": true
+    },
+    {
+     "t": "result_list_values",
+     "rls": true
+    },
+    {
+     "t": "result_reviews",
+     "rls": true
+    },
+    {
+     "t": "role_permissions",
+     "rls": true
+    },
+    {
+     "t": "roles",
+     "rls": true
+    },
+    {
+     "t": "run_documents",
+     "rls": true
+    },
+    {
+     "t": "sample_aliquots",
+     "rls": true
+    },
+    {
+     "t": "sample_containers",
+     "rls": true
+    },
+    {
+     "t": "sample_evidence_links",
+     "rls": true
+    },
+    {
+     "t": "sample_movements",
+     "rls": true
+    },
+    {
+     "t": "samples",
+     "rls": true
+    },
+    {
+     "t": "sites",
+     "rls": true
+    },
+    {
+     "t": "specification_limits",
+     "rls": true
+    },
+    {
+     "t": "specification_versions",
+     "rls": true
+    },
+    {
+     "t": "specifications",
+     "rls": true
+    },
+    {
+     "t": "stability_chambers",
+     "rls": true
+    },
+    {
+     "t": "stability_conditions",
+     "rls": true
+    },
+    {
+     "t": "stability_protocols",
+     "rls": true
+    },
+    {
+     "t": "stability_studies",
+     "rls": true
+    },
+    {
+     "t": "stability_timepoints",
+     "rls": true
+    },
+    {
+     "t": "standard_lots",
+     "rls": true
+    },
+    {
+     "t": "sync_audit_events",
+     "rls": true
+    },
+    {
+     "t": "sync_conflicts",
+     "rls": true
+    },
+    {
+     "t": "sync_devices",
+     "rls": true
+    },
+    {
+     "t": "sync_queue_items",
+     "rls": true
+    },
+    {
+     "t": "system_settings",
+     "rls": true
+    },
+    {
+     "t": "test_assignments",
+     "rls": true
+    },
+    {
+     "t": "test_definitions",
+     "rls": true
+    },
+    {
+     "t": "test_methods",
+     "rls": true
+    },
+    {
+     "t": "test_requests",
+     "rls": true
+    },
+    {
+     "t": "test_results",
+     "rls": true
+    },
+    {
+     "t": "test_runs",
+     "rls": true
+    },
+    {
+     "t": "training_courses",
+     "rls": true
+    },
+    {
+     "t": "training_records",
+     "rls": true
+    },
+    {
+     "t": "units_of_measure",
+     "rls": true
+    },
+    {
+     "t": "user_roles",
+     "rls": true
+    },
+    {
+     "t": "users",
+     "rls": true
+    },
+    {
+     "t": "validation_deviations",
+     "rls": true
+    },
+    {
+     "t": "validation_documents",
+     "rls": true
+    },
+    {
+     "t": "validation_evidence",
+     "rls": true
+    },
+    {
+     "t": "validation_projects",
+     "rls": true
+    },
+    {
+     "t": "validation_requirements",
+     "rls": true
+    },
+    {
+     "t": "validation_risk_assessments",
+     "rls": true
+    },
+    {
+     "t": "validation_tests",
+     "rls": true
+    },
+    {
+     "t": "validation_trace_links",
+     "rls": true
+    },
+    {
+     "t": "wave4_controls",
+     "rls": true
+    },
+    {
+     "t": "workflow_definitions",
+     "rls": true
+    },
+    {
+     "t": "workflow_instances",
+     "rls": true
+    },
+    {
+     "t": "workflow_tasks",
+     "rls": true
+    }
+   ]
+  },
+  "grants_anon_auth_on_w5_area": {
+   "http": 201,
+   "rows": [
+    {
+     "grantee": "authenticated",
+     "table_name": "audit_events",
+     "privs": "SELECT"
+    },
+    {
+     "grantee": "authenticated",
+     "table_name": "departments",
+     "privs": "SELECT"
+    },
+    {
+     "grantee": "authenticated",
+     "table_name": "locations",
+     "privs": "SELECT"
+    },
+    {
+     "grantee": "authenticated",
+     "table_name": "notifications",
+     "privs": "SELECT"
+    },
+    {
+     "grantee": "authenticated",
+     "table_name": "permissions",
+     "privs": "SELECT"
+    },
+    {
+     "grantee": "authenticated",
+     "table_name": "role_permissions",
+     "privs": "SELECT"
+    },
+    {
+     "grantee": "authenticated",
+     "table_name": "roles",
+     "privs": "SELECT"
+    },
+    {
+     "grantee": "authenticated",
+     "table_name": "sites",
+     "privs": "SELECT"
+    },
+    {
+     "grantee": "authenticated",
+     "table_name": "user_roles",
+     "privs": "SELECT"
+    },
+    {
+     "grantee": "authenticated",
+     "table_name": "users",
+     "privs": "SELECT"
+    },
+    {
+     "grantee": "authenticated",
+     "table_name": "workflow_definitions",
+     "privs": "SELECT"
+    },
+    {
+     "grantee": "authenticated",
+     "table_name": "workflow_instances",
+     "privs": "SELECT"
+    },
+    {
+     "grantee": "authenticated",
+     "table_name": "workflow_tasks",
+     "privs": "SELECT"
+    }
+   ]
+  },
+  "audit_events_policies": {
+   "http": 201,
+   "rows": [
+    {
+     "policyname": "audit_events_read_superadmin",
+     "cmd": "SELECT",
+     "roles": "{authenticated}",
+     "qual": "has_role('SUPER_ADMIN'::text)"
+    }
+   ]
+  },
+  "system_settings_locked": {
+   "http": 201,
+   "rows": [
+    {
+     "setting_key": "backup.rpo_rto_targets",
+     "is_locked_baseline": true
+    },
+    {
+     "setting_key": "offline.prohibited_operations",
+     "is_locked_baseline": true
+    },
+    {
+     "setting_key": "security.baseline_controls",
+     "is_locked_baseline": true
+    }
+   ]
+  },
+  "absent_candidate_tables": {
+   "http": 201,
+   "rows": [
+    {
+     "n": "backup_runs"
+    },
+    {
+     "n": "backup_restore_tests"
+    },
+    {
+     "n": "feature_flags"
+    },
+    {
+     "n": "document_versions"
+    },
+    {
+     "n": "document_reviews"
+    },
+    {
+     "n": "sop_assignments"
+    },
+    {
+     "n": "import_jobs"
+    },
+    {
+     "n": "export_jobs"
+    },
+    {
+     "n": "user_sessions"
+    },
+    {
+     "n": "login_history"
+    },
+    {
+     "n": "security_settings"
+    },
+    {
+     "n": "monitoring_snapshots"
+    }
+   ]
+  },
+  "public_function_count": {
+   "http": 201,
+   "rows": [
+    {
+     "n": 179
+    }
+   ]
+  }
+ }
+}

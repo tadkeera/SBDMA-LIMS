@@ -1,3 +1,14 @@
+## Wave 5 · STATION 5A-0 (planning only) · branch `staging/wave-5` · DEC-93 · STOPPED before 5A (0044)
+
+- **Base:** `origin/main` = `bde3718` (owner PR #3). Contains the full Wave 4 final close (DEC-92).
+- **Correction:** the earlier merge `13871b2` was made from a stale ref and lacked the DEC-92 docs and the merge-status note. PR #3 (`bde3718`) supplied them. Docs only, no code difference.
+- **Main production:** `dpl_J9277RuZLpAmXigvRgidvyiRPn21` (`13871b2`) CANCELED by the Ignored Build Step. Kept as-is per DEC-93 option (c). No manual production deploy.
+- **Wave 5 scope:** 21 screens (M15 12, M22 4, M23 2, M24 3). Cumulative 140 of 173. Remaining 33 = W6 (M17–M21).
+- **Docs:** `docs/WAVE5_PLAN.md`, `docs/WAVE5_5A0_GAP_NOTE.md`. Evidence: `tests/evidence/w5-5a0/db_readonly_inspection.json`. Tool: `tools/w5_5a0_readonly_inspect.py` (SELECT only).
+- **Key findings:** audit read path conflicts with DEC-35 (G-5A-01); `users`, `roles`, `permissions`, `user_roles`, `role_permissions` have no audit trigger (G-5A-02); no write functions exist for M15, M22 to M24 (G-5A-03); AT-14 and AT-34 depend on free-plan limits and on W6 pages (G-5A-06).
+- **Owner decisions needed before 5A:** plan §6.1 to §6.5. Migration `0044` not written.
+- **Stop point:** 5A-0 closed, awaiting owner review of the plan and decisions. No Wave 5 code or migration.
+
 # Session handoff (SBDMA-LIMS, Wave 2)
 
 ## Wave 4 · FINAL CLOSE (M11, M12, M14) · APPROVED (DEC-92) · merge to main authorised · QA_SignOff: (empty, DEC-49)
