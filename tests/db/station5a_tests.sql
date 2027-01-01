@@ -243,10 +243,10 @@ begin
   insert into s5a_results values ('S5A-40', 'DEC-67: zero direct grants on the 9 new tables for anon, authenticated, PUBLIC', v_n = 0, 'grants=' || v_n);
 
   select count(*) into v_n from pg_trigger tg where tg.tgname = 'trg_w5_audit' and not tg.tgisinternal;
-  insert into s5a_results values ('S5A-41', 'G-5A-02 / DEC-14: audit trigger on 9 existing admin tables and 9 new tables (18)', v_n = 18, 'audit_triggers=' || v_n);
+  insert into s5a_results values ('S5A-41', 'G-5A-02 / DEC-14: audit trigger on 9 existing admin tables and 9 new tables (18) plus ai_pdf_extractions from 0049 (19)', v_n = 19, 'audit_triggers=' || v_n);
 
   select count(*) into v_n from pg_trigger tg where tg.tgname = 'trg_no_physical_delete' and not tg.tgisinternal;
-  insert into s5a_results values ('S5A-42', 'DEC-09: physical delete guard on the 9 new tables', v_n = 9, 'delete_guards=' || v_n);
+  insert into s5a_results values ('S5A-42', 'DEC-09: physical delete guard on the 9 new tables plus ai_pdf_extractions from 0049 (10)', v_n = 10, 'delete_guards=' || v_n);
 
   select count(*) into v_n from public.system_settings where is_locked_baseline;
   insert into s5a_results values ('S5A-43', 'G-5A-05: three locked baseline settings still present and unchanged in count', v_n = 3, 'locked=' || v_n);

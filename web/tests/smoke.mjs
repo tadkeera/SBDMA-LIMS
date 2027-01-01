@@ -91,8 +91,8 @@ r = await get("/ar/dashboard/pages", adminCookie);
 const idCount = (r.body.match(/data-page-id="PG-|data-page-id="ADD-|data-page-id="[A-Z]+-/g) ?? []).length;
 record("T-APP-12", "page index lists all 173 Page IDs from the inventory", r.status === 200 && idCount === 173, `status ${r.status} rows=${idCount}`);
 
-r = await get("/ar/dashboard/pages/PG-AUTH-LOGIN", analystCookie);
-record("T-APP-13", "page detail renders for a Page ID (structure only, status SPECIFIED)", r.status === 200 && r.body.includes("SPECIFIED (ID only)") && r.body.includes("PG-AUTH-LOGIN"), `status ${r.status}`);
+r = await get("/ar/dashboard/pages/PG-REG-SOURCES", analystCookie);
+record("T-APP-13", "page detail renders for a Page ID (structure only, status SPECIFIED)", r.status === 200 && r.body.includes("SPECIFIED (ID only)") && r.body.includes("PG-REG-SOURCES"), `status ${r.status}`);
 
 r = await get("/ar/dashboard/pages/PG-DOES-NOT-EXIST", analystCookie);
 record("T-APP-14", "unknown Page ID returns 404", r.status === 404, `status ${r.status}`);

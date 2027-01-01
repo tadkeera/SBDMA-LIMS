@@ -14,7 +14,7 @@ export default async function SessionsPage({ searchParams }: { searchParams: Pro
     supa.auth.getUser(),
     supa.rpc("wf_list_sync_devices", { p_limit: 100 }), // DEC-67: read via EXECUTE-only function (0048)
   ]);
-  const devices = dev.data ?? [];
+  const devices = (dev.data ?? []) as { device_fingerprint: string; status: string; last_seen_at: string; registered_at: string }[];
   return (
     <Frame g={g}>
       {ended && <div className="state card" role="status">{T(lang, "تم إنهاء الجلسات الأخرى.", "Other sessions ended.")}</div>}

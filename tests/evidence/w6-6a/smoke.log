@@ -1,0 +1,35 @@
+PASS T-APP-01 login page renders (Arabic default, RTL) - status 200
+PASS T-APP-02 English switch renders LTR - status 200
+PASS T-APP-03 anonymous /dashboard redirects to /login - status 307 -> /ar/auth/login
+PASS T-APP-04 anonymous /dashboard/rbac redirects to /login - status 307
+PASS T-APP-05 super admin session reaches dashboard with demo banner - status 200
+PASS T-APP-06 samples search returns synthetic sample DEMO-S-0001 (result cell) - status 200
+PASS T-APP-07 RBAC matrix shows 13 roles and approve column for admin - status 200
+PASS T-APP-08 analyst is denied the RBAC screen (no admin permission) - status 200
+PASS T-APP-09 analyst sees assigned sample SMP-2026-00510 and not unassigned DEMO-S-0001 (DEC-68) - status 200 assigned=true unassigned_visible=false
+PASS T-APP-11 QA officer is denied the RBAC screen (Super Administrator only) - status 200
+PASS T-APP-12 page index lists all 173 Page IDs from the inventory - status 200 rows=173
+PASS T-APP-13 page detail renders for a Page ID (structure only, status SPECIFIED) - status 200
+PASS T-APP-14 unknown Page ID returns 404 - status 404
+PASS T-APP-15 anonymous page index redirects to /login - status 307
+PASS T-APP-16 analyst dashboard shows sample KPI and no admin-only KPI - status 200
+PASS T-APP-17 service-role key only in lib/server/wf4.ts, which imports server-only; no reference in components (DEC-86/DEC-87) - lib/server/wf4.ts; server-only guard true; component importers none
+PASS T-APP-18 super admin opens the audit trail with rows - status 200
+PASS T-APP-19 analyst is denied the audit trail - status 200
+PASS T-APP-20 analyst opens notifications (own only, may be empty) - status 200
+PASS T-APP-21 unknown module returns 404 - status 404
+PASS T-APP-22 settings are denied to analyst - status 200
+PASS T-APP-23 settings show read-only info and 'service key not used' - status 200
+PASS T-APP-24 super admin dashboard shows role workspace with module links - status 200
+PASS T-APP-25 lab review page lists pending items (10), none marked confirmed - status 200 pending=24
+PASS T-APP-26 anonymous lab review page redirects to /login and shows no items - status 307
+PASS T-APP-10 service role key is not present in served HTML
+PASS T-W2-01 manufacturers page is forbidden for analyst (BR-15) - status 200
+PASS T-W2-02 importers and requesters page is forbidden for analyst - status 200
+PASS T-W2-03 product catalogue for analyst has no manufacturer_id or manufacturer column - status 200
+PASS T-W2-04 product-test matrix is forbidden for analyst - status 200
+PASS T-W2-05 importer page has no delete control (soft disable only) - status 200
+PASS T-W2-06 department directory is readable (view for all roles) - status 200
+PASS T-W2-07 anonymous product catalogue redirects to login - status 307
+
+33/33 passed

@@ -9,6 +9,17 @@
 
 ---
 
+## Wave 6 · 6A PARTIAL (gates green for delivered scope, not closed) · Directive 37
+
+- **Owner file (37):** close 6A and push. **Not done as asked:** 6A is not closed. The M17, M19, M20 and M21 function sets and the M18 engine are not built (see `docs/WAVE6_6A_REPORT.md` §4). Delivered scope is complete and gated.
+- **Migrations applied live (SBDMA-LIMS `fuibcbzujdhrbwrnkzxu`), each dry-run first in BEGIN/ROLLBACK:** `0048` (samples CHECK, DEC-67 revoke and repoint), `0049` (`ai_pdf_extractions`, AI output gate, offline gate, SoD triggers), `0050` (sync devices visible to QA_OFFICER and AUDITOR). Logs in `tests/evidence/w6-6a/`.
+- **Gates (local, on the delivered commit):** `tsc --noEmit` exit 0; `next build` exit 0; smoke 33/33; secret scan 0 hits; `run_db_suites.py` 0 FAIL (`station6a` 21/21; `oq_db_checks` 36 PASS, 0 FAIL, 9 SKIPPED as before); AT-33 PASS (3 of 3); `derived_roles_no_approve_sign` PASS.
+- **Test-expectation changes (disclosed):** `station5a` S5A-41 and S5A-42 expected counts 18→19 and 9→10 (adds `ai_pdf_extractions`). `smoke.mjs` T-APP-13 retargeted from PG-AUTH-LOGIN (now IMPLEMENTED after 6A-0 reconciliation) to PG-REG-SOURCES (still SPECIFIED).
+- **Not pushed to Vercel at record time:** the three repointed screens need this push to work again on a deployment (the live revoke already took effect on the database).
+- **Not in the migration ledger:** `supabase_migrations.schema_migrations` does not list `0048`–`0050`. Recorded in the evidence logs only.
+- **Flagged, not changed:** `analyst_capacity_snapshots` and `bottleneck_observations` keep direct SELECT for `authenticated` and are read by `dash/workload`. They are outside the M17–M21 list.
+- **Next:** build the remaining 6A function sets (M17, M19, M20, M21, M18 engine), then re-run gates and decide closure. 6B not started.
+
 ## Wave 5 · FINAL CLOSE APPROVED (DEC-100) · Directive 34 · merge to main authorised
 
 - **Owner file (34):** Wave 5 close approved. Manifest option 2 chosen (retag of verified W1–W3 screens, executed in 6A-0 on `staging/wave-6`). `GAP-W5-0046-LOG` accepted as historical. Ten pre-production blockers approved.
