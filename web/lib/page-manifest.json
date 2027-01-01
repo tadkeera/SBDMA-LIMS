@@ -4,280 +4,280 @@
   "name": "Login",
   "module": "CC",
   "route": "/[locale]/auth/login",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 1, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-AUTH-RECOVERY",
   "name": "Password Recovery",
   "module": "CC",
   "route": "/[locale]/auth/recovery",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 1, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-USER-PROFILE",
   "name": "User Profile",
   "module": "CC",
   "route": "/[locale]/user/profile",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 1, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-AUTH-SESSIONS",
   "name": "Session/Device Management",
   "module": "CC",
   "route": "/[locale]/auth/sessions",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 1, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-AUTH-LANG",
   "name": "Language Selection",
   "module": "CC",
   "route": "/[locale]/auth/lang",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 1, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-DASH-EXEC",
   "name": "Executive Dashboard",
   "module": "M01",
   "route": "/[locale]/dash/exec",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 1, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-DASH-KPI",
   "name": "KPI Drill-down",
   "module": "M01",
   "route": "/[locale]/dash/kpi",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 1, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-DASH-DEPT",
   "name": "Department Performance",
   "module": "M01",
   "route": "/[locale]/dash/dept",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 1, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-DASH-OOS",
   "name": "OOS Overview",
   "module": "M01",
   "route": "/[locale]/dash/oos",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 1, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-DASH-WORKLOAD",
   "name": "Workload & TAT",
   "module": "M01",
   "route": "/[locale]/dash/workload",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 1, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-SMP-REGISTER",
   "name": "Sample Register",
   "module": "M02",
   "route": "/[locale]/smp/register",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 1, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-SMP-REQ-LIST",
   "name": "Request List",
   "module": "M02",
   "route": "/[locale]/smp/req-list",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 1, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-SMP-REQ-NEW",
   "name": "Create Request",
   "module": "M02",
   "route": "/[locale]/smp/req-new",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 1, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-SMP-INTAKE",
   "name": "Sample Intake",
   "module": "M02",
   "route": "/[locale]/smp/intake",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 1, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-SMP-ACCESSION",
   "name": "Accessioning",
   "module": "M02",
   "route": "/[locale]/smp/accession",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 1, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-SMP-DETAIL",
   "name": "Sample Details",
   "module": "M02",
   "route": "/[locale]/smp/detail",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 1, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-SMP-TIMELINE",
   "name": "Sample Timeline",
   "module": "M02",
   "route": "/[locale]/smp/timeline",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 1, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-SMP-MOVEMENT",
   "name": "Sample Movement",
   "module": "M02",
   "route": "/[locale]/smp/movement",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 1, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-SMP-COC",
   "name": "Chain of Custody",
   "module": "M16",
   "route": "/[locale]/smp/coc",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 1, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-SMP-LOCATIONS",
   "name": "Storage Locations",
   "module": "M02",
   "route": "/[locale]/smp/locations",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 1, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-SMP-REJECT",
   "name": "Rejection / Hold",
   "module": "M02",
   "route": "/[locale]/smp/reject",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 1, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-SMP-ALIQUOTS",
   "name": "Aliquot Management",
   "module": "M02",
   "route": "/[locale]/smp/aliquots",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 1, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-SMP-QR",
   "name": "QR / Barcode",
   "module": "M02",
   "route": "/[locale]/smp/qr",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 1, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-PRD-CATALOG",
   "name": "Product Catalog",
   "module": "M03",
   "route": "/[locale]/prd/catalog",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-PRD-DETAIL",
   "name": "Product Details",
   "module": "M03",
   "route": "/[locale]/prd/detail",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-PRD-MANUF",
   "name": "Manufacturers",
   "module": "M03",
   "route": "/[locale]/prd/manuf",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-PRD-IMPORT",
   "name": "Importers / Requesters",
   "module": "M03",
   "route": "/[locale]/prd/import",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-PRD-FORMS",
   "name": "Pharmaceutical Forms",
   "module": "M03",
   "route": "/[locale]/prd/forms",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-PRD-BATCH",
   "name": "Batches",
   "module": "M03",
   "route": "/[locale]/prd/batch",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-PRD-TEST-MATRIX",
   "name": "Product-Test Matrix",
   "module": "M03",
   "route": "/[locale]/prd/test-matrix",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-DEPT-DIR",
   "name": "Department Directory",
   "module": "M04",
   "route": "/[locale]/dept/dir",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-DEPT-DASH",
   "name": "Department Dashboard",
   "module": "M04",
   "route": "/[locale]/dept/dash",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-DEPT-QUEUE",
   "name": "Department Work Queue",
   "module": "M04",
   "route": "/[locale]/dept/queue",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-DEPT-CONFIG",
   "name": "Department Configuration",
   "module": "M04",
   "route": "/[locale]/dept/config",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-TST-CATALOG",
   "name": "Test Catalog",
   "module": "M05",
   "route": "/[locale]/tst/catalog",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-TST-DETAIL",
   "name": "Test Details",
   "module": "M05",
   "route": "/[locale]/tst/detail",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-TST-PARAMS",
   "name": "Test Parameters",
   "module": "M05",
   "route": "/[locale]/tst/params",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-TST-METHODS",
   "name": "Test Methods",
   "module": "M05",
   "route": "/[locale]/tst/methods",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-TST-METHOD-VERSIONS",
   "name": "Method Versions",
   "module": "M05",
   "route": "/[locale]/tst/method-versions",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-TST-SOP",
   "name": "SOP Link",
   "module": "M05",
   "route": "/[locale]/tst/sop",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-TST-SPECS",
@@ -298,21 +298,21 @@
   "name": "Test Assignment",
   "module": "M05",
   "route": "/[locale]/tst/assign",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-TST-SCHEDULE",
   "name": "Scheduling",
   "module": "M05",
   "route": "/[locale]/tst/schedule",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-TST-QUEUE",
   "name": "Assignment Queue",
   "module": "M05",
   "route": "/[locale]/tst/queue",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-SPEC-LIB",
@@ -375,126 +375,126 @@
   "name": "My Tasks",
   "module": "M10",
   "route": "/[locale]/les/my-work",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-LES-ASSIGNED",
   "name": "Assigned Samples",
   "module": "M10",
   "route": "/[locale]/les/assigned",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-LES-RUN",
   "name": "Test Run Workspace",
   "module": "M10",
   "route": "/[locale]/les/run",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-LES-STEPS",
   "name": "LES Steps",
   "module": "M10",
   "route": "/[locale]/les/steps",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-LES-ELN",
   "name": "ELN Notebook",
   "module": "M10",
   "route": "/[locale]/les/eln",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-LES-RESULTS",
   "name": "Result Entry",
   "module": "M10",
   "route": "/[locale]/les/results",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-LES-RAW",
   "name": "Raw Data Upload",
   "module": "M10",
   "route": "/[locale]/les/raw",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-LES-QC",
   "name": "QC Entry",
   "module": "M10",
   "route": "/[locale]/les/qc",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-LES-DEVIATION",
   "name": "Deviation Capture",
   "module": "M10",
   "route": "/[locale]/les/deviation",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-LES-HISTORY",
   "name": "Testing History",
   "module": "M10",
   "route": "/[locale]/les/history",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-QLT-QC",
   "name": "QC Dashboard",
   "module": "M06",
   "route": "/[locale]/qlt/qc",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-QLT-OOS",
   "name": "OOS/OOT Register",
   "module": "M06",
   "route": "/[locale]/qlt/oos",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-QLT-OOS-INV",
   "name": "OOS Investigation",
   "module": "M06",
   "route": "/[locale]/qlt/oos-inv",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-QLT-ROOT",
   "name": "Root Cause",
   "module": "M06",
   "route": "/[locale]/qlt/root",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-QLT-ACTIONS",
   "name": "Investigation Actions",
   "module": "M06",
   "route": "/[locale]/qlt/actions",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-QLT-DEV",
   "name": "Deviations",
   "module": "M06",
   "route": "/[locale]/qlt/dev",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-QLT-CAPA",
   "name": "CAPA Register",
   "module": "M06",
   "route": "/[locale]/qlt/capa",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-QLT-CAPA-EFF",
   "name": "CAPA Effectiveness",
   "module": "M06",
   "route": "/[locale]/qlt/capa-eff",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-QLT-QA-REVIEW",
@@ -508,35 +508,35 @@
   "name": "Instrument Register",
   "module": "M07",
   "route": "/[locale]/res/instruments",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-RES-PROFILE",
   "name": "Instrument Profile",
   "module": "M07",
   "route": "/[locale]/res/profile",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-RES-CAL-SCHED",
   "name": "Calibration Schedule",
   "module": "M07",
   "route": "/[locale]/res/cal-sched",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-RES-CALIBRATION",
   "name": "Calibration Records",
   "module": "M07",
   "route": "/[locale]/res/calibration",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-RES-MAINT",
   "name": "Maintenance Work Orders",
   "module": "M07",
   "route": "/[locale]/res/maint",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-RES-USAGE",
@@ -550,147 +550,147 @@
   "name": "Qualification Status",
   "module": "M07",
   "route": "/[locale]/res/qual",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-RES-REAGENT-CAT",
   "name": "Reagent Catalog",
   "module": "M08",
   "route": "/[locale]/res/reagent-cat",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-RES-REAGENT-LOTS",
   "name": "Reagent Lots",
   "module": "M08",
   "route": "/[locale]/res/reagent-lots",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-RES-STD-CAT",
   "name": "Reference Standards",
   "module": "M08",
   "route": "/[locale]/res/std-cat",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-RES-STD-LOTS",
   "name": "Standard Lots",
   "module": "M08",
   "route": "/[locale]/res/std-lots",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-RES-STOCK",
   "name": "Inventory Balance",
   "module": "M08",
   "route": "/[locale]/res/stock",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-RES-RECEIPT",
   "name": "Receipt",
   "module": "M08",
   "route": "/[locale]/res/receipt",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-RES-ISSUE",
   "name": "Issue / Consumption",
   "module": "M08",
   "route": "/[locale]/res/issue",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-RES-EXPIRY",
   "name": "Expiry Alerts",
   "module": "M08",
   "route": "/[locale]/res/expiry",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-RES-SDS",
   "name": "SDS",
   "module": "M08",
   "route": "/[locale]/res/sds",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-RES-COLUMNS",
   "name": "Chromatography Columns",
   "module": "M07",
   "route": "/[locale]/res/columns",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-RES-COLUMN-USAGE",
   "name": "Column Usage",
   "module": "M07",
   "route": "/[locale]/res/column-usage",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-STB-PROTOCOLS",
   "name": "Stability Protocols",
   "module": "M09",
   "route": "/[locale]/stb/protocols",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-STB-STUDIES",
   "name": "Studies",
   "module": "M09",
   "route": "/[locale]/stb/studies",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-STB-BATCHES",
   "name": "Batches",
   "module": "M09",
   "route": "/[locale]/stb/batches",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-STB-CHAMBERS",
   "name": "Chambers / Conditions",
   "module": "M09",
   "route": "/[locale]/stb/chambers",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-STB-TIMEPOINTS",
   "name": "Timepoints",
   "module": "M09",
   "route": "/[locale]/stb/timepoints",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-STB-SCHEDULE",
   "name": "Scheduled Tests",
   "module": "M09",
   "route": "/[locale]/stb/schedule",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-STB-RESULTS",
   "name": "Stability Results",
   "module": "M09",
   "route": "/[locale]/stb/results",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-STB-TRENDS",
   "name": "Trend Charts",
   "module": "M09",
   "route": "/[locale]/stb/trends",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-STB-REPORTS",
   "name": "Stability Reports",
   "module": "M09",
   "route": "/[locale]/stb/reports",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 3, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-REV-INBOX",
@@ -753,42 +753,42 @@
   "name": "Training Matrix",
   "module": "M13",
   "route": "/[locale]/trn/matrix",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-TRN-COURSES",
   "name": "Training Courses",
   "module": "M13",
   "route": "/[locale]/trn/courses",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-TRN-COMPETENCY",
   "name": "Analyst Competency",
   "module": "M13",
   "route": "/[locale]/trn/competency",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-TRN-METHOD-AUTH",
   "name": "Method Authorization",
   "module": "M13",
   "route": "/[locale]/trn/method-auth",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-TRN-INST-AUTH",
   "name": "Instrument Authorization",
   "module": "M13",
   "route": "/[locale]/trn/inst-auth",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-TRN-EXPIRY",
   "name": "Expiry / Recertification",
   "module": "M13",
   "route": "/[locale]/trn/expiry",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 2, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-RPT-INTAKE",
@@ -865,7 +865,7 @@
   "name": "Report: Custody",
   "module": "M16",
   "route": "/[locale]/rpt/custody",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Wave 1, file-verified in 6A-0; no station record, not browser-tested in this audit)"
  },
  {
   "id": "PG-RPT-AUDIT",
