@@ -7,6 +7,7 @@
 - **New gaps:** GAP-5C3-IMPORT-SAMPLES-DB (DB check omits `samples`), GAP-5C3-LAB-DIRECTOR-M24 (D-5C3-1, owner decision), GAP-5C3-DEPT-MANAGER-POSITIVE (positive manager case not browser-tested).
 - **AT status:** AT-10 not PASS until the unified Wave 5 close. AT-14 and AT-34 PARTIAL until Wave 6.
 - **Stop point:** the unified Wave 5 close has not started. Waiting for owner review of `docs/WAVE5_5C3_REPORT.md`.
+- **Delivery:** code `322d273` pushed to `staging/wave-5`. Vercel preview `dpl_98fohkbbhqp32D2Dqaiv1naPv867` READY.
 
 ## Wave 5 · STATION 5C-2 EXECUTED (DEC-97) · M22 and M23 UI · STOPPED before 5C-3
 

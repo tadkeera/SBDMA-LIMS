@@ -114,4 +114,6 @@ Refused probes created no rows. The DB suite runs inside rollback blocks and lea
 ## 8. Delivery
 
 - Branch: `staging/wave-5` only. `main` is not touched.
-- Commit and Vercel READY status: recorded in the final message and in the delivery-record commit.
+- Code commit: `322d273` pushed to `origin/staging/wave-5` (fast-forward from `a8af070`).
+- Vercel preview for `322d273`: `dpl_98fohkbbhqp32D2Dqaiv1naPv867`, **READY** (alias `sbdma-lims-git-staging-wave-5-tadkeeras-projects.vercel.app`).
+- Unified Wave 5 close: not started. `AT-10` stays unmarked.
