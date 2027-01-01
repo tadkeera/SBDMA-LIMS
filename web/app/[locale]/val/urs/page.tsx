@@ -65,11 +65,6 @@ export default function ValUrsPage() {
         ],
         gaps: [
           {
-            id: "GAP-6C3-15",
-            ar: "CSV يذكر AUTH_APPROVER وLAB_DIRECTOR لاعتماد الوثائق، لكن القاعدة (wf6_val_document_approve) تقيّد اعتماد غير VSR بـ QA_OFFICER فقط. الواجهة تتبع القاعدة؛ التفاوت موثّق ولم تُغيَّر الهجرات.",
-            en: "The CSV lists AUTH_APPROVER and LAB_DIRECTOR for approving documents, but the database (wf6_val_document_approve) allows only QA_OFFICER for non-VSR documents. The UI follows the database; the difference is recorded and no migration was changed.",
-          },
-          {
             id: "GAP-6C3-02",
             ar: "تعديل URS بعد الاعتماد يُرفض بقاعدة القاعدة (DOCUMENT_APPROVED_IMMUTABLE)، لكن لا يوجد مسار واجهة مرتبط بـ Change Control (AT-28).",
             en: "Editing a URS after approval is refused by the database (DOCUMENT_APPROVED_IMMUTABLE), but there is no UI path tied to Change Control (AT-28).",

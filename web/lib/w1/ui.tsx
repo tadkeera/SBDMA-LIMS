@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import LangSwitch from "@/components/LangSwitch";
-import { signOut } from "@/lib/actions";
+import { SignOutForm } from "@/components/w6/SignOutForm";
 import type { Lang } from "@/lib/i18n";
 import type { SessionUser } from "@/lib/session";
 import { W1_PAGES, type W1Page } from "./pages";
@@ -74,9 +74,9 @@ export function Shell({ lang, user, active, children }: { lang: Lang; user: Sess
             <div className="actions">
               <LangSwitch current={lang} />
               {user && (
-                <form action={signOut}>
+                <SignOutForm>
                   <button className="btn" type="submit">{lang === "ar" ? "تسجيل الخروج" : "Sign out"}</button>
-                </form>
+                </SignOutForm>
               )}
             </div>
           </header>

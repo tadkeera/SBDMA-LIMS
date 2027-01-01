@@ -13,7 +13,6 @@ export default async function OffDraftsPage() {
     <Frame g={g}>
       <BlockedOffline lang={lang} />
       <DraftsPanel lang={lang} />
-      <Gap lang={lang} id="GAP-6C2-06" ar="قاعدة السياسة الحية موجودة لـ ANALYST (RECORD_NOTE) فقط؛ RECEPTION_OFFICER يُرفض إرسال مسوداته بـ OFFLINE_POLICY_NOT_ALLOWED." en="The live policy rule covers ANALYST (RECORD_NOTE) only; RECEPTION_OFFICER drafts are refused with OFFLINE_POLICY_NOT_ALLOWED." />
     </Frame>
   );
 }

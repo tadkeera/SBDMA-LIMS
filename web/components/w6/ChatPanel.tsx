@@ -57,7 +57,7 @@ export default function ChatPanel({ lang }: Props) {
         ...l,
         { kind: "user", text: q },
         { kind: "system", text: `${ar ? st.ar : st.en} ${ar ? "عدد الاستشهادات" : "Citations"}: ${d.citations ?? 0}.` },
-        { kind: "system", text: ar ? "نص الإجابة غير متاح في واجهة 6B (GAP-6C1-ANSWER-TEXT)." : "Answer text is not returned by the 6B API (GAP-6C1-ANSWER-TEXT)." },
+        ...(typeof (d as { answer?: unknown }).answer === "string" ? [{ kind: "system" as const, text: `${ar ? "الإجابة المحلية (حتمية، لا تُحفظ):" : "Local answer (deterministic, not saved):"} ${(d as { answer: string }).answer}` }] : []),
       ]);
     } else setLog((l) => [...l, { kind: "user", text: q }, { kind: "error", text: refusalText(lang, r.code ?? "", r.status) }]);
   }

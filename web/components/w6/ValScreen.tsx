@@ -53,15 +53,15 @@ export type ValScreenConfig = {
 export const R = {
   projectSave: ["QA_OFFICER", "SUPER_ADMIN"],
   docSave: ["DEPT_MANAGER", "LAB_DIRECTOR", "QA_OFFICER", "SUPER_ADMIN"],
-  // Non-VSR documents (URS, FS, DS): the database guard is QA_OFFICER only (wf6_val_document_approve). CSV lists more; see GAP-6C3-15.
-  docApprove: ["QA_OFFICER"],
+  // Non-VSR documents (URS, FS, DS): the database guard of wf6_val_document_approve (6D-FIX, GAP-6C3-15). Self-approval is refused.
+  docApprove: ["QA_OFFICER", "AUTH_APPROVER", "LAB_DIRECTOR"],
   reqSave: ["DEPT_MANAGER", "LAB_DIRECTOR", "QA_OFFICER", "SUPER_ADMIN"],
   riskSave: ["DEPT_MANAGER", "QA_OFFICER", "SUPER_ADMIN"],
   riskApprove: ["QA_OFFICER"],
   traceAdd: ["QA_OFFICER", "SUPER_ADMIN"],
   testSave: ["ANALYST", "TECH_REVIEWER", "AUTH_APPROVER", "DEPT_MANAGER", "QA_OFFICER", "SUPER_ADMIN"],
   testApprove: ["AUTH_APPROVER", "QA_OFFICER"],
-  evidence: ["ANALYST", "TECH_REVIEWER", "AUTH_APPROVER", "DEPT_MANAGER", "QA_OFFICER", "SUPER_ADMIN"],
+  evidence: ["ANALYST", "TECH_REVIEWER", "AUTH_APPROVER", "DEPT_MANAGER", "LAB_DIRECTOR", "QA_OFFICER", "SUPER_ADMIN"],
   deviationRecord: ["ANALYST", "TECH_REVIEWER", "AUTH_APPROVER", "DEPT_MANAGER", "QA_OFFICER", "SUPER_ADMIN"],
   deviationDispo: ["QA_OFFICER"],
   changeSubmit: ["SUPER_ADMIN", "DEPT_MANAGER", "QA_OFFICER"],

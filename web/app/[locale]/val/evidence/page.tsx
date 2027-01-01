@@ -1,7 +1,7 @@
 import ValScreen, { API, R, EVIDENCE_FIELDS, ID_COL } from "@/components/w6/ValScreen";
 
 // PG-VAL-EVIDENCE (M21, Station 6C-3). Evidence is append-only (DEC-09). file_id must reference a real row in documents (FK).
-// The document list comes from the existing read route /api/v1/wf5/documents, so a valid file_id can be picked.
+// The file list comes from /api/v1/wf6/validation/files (6D-FIX, GAP-6C3-17), so LAB_DIRECTOR can pick a valid file_id.
 export default function ValEvidencePage() {
   return (
     <ValScreen
@@ -22,8 +22,8 @@ export default function ValEvidencePage() {
             ],
           },
           {
-            title: { ar: "ملفات documents المتاحة", en: "Available files in documents" },
-            endpoint: "/api/v1/wf5/documents",
+            title: { ar: "الملفات المتاحة للتحقق", en: "Files available for validation" },
+            endpoint: "/api/v1/wf6/validation/files",
             empty: { ar: "لا توجد ملفات مسجلة.", en: "No files are registered." },
             cols: [
               { key: "title", label: { ar: "العنوان", en: "Title" } },

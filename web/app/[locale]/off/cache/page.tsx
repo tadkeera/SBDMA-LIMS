@@ -18,7 +18,6 @@ export default async function OffCachePage() {
     <Frame g={g}>
       {!r.ok ? <ErrorState text={T(lang, `تعذر تحميل قواعد الكاش (${r.code}).`, `Could not load cache rules (${r.code}).`)} /> : <CachePanel lang={lang} rows={rows} />}
       <Gap lang={lang} id="GAP-6C2-07" ar="الواجهة تخزن لقطة سياسة الكاش فقط؛ لا يوجد في 6B مسار يعيد بيانات المهام المسندة لتخزينها محلياً." en="The UI stores only the cache policy snapshot; 6B has no route that returns assigned task data to cache." />
-      <Gap lang={lang} id="GAP-6C2-13" ar="مدة max_age مقروءة كثوانٍ؛ تأكيد الوحدة من المالك مطلوب." en="max_age is read as seconds; the owner must confirm the unit." />
     </Frame>
   );
 }

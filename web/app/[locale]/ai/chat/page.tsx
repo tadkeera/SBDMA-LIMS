@@ -2,7 +2,7 @@ import { guard, T } from "@/lib/w1/core";
 import { Frame, Section } from "@/lib/w1/ui";
 import ActionPanel from "@/components/w6/ActionPanel";
 import ChatPanel from "@/components/w6/ChatPanel";
-import { AdvisoryBanner, Gap } from "@/components/w6/Notices";
+import { AdvisoryBanner } from "@/components/w6/Notices";
 
 // PG-AI-CHAT (M18, Station 6C-1). Advisory Q&A through /api/v1/wf6/ai. No external provider. Nothing is saved to a structured table.
 // The output gate panel shows a blocked action refused with a visible message; the refusal is logged in ai_policy_events (PG-AI-FEEDBACK).
@@ -22,7 +22,6 @@ export default async function AiChatPage() {
           note={T(lang, "الإجراءات الاستشارية (SEARCH وSUMMARY وINSIGHT وPDF_EXTRACT) مسموحة. أي إجراء آخر يُرفض ويُسجَّل.", "Advisory actions (SEARCH, SUMMARY, INSIGHT, PDF_EXTRACT) are allowed. Any other action is refused and logged.")}
           fields={[{ name: "action", label: T(lang, "الإجراء", "Action"), type: "select", required: true, dir: "ltr", options: [...["SEARCH", "SUMMARY", "INSIGHT", "PDF_EXTRACT"], ...blocked].map((v) => ({ value: v, label: v })) }]} />
       </Section>
-      <Gap lang={lang} id="GAP-6C1-06" ar="واجهة 6B لا تُرجع نص الإجابة ولا الاستشهادات نفسها، بل الحالة وعددها فقط؛ ولا توجد قائمة بالجلسات السابقة." en="The 6B API does not return answer text or citation rows, only a status and a count; there is no list of earlier sessions." />
     </Frame>
   );
 }

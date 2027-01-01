@@ -138,6 +138,7 @@ export const schemas = {
     idempotency_key: z.string().trim().min(8).max(120), client_version: OPT(40),
     offline: z.boolean().optional().transform((v) => v ?? false),
   }).strict(),
+  aiSearchQuery: z.object({ q: TXT(200) }).strict(),
   offQueueQuery: z.object({ device_id: UUID.optional(), status: TXT(30).optional(), limit: z.coerce.number().int().min(1).max(500).optional() }).strict(),
   offResult: z.object({ outcome: z.enum(["SYNCED", "FAILED_TRANSIENT", "CONFLICT"]), detail: OPT(500), server_version: OPT(80) }).strict(),
   offConflictsQuery: z.object({ status: TXT(30).optional(), limit: z.coerce.number().int().min(1).max(500).optional() }).strict(),

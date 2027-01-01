@@ -5,13 +5,17 @@ import { Gap } from "@/components/w6/Notices";
 import { ConnectionBadge, WipeLocalButton } from "@/components/w6/OfflinePanels";
 import { apiGet, rowsOf } from "@/lib/w1/serverApi";
 
+// GAP-6C2-03 (6D-FIX): SUPER_ADMIN, QA_OFFICER and AUDITOR read all devices (wf_list_sync_devices via /devices/all).
+const ALL_DEVICES = (roles: string[]) => roles.some((r) => ["SUPER_ADMIN", "QA_OFFICER", "AUDITOR"].includes(r));
+
 // PG-OFF-STATUS (M20, Station 6C-2). Reads /api/v1/wf6/offline/devices (the caller's own devices).
 // Register: owner roles. Revoke (AT-26): SUPER_ADMIN, QA_OFFICER (DB guard of wf6_off_revoke_device).
 export default async function OffStatusPage() {
   const g = await guard("/off/status");
   if (!g.ok) return <Frame g={g}>{null}</Frame>;
   const { lang, user } = g;
-  const r = await apiGet<Record<string, unknown>[]>("/api/v1/wf6/offline/devices");
+  const seeAll = ALL_DEVICES(user?.roles ?? []);
+  const r = await apiGet<Record<string, unknown>[]>(seeAll ? "/api/v1/wf6/offline/devices/all" : "/api/v1/wf6/offline/devices");
   const isOwner = hasRole(user, "ANALYST") || hasRole(user, "RECEPTION_OFFICER");
   const canRevoke = hasRole(user, "SUPER_ADMIN") || hasRole(user, "QA_OFFICER");
   return (
@@ -23,7 +27,7 @@ export default async function OffStatusPage() {
           rows={rowsOf(r).map((x) => [
             <code key="i" dir="ltr">{String(x.device_id ?? "—").slice(0, 8)}</code>,
             <span key="f" dir="ltr">{String(x.device_fingerprint ?? "—")}</span>,
-            String(x.device_status ?? "—"),
+            String(x.device_status ?? x.status ?? "—"),
             <span key="r" dir="ltr">{String(x.registered_at ?? "—").slice(0, 19)}</span>,
             <span key="l" dir="ltr">{String(x.last_seen_at ?? "—").slice(0, 19)}</span>,
             <span key="v" dir="ltr">{x.revoked_at ? String(x.revoked_at).slice(0, 19) : "—"}</span>,
@@ -48,7 +52,6 @@ export default async function OffStatusPage() {
       <Section title={T(lang, "مسح محلي", "Local wipe")}>
         <WipeLocalButton lang={lang} />
       </Section>
-      <Gap lang={lang} id="GAP-6C2-03" ar="لا توجد قراءة لكل الأجهزة لـ SUPER_ADMIN وQA_OFFICER وAUDITOR (6B تعرض أجهزة المستخدم فقط)." en="No all-devices read for SUPER_ADMIN, QA_OFFICER or AUDITOR (6B returns only the caller's devices)." />
       <Gap lang={lang} id="GAP-6C2-08" ar="لا يوجد مسح تلقائي عند تسجيل الخروج؛ الزر أعلاه يمسح هذا الجهاز يدوياً فقط." en="No automatic wipe on sign-out; the button above wipes this device manually only." />
     </Frame>
   );

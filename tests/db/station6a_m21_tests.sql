@@ -65,7 +65,7 @@ begin
   exception when others then v_t2 := 'ERR:' || sqlstate; end;
   v_out := v_out || 'S6A-53:' || case when v_t = 'OK' and v_t2 = 'ERR:42501' then 'PASS' else 'FAIL' end || ' [record=' || v_t || ',auditor_dispose=' || v_t2 || '] ';
 
-  -- S6A-54: structure. 26 functions (24 wf6_val_* + 2 helpers). 0 direct grants on the 9 M21 tables (plus change_controls).
+  -- S6A-54: structure. 27 functions (25 wf6_val_* + 2 helpers; wf6_val_file_list added by 0060, DEC-109). 0 direct grants on the 9 M21 tables (plus change_controls).
   -- 0 anon execute on any wf6/w6 function. 0 new tables. trg_w6_no_delete present on all 9 tables.
   execute 'reset role';
   select count(*) into v_n from information_schema.role_table_grants g where g.table_schema = 'public'
@@ -80,7 +80,7 @@ begin
   select count(*) into v_s from pg_proc p join pg_namespace ns on ns.oid = p.pronamespace
     where ns.nspname = 'public' and (p.proname like 'wf6\_%' escape '\' or p.proname like 'w6\_%' escape '\')
       and has_function_privilege('anon', p.oid, 'execute');
-  v_out := v_out || 'S6A-54:' || case when v_n = 0 and v_b = 9 and v_a = 26 and v_s::integer = 0 then 'PASS' else 'FAIL' end
+  v_out := v_out || 'S6A-54:' || case when v_n = 0 and v_b = 9 and v_a = 27 and v_s::integer = 0 then 'PASS' else 'FAIL' end
     || ' [direct_grants=' || v_n || ',no_delete=' || v_b || ',functions=' || v_a || ',anon_exec=' || v_s || '] ';
 
   -- S6A-55: FK repoint. Both test_id FKs reference validation_tests(id), not test_definitions.

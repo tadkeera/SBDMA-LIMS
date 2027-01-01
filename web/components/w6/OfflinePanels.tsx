@@ -226,7 +226,7 @@ export function CachePanel({ lang, rows }: { lang: Lang; rows: CacheRow[] }) {
         <strong>{t(lang, "سياسة الكاش من الخادم", "Server cache policy")}</strong>
         {rows.length === 0 ? <p className="small muted">{t(lang, "لا توجد قواعد كاش مسموحة لدورك.", "No cache rules are allowed for your role.")}</p> : (
           <table>
-            <thead><tr><th>{t(lang, "العملية", "Operation")}</th><th>{t(lang, "فئة البيانات", "Data class")}</th><th>{t(lang, "وضع دون اتصال", "Offline mode")}</th><th>max_age</th></tr></thead>
+            <thead><tr><th>{t(lang, "العملية", "Operation")}</th><th>{t(lang, "فئة البيانات", "Data class")}</th><th>{t(lang, "وضع دون اتصال", "Offline mode")}</th><th>max_age (s)</th></tr></thead>
             <tbody>{rows.map((r) => <tr key={r.operation + r.data_class}><td dir="ltr">{r.operation}</td><td dir="ltr">{r.data_class}</td><td dir="ltr">{r.offline_mode}</td><td dir="ltr">{r.max_age}</td></tr>)}</tbody>
           </table>
         )}

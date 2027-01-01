@@ -224,7 +224,8 @@ begin
   -- 0058 (6B) adds 4 trg_w6_auditor_readonly guards on the M20 write targets. They are counted separately so the 6A baseline of 22 stays exact.
   select count(*) into v_g from pg_trigger t where not t.tgisinternal and t.tgname = 'trg_w6_auditor_readonly';
   -- v_a baseline 36 = 35 at 6A close + wf6_ai_list_models added by 0057 (6B read function). Changed here, documented in DEC-105.
-  v_out := v_out || 'S6A-47:' || case when v_n = 0 and v_b = 22 and v_a = 36 and v_s::integer = 0 and v_g = 4 then 'PASS' else 'FAIL' end
+  -- v_a baseline 38 = 36 + wf6_ai_search and wf6_off_list_all_devices added by 0060 (6D-FIX, DEC-109). Changed here, documented in DEC-109.
+  v_out := v_out || 'S6A-47:' || case when v_n = 0 and v_b = 22 and v_a = 38 and v_s::integer = 0 and v_g = 4 then 'PASS' else 'FAIL' end
     || ' [direct_grants=' || v_n || ',triggers=' || v_b || ',auditor_guards=' || v_g || ',functions=' || v_a || ',anon_exec=' || v_s || '] ';
 
   raise exception using errcode = 'P9001', message = 'RESULTS|' || v_out;

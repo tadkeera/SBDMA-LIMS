@@ -1,17 +1,36 @@
 import { guard, T, hasRole } from "@/lib/w1/core";
-import { Frame, Section } from "@/lib/w1/ui";
+import { Frame, Section, Table, ErrorState } from "@/lib/w1/ui";
 import ActionPanel from "@/components/w6/ActionPanel";
-import { Gap } from "@/components/w6/Notices";
+import { apiGet, rowsOf } from "@/lib/w1/serverApi";
 
-// PG-REG-REFS (M17, Station 6C-1). The 6B API records a reference (POST) for QA_OFFICER but has no list route,
-// so this page cannot show the reference register yet. The gap is stated on the page (GAP-6C1-03).
+// PG-REG-REFS (M17, Station 6C-1). The reference list reads /api/v1/wf6/regulatory/references (6D-FIX, GAP-6C1-03).
+// Recording a reference (POST) is for QA_OFFICER.
 export default async function RegRefsPage() {
   const g = await guard("/reg/refs");
   if (!g.ok) return <Frame g={g}>{null}</Frame>;
   const { lang, user } = g;
   const canWrite = hasRole(user, "QA_OFFICER");
+  const r = await apiGet<Record<string, unknown>[]>("/api/v1/wf6/regulatory/references");
   return (
     <Frame g={g}>
+      <Section title={T(lang, "قائمة المراجع", "Reference register")}>
+        {!r.ok ? <ErrorState text={T(lang, `تعذر تحميل المراجع (${r.code}).`, `Could not load references (${r.code}).`)} /> : (
+          <Table
+            head={[T(lang, "معرّف المرجع", "Reference id"), T(lang, "معرّف الإصدار", "Edition id"), T(lang, "الوثيقة", "Document"), T(lang, "المونوغراف", "Monograph"), T(lang, "القسم", "Section"), T(lang, "الصفحة", "Page"), T(lang, "فئة الوصول", "Access class"), T(lang, "بصمة SHA-256", "SHA-256")]}
+            rows={rowsOf(r).map((x) => [
+              <code key="i" dir="ltr">{String(x.id ?? "—").slice(0, 8)}</code>,
+              <code key="e" dir="ltr">{String(x.edition_id ?? "—").slice(0, 8)}</code>,
+              <span key="d" dir="ltr">{String(x.document_ref ?? "—")}</span>,
+              <span key="m" dir="ltr">{String(x.monograph_ref ?? "—")}</span>,
+              <span key="s" dir="ltr">{String(x.section_ref ?? "—")}</span>,
+              <span key="p" dir="ltr">{String(x.page_ref ?? "—")}</span>,
+              <span key="a" dir="ltr">{String(x.access_class ?? "—")}</span>,
+              <span key="c" dir="ltr">{String(x.checksum ?? "—").slice(0, 12)}</span>,
+            ])}
+            empty={T(lang, "لا توجد مراجع مسجّلة.", "No references are recorded.")}
+          />
+        )}
+      </Section>
       {canWrite && <Section title={T(lang, "تسجيل مرجع", "Record a reference")}>
         <ActionPanel lang={lang} title={T(lang, "مرجع جديد", "New reference")} endpoint="/api/v1/wf6/regulatory/references" submitLabel={T(lang, "حفظ المرجع", "Save reference")}
           fields={[
@@ -25,7 +44,6 @@ export default async function RegRefsPage() {
             { name: "access_class", label: T(lang, "فئة الوصول", "Access class"), dir: "ltr" },
           ]} />
       </Section>}
-      <Gap lang={lang} id="GAP-6C1-03" ar="لا توجد قائمة قراءة للمراجع في واجهة 6B، ولا ربط بالمواصفات، ولا معاينة أو تنزيل للملف. قراءة الأدوار غير QA_OFFICER غير مخدومة." en="6B has no list route for references, no link to specifications, and no file preview or download. Reader roles other than QA_OFFICER are not served." />
     </Frame>
   );
 }

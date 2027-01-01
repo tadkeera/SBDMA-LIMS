@@ -61,11 +61,6 @@ export default function ValPqPage() {
         ],
         gaps: [
           {
-            id: "GAP-6C3-16",
-            ar: "صفحة PQ مسموحة لـ ANALYST وTECH_REVIEWER وAUTH_APPROVER في CSV، لكن قائمة الانحرافات (wf6_val_deviation_list) تقبل QA_OFFICER وSUPER_ADMIN وDEPT_MANAGER وLAB_DIRECTOR وAUDITOR فقط: تظهر رسالة تعذّر التحميل في قسم الانحرافات لهؤلاء. لم تُغيَّر القاعدة.",
-            en: "PG-VAL-PQ is allowed to ANALYST, TECH_REVIEWER and AUTH_APPROVER in the CSV, but the deviation list (wf6_val_deviation_list) accepts only QA_OFFICER, SUPER_ADMIN, DEPT_MANAGER, LAB_DIRECTOR and AUDITOR: those roles see a could-not-load message in the deviations section. The database was not changed.",
-          },
-          {
             id: "GAP-6C3-10",
             ar: "بوابة OQ قبل PQ (AT-29 وDEC-07) غير مفروضة في الواجهة: الاعتماد والتنفيذ مساران مستقلان في القاعدة.",
             en: "The OQ-before-PQ gate (AT-29 and DEC-07) is not enforced in the UI: approval and execution are separate paths in the database.",
