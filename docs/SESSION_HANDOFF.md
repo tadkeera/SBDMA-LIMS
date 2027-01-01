@@ -6,7 +6,7 @@
 - **High gap:** GAP-5C2-SELF-REVIEW. The DB does not stop an author from reviewing their own version.
 - **Browser:** role matrix 72/72 (6 screens × 6 personas × ar/en); flow 27/27; zero `/rest/v1/`; no relogins. Evidence `tests/evidence/w5-5c2/`, tagged SIMULATED-5C2.
 - **Gates (final build):** tsc 0; next build 0; port 3000 killed by PID and confirmed free before the build; smoke 33/33; DB suites 0 FAIL (AT-33 and derived roles PASS); oq-api ungated 69/34/2 and gated 89/20/2, 0 FAIL, `oq-latest` untouched; secret scan 0 blocking hits.
-- **Vercel:** see the delivery record below (preview of the pushed SHA).
+- **Vercel:** code commit `32be7a5` preview `dpl_9digJqbkaR6oBRqp18wNwy56XYmY` READY. Delivery record commit checked after its push (see the final message).
 - **AT status:** AT-10 PARTIAL until the unified close. AT-13 and AT-33 PASS. AT-14 and AT-34 PARTIAL until Wave 6.
 - **Stop point:** 5C-3 (M24 sites, departments, import: 3 screens) is not started. Waiting for owner review of `docs/WAVE5_5C2_REPORT.md`.
 

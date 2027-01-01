@@ -75,5 +75,6 @@ Counted in the database after the final run (SELECT only):
 ## 7. Delivery
 
 - Commit: code, tests, evidence, and docs in one commit, pushed non-force to `origin/staging/wave-5`. `main` is not touched.
-- Vercel: the preview for the pushed SHA is checked after the push. Its state and `dpl_` id are recorded in `docs/SESSION_HANDOFF.md`.
+- Code commit `32be7a5`: Vercel preview `dpl_9digJqbkaR6oBRqp18wNwy56XYmY` is **READY**.
+- Delivery record commit (this record): verified separately; its state is in `docs/SESSION_HANDOFF.md`.
 - 5C-3 (M24 sites, departments, import) is **not** started. Waiting for owner review of this report.
