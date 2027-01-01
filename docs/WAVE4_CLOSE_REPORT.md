@@ -89,6 +89,13 @@ Port 3000 was stopped by PID and confirmed at 0 listeners before the close run. 
 ## 9. Stop
 Stopped at the wave 4 close, before the merge to `main` and before Wave 5.
 
+## DEC-92 final close (owner file 27)
+- **Status:** Wave 4 FINAL CLOSE, approved by the owner. Merge of `staging/wave-4` into `main` authorised (see SESSION_HANDOFF for the merge SHA and the `main` deployment).
+- **Acceptance (final):** AT-07 PASS · AT-09 PASS (delegation not covered, `GAP-W4-DELEGATION-MODEL` open) · AT-10 PARTIAL (until M15, Wave 5) · AT-11 PASS · AT-12 PASS · AT-33 PASS.
+- **OOS observation:** approved as intended GxP behaviour (DEC-92). Parallel results on an `OOS_Hold` sample are allowed. Each FAIL opens its own OOS case. Approval and CoA issue stay blocked while any OOS case is open. No code change.
+- **Token file:** `load_tokens.sh` set to mode 600 (flag from DEC-91 closed).
+- **Guardrails:** `QA_SignOff` empty (DEC-49), six pre-production guardrails open, `require_mfa_aal2 = false` in the demo.
+
 ## DEC-91 addendum (AT-07 browser proof)
 - **`web/tests/e2e/oq/helpers.ts` change (justified, within Wave 4 scope).** `git diff origin/main..HEAD -- web/tests/e2e/oq/helpers.ts` adds the four M11 review personas (`tech`, `approver`, `labdir`, `auditor`) as a `ReviewPersona` type, so the 4C-1 review-flow specs can log in as them. The existing `Persona` type and its maps are unchanged. This was needed for the 4C-1 review tests (DEC-87). It is not a product change.
 - **Migration log note:** `0039` is Wave 3, and DEC-91 adds no migration.
