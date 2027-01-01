@@ -244,7 +244,8 @@ Live row counts on the nine Wave 5 tables, from a read-only query (`tests/eviden
 | `origin/main` | `bde3718`, not touched |
 | Last code commit | `322d273` (Vercel `dpl_98fohkbbhqp32D2Dqaiv1naPv867`, READY) |
 | Diff against `origin/main` | 171 files changed, 31 677 insertions, 24 deletions, at `12e3199`. Migrations `0044–0047` only. Deletions are status lines in `page-manifest.json` (21), `pages.ts` (1) and `run_db_suites.py` (2). |
-| Last pushed SHA and Vercel state | Recorded in `docs/SESSION_HANDOFF.md` (delivery record after this report). |
+| Close commit | `a516546` on `origin/staging/wave-5`. Vercel `dpl_HNMdW2hn8BYFHAy8oiEPRdT6UvMc`: **READY** (alias `sbdma-lims-git-staging-wave-5-tadkeeras-projects.vercel.app`). |
+| Last pushed SHA | The delivery-record commit that follows `a516546` (see `docs/SESSION_HANDOFF.md`, top section). Its Vercel state is checked separately. |
 | `QA_SignOff` | Empty (DEC-49) |
 | Merge | **Not done.** Waiting for the owner's explicit approval to merge into `main`, and for approval to start Wave 6. |
 

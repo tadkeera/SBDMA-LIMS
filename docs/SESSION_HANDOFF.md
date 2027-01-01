@@ -8,7 +8,8 @@
 - **Manifest:** 46/173 IMPLEMENTED in `page-manifest.json`. 140 screens are registered in `pages.ts` (DEC-64 count). The 94 registered W1–W3 screens still read `SPECIFIED (ID only)`. Owner decides the tags before Wave 6 (`GAP-W5-MANIFEST-STATUS`). Manifest not changed.
 - **Gaps:** `GAP-5C3-IMPORT-SAMPLES-DB` moved to 6A (`0048`). `GAP-5C3-LAB-DIRECTOR-M24` kept fail-closed and open (DEC-36). `GAP-5C3-DEPT-MANAGER-POSITIVE` open, low. `GAP-5C2-SELF-REVIEW` closed (DEC-98), removed from the blockers. Seven 5C-2 deferred gaps stay OPEN.
 - **Gates on `322d273`:** `tsc --noEmit` exit 0 (`tsc_5c3_final.log`). `next build` exit 0. Smoke 33/33. DB suites 0 FAIL. `oq-api` gated 89/0 FAIL, ungated 69/0 FAIL. Secret scan 0 blocking hits. Credential files mode 600 (stat only).
-- **Vercel:** `322d273` is READY (`dpl_98fohkbbhqp32D2Dqaiv1naPv867`). The docs-only commits after it are checked in the delivery record below.
+- **Vercel:** `322d273` READY (`dpl_98fohkbbhqp32D2Dqaiv1naPv867`). Close commit `a516546` READY (`dpl_HNMdW2hn8BYFHAy8oiEPRdT6UvMc`). Docs-only commits `12e3199` and `d60a833` READY.
+- **Last pushed SHA:** the delivery-record commit that follows `a516546` (this note is written into it).
 - **QA_SignOff:** empty (DEC-49). `require_mfa_aal2` stays off. `Ignored Build Step` unchanged.
 - **Next exact step:** owner reviews `docs/WAVE5_CLOSE_REPORT.md` and gives explicit approval to (a) merge `staging/wave-5` into `main`, and (b) start Wave 6 (Station 6A, migration `0048`). Until then: no merge, no Wave 6.
 
