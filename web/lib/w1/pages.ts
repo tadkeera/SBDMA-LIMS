@@ -3,7 +3,7 @@
 // and the write RPCs (wf_require_role). An empty roles list means "any signed-in user" (public pages are listed with public: true).
 export type W1Page = {
   id: string;
-  module: "CC" | "M01" | "M17" | "M18" | "M19" | "M02" | "M03" | "M04" | "M05" | "M06" | "M07" | "M08" | "M09" | "M10" | "M11" | "M12" | "M13" | "M14" | "M15" | "M16" | "M22" | "M23" | "M24";
+  module: "CC" | "M01" | "M17" | "M18" | "M19" | "M20" | "M02" | "M03" | "M04" | "M05" | "M06" | "M07" | "M08" | "M09" | "M10" | "M11" | "M12" | "M13" | "M14" | "M15" | "M16" | "M22" | "M23" | "M24";
   route: string; // path after the locale segment
   ar: string;
   en: string;
@@ -172,6 +172,14 @@ export const W1_PAGES: W1Page[] = [
   { id: "PG-AI-OOS", module: "M18", route: "/ai/oos", ar: "ملخص OOS الاسترشادي", en: "AI OOS summary", roles: ["QA_OFFICER", "TECH_REVIEWER", "DEPT_MANAGER", "AUTH_APPROVER", "LAB_DIRECTOR"], nav: true },
   { id: "PG-AI-INSIGHTS", module: "M18", route: "/ai/insights", ar: "الرؤى الإدارية الاسترشادية", en: "AI management insights", roles: ["LAB_DIRECTOR", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], nav: true },
   { id: "PG-AI-FEEDBACK", module: "M18", route: "/ai/feedback", ar: "التقييم وسجل انتهاكات السياسة", en: "AI feedback and policy events", roles: ["ANALYST", "AUDITOR", "AUTH_APPROVER", "DEPT_MANAGER", "INSTRUMENT_OFFICER", "INVENTORY_OFFICER", "LAB_DIRECTOR", "QA_OFFICER", "RECEPTION_OFFICER", "SUPER_ADMIN", "TECH_REVIEWER", "TRAINING_COORDINATOR"], nav: true },
+  { id: "PG-OFF-STATUS", module: "M20", route: "/off/status", ar: "حالة الاتصال والأجهزة المتزامنة (Offline Status)", en: "Offline status", roles: ["ANALYST", "RECEPTION_OFFICER", "SUPER_ADMIN", "QA_OFFICER", "AUDITOR"], nav: true },
+  { id: "PG-OFF-CACHE", module: "M20", route: "/off/cache", ar: "طابور العمل المخزّن محلياً (Cached Work Queue)", en: "Cached work queue", roles: ["ANALYST", "RECEPTION_OFFICER"], nav: true },
+  { id: "PG-OFF-DRAFTS", module: "M20", route: "/off/drafts", ar: "المسودات المحلية غير المتزامنة (Local Drafts)", en: "Local drafts", roles: ["ANALYST", "RECEPTION_OFFICER"], nav: true },
+  { id: "PG-OFF-QUEUE", module: "M20", route: "/off/queue", ar: "طابور المزامنة الصادرة (Sync Queue)", en: "Sync queue", roles: ["ANALYST", "RECEPTION_OFFICER", "SUPER_ADMIN", "QA_OFFICER", "AUDITOR"], nav: true },
+  { id: "PG-OFF-CONFLICTS", module: "M20", route: "/off/conflicts", ar: "معالجة تعارضات المزامنة (Conflict Resolution)", en: "Conflict resolution", roles: ["ANALYST", "RECEPTION_OFFICER", "DEPT_MANAGER", "QA_OFFICER", "AUDITOR"], nav: true },
+  { id: "PG-OFF-FAILED", module: "M20", route: "/off/failed", ar: "عمليات المزامنة الفاشلة (Failed Sync)", en: "Failed sync", roles: ["ANALYST", "RECEPTION_OFFICER", "SUPER_ADMIN", "QA_OFFICER", "AUDITOR"], nav: true },
+  { id: "PG-OFF-HISTORY", module: "M20", route: "/off/history", ar: "سجل وتدقيق المزامنة (Sync History)", en: "Sync history", roles: ["ANALYST", "RECEPTION_OFFICER", "SUPER_ADMIN", "QA_OFFICER", "AUDITOR"], nav: true },
+  { id: "PG-OFF-POLICY", module: "M20", route: "/off/policy", ar: "سياسات البيانات والأجهزة دون اتصال (Device Data Policy)", en: "Device data policy", roles: ["SUPER_ADMIN", "QA_OFFICER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
 ];
 
 export const pageByRoute = (route: string) => W1_PAGES.find((p) => p.route === route);

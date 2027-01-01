@@ -415,3 +415,11 @@ Updated with every push (DEC-72). A new session can resume from here without the
 - **Vercel production for `13871b2`: BLOCKED.** Deployment `dpl_J9277RuZLpAmXigvRgidvyiRPn21` ended **CANCELED** with the project's Ignored Build Step (`[ "$VERCEL_ENV" = "production" ] && exit 0 || exit 1`, which exits 0 and skips the build for production). The owner said not to change that step, so it is unchanged. Earlier `main` deployments (`a571026`, `1726bc6`, `f6ea482`, and others) were also CANCELED by the same step.
 - **Not done because the READY gate failed:** `/coa/verify` read check on the `main` deployment; creation of `staging/wave-5`; `docs/WAVE5_PLAN.md`.
 - **Owner decision needed:** (a) approve a one-time production build for `13871b2` (for example a manual production redeploy in the Vercel dashboard), or (b) approve a change to the Ignored Build Step. Then re-verify `READY` and the read checks, and proceed with the Wave 5 plan.
+
+## Wave 6 · Station 6C-2 (M20 Offline, 8 screens) · built and gated, stop point
+- Screens: `PG-OFF-STATUS`, `CACHE`, `DRAFTS`, `QUEUE`, `CONFLICTS`, `FAILED`, `HISTORY`, `POLICY` (`web/app/[locale]/off/*`), all on `/api/v1/wf6/` only. Registered in `web/lib/w1/pages.ts` and `web/lib/nav.ts`; `web/lib/modules.ts` unchanged (as in 6C-1). Manifest 160 IMPLEMENTED / 13 SPECIFIED (`SIMULATED-6C2`).
+- IndexedDB layer: `web/lib/offline/idb.ts`. Blocked operations refused client-side with `OFFLINE_OPERATION_PROHIBITED`, never stored.
+- No migration (`0001–0058` untouched). `T-APP-13` stays on `PG-VAL-PROJECT`.
+- Evidence (`tests/evidence/w6-6c2/`): browser matrix 192/192; flow tests 4/4; smoke 33/33; `run_db_suites` 0 FAIL; OQ API ungated 69/0, gated 89/0; secret scan 0 hits.
+- Gaps: GAP-6C2-01..14 (`docs/REQUIREMENTS_GAP_REGISTER.md` §5). None fixed in 6C-2. GAP-6C2-11 (policy save form vs QA_OFFICER-only DB write) needs owner triage.
+- **Stop point:** report `docs/WAVE6_6C2_REPORT.md` is shared. 6C-3 not started and not merged with 6C-2.

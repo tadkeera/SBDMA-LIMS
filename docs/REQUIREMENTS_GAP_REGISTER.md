@@ -169,3 +169,25 @@ Found while building the 12 M17/M18/M19 screens against the live 6B API. Each ro
 | GAP-6C1-12 | Low | `/ai/feedback`: no per-user feedback read, no policy-event export, no period filter. Reading the logs is limited to QA_OFFICER, SUPER_ADMIN and AUDITOR. | Screen built. Add later. | Open. |
 
 Also open (not a new gap): the 6B API has no OOS export route (GAP-6C1-10) and no update or disable route for regulatory sources (GAP-6C1-01).
+
+---
+## 5. Station 6C-2 gaps (2026-12-27, owner file 39, DEC-107)
+
+Found while building the 8 M20 offline screens (`PG-OFF-*`) against the live 6B API. Each row is a named limitation shown on the page. Full list and evidence: `docs/WAVE6_6C2_REPORT.md` §8–9. **None fixed in 6C-2.** Status for all rows: Open. Owner triage is pending.
+
+| Gap ID | Screen | Gap | Action taken | Status |
+| --- | --- | --- | --- | --- |
+| GAP-6C2-01 | QUEUE | No server batch sync route. | Shown as unavailable. | Open. |
+| GAP-6C2-02 | QUEUE | No cancel before sync. | Shown as unavailable. | Open. |
+| GAP-6C2-03 | STATUS | No all-devices read for SUPER_ADMIN, QA_OFFICER, AUDITOR (6B returns only the caller's devices). | Shown on the page. | Open. |
+| GAP-6C2-04 | CONFLICTS | No mandatory reason; no "resubmit as correction" option. | Shown on the page. | Open. |
+| GAP-6C2-05 | HISTORY | No export, no period or user filter, no offline view of the last 20 events. | Shown on the page. | Open. |
+| GAP-6C2-06 | DRAFTS | Live policy rule covers ANALYST (RECORD_NOTE) only; RECEPTION_OFFICER drafts refused `OFFLINE_POLICY_NOT_ALLOWED`. | Shown on the page. | Open. |
+| GAP-6C2-07 | CACHE | No route returns assigned task data to cache. | Shown on the page. | Open. |
+| GAP-6C2-08 | STATUS | No automatic wipe on sign-out; manual wipe only. | Shown on the page. | Open. |
+| GAP-6C2-09 | FAILED | Failure reason and trace code (STD-28) not joined to the item. | Shown on the page. | Open. |
+| GAP-6C2-10 | FAILED | No dismissal of a permanently rejected item. | Shown as unavailable. | Open. |
+| GAP-6C2-11 | POLICY | Save form shows for SUPER_ADMIN (CSV), but 6B writes are QA_OFFICER only, so SUPER_ADMIN is refused by the API. **Mismatch between CSV and DB. Owner triage needed.** | Shown on the page. | Open. |
+| GAP-6C2-12 | POLICY | Role id shown, not role name. No per-rule change history. No Change Control route (AT-28). | Shown on the page. | Open. |
+| GAP-6C2-13 | CACHE, POLICY | `max_age` is read as seconds. Owner must confirm the unit. | Shown on the page. | Open. |
+| GAP-6C2-14 | HISTORY | Gate refusal audit rows carry no device id, so the owner cannot see their own refused attempts (only SUPER_ADMIN, QA_OFFICER, AUDITOR see them). | Shown on the page. | Open. |

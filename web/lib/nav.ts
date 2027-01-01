@@ -108,6 +108,15 @@ export const NAV: NavItem[] = [
   { key: "aiOos", href: "/ai/oos", perm: null, role: null, roles: ["QA_OFFICER", "TECH_REVIEWER", "DEPT_MANAGER", "AUTH_APPROVER", "LAB_DIRECTOR"], label: { ar: "ملخص OOS الاسترشادي", en: "AI OOS summary" } },
   { key: "aiInsights", href: "/ai/insights", perm: null, role: null, roles: ["LAB_DIRECTOR", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], label: { ar: "الرؤى الإدارية الاسترشادية", en: "AI management insights" } },
   { key: "aiFeedback", href: "/ai/feedback", perm: null, role: null, roles: ["ANALYST", "AUDITOR", "AUTH_APPROVER", "DEPT_MANAGER", "INSTRUMENT_OFFICER", "INVENTORY_OFFICER", "LAB_DIRECTOR", "QA_OFFICER", "RECEPTION_OFFICER", "SUPER_ADMIN", "TECH_REVIEWER", "TRAINING_COORDINATOR"], label: { ar: "التقييم وسجل انتهاكات السياسة", en: "AI feedback and policy events" } },
+  // Wave 6, Station 6C-2 (M20): the 8 offline screens. Roles mirror lib/w1/pages.ts (the 6B API guards).
+  { key: "offStatus", href: "/off/status", perm: null, role: null, roles: ["ANALYST", "RECEPTION_OFFICER", "SUPER_ADMIN", "QA_OFFICER", "AUDITOR"], label: { ar: "حالة الاتصال والأجهزة المتزامنة (Offline Status)", en: "Offline status" } },
+  { key: "offCache", href: "/off/cache", perm: null, role: null, roles: ["ANALYST", "RECEPTION_OFFICER"], label: { ar: "طابور العمل المخزّن محلياً (Cached Work Queue)", en: "Cached work queue" } },
+  { key: "offDrafts", href: "/off/drafts", perm: null, role: null, roles: ["ANALYST", "RECEPTION_OFFICER"], label: { ar: "المسودات المحلية غير المتزامنة (Local Drafts)", en: "Local drafts" } },
+  { key: "offQueue", href: "/off/queue", perm: null, role: null, roles: ["ANALYST", "RECEPTION_OFFICER", "SUPER_ADMIN", "QA_OFFICER", "AUDITOR"], label: { ar: "طابور المزامنة الصادرة (Sync Queue)", en: "Sync queue" } },
+  { key: "offConflicts", href: "/off/conflicts", perm: null, role: null, roles: ["ANALYST", "RECEPTION_OFFICER", "DEPT_MANAGER", "QA_OFFICER", "AUDITOR"], label: { ar: "معالجة تعارضات المزامنة (Conflict Resolution)", en: "Conflict resolution" } },
+  { key: "offFailed", href: "/off/failed", perm: null, role: null, roles: ["ANALYST", "RECEPTION_OFFICER", "SUPER_ADMIN", "QA_OFFICER", "AUDITOR"], label: { ar: "عمليات المزامنة الفاشلة (Failed Sync)", en: "Failed sync" } },
+  { key: "offHistory", href: "/off/history", perm: null, role: null, roles: ["ANALYST", "RECEPTION_OFFICER", "SUPER_ADMIN", "QA_OFFICER", "AUDITOR"], label: { ar: "سجل وتدقيق المزامنة (Sync History)", en: "Sync history" } },
+  { key: "offPolicy", href: "/off/policy", perm: null, role: null, roles: ["SUPER_ADMIN", "QA_OFFICER", "LAB_DIRECTOR", "AUDITOR"], label: { ar: "سياسات البيانات والأجهزة دون اتصال (Device Data Policy)", en: "Device data policy" } },
 ];
 
 /**

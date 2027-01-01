@@ -928,56 +928,56 @@
   "name": "Offline Status",
   "module": "M20",
   "route": "/[locale]/off/status",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-2, DEC-107, browser-tested SIMULATED-6C2)"
  },
  {
   "id": "PG-OFF-CACHE",
   "name": "Cached Work Queue",
   "module": "M20",
   "route": "/[locale]/off/cache",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-2, DEC-107, browser-tested SIMULATED-6C2)"
  },
  {
   "id": "PG-OFF-DRAFTS",
   "name": "Local Drafts",
   "module": "M20",
   "route": "/[locale]/off/drafts",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-2, DEC-107, browser-tested SIMULATED-6C2)"
  },
  {
   "id": "PG-OFF-QUEUE",
   "name": "Sync Queue",
   "module": "M20",
   "route": "/[locale]/off/queue",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-2, DEC-107, browser-tested SIMULATED-6C2)"
  },
  {
   "id": "PG-OFF-CONFLICTS",
   "name": "Conflict Resolution",
   "module": "M20",
   "route": "/[locale]/off/conflicts",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-2, DEC-107, browser-tested SIMULATED-6C2)"
  },
  {
   "id": "PG-OFF-FAILED",
   "name": "Failed Sync",
   "module": "M20",
   "route": "/[locale]/off/failed",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-2, DEC-107, browser-tested SIMULATED-6C2)"
  },
  {
   "id": "PG-OFF-HISTORY",
   "name": "Sync History",
   "module": "M20",
   "route": "/[locale]/off/history",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-2, DEC-107, browser-tested SIMULATED-6C2)"
  },
  {
   "id": "PG-OFF-POLICY",
   "name": "Device Data Policy",
   "module": "M20",
   "route": "/[locale]/off/policy",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-2, DEC-107, browser-tested SIMULATED-6C2)"
  },
  {
   "id": "PG-VAL-PROJECT",

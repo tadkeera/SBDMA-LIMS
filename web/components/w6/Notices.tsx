@@ -25,3 +25,17 @@ export function Gap({ lang, id, ar, en }: { lang: Lang; id: string; ar: string; 
     </p>
   );
 }
+
+/** Station 6C-2: the six operations that are never allowed offline (ADR-006). Static text, from OFFLINE_BLOCKED_OPERATIONS. */
+export function BlockedOffline({ lang }: { lang: Lang }) {
+  return (
+    <div className="card small" role="note" data-testid="blocked-offline">
+      <strong>{lang === "ar" ? "محظور دون اتصال (ADR-006)" : "Prohibited offline (ADR-006)"}</strong>
+      <p>
+        {lang === "ar"
+          ? "لا تُحفظ مسودات محلية ولا تُجدول في طابور المزامنة: ESIGN، APPROVE_RESULT، ISSUE_COA، CLOSE_OOS، RBAC_CHANGE، AUDIT_EXPORT."
+          : "No local draft and no queue item for: ESIGN, APPROVE_RESULT, ISSUE_COA, CLOSE_OOS, RBAC_CHANGE, AUDIT_EXPORT."}
+      </p>
+    </div>
+  );
+}
