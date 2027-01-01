@@ -195,9 +195,11 @@ begin
   begin
     insert into public.ai_retrieval_citations (relevance_score) values (0.8731);
     ok := true; msg := 'numeric score accepted';
-  exception when others then msg := sqlerrm;
+    -- probe row is undone by rolling back this sub-block (DEC-09 forbids physical delete on ai_retrieval_citations from 0053/0054 on)
+    raise exception 'T-DB-18 probe rollback' using errcode = 'P9002';
+  exception when sqlstate 'P9002' then null;
+  when others then msg := sqlerrm;
   end;
-  delete from public.ai_retrieval_citations where relevance_score = 0.8731;
   return query select 'T-DB-18', 'relevance_score accepts a value between 0 and 1', ok, msg;
 
   -- T-DB-19 column review F4 (migration 0012): samples.status accepts only MBS §15.4 lifecycle values

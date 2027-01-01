@@ -102,6 +102,23 @@
 - التطبيقات: لم يتغير كود الواجهة منذ `b3ef649`. الالتزام `466f234` يحوي هجرات SQL واختبارات وتوثيقاً فقط. بوابات `tsc` و`next build` و`smoke` آخر تشغيل لها كان على `b3ef649`، ولم تُعَد على `466f234`.
 - **الإغلاق غير معلن.** ما زال ناقصاً: M20 وM18 وM21، واختبارات النطاق الكاملة لها، وبوابات الواجهة على الكود النهائي.
 
+## 8. Batch 1 (M20 + M18) and follow-up revoke · DEC-103
+
+Status: **6A remains PARTIAL.** Batch 1 is applied and verified on the live project. Batch 2 (`0056` M21 and the close) has not started.
+
+- `0053_wave6_6a_m20_offline_functions` (live `20270101064725`): M20 functions. Applied **without a dry run**. Deviation from the dry-run-then-live rule; recorded, not repeated.
+- `0054_wave6_6a_m18_ai_functions` (live `20270101064752`): M18 functions. Applied **without a dry run**. Same deviation.
+- `0055_wave6_6a_revoke_sod_anon` (live `20270101065520`): revokes EXECUTE from PUBLIC and anon on `w6_forbid_self_approval_change()` and `w6_forbid_self_approval_test()` (0049). Dry run in BEGIN/ROLLBACK first, then live. Evidence: `tests/evidence/w6-6a/migration_0055_dry_run_and_live.log`. Numbered 0055, so M21 becomes `0056`.
+- Post-check (live, read-only): 35 new wf6/w6 functions; 22 `trg_w6_audit`/`trg_w6_no_delete` triggers on 11 tables; 0 direct grants on the 14 tables; 0 wf6/w6 functions executable by anon.
+- Tests: `tests/db/station6a_m20_m18_tests.sql` (S6A-31 to S6A-47), wired into `tools/run_db_suites.py` as `station6a_m20_m18`: 17/17 PASS.
+- Full `tools/run_db_suites.py` run: all suites pass, including station5a 45/45 and station6a 31/31. Evidence: `tests/evidence/w6-6a/db_suites_batch1.json` / `.log`; summary `batch1_summary.md`.
+- **Counter changes (transparent):** `station5a` S5A-41 (19) and S5A-42 (10) are table-scoped and did not change. No counter changed.
+- **Test-file changes (recorded):**
+  - `tests/db/integrity_tests.sql` T-DB-18 (relevance_score 0.8731): the probe row cleanup used a physical DELETE. DEC-09 now blocks that on `ai_retrieval_citations` (new no-delete trigger from 0054). The cleanup now rolls back a sub-block. The assertion is unchanged.
+  - `tests/db/station6a_m20_m18_tests.sql`: converted from a DO block to a case function plus a runner function, so the runner can install and call it. `v_t4` declared (it was missing in the first repo copy; the live run used the corrected copy).
+- Residual check: all test-created rows removed; the affected tables are at 0 rows.
+- Open: `0049` live-vs-repo reconciliation (`list_migrations` not yet compared with the repo text). Live wf6 function bodies and trigger definitions not yet diffed against the repo.
+
 ## 7. الخطوة التالية
 1. بناء دوال M17 وM19 وM20 وM21 ومحرك M18، بنفس نمط التجربة الجافة ثم التطبيق الحي.
 2. توسيع `station6a` لكل دالة جديدة.

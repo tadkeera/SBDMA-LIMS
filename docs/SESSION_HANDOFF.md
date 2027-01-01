@@ -9,6 +9,18 @@
 
 ---
 
+## Wave 6 · 6A BATCH 1 APPLIED (M20 + M18 + revoke) · 6A still PARTIAL · DEC-103 · owner file (2)
+
+- **Live migrations:** `0053` (M20, `20270101064725`), `0054` (M18, `20270101064752`), `0055` revoke (`20270101065520`).
+- **Deviation:** `0053` and `0054` applied live **without a dry run**. Recorded in DEC-103 and WAVE6_6A_REPORT §8. `0055` had a dry run.
+- **Anon finding:** `w6_forbid_self_approval_change()` and `w6_forbid_self_approval_test()` (0049) were executable by anon. Revoked by `0055`. 0049 not edited. S6A-47 now checks them.
+- **Tests:** station6a 31/31; station6a_m20_m18 17/17; full suite all PASS (see `tests/evidence/w6-6a/db_suites_batch1.*`). station5a S5A-41 = 19 and S5A-42 = 10 unchanged.
+- **Test changes:** integrity T-DB-18 uses a rolled-back probe instead of DELETE (DEC-09). Station6a M20/M18 tests are a case function plus runner function.
+- **Open:** `0049` live-vs-repo reconciliation (`list_migrations` not yet run). Unresolved owner item: `dpl_Apad7XERszqtoqqkhdxBmt4EBuET` (owner-asserted closed, not verified). Delete `/home/user/uploads/Supabase-vercel-github access token.txt` at session end. Advise the owner to revoke the exposed tokens.
+- **Stop point:** batch 1 only. No `0056` (M21). 6A not closed. No 6B.
+
+---
+
 ## Wave 6 · 6A PARTIAL (gates green for delivered scope, not closed) · Directive 37
 
 - **Owner file (37):** close 6A and push. **Not done as asked:** 6A is not closed. The M17, M19, M20 and M21 function sets and the M18 engine are not built (see `docs/WAVE6_6A_REPORT.md` §4). Delivered scope is complete and gated.

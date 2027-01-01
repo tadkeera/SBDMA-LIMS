@@ -1,0 +1,15 @@
+Migration 0055_wave6_6a_revoke_sod_anon (DEC-103, owner-approved deviation)
+Project: fuibcbzujdhrbwrnkzxu
+
+DRY RUN (execute_query, wrapped in BEGIN ... ROLLBACK, self-check DO block included):
+  result: rows=[{anon_exec_after_dry_run: 0}]   (DO self-check raised nothing)
+  rolled back.
+
+LIVE (create_migration, name wave6_6a_revoke_sod_anon):
+  result: success, version: null
+  registry: supabase_migrations.schema_migrations version 20270101065520, name wave6_6a_revoke_sod_anon
+
+POST-CHECK (read-only, live):
+  wf6/w6 functions in public: 46
+  executable by anon (PUBLIC grants included): 0
+  w6_forbid_self_approval_* executable by anon: 0
