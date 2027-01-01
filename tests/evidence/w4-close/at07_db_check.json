@@ -1,0 +1,68 @@
+{
+ "run": "SIMULATED-W4CLOSE-AT07-R004854 (clean single run, fresh samples)",
+ "sample_A": {
+  "sample_no": "SIMULATED-W4CLOSE-AT07-R004854-A",
+  "status": "OOS_Hold",
+  "run_id": "73480997-9e33-49fb-8795-46ea10311e0f",
+  "result_id": "26c297d3-bb28-4d5e-bfa4-53607abc760a",
+  "version_no": 1,
+  "value_numeric": 25,
+  "result_display_value": "25.00",
+  "oos_case_id": "7fa83b86-51cc-4d43-8edb-ad64bc6a1b8b",
+  "oos_result_id": "26c297d3-bb28-4d5e-bfa4-53607abc760a",
+  "prior_sample_status": "In_Testing",
+  "phase": "Phase_I"
+ },
+ "sample_B": {
+  "sample_no": "SIMULATED-W4CLOSE-AT07-R004854-B",
+  "status": "In_Testing",
+  "run_id": "660cd1e9-4563-4b96-bb41-122f201b214e",
+  "result_id": "48cbb46a-bbef-4387-b35e-141a2b0dfd37",
+  "version_no": 1,
+  "value_numeric": 15,
+  "result_display_value": "15.00",
+  "oos_case_id": null
+ },
+ "earlier_attempts_tag": "SIMULATED-W4CLOSE-AT07-20270101004653 (not deleted, DEC-09)",
+ "earlier_attempts": {
+  "sample_A": {
+   "status": "OOS_Hold",
+   "results": [
+    {
+     "id": "75aba0d2-bf6e-4899-ba53-548094c62a0e",
+     "version_no": 1,
+     "value": 25
+    },
+    {
+     "id": "4ec63e54-284c-40aa-b0e9-17819315523a",
+     "version_no": 2,
+     "value": 25
+    }
+   ],
+   "oos_cases": [
+    {
+     "id": "5e2dbd64-c5d8-4a30-9f8d-62844ed43823",
+     "result_id": "75aba0d2-bf6e-4899-ba53-548094c62a0e",
+     "prior_sample_status": "In_Testing"
+    },
+    {
+     "id": "de4c7de4-d46b-46e2-b28b-01e802b6af03",
+     "result_id": "4ec63e54-284c-40aa-b0e9-17819315523a",
+     "prior_sample_status": "In_Testing"
+    }
+   ]
+  },
+  "sample_B": {
+   "status": "In_Testing",
+   "results": [
+    {
+     "id": "03ef04c5-9cd7-4e52-80fd-c122f24bedc7",
+     "version_no": 1,
+     "value": 15
+    }
+   ],
+   "oos_cases": []
+  }
+ },
+ "server_clock_note": "DB timestamps are the server clock (2027-01-01 UTC); the session date is 2026-12-27. Nothing was backdated."
+}

@@ -1,0 +1,35 @@
+{
+ "tag": "SIMULATED-W4CLOSE-AT07-20270101004653",
+ "tag_note": "SIMULATED-W4CLOSE-AT07",
+ "rest_requests": 0,
+ "steps": [
+  {
+   "step": "enter 25 on A (spec 10..20) via result form",
+   "http": 200,
+   "spec_outcome": "FAIL",
+   "oos_case_id": "de4c7de4-d46b-46e2-b28b-01e802b6af03"
+  },
+  {
+   "step": "samples list shows sample A status",
+   "sample_no": "SIMULATED-W4CLOSE-AT07-20270101004653-A",
+   "status": "OOS_Hold"
+  },
+  {
+   "step": "OOS register lists the new OOS case",
+   "oos_case_id": "de4c7de4-d46b-46e2-b28b-01e802b6af03",
+   "short_id": "de4c7de4",
+   "visible": true
+  },
+  {
+   "step": "enter 15 on B (PASS control)",
+   "http": 200,
+   "spec_outcome": "PASS",
+   "oos_case_id": null
+  },
+  {
+   "step": "samples list shows sample B status",
+   "sample_no": "SIMULATED-W4CLOSE-AT07-20270101004653-B",
+   "status": "In_Testing"
+  }
+ ]
+}

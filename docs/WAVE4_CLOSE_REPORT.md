@@ -19,15 +19,26 @@ No code, migration, or UI change after `736f83c`. Not merged to `main`. Wave 5 n
 
 | AT | Status | Evidence |
 |---|---|---|
-| AT-07 | **PARTIAL** (not PASS, see §3.1) | DB: `tests/db/station4a_tests.sql` S4A-15, S4A-18 (OOS blocks approval and CoA). DB: `station4c2_tests.sql` S4C2-09 (OOS blocks issue). Browser: `tests/evidence/w4-4c1/review_flow_4c1.json` (approval page blocks while OOS is open; server `OOS_OPEN` HTTP 422); `tests/evidence/w4-4c2/coa_flow_4c2.json` (UI and server refuse issue, `OOS_OPEN`, HTTP 422). **Not proven in browser: the OOS auto-open on a FAIL result** (`GAP-3C5-AT07-BROWSER`). |
+| AT-07 | **PASS** (DEC-91, see §3.1) | Browser OOS auto-open: `web/tests/e2e/w4-close/at07-browser.spec.ts` (tag `SIMULATED-W4CLOSE-AT07`). FAIL entered through `/les/results`, server `FAIL`, OOS case opened, sample `OOS_Hold`, 0 `/rest/v1/` requests: `tests/evidence/w4-close/at07_browser.json`, `at07_db_check.json`. Supporting: 4C-1 `review_flow_4c1.json` (approval block, HTTP 422 `OOS_OPEN`); 4C-2 `coa_flow_4c2.json` (issue block). `GAP-3C5-AT07-BROWSER` closed. |
 | AT-09 | **PASS** for the directive scope (see §3.2) | `review_flow_4c1.json` (20 steps): REAUTH refused (401), self-review refused (`SELF_REVIEW_FORBIDDEN`, 403), second review by the same reviewer refused (`SOD_PRIOR_REVIEWER`, 403), technical then QA then final approval to `Approved`. DB `station4a_tests.sql` S4A-04..07 (self-review, SUPER_ADMIN BR-11, AUDITOR and derived roles DEC-58, ANALYST), S4A-09 (REAUTH), S4A-13/14/16. Role matrix `role_matrix_4c1.json` (126 rows, 0 `/rest/v1/`). |
 | AT-10 | **PARTIAL** (kept until M15, wave 5) | Browser: `review_flow_4c1.json` (approved result locked; reason under 15 characters refused, 422; amendment accepted, history versions 1 and 2, v1 kept; sample back to `Under_Technical_Review`). DB: S4A-25, S4A-28, S4A-29, S4A-30. `M15` not built. |
 | AT-11 | **PASS** | `tests/evidence/w4-4c2/coa_flow_4c2.json` (20/20): issue on an approved sample gives `CoA-2026-000015`, SHA-256 (64 hex), verification key shown once and not on the page after dismissal; PDF downloads (`application/pdf`, 5049 bytes); key absent from list JSON and detail HTML; `COA_ACTIVE_LOCK` (409); `REASON_REQUIRED` (422); `ALREADY_REVOKED` (409). DB: `station4c2_tests.sql` (15/15), S4A-19, S4A-23, S4A-25..27. |
 | AT-12 | **PASS** | `coa_flow_4c2.json`: anonymous `/coa/verify` with a valid key shows `Valid` and exactly the seven public fields, 0 leaked tokens, 0 `/rest/v1/`; Arabic page RTL; after revoke, `Revoked` with `revoked_at`; unknown key `Not Found`; empty key 422. DB: S4A-20 (token stored as SHA-256 only), S4A-21, S4A-22. |
 | AT-33 | **PASS** | `tests/evidence/w4-4c3/db_suites_4c3.json`: 0 failures in all suites. `derived_roles_no_approve_sign` PASS; `import_blocks_regulated_entities` PASS; `no_exposed_test_functions` PASS. `station3c5` S3C5-01 (no direct grant on wave-3 tables). `station4a` S4A-01 (no direct privilege on wave-4 tables), S4A-03 (anon no EXECUTE). |
 
-### 3.1 AT-07: why it stays PARTIAL
-The owner's directive asked for AT-07 PASS on the basis of the approval and CoA blocks plus DB and HTTP proof. Those blocks are proven (table above). AT-07 as defined in the Wave 3 OQ report (`docs/OQ_RUN_WAVE3_20261231.md`, line 82) is the **OOS auto-open** (a FAIL result opens an OOS case and moves the sample to `OOS_Hold`). The DB side exists (migration 0027) but is not proven in a browser. `GAP-3C5-AT07-BROWSER` says the browser proof must be done in Wave 4 and is still open. Marking AT-07 PASS would claim a proof that does not exist. **Owner decision needed:** (a) accept PARTIAL until a browser auto-open proof is run, or (b) authorise a short browser proof (SIMULATED-W3CLOSE In_Testing fixture), then PASS.
+### 3.1 AT-07: PASS (DEC-91)
+Owner file (DEC-91) chose Option B: one short Playwright browser test. Fixture: `tools/w4close_at07_fixture.py` (create-only, SIMULATED rows, no deletes). Spec: `web/tests/e2e/w4-close/at07-browser.spec.ts` (same placement as the other Wave 4 specs; outputs in `tests/evidence/w4-close/`).
+
+**Clean run** (tag `SIMULATED-W4CLOSE-AT07-R004854`, one pass, analyst persona):
+- Sample A (`…-R004854-A`), value 25 on spec 10..20 entered through the `/les/results` form: server `spec_outcome` FAIL, OOS case `7fa83b86-51cc-4d43-8edb-ad64bc6a1b8b` opened (Phase_I, `prior_sample_status` In_Testing), sample `OOS_Hold` in the samples list, case visible in the OOS register (`/en/qlt/oos`). Result `26c297d3-bb28-4d5e-bfa4-53607abc760a`, run `73480997-9e33-49fb-8795-46ea10311e0f`.
+- Sample B (`…-R004854-B`), value 15 (control): PASS, no OOS case, sample stays `In_Testing`. Result `48cbb46a-bbef-4387-b35e-141a2b0dfd37`, run `660cd1e9-4563-4b96-bb41-122f201b214e`.
+- `/rest/v1/` requests in the browser session: 0. Playwright result: 1 passed. DB check: `tests/evidence/w4-close/at07_db_check.json`.
+
+**Earlier attempts (kept, not deleted, DEC-09).** Tag `SIMULATED-W4CLOSE-AT07-20270101004653`. The first run entered FAIL on sample A, which opened OOS `5e2dbd64…` and set `OOS_Hold`. It then stopped at a register assertion that was wrong (the register shows the short case ID, not the sample number). The spec was fixed and the second run entered 25 again on sample A while it was already `OOS_Hold`. The DB accepted that result (v2) and opened a second OOS `de4c7de4…` with `prior_sample_status` In_Testing. That second run passed, but its FAIL did not start from `In_Testing`, so it is not used as proof. The clean run above replaces it. Those attempt records remain in the DB and in `at07_browser_attempt2.json` and `at07_fixture_attempt12.json`.
+
+**Observation for the owner (not blocking, not changed).** `wf_record_test_result` checks only that the run is `Running`, not the sample status. So a second result can be entered on a sample already in `OOS_Hold`, and it opens a second OOS case. The migration comment (0028 / 0027 `wf_open_oos_case`) describes that case as intended. Please confirm that this is the intended rule.
+
+**Server clock.** DB timestamps are the server clock (2027-01-01 UTC). The session date is 2026-12-27. Nothing was backdated.
 
 ### 3.2 AT-09: scope of PASS
 PASS covers the M11 cycle, REAUTH, self-review and dual-review refusal, the BR-11 and DEC-58 role blocks, and the QA path. **Delegation is not covered.** `GAP-W4-DELEGATION-MODEL` (High, open) says LAB_DIRECTOR and delegated approvers cannot approve; the owner deferred it, and it stays open.
@@ -64,16 +75,23 @@ Port 3000 was stopped by PID and confirmed at 0 listeners before the close run. 
 - `CoA-2026-000013` and `CoA-2026-000015` stay (both revoked).
 
 ## 7. Open gaps and pre-production blockers
-- Open and deferred: `GAP-W4-REPORT-DEPT-SCOPE`, `GAP-W4-RPT-PDF-XLSX`, `GAP-3C5-REPORT-EXPORT`, `GAP-W4-PDF-ARABIC`, `GAP-W4-SHELL-H1`, `GAP-W4-REVIEW-EMPTY-STATE`, `GAP-W4-DELEGATION-MODEL` (High), `GAP-W4-AUTH-FLAKE`, `GAP-3C5-AT07-BROWSER` (AT-07).
+- Open and deferred: `GAP-W4-REPORT-DEPT-SCOPE`, `GAP-W4-RPT-PDF-XLSX`, `GAP-3C5-REPORT-EXPORT`, `GAP-W4-PDF-ARABIC`, `GAP-W4-SHELL-H1`, `GAP-W4-REVIEW-EMPTY-STATE`, `GAP-W4-DELEGATION-MODEL` (High), `GAP-W4-AUTH-FLAKE`.
 - Pre-production blockers, not blocking the close: `GAP-W4-TOKEN-ENTROPY`, `GAP-W4-RESULT-FIXTURE-DELETE`, `GAP-W4-MFA-DEMO-ENROLLMENT`, `GAP-W4-COA-STORAGE`, `GAP-W4-VERIFY-RATE-LIMIT`, `GAP-W4-CRED-EXPOSURE`.
 - `AT-10` needs M15 (wave 5).
 - Documentation gap (not blocking): no dry-run or live log file for migrations `0040` and `0041` in the repository. Owner or 4A owner to locate or record.
 
 ## 8. Merge readiness
 - Branch `staging/wave-4` at the close commit. `origin/main` stays `a571026`. No PR opened, no merge, no push to `main`.
-- Owner merges to `main` by PR after reviewing this report and deciding on AT-07 (§3.1).
+- Owner merges to `main` by PR after reviewing this report (AT-07 is PASS, §3.1, DEC-91).
 - Vercel status for the close commit: recorded in `docs/SESSION_HANDOFF.md`.
 - `QA_SignOff` empty (DEC-49).
 
 ## 9. Stop
 Stopped at the wave 4 close, before the merge to `main` and before Wave 5.
+
+## DEC-91 addendum (AT-07 browser proof)
+- **`web/tests/e2e/oq/helpers.ts` change (justified, within Wave 4 scope).** `git diff origin/main..HEAD -- web/tests/e2e/oq/helpers.ts` adds the four M11 review personas (`tech`, `approver`, `labdir`, `auditor`) as a `ReviewPersona` type, so the 4C-1 review-flow specs can log in as them. The existing `Persona` type and its maps are unchanged. This was needed for the 4C-1 review tests (DEC-87). It is not a product change.
+- **Migration log note:** `0039` is Wave 3, and DEC-91 adds no migration.
+- **Re-check after the DEC-91 change.** Smoke: the original 33/33 runner is not in the workspace, so it cannot be re-run. `smoke_close.log` (33/33, pre-change) stands. A live subset was re-run instead: 7 anonymous and login-page checks (`close_recheck_attempt3.txt`). Secret scan (`work/secret_scan.py`): 0 blocking hits, 0 files with hits, credential values not printed (14 loaded; the close log showed 15, and the difference is noted). The `secret_scan2.py` run reported "0 files scanned" and is not a valid gate. Permission check (stat only): 600 for `supabase_keys.env`, `demo_credentials.txt`, `test_accounts_credentials.txt` and `web/.env.local`. `web/.env` is absent. **`load_tokens.sh` is mode 644**, not 600. It is flagged and was not changed.
+- **Not changed:** no application code, no migration, no DB schema change. QA_SignOff empty (DEC-49). `require_mfa_aal2 = false` in the demo. Six pre-production guardrails stay open.
+
