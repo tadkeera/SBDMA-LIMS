@@ -1,0 +1,3 @@
+-- DRY RUN 0044 + 0045 (re-run after append-only additions). BEGIN ... ROLLBACK.
+[{"w5_secure_new_table":""}]
+exit=0

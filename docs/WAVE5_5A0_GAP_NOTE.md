@@ -13,7 +13,7 @@ Scope: read-only inspection (SELECT only, zero DDL, zero DML). Evidence: `tests/
 | Candidate new tables for M15 and M22 to M24 | 12 names checked, **none exist** (backup_runs, backup_restore_tests, feature_flags, document_versions, document_reviews, sop_assignments, import_jobs, export_jobs, user_sessions, login_history, security_settings, monitoring_snapshots) | `absent_candidate_tables` |
 
 Compliance with the rules for 5A (check before any migration 0044):
-- **DEC-67** (no direct write or anon grants on new tables): the existing tables comply. New Wave 5 tables must be created with SELECT-only grants for `authenticated`, no grant for `anon`, and writes only through SECURITY DEFINER functions. This is a design rule for 5A.
+- **DEC-67** (no direct write or anon grants on new tables). **Corrected by DEC-94:** new Wave 5 tables get zero direct grants, including SELECT, for `authenticated`, `anon` and `PUBLIC`. All access goes through `wf_*` SECURITY DEFINER functions. The existing tables comply.
 - **DEC-09** (no hard delete, RLS on all tables): RLS is on for all 112 tables. `system_settings` has `forbid_system_setting_delete`. Other tables have no delete guard. Each new table needs one (5A).
 - **DEC-14** (audit append-only): `audit_events` has trigger `trg_append_only` (`forbid_mutation`, enabled). OK.
 - **DEC-58** (five derived roles without approve_sign): no conflict in the schema read. Role permission rows are a 5B and 5A task.
@@ -63,3 +63,14 @@ Compliance with the rules for 5A (check before any migration 0044):
 ## 4. Inputs needed before 5A
 1. Decisions in plan §6.1 to §6.5.
 2. Owner approval of the plan and this note.
+
+## 5. Status after Station 5A (DEC-94)
+
+| Gap | Status | Where closed |
+|---|---|---|
+| G-5A-01 audit read path | Resolved by amendment (AUDITOR, QA_OFFICER via `wf_*` only) | 0044 §6, tests S5A-01 to 05, 08, 09 |
+| G-5A-02 admin writes not audited | Resolved (audit trigger on 9 tables) | 0044 §1, S5A-41 |
+| G-5A-03 no write functions for M15, M22 to M24 | Resolved for the 21 screens at DB level (API in 5B, UI in 5C) | 0044 §6, 0045 §2 to §4 |
+| G-5A-04 reuse of existing tables | Applied (flags, import, security settings reuse) | DEC-94 §2(e) |
+| G-5A-05 locked settings | Resolved in the database (`LOCKED_SETTING`) | 0044 §2, S5A-16, 43 to 45 |
+| G-5A-06 AT-14 and AT-34 depend on M21 | Open by decision: PARTIAL until Wave 6 | DEC-94 §2(c) |

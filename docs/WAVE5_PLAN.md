@@ -1,6 +1,6 @@
 # Wave 5 plan (M15, M22, M23, M24) · Station 5A-0 (planning only)
 
-Status: **PLAN, NOT APPROVED.** No code, no migration, no DB change in 5A-0. Owner approval of this plan and of the pre-decisions in §6 is required before station 5A (migration 0044) starts.
+Status: **APPROVED by owner under DEC-94. Station 5A closed (DB layer, migrations 0044 and 0045). Station 5B not started.** Report: `docs/WAVE5_5A_REPORT.md`.
 Branch: `staging/wave-5` from `origin/main` at `bde3718` (owner PR #3, which brings the full Wave 4 final close including DEC-92; see DEC-93 for the correction of the earlier `13871b2` merge). Decision record: DEC-93.
 Sources: `docs/PAGE_SPEC_MASTER_APPROVED_173.csv`, DEC-64, `docs/validation/OQ_AT01_34_MASTER.csv`, `docs/REQUIREMENTS_GAP_REGISTER.md`, `web/lib/page-manifest.json`, read-only DB inspection (`tests/evidence/w5-5a0/db_readonly_inspection.json`).
 
@@ -75,7 +75,7 @@ Each station: gates (typecheck, build, smoke, secret scan, DB and HTTP suites), 
 - `GAP-13` (portability proof, AT-34): PoC not executed. See §6.4.
 - `GAP-W4-AMEND-REREVIEW` (Low): owner to confirm behaviour. Not a Wave 5 blocker unless M15 changes it.
 
-## 6. Owner decisions needed before 5A
+## 6. Owner decisions (resolved by DEC-94, Station 5A closed)
 
 1. **Audit and RBAC read access (conflict).** DEC-35 (owner confirmed) says the audit trail, the system tables (users of others, roles, permissions, role_permissions) and the RBAC screen are **SUPER_ADMIN only** (migration 0009). The owner CSV gives AUDITOR (and for PG-ADM-PERM also QA_OFFICER) read access to PG-ADM-AUDIT, PG-ADM-LOGINS, PG-ADM-PERM, PG-RPT-AUDIT. AT-10 needs the AUDITOR read path. Options: (a) keep DEC-35 and narrow the CSV pages to SUPER_ADMIN (requires a registry change); (b) add a scoped AUDITOR read policy, for example read-only views of audit events, and record it as a new decision that amends DEC-35; (c) something else. Recommendation: (b), limited to audit read, with no change to the system tables.
 2. **GAP-W4-DELEGATION-MODEL in Wave 5?** Yes (design a delegation table and RPC in 5A) or no (keep deferred, AT-09 stays scoped).
@@ -86,3 +86,7 @@ Each station: gates (typecheck, build, smoke, secret scan, DB and HTTP suites), 
 ## 7. Not in this plan
 
 No application code, no migration, no production deployment, no change to `Ignored Build Step`, no merge to `main`. Wave 5 is not started until the owner approves this plan and the §6 decisions.
+
+
+## 8. Status
+Station 5A closed under DEC-94. Report: `docs/WAVE5_5A_REPORT.md`. Next: station 5B, blocked until owner approval of the 5A report.

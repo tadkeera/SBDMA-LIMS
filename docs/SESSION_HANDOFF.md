@@ -1,3 +1,14 @@
+## Wave 5 · STATION 5A CLOSED (DEC-94) · DB layer only · STOPPED before 5B
+
+- **Migrations (live, re-checked):** `0044` (M15, RBAC, audit, locked settings, backup, monitoring, sessions) and `0045` (M22 to M24). Dry runs and live logs in `tests/evidence/w5-5a/`.
+- **Tables:** 9 new, all with RLS, zero grants, no physical delete, audit, and append-only where they are evidence. Feature flags, import and security settings reuse existing tables.
+- **Functions:** 36 new `wf_*` across 21 screens (see `docs/WAVE5_5A_REPORT.md` §3).
+- **Tests:** `tests/db/station5a_tests.sql` 45/45 PASS. Full DB suite 0 FAIL. `oq_db_checks` 36 PASS, 9 SKIPPED (same as before). `tsc` and `next build` exit 0. Smoke 33/33 (local build, port 3200).
+- **Owner corrections applied:** DEC-67 zero grants for new tables (corrects the 5A-0 note). Audit read for AUDITOR and QA via `wf_*` only. `GAP-W4-DELEGATION-MODEL` deferred. AT-14 and AT-34 PARTIAL until Wave 6.
+- **Gaps opened:** see `docs/WAVE5_5A_REPORT.md` §5 and the register.
+- **Stop point:** no 5B and no UI until owner approves `docs/WAVE5_5A_REPORT.md`. Migration `0045` is the last migration file; the next number is `0046`.
+- **Staging:** `origin/staging/wave-5` is pushed. `main` is unchanged at `bde3718`. Production is not deployed (Ignored Build Step, DEC-93).
+
 ## Wave 5 · STATION 5A-0 (planning only) · branch `staging/wave-5` · DEC-93 · STOPPED before 5A (0044)
 
 - **Base:** `origin/main` = `bde3718` (owner PR #3). Contains the full Wave 4 final close (DEC-92).

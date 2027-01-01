@@ -1,0 +1,3 @@
+-- LIVE apply 0044 (single request; no BEGIN/ROLLBACK). Project: live Supabase used by run_db_suites.
+[{"w5_secure_new_table":""}]
+exit=0

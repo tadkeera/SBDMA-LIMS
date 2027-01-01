@@ -1,0 +1,4 @@
+-- DRY RUN 0044 (BEGIN ... ROLLBACK). Expect no error and no rows persisted.
+2027-01-01T01:31:00Z
+[{"w5_secure_new_table":""}]
+exit=0
