@@ -1,3 +1,12 @@
+## Wave 6 · CLOSED · software promotion to `main` (release `v1.0-RC`) · DEC-111 · owner instruction in the session
+
+- **Decision:** DEC-111 in `docs/PROJECT_DECISIONS.md`. Wave 6 close (`docs/WAVE6_CLOSE_REPORT.md`, `64b7016`) approved. `staging/wave-6` is merged into `origin/main` by a non-forced merge commit. No code, no migration, `Ignored Build Step` unchanged.
+- **Still open:** `QA_SignOff` empty (DEC-49). AT-14, AT-34 and independent acceptance PARTIAL until human QA. OQ gated not re-run on 6D-CLOSE.
+- **Secrets:** the token file stays mode 600 and unprinted. The owner rotates and deletes it.
+- **Production:** the `main` SHA and its Vercel production deployment are recorded in the chat reply after READY, not in this file, to avoid a further commit.
+
+---
+
 ## Wave 6 · 6D-CLOSE · Wave 6 closed on `staging/wave-6` · DEC-110 · owner file (41)
 
 - **Report:** `docs/WAVE6_CLOSE_REPORT.md`. **Stop point:** Wave 6 closed on the branch and the report shared. **`main` promotion NOT started** (DEC-110; waits for owner approval).
