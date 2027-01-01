@@ -24,7 +24,7 @@ export default async function ExecPage() {
     devRead,
     supa.rpc("wf_coa_status_counts"), // DEC-85: counts via RPC; no direct read of certificates (DEC-67)
     supa.from("instruments").select("status").limit(5000),
-    supa.from("resource_status_snapshots").select("utilization_pct, captured_at").order("captured_at", { ascending: false }).limit(200),
+    supa.rpc("wf_list_resource_status_snapshots", { p_limit: 200 }), // DEC-67: read via EXECUTE-only function (0048)
   ]);
   const failed = [samples, requests, oos, deviations, certs, instruments, snaps].find((r) => r.error);
   const sCount = countBy((samples.data ?? []) as Record<string, unknown>[], "status");

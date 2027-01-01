@@ -12,7 +12,7 @@ export default async function SessionsPage({ searchParams }: { searchParams: Pro
   const supa = await createSupabaseServerClient();
   const [{ data: { user: authUser } }, dev] = await Promise.all([
     supa.auth.getUser(),
-    supa.from("sync_devices").select("id, device_fingerprint, status, registered_at, last_seen_at, revoked_at").order("last_seen_at", { ascending: false }).limit(100),
+    supa.rpc("wf_list_sync_devices", { p_limit: 100 }), // DEC-67: read via EXECUTE-only function (0048)
   ]);
   const devices = dev.data ?? [];
   return (
