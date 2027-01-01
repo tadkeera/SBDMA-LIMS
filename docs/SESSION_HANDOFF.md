@@ -240,3 +240,9 @@ Updated with every push (DEC-72). A new session can resume from here without the
 - Gates: tsc 0, next build 0, smoke 33/33, DB suites 0 FAIL, browser read smoke 20/20 (qa + analyst), secret scan 0 real hits. `f854557` Vercel READY.
 - Open: page content and write paths not exercised (no OOS data); 34-table list still undefined; `GAP-3C3-QC-WRITE`; QA review decision deferred; `GAP-3C1-ANALYST-SCOPE` open.
 - Stop point: 3C-4 not started.
+
+## Merge status to main (owner file 27, DEC-92)
+- **Merge done:** `staging/wave-4` (`9796693`) merged into `main` as `13871b2` (no force, no code or migration change). `origin/main` = `13871b2`.
+- **Vercel production for `13871b2`: BLOCKED.** Deployment `dpl_J9277RuZLpAmXigvRgidvyiRPn21` ended **CANCELED** with the project's Ignored Build Step (`[ "$VERCEL_ENV" = "production" ] && exit 0 || exit 1`, which exits 0 and skips the build for production). The owner said not to change that step, so it is unchanged. Earlier `main` deployments (`a571026`, `1726bc6`, `f6ea482`, and others) were also CANCELED by the same step.
+- **Not done because the READY gate failed:** `/coa/verify` read check on the `main` deployment; creation of `staging/wave-5`; `docs/WAVE5_PLAN.md`.
+- **Owner decision needed:** (a) approve a one-time production build for `13871b2` (for example a manual production redeploy in the Vercel dashboard), or (b) approve a change to the Ignored Build Step. Then re-verify `READY` and the read checks, and proceed with the Wave 5 plan.
