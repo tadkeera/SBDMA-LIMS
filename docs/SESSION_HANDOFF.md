@@ -1,3 +1,18 @@
+## Wave 6 · 6A BATCH 2 APPLIED (M21 + close) · 6A closed on DB scope, AT-14/AT-34 PARTIAL · DEC-104 · owner file (36)
+
+- **Live migration:** `0056_wave6_6a_m21_validation_functions` (registry `20270101071853`). Dry run in BEGIN/ROLLBACK first, with a non-empty post-check. Evidence: `tests/evidence/w6-6a/migration_0056_dry_run.log`. The live apply sent the same SQL without the file's header comments (disclosed in report §5 and §9.4).
+- **Owner's FK decision:** `validation_trace_links.test_id` and `validation_deviations.test_id` now reference `validation_tests(id)`. Both tables were empty (0 rows).
+- **Built:** 26 functions (24 `wf6_val_*`, 2 helpers `w6_val_*`) for the 13 PG-VAL screens. Role gating, `SELF_APPROVAL_FORBIDDEN` on documents and risks, the 0049 triggers on `validation_tests` and `change_controls`, SHA-256 append-only evidence, EXECUTE to `authenticated` only, 0 direct grants, zero new tables. `QA_SignOff` empty.
+- **Tests:** `station6a_m21` 8/8 PASS (S6A-48 to S6A-55), registered in `tools/run_db_suites.py`. Full `run_db_suites.py`: 0 FAIL. station5a 45/45 unchanged (S5A-41 = 19, S5A-42 = 10). oq_db_checks 36 PASS, 0 FAIL. Evidence: `tests/evidence/w6-6a/db_suites_batch2.json` / `.log`.
+- **Gates:** `tsc` exit 0; `next build` exit 0; smoke 33/33; secret scan 0 hits (1072 files).
+- **Test fix (disclosed):** S6A-51 expected `P0001` for a refused DELETE; the guard raises `23514` with the DEC-09 message. Expectation corrected. Logic unchanged.
+- **dpl_Apad7XERszqtoqqkhdxBmt4EBuET: closed, not open.** Closed under DEC-93 and DEC-101 (owner's memo). Read-only Vercel check: production deployment of `51d5a5b` from `main`, state `CANCELED`. It is no longer listed as an open item.
+- **Open (not closed by this batch):** AT-14 and AT-34 stay PARTIAL until QA runs OQ/PQ (DEC-49). `0049` live-vs-repo reconciliation not yet run. PG-VAL role sets need owner review (report §3, item 5). M18/M20 UI and all 13 PG-VAL HTTP and UI: 6B.
+- **Last pushed SHA and its Vercel state:** recorded in the reply to the owner after push.
+- **Stop point:** batch 2 done. **6B not started.** It needs the owner's go-ahead. Delete `/home/user/uploads/Supabase-vercel-github access token.txt` at session end.
+
+---
+
 ## Wave 6 · 6A-0 PLANNING COMPLETE · awaiting DEC-101 · Directive 35
 
 - **Owner file (35):** complete 6A-0 on `staging/wave-6` only. Stop before `0048` and before any app code. Owner approves under DEC-101 after reading `docs/WAVE6_PLAN.md` and `docs/WAVE6_6A0_GAP_NOTE.md`, including §6 of the plan.

@@ -1,24 +1,27 @@
 # تقرير المحطة 6A — الموجة 6 (طبقة قاعدة البيانات)
 
-**الحالة: 6A جزئية. M17 وM19 مُسلَّمتان ومُختبرتان. لم تُغلق المحطة بعد (M18 وM20 وM21 قيد البناء).**
-لم تُعلن الإغلاق لأن دوال M17 وM19 وM20 وM21 ومحرك M18 لم تُبنَ بعد (§4).
+**الحالة: 6A مُغلقة على نطاق قاعدة البيانات (الدفعة 2، `0056`). AT-14 وAT-34 تبقيان PARTIAL (DEC-104).**
+الإغلاق يُعلن بعد معاينة Vercel بحالة `READY` للـ SHA المدفوع، ويُسجَّل النتيجة في `docs/SESSION_HANDOFF.md`. لم يبدأ 6B.
 
 | البند | القيمة |
 |---|---|
 | الفرع | `staging/wave-6` |
-| أساس العمل | `8976ebd` (إغلاق 6A-0، معاينة Vercel `READY`) |
-| القرار الحاكم | `DEC-101` |
+| أساس المحطة | `8976ebd` (إغلاق 6A-0، معاينة Vercel `READY`) |
+| القرارات الحاكمة | `DEC-101` (6A-0 والخطة)، `DEC-102` (`0051`–`0052`)، `DEC-103` (الدفعة 1 و`0055`)، `DEC-104` (الدفعة 2 و`0056`) |
 | المشروع الحي | SBDMA-LIMS (`fuibcbzujdhrbwrnkzxu`) |
 | QA_SignOff | فارغ (DEC-49) |
+| الواجهة | لم تتغير في الدفعتين 1 و2 |
 
 ## 1. قرارات المالك المنفَّذة
 
-- **تعارض DEC-67 على `resource_status_snapshots` و`sync_devices`:** اختار المالك *Revoke and repoint*. نُفِّذ بالهجرتين `0048` و`0050`.
-- **M18:** محرك حتمي محلي، وجدول واحد جديد `ai_pdf_extractions`.
-- **M20:** فرض `offline.prohibited_operations` (العمليات الست) في القاعدة وفي الواجهة (الواجهة لم تُبنَ بعد، انظر §4).
-- **M17 وM19:** لا جداول جديدة.
-- **M21:** لا جدول بروتوكول. فصل المهام (SoD) بـ `SELF_APPROVAL_FORBIDDEN`. يبقى AT-14 وAT-34 بحالة PARTIAL.
-- **معرّفات التتبع:** AT-19 لـ M18، وAT-W6-AI وAT-W6-OFF للسياسة والدمج.
+- **تعارض DEC-67 على `resource_status_snapshots` و`sync_devices`:** اختار المالك *Revoke and repoint*، ونُفِّذ بـ`0048` و`0050` (DEC-101).
+- **إعادة توجيه `regulatory_editions.source_id`:** من `ai_sources` إلى `regulatory_sources` بـ`0052` (DEC-102).
+- **الدفعات:** الدفعة 1 = M20 (`0053`) وM18 (`0054`) و`0055`؛ الدفعة 2 = M21 (`0056`) والإغلاق (DEC-103 وDEC-104).
+- **إلغاء منح التنفيذ لـ anon على دالتي SoD** بـ`0055` (DEC-103). لم يُعدَّل `0049`.
+- **ربط `test_id` في M21:** أُعيد توجيه `validation_trace_links.test_id` و`validation_deviations.test_id` إلى `validation_tests(id)` بدل `test_definitions(id)` بـ`0056`. الجدولان فارغان، فلا بيانات متأثرة (قرار المالك، DEC-104).
+- **M21 بلا جدول بروتوكول:** المرحلة (IQ/OQ/PQ) تُخزَّن في بادئة `protocol_id`، بلا عمود جديد (DEC-104).
+- **SoD على `validation_tests` و`change_controls`:** مشغّلات `0049` بـ`SELF_APPROVAL_FORBIDDEN`، ودوال `0056` تفرض الشيء نفسه على الاعتماد والمخاطر والمستندات.
+- **`QA_SignOff` يبقى فارغاً** (DEC-49).
 
 ## 2. ما تم تنفيذه وتحققه
 
@@ -26,101 +29,155 @@
 
 | الهجرة | المحتوى | الحالة |
 |---|---|---|
-| `0048` | إضافة `samples` إلى `ck_import_blocks_regulated_records` (إغلاق `GAP-5C3-IMPORT-SAMPLES-DB`)؛ سحب `SELECT` المباشر عن `resource_status_snapshots` و`sync_devices`؛ دالتا قراءة EXECUTE لـ `authenticated` فقط | مطبّقة حياً |
-| `0049` | جدول `ai_pdf_extractions` (RLS، صفر صلاحيات مباشرة، منع الحذف، تدقيق)؛ بوابة المخرج الاستشاري `wf6_ai_output_gate`؛ بوابة عدم الاتصال `wf6_offline_operation_gate`؛ عمود `approved_by` و`approved_at` في `validation_tests`؛ مشغّلا SoD على `validation_tests` و`change_controls` | مطبّقة حياً |
-| `0050` | `wf_list_sync_devices` ترى الأجهزة لـ SUPER_ADMIN وQA_OFFICER وAUDITOR، وتبقى رؤية المستخدم لأجهزته الخاصة | مطبّقة حياً |
-| `0051` | M17 و M19: 7 دوال (قراءة وكتابة مضبوطة بالأدوار)؛ مشغّلا تدقيق ومنع حذف على 5 جداول؛ صفر صلاحيات مباشرة؛ EXECUTE لـ `authenticated` فقط | مطبّقة حياً |
-| `0052` | إعادة توجيه `regulatory_editions.source_id` من `ai_sources` إلى `regulatory_sources` (قرار المالك DEC-102، جداول فارغة) | مطبّقة حياً |
+| `0048` | `samples` في `ck_import_blocks_regulated_records`؛ سحب `SELECT` المباشر عن `resource_status_snapshots` و`sync_devices`؛ دالتا قراءة EXECUTE لـ `authenticated` فقط | مطبّقة حياً |
+| `0049` | `ai_pdf_extractions` (RLS، صفر صلاحيات مباشرة، منع الحذف، تدقيق)؛ `wf6_ai_output_gate`؛ `wf6_offline_operation_gate`؛ `approved_by` و`approved_at` على `validation_tests`؛ مشغّلا SoD على `validation_tests` و`change_controls` | مطبّقة حياً |
+| `0050` | `wf_list_sync_devices` ترى كل الأجهزة لـ SUPER_ADMIN وQA_OFFICER وAUDITOR | مطبّقة حياً |
+| `0051` | M17 وM19: 7 دوال بكتابة مضبوطة بالأدوار؛ تدقيق ومنع حذف على 5 جداول؛ صفر صلاحيات مباشرة | مطبّقة حياً |
+| `0052` | إعادة توجيه `regulatory_editions.source_id` (DEC-102) | مطبّقة حياً |
+| `0053` | M20: دوال التخزين المحلي والمزامنة؛ بوابة `wf6_offline_operation_gate` على كل كتابة؛ تدقيق ومنع حذف | مطبّقة حياً (بلا تجربة جافة، مُسجَّل في DEC-103) |
+| `0054` | M18: دوال المحرك الحتمي؛ بوابة `wf6_ai_output_gate` على كل طلب محجوب مع التسجيل في `ai_policy_events` | مطبّقة حياً (بلا تجربة جافة، مُسجَّل في DEC-103) |
+| `0055` | إلغاء EXECUTE عن PUBLIC وanon لدالتي SoD في `0049`، مع فحص ذاتي | مطبّقة حياً |
+| `0056` | M21: إعادة توجيه FK لـ`test_id`؛ 26 دالة (24 `wf6_val_*` + مساعدان `w6_val_*`)؛ تدقيق ومنع حذف على 9 جداول؛ فحص ذاتي لـ anon وPUBLIC والصلاحيات المباشرة. صفر جداول جديدة | مطبّقة حياً بعد تجربة جافة ناجحة (§9) |
 
-الأدلة في `tests/evidence/w6-6a/`: `migration_00NN_dry_run.log` و`migration_00NN_live.log` لكل هجرة، كل منها بـ `EXIT=0` وفحص بعدي غير فارغ.
+الأدلة في `tests/evidence/w6-6a/`: سجلات التجربة الجافة والتطبيق الحي لكل هجرة، وسجل تجربة `0056` في `migration_0056_dry_run.log`.
 
 ### 2.2 الاختبارات
-- `tests/db/station6a_tests.sql` مسجّلة في `tools/run_db_suites.py`. النتيجة (بعد `0052`): **31 من 31 PASS**.
-- تغطي: حجب `samples`؛ صفر صلاحيات مباشرة على الجداول الثلاثة؛ الدوال EXECUTE لـ `authenticated` فقط؛ رفض الكتابة المباشرة؛ مشغّلات التدقيق والحذف؛ حجب AI للاعتماد مع تسجيله؛ عدم إشارة دوال الاعتماد إلى جداول `ai_*`؛ **العمليات الست المحظورة دون اتصال، واحدة واحدة**، مع تسجيل كل رفض؛ SoD على `change_controls` و`validation_tests`؛ رؤية الأجهزة حسب الدور؛ قراءة الموارد لأدوار PG-RES-USAGE ورفض ANALYST وAI_SERVICE.
-- جميع الكتابات داخل كتل `ROLLBACK`؛ لا صفوف `SIMULATED` متبقية.
+- `tests/db/station6a_tests.sql`: **31 من 31 PASS**.
+- `tests/db/station6a_m20_m18_tests.sql` (S6A-31 إلى S6A-47): **17 من 17 PASS**.
+- `tests/db/station6a_m21_tests.sql` (S6A-48 إلى S6A-55): **8 من 8 PASS**.
+- كل الكتابات داخل معاملات تُلغى؛ لا صفوف متبقية (§9.3).
 
 ### 2.3 تغييرات على اختبارات سابقة (مُفصَّحة)
-- `tests/db/station5a_tests.sql`: S5A-41 من 18 إلى **19**، وS5A-42 من 9 إلى **10**. السبب: الاختبار يعدّ كل المشغّلات في قاعدة البيانات كلها، وجدول `ai_pdf_extractions` يضيف واحداً لكل نوع. بقي الاختبار بعدد دقيق.
-- `web/tests/smoke.mjs` T-APP-13: انتقل من `PG-AUTH-LOGIN` إلى `PG-REG-SOURCES`. السبب: `PG-AUTH-LOGIN` صار IMPLEMENTED بعد تسوية مانيفست 6A-0، والاختبار يتطلب صفحة SPECIFIED.
+- `tests/db/station5a_tests.sql`: S5A-41 = 19 وS5A-42 = 10 (من الدفعة 1). **لم يتغير أي عداد في الدفعة 2.** الاختبار يعدّ المشغّلات بحسب الجدول، وجداول M21 لم تغيّر عدداً محسوباً فيه.
+- `tests/db/integrity_tests.sql` T-DB-18: تنظيف الصف التجريبي صار داخل كتلة فرعية تُلغى، بدل `DELETE` (DEC-09). التأكيد نفسه لم يتغير.
+- `web/tests/smoke.mjs` T-APP-13: من `PG-AUTH-LOGIN` إلى `PG-REG-SOURCES` (تغيير سابق لهذه المحطة، مُسجَّل في `SESSION_HANDOFF`).
 
 ### 2.4 تعديلات الواجهة
-- `dash/exec` و`dash/workload`: تقرآن `wf_list_resource_status_snapshots` بدل الجدول.
-- `auth/sessions`: تقرأ `wf_list_sync_devices`، وأُضيف نوع للصفوف لإصلاح خطأ `tsc`.
+- `dash/exec` و`dash/workload`: تقرآن `wf_list_resource_status_snapshots` بدل الجدول (سابقاً).
+- `auth/sessions`: تقرأ `wf_list_sync_devices` (سابقاً).
+- الدفعتان 1 و2: **لا تعديل على الواجهة**.
 
-### 2.5 البوابات (على الالتزام المُسلَّم)
+### 2.5 البوابات
 
 | البوابة | النتيجة |
 |---|---|
 | `tsc --noEmit` | exit 0 (`tests/evidence/w6-6a/tsc.log`) |
 | `next build` | exit 0 (`tests/evidence/w6-6a/next_build.log`) |
 | smoke | **33/33** (`tests/evidence/w6-6a/smoke.log`) |
-| فحص الأسرار | 0 تطابقات للمفاتيح الحرفية، و0 للأنماط (تتبعاً ومع الأدلة غير المتتبعة) |
-| `run_db_suites.py` | **0 FAIL** في كل الحزم؛ `station6a` 21/21؛ `oq_db_checks` 36 PASS، 0 FAIL، 9 SKIPPED (كانت SKIPPED من قبل) |
-| AT-33 (`no_exposed_test_functions`, `import_blocks_regulated_entities`, `derived_roles_no_approve_sign`) | PASS، 3 من 3 |
-| `derived_roles_no_approve_sign` | PASS |
-| المنفذ 3000 | حُرّر بعد الإيقاف (لا عملية متبقية) |
+| فحص الأسرار (DB + ملفات) | 0 تطابقات لقيم الرموز المحمّلة، و0 لأنماط الرموز (sbp/ghp/github_pat/JWT/sk) على 1072 ملفاً |
+| `tools/run_db_suites.py` | **0 FAIL** في كل الحزم (انظر `db_suites_batch2.json`): integrity 64/64، rls 25/25، wave2 31/31، station2c 16/16، station2c2 4/4، station2c3 4/4، station2c4b 5/5، station3a 13/13، station3c1 16/16، station3c3 11/11، station3c2 7/7، station3c4 14/14، station3c5 14/14، w3close 5/5، station5a 45/45، station5b 14/14، station5c3 10/10، station4a 40/40، station4c2 15/15، station6a 31/31، station6a_m20_m18 17/17، station6a_m21 8/8، oq_db_checks 36 PASS وصفر FAIL |
+| المنفذ 3000 | حُرّر بعد الإيقاف |
 
 ## 3. قرارات تصميم تستحق المراجعة
 1. **`w5_secure_new_table` (0044) غير موجودة في القاعدة الحية** رغم تعريفها في `0044` و`0045`. الخطوات نفسها مُضمَّنة في `0049` لتبقى الهجرة مكتفية بذاتها. لم يُحقَّق السبب بعد.
-2. **البوابتان (AI وعدم الاتصال) تُسجِّلان الحجب وتُعيدان رمز الرفض بدل رفع استثناء.** الاستثناء كان سيُلغي سجل التدقيق في المعاملة نفسها. لذلك على المستدعي أن يحترم الرمز المُعاد. هذا قيد يحتاج قبول المالك.
-3. **SoD بمشغّلات (triggers) لا بدوال فقط**، فلا يمكن تجاوزها بأي مسار كتابة.
-4. **`validation_tests` حصل على عمودين جديدين** (`approved_by`، `approved_at`). هذا تعديل على جدول قائم وليس جدولاً جديداً.
+2. **بوابتا M18 وM20 تُسجِّلان الحجب وتُعيدان رمز الرفض بدل رفع استثناء**، لأن الاستثناء كان سيُلغي سجل التدقيق في المعاملة نفسها. على المستدعي أن يحترم الرمز. قرار المالك (DEC-102).
+3. **دوال M21 للكتابة تُرفع استثناءً بـSQLSTATE** (لا رموز إرجاع): `42501` لرفض الدور أو فصل المهام، و`22023` للمدخل غير الصالح، و`55000` لحالة لا تسمح بالعملية (مثل مستند معتمد). هذه ليست بوابات، والبوابتان (`wf6_ai_output_gate` و`wf6_offline_operation_gate`) تُرجعان رموزاً كما في الدفعة 1. في 6B تُترجم: `42501` إلى 403، و`55000` إلى 409، و`22023` إلى 422.
+4. **SoD بمشغّلات لا بدوال فقط** على `validation_tests` و`change_controls` (`0049`)، فلا يمكن تجاوزها بأي مسار كتابة. دوال `0056` تفرض الفصل نفسه على المستندات والمخاطر كذلك.
+5. **خريطة الأدوار في `0056` اجتهاد يحتاج مراجعة المالك.** استُخرجت من نص الشاشات `PG-VAL-*` في `docs/PAGE_SPEC_MASTER_APPROVED_173.csv` (الأسطر 142–154)، و`docs/RBAC_MATRIX.md` لا يحوي أي صف `PG-VAL-*`. كل دالة تُعرِّف مجموعة أدوارها صراحة، فيمكن تعديلها بهجرة لاحقة بلا تغيير في الجداول.
+6. **`validation_tests` حصل على عمودين** (`approved_by`، `approved_at`) في `0049`. تعديل على جدول قائم لا جدول جديد.
 
-## 4. ما لم يُبنَ بعد (يمنع إعلان الإغلاق)
+## 4. ما لم يُبنَ في 6A (ولا يدخل في الإغلاق)
 
 | البند | الحالة |
 |---|---|
-| M17: دوال القراءة والكتابة لـ 4 شاشات | **مبنية** (`0051`، `0052`)؛ اختباراتها S6A-21 إلى S6A-24 PASS |
+| M17: دوال القراءة والكتابة لـ 4 شاشات | **مبنية** (`0051`)؛ اختباراتها S6A-21 إلى S6A-24 PASS |
 | M19: دوال شاشة واحدة ونطاقها | **مبنية** (`0051`)؛ اختباراتها S6A-25 إلى S6A-30 PASS |
-| M20: دوال التخزين المحلي والمزامنة (`sync_queue_items`، `sync_conflicts`، `offline_policy_rules`) وواجهة IndexedDB | لم تُبنَ. واجهة عدم الاتصال لم تُبنَ، فلا يوجد فرض في الواجهة بعد |
-| M18: المحرك الحتمي واستخراج PDF. لا يوجد إلا الجدول والبوابة | لم يُبنَ |
-| M21: دوال المشروع والمتطلبات والمخاطر والتتبع والاختبارات والأدلة (SHA-256) وطلبات التغيير؛ 13 شاشة | لم تُبنَ. لا يوجد إلا SoD |
-| `0049`/`0050` في سجل الهجرات `supabase_migrations.schema_migrations` | غير مُسجَّلة (الأدلة فقط) |
-| الدفع إلى `origin/staging/wave-6` والتحقق من Vercel `READY` | **جزئي**: `origin/staging/wave-6` على `466f234` (`b3ef649` و`88d3347` سابقاً). معاينة Vercel لـ `b3ef649` و`88d3347` بحالة `READY`. لم يُتحقق من معاينة `466f234` |
+| M20: دوال التخزين المحلي والمزامنة وبوابة عدم الاتصال | **مبنية** (`0053`)؛ اختباراتها مع M18 ضمن S6A-31 إلى S6A-47 PASS |
+| M20: واجهة IndexedDB وفرض عدم الاتصال في المتصفح | **لم تُبنَ**. فرض قاعدة البيانات قائم؛ الواجهة خارج 6A |
+| M18: دوال المحرك الحتمي (`0054`) | **مبنية**؛ اختباراتها مع M20 ضمن S6A-31 إلى S6A-47 PASS |
+| M18: واجهة المحرك ومعالجة PDF الفعلية | **لم تُبنَ**. جدول `ai_pdf_extractions` موجود وفارغ |
+| M21: دوال المشروع والمستندات والمتطلبات والمخاطر والتتبع والاختبارات والأدلة والانحرافات وطلبات التغيير والملخص (13 شاشة) | **مبنية** (`0056`)؛ اختبارات S6A-48 إلى S6A-55 PASS |
+| M21: معالجات HTTP وواجهة الشاشات الـ13 | **لم تُبنَ**. تدخل في 6B |
+| AT-14 وAT-34 | **PARTIAL** حتى تنفيذ QA الفعلي لـ OQ/PQ (DEC-104، DEC-49) |
 
 ## 5. ملاحظات مفتوحة
-- `analyst_capacity_snapshots` و`bottleneck_observations`: لهما `SELECT` مباشر لـ `authenticated`، وتقرآهما `dash/workload`. خارج قائمة M17–M21، فلم تُغيَّر.
-- أصل النشر الملغى `dpl_Apad7…` (`51d5a5b`): إغلاقه مذكور في ملف المالك (DEC-93). لم أتحقق منه بنفسي.
-- تصحيحات `WAVE5_CLOSE_REPORT.md` §8 و§7.1: الوثيقة تاريخية مغلقة ولم تُعدَّل. التصحيح موثّق في `docs/WAVE6_6A0_GAP_NOTE.md` §6.
+- **`0049` live-vs-repo:** لم تُقارن بعد نصوص الدوال والمشغّلات الحية بنصوص الملفات بالكامل (`list_migrations` لم يُشغَّل بعد). الفحص الذاتي في `0055` و`0056` يتحقق من الصلاحيات والعدد فقط.
+- **نص التطبيق الحي لـ`0056`:** مُرسَل بالمحتوى نفسه، لكن السجل الحي لا يحوي تعليقات الرأس في ملف الهجرة. الدوال والمشغّلات والقيود متطابقة، والتعليقات فقط غير موجودة في السجل الحي. مُسجَّل هنا لأن التطابق الحرفي لم يُتحقق منه بعد.
+- **`analyst_capacity_snapshots` و`bottleneck_observations`:** لهما `SELECT` مباشر لـ `authenticated`، وتقرآهما `dash/workload`. خارج قائمة M17–M21، فلم تُغيَّر.
+- **أصل النشر الملغى `dpl_Apad7XERszqtoqqkhdxBmt4EBuET`: مُغلق، وليس بنداً مفتوحاً.** أُغلق بقرار المالك تحت DEC-93 (خيار (c): يبقى الإلغاء كما هو، بلا نشر يدوي، و`Ignored Build Step` بلا تغيير) وDEC-101. تحققتُ من الحالة عبر Vercel: نشر إنتاج على `51d5a5b` من `main`، حالته `CANCELED`، وليس نشراً فاشلاً أو نشطاً. ملاحظة: نص DEC-93 وDEC-101 لا يذكر المعرّف حرفياً، والربط بينهما عبر وصف النشر الملغى.
+- **تصحيحات `WAVE5_CLOSE_REPORT.md` §8 و§7.1:** الوثيقة تاريخية مغلقة ولم تُعدَّل. التصحيح موثّق في `docs/WAVE6_6A0_GAP_NOTE.md` §6.
 
 ## 6. الدفع والنشر
-- الدفع: `origin/staging/wave-6` فقط، من `8976ebd` إلى `466f234` (عبر `b3ef649` و`88d3347`). بتوكن GitHub من ملف المالك المرفوع، ولم يُحفظ في أي ملف أو إعداد.
-- Vercel: `dpl_4Lm4LzXTXzBbWrhrB2qRamTm5toD` على `b3ef649`: `READY`. `dpl_BiojKc1TTJrNmUvsAnHTU41gky8f` على `88d3347`: `READY`. لا معاينة مُتحقَّق منها لـ `466f234`.
+- الدفع: `origin/staging/wave-6` فقط. تفاصيل الـ SHA ونتيجة Vercel في `docs/SESSION_HANDOFF.md`.
+- Vercel: دفعة 1 على `30dcd3e` بحالة `READY` (`dpl_8o6HgRXBVBhuNASKFJ815uzp1yrT`).
 - `origin/main` بقي على `51d5a5b`.
 
 ## 6a. القيود المحفوظة
-- لم تُلمس `origin/main` (`51d5a5b`) ولا `Ignored Build Step`.
+- لم تُلمس `origin/main` ولا `Ignored Build Step`.
+- لم يُعدَّل `0001`–`0052` ولا `0049`.
 - `QA_SignOff` لم يُمس.
+- لا جداول جديدة في `0053`–`0056` (DEC-67: لا صلاحيات مباشرة؛ EXECUTE لـ `authenticated` فقط).
 - لم تُقرأ ملفات الاعتماد ولم تُطبع. `load_tokens.sh` بقي بصلاحية `600`.
 - لم يُبدأ `6B`.
 
-## 6b. تحديث DEC-102 (Directive 38)
-- المالك اعتمد نمط البوابات (إرجاع الرفض بدل الاستثناء) بشرطين: في 6A كل مستدعٍ يتحقق من النتيجة ولا يكتب عند الرفض، وفي 6B تُترجم الرفض إلى HTTP 403 أو 409 أو 422.
-- الربط المعيب `regulatory_editions` → `ai_sources` أُصلح بقرار المالك (`0052`).
-- **الملف الذي يليه هو `0053`** (M18 وM20 وM21)، وليس `0052` كما ورد في ملف المالك.
-- `station6a`: 31 من 31 PASS. `oq_db_checks`: 36 PASS و0 FAIL. AT-33 و`derived_roles_no_approve_sign`: PASS.
-- التطبيقات: لم يتغير كود الواجهة منذ `b3ef649`. الالتزام `466f234` يحوي هجرات SQL واختبارات وتوثيقاً فقط. بوابات `tsc` و`next build` و`smoke` آخر تشغيل لها كان على `b3ef649`، ولم تُعَد على `466f234`.
-- **الإغلاق غير معلن.** ما زال ناقصاً: M20 وM18 وM21، واختبارات النطاق الكاملة لها، وبوابات الواجهة على الكود النهائي.
-
-## 8. Batch 1 (M20 + M18) and follow-up revoke · DEC-103
-
-Status: **6A remains PARTIAL.** Batch 1 is applied and verified on the live project. Batch 2 (`0056` M21 and the close) has not started.
-
-- `0053_wave6_6a_m20_offline_functions` (live `20270101064725`): M20 functions. Applied **without a dry run**. Deviation from the dry-run-then-live rule; recorded, not repeated.
-- `0054_wave6_6a_m18_ai_functions` (live `20270101064752`): M18 functions. Applied **without a dry run**. Same deviation.
-- `0055_wave6_6a_revoke_sod_anon` (live `20270101065520`): revokes EXECUTE from PUBLIC and anon on `w6_forbid_self_approval_change()` and `w6_forbid_self_approval_test()` (0049). Dry run in BEGIN/ROLLBACK first, then live. Evidence: `tests/evidence/w6-6a/migration_0055_dry_run_and_live.log`. Numbered 0055, so M21 becomes `0056`.
-- Post-check (live, read-only): 35 new wf6/w6 functions; 22 `trg_w6_audit`/`trg_w6_no_delete` triggers on 11 tables; 0 direct grants on the 14 tables; 0 wf6/w6 functions executable by anon.
-- Tests: `tests/db/station6a_m20_m18_tests.sql` (S6A-31 to S6A-47), wired into `tools/run_db_suites.py` as `station6a_m20_m18`: 17/17 PASS.
-- Full `tools/run_db_suites.py` run: all suites pass, including station5a 45/45 and station6a 31/31. Evidence: `tests/evidence/w6-6a/db_suites_batch1.json` / `.log`; summary `batch1_summary.md`.
-- **Counter changes (transparent):** `station5a` S5A-41 (19) and S5A-42 (10) are table-scoped and did not change. No counter changed.
-- **Test-file changes (recorded):**
-  - `tests/db/integrity_tests.sql` T-DB-18 (relevance_score 0.8731): the probe row cleanup used a physical DELETE. DEC-09 now blocks that on `ai_retrieval_citations` (new no-delete trigger from 0054). The cleanup now rolls back a sub-block. The assertion is unchanged.
-  - `tests/db/station6a_m20_m18_tests.sql`: converted from a DO block to a case function plus a runner function, so the runner can install and call it. `v_t4` declared (it was missing in the first repo copy; the live run used the corrected copy).
-- Residual check: all test-created rows removed; the affected tables are at 0 rows.
-- Open: `0049` live-vs-repo reconciliation (`list_migrations` not yet compared with the repo text). Live wf6 function bodies and trigger definitions not yet diffed against the repo.
+## 6b. قيود 6B المنقولة من DEC-102
+- كل مستدعٍ في 6B يتحقق من رمز البوابة ولا يكتب عند الرفض.
+- تُترجم الرفوض إلى HTTP 403 أو 409 أو 422، ولا يُرجَع 200 أبداً عند الرفض.
+- دوال M21 تُطابق هذا: `42501` ← 403، `55000` ← 409، `22023` ← 422.
 
 ## 7. الخطوة التالية
-1. بناء دوال M17 وM19 وM20 وM21 ومحرك M18، بنفس نمط التجربة الجافة ثم التطبيق الحي.
-2. توسيع `station6a` لكل دالة جديدة.
-3. إعادة تشغيل البوابات كاملة.
-4. عندها فقط يُقرَّر الإغلاق.
+- 6A مُغلقة على نطاق DB بعد READY. **لم يبدأ 6B.** يلزم قرار المالك بالبدء.
+- قبل 6B: مراجعة المالك لخريطة أدوار `PG-VAL-*` (§3، بند 5)، وفحص `0049` الحي مقابل الملف.
+
+---
+
+## 8. الدفعة 1 (M20 + M18) والإلغاء اللاحق · DEC-103
+
+**الحالة وقتها: 6A بقيت PARTIAL.** الدفعة 1 مطبّقة ومُتحقَّق منها على المشروع الحي.
+
+- `0053_wave6_6a_m20_offline_functions` (حي `20270101064725`): دوال M20. طُبّقت **بلا تجربة جافة**. انحراف عن قاعدة التجربة ثم التطبيق، مُسجَّل ولم يُكرَّر.
+- `0054_wave6_6a_m18_ai_functions` (حي `20270101064752`): دوال M18. طُبّقت **بلا تجربة جافة**. الانحراف نفسه.
+- `0055_wave6_6a_revoke_sod_anon` (حي `20270101065520`): إلغاء EXECUTE عن PUBLIC وanon لدالتي SoD في `0049`. تجربة جافة ثم حي. الأدلة: `tests/evidence/w6-6a/migration_0055_dry_run_and_live.log`.
+- فحص بعدي (للقراءة فقط): 46 دالة wf6/w6 بعد `0055`، منها 0 قابلة للتنفيذ من anon؛ 22 مشغّل `trg_w6_*` على 11 جدولاً؛ 0 صلاحيات مباشرة على الجداول الـ14.
+- `station6a_m20_m18` (S6A-31 إلى S6A-47): 17/17 PASS.
+- تغييرات الاختبارات: `integrity_tests.sql` T-DB-18 (`DELETE` ← كتلة فرعية تُلغى)، و`station6a_m20_m18_tests.sql` (من كتلة DO إلى دالة حالة ودالة مشغّل).
+- الأدلة: `tests/evidence/w6-6a/db_suites_batch1.json` و`.log`؛ الملخص `batch1_summary.md`.
+
+## 9. الدفعة 2 (M21 + الإغلاق) · DEC-104
+
+**الحالة بعدها: 6A مُغلقة على نطاق DB، وAT-14 وAT-34 PARTIAL.** الإغلاق مشروط بـ READY على SHA المدفوع (§7).
+
+### 9.1 التصميم
+- `0056_wave6_6a_m21_validation_functions` (حي `20270101071853`): 26 دالة (24 `wf6_val_*` + 2 مساعد `w6_val_*`) تغطي 13 شاشة `PG-VAL-*`:
+  - PROJECT: `wf6_val_project_save` و`wf6_val_project_list`.
+  - URS وFS وDS وPROTOCOLS وRISK وSUMMARY (المستندات): `wf6_val_document_save` و`wf6_val_document_list` و`wf6_val_document_approve`.
+  - URS/FS/DS (المتطلبات): `wf6_val_requirement_save` و`wf6_val_requirement_list`.
+  - RISK: `wf6_val_risk_save` و`wf6_val_risk_approve` و`wf6_val_risk_list` (FMEA: الشدة × الاحتمال × الاكتشاف، كلها 1–5).
+  - TRACE: `wf6_val_trace_link_add` و`wf6_val_trace_matrix`.
+  - PROTOCOLS وIQ وOQ وPQ: `wf6_val_test_save` و`wf6_val_test_approve` و`wf6_val_test_list`.
+  - EVIDENCE: `wf6_val_evidence_register` و`wf6_val_evidence_list` (SHA-256 بنمط 64 حرفاً سداسي عشرياً، لا تعديل ولا حذف).
+  - الانحرافات: `wf6_val_deviation_record` و`wf6_val_deviation_disposition` و`wf6_val_deviation_list`.
+  - CHANGE: `wf6_val_change_submit` و`wf6_val_change_decide` و`wf6_val_change_list`.
+  - SUMMARY: `wf6_val_summary`.
+- **الفصل:** منشئ المستند لا يعتمده (`SELF_APPROVAL_FORBIDDEN`)؛ مُقيِّم المخاطر لا يعتمدها؛ مُنفِّذ الاختبار لا يعتمده (مشغّل `0049`)؛ مُقدِّم التغيير لا يقرره (مشغّل `0049`).
+- **التوقيع `QA_SignOff` فارغ (DEC-49)**: لا دالة تكتب فيه.
+- **لا جدول جديد، ولا صلاحية مباشرة**، وEXECUTE لـ `authenticated` فقط، و0 لـ anon وPUBLIC.
+
+### 9.2 التجربة الجافة والتطبيق
+- تجربة جافة في `BEGIN…ROLLBACK` مع فحص بعدي غير فارغ: 26 دالة، 0 دالة قابلة للتنفيذ من anon، 15 مشغّلاً على جداول `validation_*`، والمفتاحان الخارجيان يشيران إلى `validation_tests(id)`. السجل: `tests/evidence/w6-6a/migration_0056_dry_run.log`. الأولى فشلت بخطأ في استعلام الفحص البعدي وحده (لا في الهجرة)، ثم نجحت بعد التصحيح.
+- تطبيق حي بعد التجربة الجافة الناجحة. الفحص الذاتي داخل `0056` نجح (لا تُطبع نتيجته لأن التنفيذ لم يرفع استثناء).
+- **تفاصيل:** عدد المشغّلات 17 كلها: 15 على جداول `validation_*` وجدولا `change_controls` (لم يكن الفحص البعدي يعدّ `change_controls`).
+
+### 9.3 الاختبارات
+- `tests/db/station6a_m21_tests.sql` (S6A-48 إلى S6A-55): **8/8 PASS**.
+  - S6A-48: ANALYST يُرفض (`42501`)، وQA_OFFICER ينجح في إنشاء مشروع.
+  - S6A-49: الفصل على المستندات (`SELF_APPROVAL_FORBIDDEN`، `42501`).
+  - S6A-50: مشغّل `0049` على `validation_tests`: منفِّذ الاختبار لا يعتمده (`42501`).
+  - S6A-51: بصمة ليست SHA-256 ترفض (`22023`)، وبصمة صالحة تُقبل، والحذف يُرفض (`23514`، DEC-09).
+  - S6A-52: مشغّل `0049` على `change_controls`: مُقدِّم التغيير لا يقرره (`42501`).
+  - S6A-53: المُراجع (AUDITOR) لا يعدّل الانحراف (`42501`)، وQA_OFFICER يسجّله.
+  - S6A-54: بنية: 0 صلاحيات مباشرة على 9 جداول، 9 مشغّلات منع حذف، 26 دالة، 0 دالة قابلة للتنفيذ من anon.
+  - S6A-55: المفتاحان الخارجيان لـ`test_id` يشيران إلى `validation_tests`.
+- **تشغيل كامل لـ `tools/run_db_suites.py`**: exit 0، 0 FAIL، station5a 45/45 بلا تغيير، `oq_db_checks` 36 PASS وصفر FAIL. الأدلة: `tests/evidence/w6-6a/db_suites_batch2.json` و`.log`.
+- **بعد الاختبار (للقراءة):** كل جداول M21 و`change_controls` بصفر صف؛ دوال الاختبار المؤقتة (`s6a_m21_case` و`run_station6a_m21_db_tests`) لم تبقَ؛ و`0056` مسجّلة في سجل الهجرات.
+
+### 9.4 الانحرافات في الدفعة 2
+- **لا انحراف عن قاعدة التجربة الجافة** في `0056`.
+- **نص التطبيق الحي** مُرسَل بالمحتوى نفسه بلا تعليقات الرأس (§5). الدوال والمشغّلات والقيود متطابقة. مُسجَّل شفافياً.
+- **تعديل على الاختبار بعد فشله:** S6A-51 توقّع `P0001` للحذف؛ الحارس الفعلي يرفع `23514` مع رسالة `DEC-09`. صُحِّح التوقع إلى `23514`، ولم يُغيَّر المنطق. الدليل: المصدر `forbid_physical_delete` في القاعدة الحية.
+- **تصحيح في الفحص الذاتي قبل التطبيق:** كان الفحص يتوقع 22 دالة، والعدد الصحيح 26. صُحِّح قبل التجربة الجافة.
+
+### 9.5 ما لم يُغلق
+- AT-14 وAT-34 PARTIAL (DEC-104).
+- HTTP وواجهة الـ13 شاشة PG-VAL وواجهة M18 وM20: 6B.
+- مراجعة المالك لخريطة الأدوار (§3 بند 5).

@@ -1,11 +1,11 @@
 ▲ Next.js 16.5.3 (Turbopack)
 - Environments: .env.local
-✓ Running next.config.mjs took 36ms
+✓ Running next.config.mjs took 38ms
 
   Creating an optimized production build ...
-✓ Compiled successfully in 11.8s
+✓ Compiled successfully in 17.4s
   Running TypeScript ...
-  Finished TypeScript in 16.7s ...
+  Finished TypeScript in 7.7s ...
   Collecting page data using 1 worker ...
 ⚠️  Node.js 20 and below are deprecated and will no longer be supported in future versions of @supabase/supabase-js. Please upgrade to Node.js 22 or later. For more information, visit: https://github.com/orgs/supabase/discussions/45715
 ⚠️  Node.js 20 and below are deprecated and will no longer be supported in future versions of @supabase/supabase-js. Please upgrade to Node.js 22 or later. For more information, visit: https://github.com/orgs/supabase/discussions/45715
@@ -13,7 +13,7 @@
   Generating static pages using 1 worker (19/76) 
   Generating static pages using 1 worker (38/76) 
   Generating static pages using 1 worker (57/76) 
-✓ Generating static pages using 1 worker (76/76) in 446ms
+✓ Generating static pages using 1 worker (76/76) in 306ms
   Finalizing page optimization ...
 
 Route (app)
