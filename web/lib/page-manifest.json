@@ -1117,7 +1117,7 @@
   "name": "Workflow Configuration",
   "module": "M23",
   "route": "/[locale]/adm/workflow",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 5C-2, DEC-97, browser-tested SIMULATED-5C2)"
  },
  {
   "id": "PG-ADM-SETTINGS",
@@ -1131,28 +1131,28 @@
   "name": "Document Control",
   "module": "M22",
   "route": "/[locale]/doc/control",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 5C-2, DEC-97, browser-tested SIMULATED-5C2)"
  },
  {
   "id": "PG-DOC-LIBRARY",
   "name": "Document Library",
   "module": "M22",
   "route": "/[locale]/doc/library",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 5C-2, DEC-97, browser-tested SIMULATED-5C2)"
  },
  {
   "id": "PG-DOC-REVIEW",
   "name": "Document Review & Approval",
   "module": "M22",
   "route": "/[locale]/doc/review",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 5C-2, DEC-97, browser-tested SIMULATED-5C2)"
  },
  {
   "id": "PG-DOC-TRAINING",
   "name": "Document Training Assignment",
   "module": "M22",
   "route": "/[locale]/doc/training",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 5C-2, DEC-97, browser-tested SIMULATED-5C2)"
  },
  {
   "id": "PG-ADM-AUDIT",
@@ -1194,7 +1194,7 @@
   "name": "Notifications (ADD page ID, not in MBS catalog)",
   "module": "M23",
   "route": "/[locale]/notif/inbox",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 5C-2, DEC-97, browser-tested SIMULATED-5C2)"
  },
  {
   "id": "PG-ADM-IMPORT",

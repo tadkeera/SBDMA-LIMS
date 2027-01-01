@@ -3,7 +3,7 @@
 // and the write RPCs (wf_require_role). An empty roles list means "any signed-in user" (public pages are listed with public: true).
 export type W1Page = {
   id: string;
-  module: "CC" | "M01" | "M02" | "M03" | "M04" | "M05" | "M06" | "M07" | "M08" | "M09" | "M10" | "M11" | "M12" | "M13" | "M14" | "M15" | "M16";
+  module: "CC" | "M01" | "M02" | "M03" | "M04" | "M05" | "M06" | "M07" | "M08" | "M09" | "M10" | "M11" | "M12" | "M13" | "M14" | "M15" | "M16" | "M22" | "M23";
   route: string; // path after the locale segment
   ar: string;
   en: string;
@@ -149,6 +149,13 @@ export const W1_PAGES: W1Page[] = [
   { id: "PG-ADM-FLAGS", module: "M15", route: "/adm/flags", ar: "مفاتيح الميزات", en: "Feature flags", roles: ["SUPER_ADMIN"], nav: true },
   { id: "PG-ADM-SETTINGS", module: "M15", route: "/adm/settings", ar: "إعدادات النظام", en: "System settings", roles: ["SUPER_ADMIN", "AUDITOR"], nav: true },
   { id: "PG-SEC-SETTINGS", module: "M15", route: "/sec/settings", ar: "إعدادات الأمان", en: "Security settings", roles: ["SUPER_ADMIN", "AUDITOR"], nav: true },
+  // Station 5C-2 (DEC-97). Roles mirror the 0045 role checks that the wf5 routes call (DEC-97 deviations D-5C2-1..3).
+  { id: "PG-DOC-CONTROL", module: "M22", route: "/doc/control", ar: "مركز ضبط الوثائق", en: "Document control", roles: ["SUPER_ADMIN", "QA_OFFICER", "TECH_REVIEWER", "AUDITOR"], nav: true },
+  { id: "PG-DOC-LIBRARY", module: "M22", route: "/doc/library", ar: "مكتبة الوثائق", en: "Document library", roles: ["SUPER_ADMIN", "QA_OFFICER", "TECH_REVIEWER", "AUDITOR"], nav: true },
+  { id: "PG-DOC-REVIEW", module: "M22", route: "/doc/review", ar: "مراجعة الوثائق", en: "Document review", roles: ["SUPER_ADMIN", "QA_OFFICER", "TECH_REVIEWER", "AUDITOR"], nav: true },
+  { id: "PG-DOC-TRAINING", module: "M22", route: "/doc/training", ar: "تكليفات التدريب على الوثائق", en: "Document training", roles: ["SUPER_ADMIN", "QA_OFFICER", "AUDITOR"], nav: true },
+  { id: "PG-ADM-WORKFLOW", module: "M23", route: "/adm/workflow", ar: "تهيئة مسارات العمل", en: "Workflow configuration", roles: ["SUPER_ADMIN", "QA_OFFICER", "AUDITOR"], nav: true },
+  { id: "PG-NOTIF-INBOX", module: "M23", route: "/notif/inbox", ar: "صندوق الإشعارات", en: "Notifications inbox", roles: "any", nav: true },
 ];
 
 export const pageByRoute = (route: string) => W1_PAGES.find((p) => p.route === route);

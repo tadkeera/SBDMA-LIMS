@@ -88,6 +88,13 @@ export const NAV: NavItem[] = [
   { key: "resIssue", href: "/res/issue", perm: null, role: null, roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], label: { ar: "الصرف والاستهلاك", en: "Issue and consumption" } },
   { key: "resExpiry", href: "/res/expiry", perm: null, role: null, roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], label: { ar: "تنبيهات الانتهاء", en: "Expiry alerts" } },
   { key: "resSds", href: "/res/sds", perm: null, role: null, roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "ANALYST", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR", "INSTRUMENT_OFFICER", "RECEPTION_OFFICER"], label: { ar: "صحائف السلامة (SDS)", en: "Safety data sheets" } },
+  // Station 5C-2 (DEC-97): M22 documents and M23 workflow and inbox. Roles mirror lib/w1/pages.ts (the 0045 role checks).
+  { key: "docControl", href: "/doc/control", perm: null, role: null, roles: ["SUPER_ADMIN", "QA_OFFICER", "TECH_REVIEWER", "AUDITOR"], label: { ar: "مركز ضبط الوثائق", en: "Document control" } },
+  { key: "docLibrary", href: "/doc/library", perm: null, role: null, roles: ["SUPER_ADMIN", "QA_OFFICER", "TECH_REVIEWER", "AUDITOR"], label: { ar: "مكتبة الوثائق", en: "Document library" } },
+  { key: "docReview", href: "/doc/review", perm: null, role: null, roles: ["SUPER_ADMIN", "QA_OFFICER", "TECH_REVIEWER", "AUDITOR"], label: { ar: "مراجعة الوثائق", en: "Document review" } },
+  { key: "docTraining", href: "/doc/training", perm: null, role: null, roles: ["SUPER_ADMIN", "QA_OFFICER", "AUDITOR"], label: { ar: "تكليفات التدريب على الوثائق", en: "Document training" } },
+  { key: "admWorkflow", href: "/adm/workflow", perm: null, role: null, roles: ["SUPER_ADMIN", "QA_OFFICER", "AUDITOR"], label: { ar: "تهيئة مسارات العمل", en: "Workflow configuration" } },
+  { key: "notifInbox", href: "/notif/inbox", perm: null, role: null, label: { ar: "صندوق الإشعارات", en: "Notifications inbox" } },
 ];
 
 /**

@@ -94,6 +94,12 @@ Note on smoke: `web/tests/smoke.mjs` reads `SUPABASE_SERVICE_ROLE_KEY` from the 
 - Fix: `helpers.ts` re-exports `login`. Re-run: `tsc --noEmit` exit 0, and `next build` exit 0 (`next_build_5c1_fix.log`). Port 3000 was freed by PID again before this build. The app code is unchanged by the fix (test helper only), so the earlier browser results still apply to this build.
 - The commit that carries this fix is the one that reports the preview state. Vercel is checked again on that SHA (see handoff).
 
+### 4.2 Confirmation and owner decisions (DEC-97)
+
+- Vercel preview for the fixed commit `0513a15`: `dpl_sBJt3tiT2RtqGhmGjpThSN9UhCui` is **READY** (verified 2026-12-27).
+- The owner accepted D-5C1-1, D-5C1-2 and D-5C1-3 as implemented. D-5C1-4 (ending other users' sessions) moves to the pre-production auth hardening with GAP-W5-USER-WRITES. D-5C1-5 settings stay read only. D-5C1-6 (sign-in does not record sessions) stays a pre-production blocker. D-5C1-7 is covered by 5B (61/61) and the 5C-1 read matrix (120/120).
+- The gates of `0513a15` are accepted. Full gates were re-run at the end of 5C-2.
+
 ## 5. AT status after 5C-1
 
 | AT | Status | Why |

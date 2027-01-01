@@ -1,0 +1,156 @@
+{
+ "tag": "SIMULATED-5C2",
+ "label": "SIM-5C2-1798774558524",
+ "rest_requests": 0,
+ "relogins": [],
+ "steps": [
+  {
+   "step": "qa: document list readable",
+   "ok": true,
+   "status": 200,
+   "count": 128
+  },
+  {
+   "step": "qa: browser SHA-256 equals the expected digest",
+   "ok": true,
+   "expected": "efa34e65…",
+   "got": "efa34e65…"
+  },
+  {
+   "step": "qa: version created and stored with the hash",
+   "ok": true,
+   "found": true
+  },
+  {
+   "step": "qa: new version visible in the library",
+   "ok": true
+  },
+  {
+   "step": "tech: REVIEWED recorded on the version",
+   "ok": true,
+   "status": 200
+  },
+  {
+   "step": "two documents without this assignment exist",
+   "ok": true,
+   "found": 2
+  },
+  {
+   "step": "qa: SOP assignment stored (UI)",
+   "ok": true,
+   "status": 200
+  },
+  {
+   "step": "trainco: API accepts an SOP assignment (database role list)",
+   "ok": true,
+   "status": 201
+  },
+  {
+   "step": "refusal: TECH_REVIEWER cannot create a version",
+   "ok": true,
+   "status": 403,
+   "code": "FORBIDDEN_ROLE"
+  },
+  {
+   "step": "refusal: AUDITOR cannot create a version",
+   "ok": true,
+   "status": 403,
+   "code": "FORBIDDEN_ROLE"
+  },
+  {
+   "step": "refusal: TRAINING_COORDINATOR cannot create a version",
+   "ok": true,
+   "status": 403,
+   "code": "FORBIDDEN_ROLE"
+  },
+  {
+   "step": "refusal: ANALYST cannot record a review",
+   "ok": true,
+   "status": 403,
+   "code": "FORBIDDEN_ROLE"
+  },
+  {
+   "step": "refusal: AUDITOR cannot record a review",
+   "ok": true,
+   "status": 403,
+   "code": "FORBIDDEN_ROLE"
+  },
+  {
+   "step": "refusal: TECH_REVIEWER cannot assign an SOP",
+   "ok": true,
+   "status": 403,
+   "code": "FORBIDDEN_ROLE"
+  },
+  {
+   "step": "refusal: ANALYST cannot read workflow definitions",
+   "ok": true,
+   "status": 403,
+   "code": "FORBIDDEN_ROLE"
+  },
+  {
+   "step": "refusal: no version row created by refused probes",
+   "ok": true,
+   "refusedRows": 0
+  },
+  {
+   "step": "qa: PG-ADM-WORKFLOW readable",
+   "ok": true
+  },
+  {
+   "step": "auditor: PG-ADM-WORKFLOW readable",
+   "ok": true
+  },
+  {
+   "step": "analyst: inbox lists only own items",
+   "ok": true,
+   "rows": 0,
+   "recipients": 0
+  },
+  {
+   "step": "tech: inbox lists only own items",
+   "ok": true,
+   "rows": 0,
+   "recipients": 0
+  },
+  {
+   "step": "qa: inbox lists only own items",
+   "ok": true,
+   "rows": 47,
+   "recipients": 1
+  },
+  {
+   "step": "qa: an unread item is marked read by its owner",
+   "ok": true,
+   "status": "Read"
+  },
+  {
+   "step": "trainco: inbox lists only own items",
+   "ok": true,
+   "rows": 0,
+   "recipients": 0
+  },
+  {
+   "step": "auditor: inbox lists only own items",
+   "ok": true,
+   "rows": 0,
+   "recipients": 0
+  },
+  {
+   "step": "admin: inbox lists only own items",
+   "ok": true,
+   "rows": 0,
+   "recipients": 0
+  },
+  {
+   "step": "an unread inbox item was available to mark as read",
+   "ok": true
+  },
+  {
+   "step": "refusal: marking an unknown or foreign notification fails",
+   "ok": true,
+   "status": 404,
+   "code": "NOT_FOUND"
+  }
+ ],
+ "failures": []
+}

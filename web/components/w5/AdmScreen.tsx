@@ -8,7 +8,7 @@ import type { Lang } from "@/lib/i18n";
 
 export type Row = Record<string, unknown>;
 export type ReadSpec = { key: string; ar: string; en: string; path: string };
-export type Ctx = { lang: Lang; rows: Record<string, Row[]>; ok: Record<string, boolean>; canWrite: boolean };
+export type Ctx = { lang: Lang; rows: Record<string, Row[]>; ok: Record<string, boolean>; canWrite: boolean; roles: string[] };
 
 const clip = (s: string) => (s.length > 160 ? `${s.slice(0, 157)}…` : s);
 export const cell = (v: unknown): string => {
@@ -31,11 +31,13 @@ export function RowTable({ rows, lang, empty }: { rows: Row[]; lang: Lang; empty
 }
 
 export async function AdmScreen({
-  route, id, reads, report, source, notes, children,
+  route, id, reads, report, source, notes, children, writeRoles,
 }: {
   route: string;
   id: string;
   reads: ReadSpec[];
+  /** Roles that may see the write controls (default SUPER_ADMIN). The server still decides (DEC-96). */
+  writeRoles?: string[];
   report?: boolean;
   source?: string;
   notes?: { ar: string; en: string }[];
@@ -55,7 +57,8 @@ export async function AdmScreen({
     if (res.ok) rows[r.key] = Array.isArray(res.data) ? (res.data as Row[]) : [res.data as Row];
     else rows[r.key] = [];
   });
-  const canWrite = !!g.user && g.user.roles.includes("SUPER_ADMIN");
+  const roles = g.user?.roles ?? [];
+  const canWrite = roles.some((r) => (writeRoles ?? ["SUPER_ADMIN"]).includes(r));
 
   return (
     <Frame g={g}>
@@ -78,7 +81,7 @@ export async function AdmScreen({
           </Section>
         );
       })}
-      {children ? children({ lang, rows, ok, canWrite }) : null}
+      {children ? children({ lang, rows, ok, canWrite, roles }) : null}
     </Frame>
   );
 }

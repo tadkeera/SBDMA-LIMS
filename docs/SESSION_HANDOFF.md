@@ -1,3 +1,15 @@
+## Wave 5 · STATION 5C-2 EXECUTED (DEC-97) · M22 and M23 UI · STOPPED before 5C-3
+
+- **Owner file (31):** 5C-1 approved (DEC-97). 5C-2 approved with six screens. Report: `docs/WAVE5_5C2_REPORT.md`.
+- **Screens (6):** PG-DOC-CONTROL, PG-DOC-LIBRARY, PG-DOC-REVIEW, PG-DOC-TRAINING (M22), PG-ADM-WORKFLOW, PG-NOTIF-INBOX (M23). Roles follow the 0045 role checks (D-5C2-1..3). No migration.
+- **Deviation needing owner decision:** D-5C2-4. TRAINING_COORDINATOR cannot see PG-DOC-TRAINING (the DB does not let it list documents). Its API path works (201). GAP-5C2-TRAINCO-DOCLIST.
+- **High gap:** GAP-5C2-SELF-REVIEW. The DB does not stop an author from reviewing their own version.
+- **Browser:** role matrix 72/72 (6 screens × 6 personas × ar/en); flow 27/27; zero `/rest/v1/`; no relogins. Evidence `tests/evidence/w5-5c2/`, tagged SIMULATED-5C2.
+- **Gates (final build):** tsc 0; next build 0; port 3000 killed by PID and confirmed free before the build; smoke 33/33; DB suites 0 FAIL (AT-33 and derived roles PASS); oq-api ungated 69/34/2 and gated 89/20/2, 0 FAIL, `oq-latest` untouched; secret scan 0 blocking hits.
+- **Vercel:** see the delivery record below (preview of the pushed SHA).
+- **AT status:** AT-10 PARTIAL until the unified close. AT-13 and AT-33 PASS. AT-14 and AT-34 PARTIAL until Wave 6.
+- **Stop point:** 5C-3 (M24 sites, departments, import: 3 screens) is not started. Waiting for owner review of `docs/WAVE5_5C2_REPORT.md`.
+
 ## Wave 5 · STATION 5C-1 EXECUTED (DEC-96) · UI for M15 · STOPPED before 5C-2
 
 - **Owner file (30):** 5B closed (DEC-96). `QA_OFFICER/admin` scope note restored to `quality setup` (seed 0006 line 61). 5C-1 approved.
