@@ -22,13 +22,13 @@
     "test_id": "T-RLS-03",
     "description": "analyst (view) reads a sample assigned to them (DEC-68 positive)",
     "passed": true,
-    "detail": "assigned=110 visible_assigned=110"
+    "detail": "assigned=116 visible_assigned=116"
    },
    {
     "test_id": "T-RLS-03b",
     "description": "analyst cannot read an unassigned sample without custody link (DEC-68 negative)",
     "passed": true,
-    "detail": "unassigned_in_db=83 visible_unassigned=0"
+    "detail": "unassigned_in_db=85 visible_unassigned=0"
    },
    {
     "test_id": "T-RLS-04",
@@ -88,7 +88,7 @@
     "test_id": "T-RLS-13",
     "description": "Super Administrator reads the audit trail",
     "passed": true,
-    "detail": "rows=2369"
+    "detail": "rows=2435"
    },
    {
     "test_id": "T-RLS-14",
@@ -399,7 +399,7 @@
     "test_id": "T-DB-30",
     "description": "AT-01: receive creates a Received sample, RECEIVED custody event and audit row with correlation id",
     "passed": true,
-    "detail": "sample_no=SMP-2027-01290"
+    "detail": "sample_no=SMP-2027-01320"
    },
    {
     "test_id": "T-DB-31",
@@ -411,7 +411,7 @@
     "test_id": "T-DB-32",
     "description": "FR-002: duplicate intake needs a justification; with one a new sample_no is issued",
     "passed": true,
-    "detail": "DUPLICATE_INTAKE | with justification: SMP-2027-01291"
+    "detail": "DUPLICATE_INTAKE | with justification: SMP-2027-01321"
    },
    {
     "test_id": "T-DB-33",
@@ -459,7 +459,7 @@
     "test_id": "T-DB-40",
     "description": "Aliquot: quantity over the container balance refused; valid split debits the parent",
     "passed": true,
-    "detail": "INSUFFICIENT_QUANTITY | child=SMP-2027-01299-A01"
+    "detail": "INSUFFICIENT_QUANTITY | child=SMP-2027-01329-A01"
    },
    {
     "test_id": "T-DB-41",
@@ -745,13 +745,13 @@
     "test_id": "S2C-01",
     "description": "RECEPTION_OFFICER creates a batch; row exists",
     "passed": true,
-    "detail": "{\"ok\": true, \"batch_id\": \"def6f3a4-2980-46b3-a044-be676190d9dd\", \"correlation_id\": \"29a845e6-661c-49c9-95e2-7381c7de20a0\"}"
+    "detail": "{\"ok\": true, \"batch_id\": \"c7065b16-af07-43ad-a66f-973e1780a5fd\", \"correlation_id\": \"47990ef7-55c7-4d14-9684-2013a2651fa8\"}"
    },
    {
     "test_id": "S2C-02",
     "description": "duplicate batch returns DUPLICATE_BATCH and no second row",
     "passed": true,
-    "detail": "{\"ok\": false, \"code\": \"DUPLICATE_BATCH\", \"correlation_id\": \"dc306b0f-3a18-4e1b-92fe-df53c18d17a4\"} rows=1"
+    "detail": "{\"ok\": false, \"code\": \"DUPLICATE_BATCH\", \"correlation_id\": \"e1dea6ad-e6e1-4027-9490-10ab0bd8aa9a\"} rows=1"
    },
    {
     "test_id": "S2C-03",
@@ -763,13 +763,13 @@
     "test_id": "S2C-04",
     "description": "course update with stale version returns VERSION_CONFLICT",
     "passed": true,
-    "detail": "{\"ok\": false, \"code\": \"VERSION_CONFLICT\", \"correlation_id\": \"066964ec-d667-42e6-908c-806e1bd6674c\"}"
+    "detail": "{\"ok\": false, \"code\": \"VERSION_CONFLICT\", \"correlation_id\": \"a0d2107f-dce3-4a93-9463-0a3e0346f660\"}"
    },
    {
     "test_id": "S2C-05",
     "description": "course update with current version succeeds and bumps version",
     "passed": true,
-    "detail": "{\"ok\": true, \"course_id\": \"da502401-0f6c-466b-96bd-28c2014f57af\", \"correlation_id\": \"cb1aaf8a-ab7b-44f0-9662-bc9d7dcc4eb3\"} version=2"
+    "detail": "{\"ok\": true, \"course_id\": \"d0cb0141-13f8-40ec-891f-a4fb3c9db169\", \"correlation_id\": \"e97b6129-9d2a-4b8f-a647-e6a89c5b4a2b\"} version=2"
    },
    {
     "test_id": "S2C-06",
@@ -781,7 +781,7 @@
     "test_id": "S2C-07",
     "description": "training record with correct document is written as Completed",
     "passed": true,
-    "detail": "{\"ok\": true, \"status\": \"Completed\", \"correlation_id\": \"c616b55d-5808-46a4-875d-83063e3c7b3c\", \"training_record_id\": \"1132a3f1-b3c1-4682-881c-4bc828e3191d\"}"
+    "detail": "{\"ok\": true, \"status\": \"Completed\", \"correlation_id\": \"57087077-cbd4-48ce-9a94-8516b908235f\", \"training_record_id\": \"49c4661e-7bfa-4546-a454-e84aba154842\"}"
    },
    {
     "test_id": "S2C-08",
@@ -811,13 +811,13 @@
     "test_id": "S2C-12",
     "description": "requester create ok; duplicate code refused (DUPLICATE_CODE)",
     "passed": true,
-    "detail": "{\"ok\": true, \"requester_id\": \"18bd8085-7105-4fb5-bcff-e7f0c3f05195\", \"correlation_id\": \"1be35819-c840-4031-afaa-c7f6400f764e\"} | {\"ok\": false, \"code\": \"DUPLICATE_CODE\", \"correlation_id\": \"59127bd0-9057-4ffc-a93e-f9183176a72b\"}"
+    "detail": "{\"ok\": true, \"requester_id\": \"7c9db4c7-3532-43f4-bc4e-59995c473f36\", \"correlation_id\": \"36dd84db-f046-425b-8bda-659e78d297eb\"} | {\"ok\": false, \"code\": \"DUPLICATE_CODE\", \"correlation_id\": \"02a126e8-444b-4f9b-bc24-02964b915136\"}"
    },
    {
     "test_id": "S2C-13",
     "description": "requester stale version refused; disable without delete",
     "passed": true,
-    "detail": "{\"ok\": false, \"code\": \"VERSION_CONFLICT\", \"correlation_id\": \"b004c067-f27a-4bbb-b6f7-9e6f63eaed6a\"} | {\"ok\": true, \"requester_id\": \"b203a71d-8a11-497e-812c-5d1f30378087\", \"correlation_id\": \"4d25bfe7-25b6-445a-a586-74ab466f0103\"}"
+    "detail": "{\"ok\": false, \"code\": \"VERSION_CONFLICT\", \"correlation_id\": \"fbea8d47-ce9e-4e12-92bf-69e47796fd9c\"} | {\"ok\": true, \"requester_id\": \"8c498aea-3163-4c72-ac69-3172e30a25b0\", \"correlation_id\": \"647729b6-56ee-463a-b56c-8074397bdc24\"}"
    },
    {
     "test_id": "S2C-14",
@@ -829,13 +829,13 @@
     "test_id": "S2C-15",
     "description": "matrix Approved refused for non-Effective method version (AT-16)",
     "passed": true,
-    "detail": "{\"ok\": false, \"code\": \"METHOD_VERSION_NOT_EFFECTIVE\", \"correlation_id\": \"754bae62-698f-4460-8f1e-6ef347004cd7\"}"
+    "detail": "{\"ok\": false, \"code\": \"METHOD_VERSION_NOT_EFFECTIVE\", \"correlation_id\": \"fac165ab-4cd3-45f3-8524-df009f0592d5\"}"
    },
    {
     "test_id": "S2C-16",
     "description": "DEPT_MANAGER saves Draft link; Approved refused (APPROVAL_REQUIRES_QA)",
     "passed": true,
-    "detail": "{\"ok\": true, \"link_id\": \"8ba25e2e-d617-4394-aba4-278b386c8016\", \"correlation_id\": \"ae2370db-00b8-4157-85c5-36630457dbd5\"} | {\"ok\": false, \"code\": \"APPROVAL_REQUIRES_QA\", \"correlation_id\": \"ecbdb86d-5791-4164-b1cb-f4101c1c4447\"}"
+    "detail": "{\"ok\": true, \"link_id\": \"791bde8e-6d5d-471e-b521-99761fb7e331\", \"correlation_id\": \"d2e77783-1049-4fc9-a3c1-3b7bc36afe9d\"} | {\"ok\": false, \"code\": \"APPROVAL_REQUIRES_QA\", \"correlation_id\": \"db89c391-8f39-4d93-963f-12edac37a307\"}"
    }
   ]
  },
@@ -981,7 +981,7 @@
     "test_id": "S3A-08",
     "description": "M08 issue above balance refused (INSUFFICIENT_BALANCE)",
     "passed": true,
-    "detail": "{\"ok\": false, \"code\": \"INSUFFICIENT_BALANCE\", \"balance\": 5.0000, \"correlation_id\": \"3ac3d644-eeb8-4003-9b08-fe820976982b\"}"
+    "detail": "{\"ok\": false, \"code\": \"INSUFFICIENT_BALANCE\", \"balance\": 5.0000, \"correlation_id\": \"afe57b58-a527-4224-a2d1-d8497d6f7b3f\"}"
    },
    {
     "test_id": "S3A-09",
@@ -1034,7 +1034,7 @@
     "test_id": "S3C1-03",
     "description": "AT-16: approval succeeds with an Approved link and limits",
     "passed": true,
-    "detail": "{\"ok\": true, \"spec_version_id\": \"53b5bd53-1cd8-47af-b969-564f8f3e9b61\"}"
+    "detail": "{\"ok\": true, \"spec_version_id\": \"6dc4449f-42b3-4084-bc7a-ce6de7c0690b\"}"
    },
    {
     "test_id": "S3C1-04",
@@ -1082,7 +1082,7 @@
     "test_id": "S3C1-11",
     "description": "F8: limit rows carry the unit code from units_of_measure",
     "passed": true,
-    "detail": "{\"limits\": [{\"id\": \"2a917252-7c34-4846-8224-91feb7b6f782\", \"lower\": 1.000000, \"upper\": 2.000000, \"unit_id\": \"9359c387-2549-4fe2-beaa-127a297902d6\", \"version\": 1, \"parameter\": \"P1\", \"unit_code\": \"mg\", \"unit_name\": \"milligram\", \"comparator\": \"BETWEEN\", \"qualitative_rule\": null}], \"is_approved\": false, \"version_label\": \"v1\"}"
+    "detail": "{\"limits\": [{\"id\": \"932d94a7-ee4b-4a52-aedb-270ed8eeb367\", \"lower\": 1.000000, \"upper\": 2.000000, \"unit_id\": \"9359c387-2549-4fe2-beaa-127a297902d6\", \"version\": 1, \"parameter\": \"P1\", \"unit_code\": \"mg\", \"unit_name\": \"milligram\", \"comparator\": \"BETWEEN\", \"qualitative_rule\": null}], \"is_approved\": false, \"version_label\": \"v1\"}"
    },
    {
     "test_id": "S3C1-12",
@@ -1123,7 +1123,7 @@
     "test_id": "S3C3-01",
     "description": "ANALYST does not see a run on another analyst's assignment (BR-15, DEC-71)",
     "passed": true,
-    "detail": "foreign run hidden: true, own rows returned: 118"
+    "detail": "foreign run hidden: true, own rows returned: 120"
    },
    {
     "test_id": "S3C3-02",
@@ -1135,7 +1135,7 @@
     "test_id": "S3C3-03",
     "description": "QA_OFFICER sees every run",
     "passed": true,
-    "detail": "returned 151 of 151"
+    "detail": "returned 155 of 155"
    },
    {
     "test_id": "S3C3-04",
@@ -1212,7 +1212,7 @@
     "test_id": "S3C2-04",
     "description": "QA_OFFICER reads CAPA actions and quality events through the RPCs",
     "passed": true,
-    "detail": "capa rows: 0, quality rows: 77"
+    "detail": "capa rows: 0, quality rows: 83"
    },
    {
     "test_id": "S3C2-05",
@@ -1259,7 +1259,7 @@
     "test_id": "S3C4-04",
     "description": "INVENTORY_OFFICER creates a reagent catalog item (SIMULATED-3C4)",
     "passed": true,
-    "detail": "created 2105ab5c-ff53-4a9b-94c4-eca711643655"
+    "detail": "created 99a3621b-6872-4086-a4c6-415fa872f57b"
    },
    {
     "test_id": "S3C4-05",
@@ -1384,7 +1384,7 @@
     "test_id": "S3C5-10",
     "description": "INSTRUMENT_OFFICER creates a SIMULATED-3C5 chamber",
     "passed": true,
-    "detail": "created b9deb0cd-c677-48de-a145-b4d7276b5219"
+    "detail": "created 22e2c2ea-7803-4b4c-bb2d-780e88f4addf"
    },
    {
     "test_id": "S3C5-11",
@@ -1848,7 +1848,7 @@
     "test_id": "S5C3-06",
     "description": "D-5C2-4: TRAINING_COORDINATOR lists documents and SOP assignments, and is refused version creation and review (42501)",
     "passed": true,
-    "detail": "RESULT:LIST=140;SOP=OK;VERSION=42501;REVIEW=42501"
+    "detail": "RESULT:LIST=144;SOP=OK;VERSION=42501;REVIEW=42501"
    },
    {
     "test_id": "S5C3-07",
@@ -1925,7 +1925,7 @@
     "test_id": "S4A-08",
     "description": "analyst requests technical review: sample becomes Under_Technical_Review",
     "passed": true,
-    "detail": "OK|{\"ok\": true, \"sample_id\": \"afb4a359-c99d-4c34-919e-3429b03fe98a\", \"sample_status\": \"Under_Technical_Review\"} status=Under_Technical_Review"
+    "detail": "OK|{\"ok\": true, \"sample_id\": \"f2b813f9-fa63-4360-b8b9-d52e918dbdc3\", \"sample_status\": \"Under_Technical_Review\"} status=Under_Technical_Review"
    },
    {
     "test_id": "S4A-09",
@@ -1955,7 +1955,7 @@
     "test_id": "S4A-13",
     "description": "technical approval writes an e-signature (meaning, hash, aal) and moves the sample to Under_QA_Review",
     "passed": true,
-    "detail": "OK|{\"ok\": true, \"review_id\": \"5f78c07d-7338-47c8-b65a-8bfab6e6e4d4\", \"signature_id\": \"4dec065e-3fcc-40fb-b612-3bd5807bbc66\", \"sample_status\": \"Under_QA_Review\"}"
+    "detail": "OK|{\"ok\": true, \"review_id\": \"c72006ed-c0dc-4e9e-bff4-84271501ff25\", \"signature_id\": \"932428e3-fc9e-4252-95c5-41ccd29d01be\", \"sample_status\": \"Under_QA_Review\"}"
    },
    {
     "test_id": "S4A-14",
@@ -1967,7 +1967,7 @@
     "test_id": "S4A-14b",
     "description": "QA approval recorded after technical approval",
     "passed": true,
-    "detail": "OK|{\"ok\": true, \"review_id\": \"07b08313-e8eb-40a3-823d-ed9312a85234\", \"signature_id\": \"b55f230e-68ce-424d-b6ed-a4adbc644b58\", \"sample_status\": \"Under_QA_Review\"}"
+    "detail": "OK|{\"ok\": true, \"review_id\": \"cea8f97f-4de2-4040-a1fe-04ec905ef4cc\", \"signature_id\": \"19730c70-8773-4538-9772-785639ad3d44\", \"sample_status\": \"Under_QA_Review\"}"
    },
    {
     "test_id": "S4A-15",
@@ -1979,7 +1979,7 @@
     "test_id": "S4A-16",
     "description": "final approval by AUTH_APPROVER moves the sample to Approved",
     "passed": true,
-    "detail": "OK|{\"ok\": true, \"review_id\": \"aa93e0cf-6ac5-491d-988e-5c518f59b99b\", \"signature_id\": \"7aeaec14-7c99-46c6-a804-f43be593a337\", \"sample_status\": \"Approved\"} status=Approved"
+    "detail": "OK|{\"ok\": true, \"review_id\": \"16534a91-85b3-4885-85d6-ff5af0655156\", \"signature_id\": \"c6ce0128-d0d2-4530-bfe0-694483471bb5\", \"sample_status\": \"Approved\"} status=Approved"
    },
    {
     "test_id": "S4A-17",
@@ -1997,7 +1997,7 @@
     "test_id": "S4A-19",
     "description": "AUTH_APPROVER issues CoA: number CoA-<year>-<seq>, token returned, sample CoA_Issued",
     "passed": true,
-    "detail": "OK|{\"ok\": true, \"token_note\": \"shown once; only its SHA-256 is stored\", \"version_id\": \"6c638506-6c81-4250-829c-c54cdb5469fd\", \"version_no\": 1, \"content_hash\": \"145513ebd9f3e1a1bdf9d6fd67de7049db94d78b"
+    "detail": "OK|{\"ok\": true, \"token_note\": \"shown once; only its SHA-256 is stored\", \"version_id\": \"888a035f-65e9-48d4-ac7e-e647176c425b\", \"version_no\": 1, \"content_hash\": \"a8bcd22ad1a7753d63600ac4d8272ac7363f8935"
    },
    {
     "test_id": "S4A-20",
@@ -2009,13 +2009,13 @@
     "test_id": "S4A-21",
     "description": "public verification (server route, service_role) returns Valid with only non-confidential fields (AT-12)",
     "passed": true,
-    "detail": "OK|{\"status\": \"Valid\", \"issued_at\": \"2027-01-01T06:04:32.358531+00:00\", \"revoked_at\": null, \"version_no\": 1, \"verified_at\": \"2027-01-01T06:04:32.358531+00:00\", \"certificate_no\": \"CoA-2027-000026\", \"co"
+    "detail": "OK|{\"status\": \"Valid\", \"issued_at\": \"2027-01-01T06:35:22.015949+00:00\", \"revoked_at\": null, \"version_no\": 1, \"verified_at\": \"2027-01-01T06:35:22.015949+00:00\", \"certificate_no\": \"CoA-2027-000028\", \"co"
    },
    {
     "test_id": "S4A-22",
     "description": "an unknown token returns Not Found",
     "passed": true,
-    "detail": "OK|{\"status\": \"Not Found\", \"verified_at\": \"2027-01-01T06:04:32.358531+00:00\"}"
+    "detail": "OK|{\"status\": \"Not Found\", \"verified_at\": \"2027-01-01T06:35:22.015949+00:00\"}"
    },
    {
     "test_id": "S4A-22b",
@@ -2045,7 +2045,7 @@
     "test_id": "S4A-26",
     "description": "revoke needs a 15-character reason; after revoke, verification shows Revoked",
     "passed": true,
-    "detail": "OK|{\"status\": \"Revoked\", \"issued_at\": \"2027-01-01T06:04:32.358531+00:00\", \"revoked_at\": \"2027-01-01T06:04:32.358531+00:00\", \"version_no\": 1, \"verified_at\": \"202"
+    "detail": "OK|{\"status\": \"Revoked\", \"issued_at\": \"2027-01-01T06:35:22.015949+00:00\", \"revoked_at\": \"2027-01-01T06:35:22.015949+00:00\", \"version_no\": 1, \"verified_at\": \"202"
    },
    {
     "test_id": "S4A-27",
@@ -2057,7 +2057,7 @@
     "test_id": "S4A-28",
     "description": "after revoke: amendment creates version_no 2 (13.00), keeps version 1 (12.35), sample back to review",
     "passed": true,
-    "detail": "OK|{\"ok\": true, \"display\": \"13.00\", \"version_no\": 2, \"signature_id\": \"f20f9987-1eaa-4731-91b2-5897f467fe2c\", \"new_result_id\": \"85bd50a4-435f-4f4e-8c47-338d2ea71"
+    "detail": "OK|{\"ok\": true, \"display\": \"13.00\", \"version_no\": 2, \"signature_id\": \"c546189e-0cc7-4edd-8eab-c195ac0d84ba\", \"new_result_id\": \"a8823e6c-9e30-4534-9592-94108394a"
    },
    {
     "test_id": "S4A-29",
@@ -2105,7 +2105,7 @@
     "test_id": "S4A-36",
     "description": "QA_OFFICER reads wf_report_oos; output is marked provisional",
     "passed": true,
-    "detail": "OK|{\"rows\": [{\"count\": 36, \"phase\": \"Closed\"}, {\"count\": 31, \"phase\": \"Phase_I\"}], \"report\": \"OOS_OOT\", \"provisional\": t"
+    "detail": "OK|{\"rows\": [{\"count\": 40, \"phase\": \"Closed\"}, {\"count\": 33, \"phase\": \"Phase_I\"}], \"report\": \"OOS_OOT\", \"provisional\": t"
    },
    {
     "test_id": "S4A-37",
@@ -2344,6 +2344,66 @@
     "description": "PG-RES-USAGE: ANALYST and AI_SERVICE refused (42501)",
     "passed": true,
     "detail": "ERR:42501:,ERR:42501:"
+   },
+   {
+    "test_id": "S6A-21",
+    "description": "M17: QA_OFFICER creates source, edition, reference and review; bad checksum and bad decision refused (0051)",
+    "passed": true,
+    "detail": "SRC=true|ED=true|REF=true|REV=true|BAD=REFUSED:INVALID_CHECKSUM_SHA256|DEC=REFUSED:INVALID_REVIEW_DECISION"
+   },
+   {
+    "test_id": "S6A-22",
+    "description": "M17: ANALYST cannot create a regulatory source (42501)",
+    "passed": true,
+    "detail": "ERR:42501:FORBIDDEN_ROLE"
+   },
+   {
+    "test_id": "S6A-23",
+    "description": "M17: RECEPTION_OFFICER cannot read regulatory sources (42501)",
+    "passed": true,
+    "detail": "ERR:42501:FORBIDDEN_ROLE"
+   },
+   {
+    "test_id": "S6A-24",
+    "description": "M17: AUDITOR and LAB_DIRECTOR can read regulatory sources",
+    "passed": true,
+    "detail": "OK,OK"
+   },
+   {
+    "test_id": "S6A-25",
+    "description": "M19: alert acknowledged once (Open to Acknowledged, actor recorded); second attempt refused (22023)",
+    "passed": true,
+    "detail": "FIRST=OK|SECOND=REFUSED:ALERT_NOT_OPEN|STATUS=Acknowledged|BY=test.instrument-officer"
+   },
+   {
+    "test_id": "S6A-26",
+    "description": "M19: AUDITOR and INSTRUMENT_OFFICER can list resource alerts",
+    "passed": true,
+    "detail": "OK,OK"
+   },
+   {
+    "test_id": "S6A-27",
+    "description": "M19: AUDITOR cannot acknowledge an alert (42501)",
+    "passed": true,
+    "detail": "ERR:42501:FORBIDDEN_ROLE"
+   },
+   {
+    "test_id": "S6A-28",
+    "description": "DEC-14 / DEC-09: audit and no-delete triggers on the five M17/M19 tables (10 expected)",
+    "passed": true,
+    "detail": "count=10"
+   },
+   {
+    "test_id": "S6A-29",
+    "description": "DEC-67: zero direct grants on the five M17/M19 tables",
+    "passed": true,
+    "detail": "count=0"
+   },
+   {
+    "test_id": "S6A-30",
+    "description": "DEC-67: no wf6_* function is executable by anon",
+    "passed": true,
+    "detail": "count=0"
    }
   ]
  },
@@ -2391,6 +2451,8 @@
    "s5c3_trainco_case",
    "s6a_ai_case",
    "s6a_device_case",
+   "s6a_m17_case",
+   "s6a_m19_case",
    "s6a_offline_case",
    "s6a_sod_change_case",
    "s6a_sod_test_case",

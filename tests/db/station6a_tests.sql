@@ -86,6 +86,52 @@ begin
   raise exception using errcode = 'P9001', message = 'QA=' || v_qa || '|AUD=' || v_aud || '|ADM=' || v_adm || '|OWN=' || v_own || '|OTHER=' || v_other;
 end $$;
 
+
+-- Case: M17 write path as QA_OFFICER (0051). Creates source, edition, reference and review, then rolls back.
+create or replace function public.s6a_m17_case() returns void language plpgsql as $$
+declare v_src uuid; v_ed uuid; v_ref uuid; v_rev uuid; v_bad text := 'NO_ERR'; v_dec text := 'NO_ERR';
+begin
+  perform public.s5b_as_user('demo.qa');
+  v_src := public.wf6_create_regulatory_source('S6A-SRC', 'S6A source', 'S6A publisher', 'MONOGRAPH', 'INTERNAL');
+  v_ed := public.wf6_create_regulatory_edition(v_src, 'S6A-2026', date '2026-01-01', date '2026-01-01', null, 'LICENSED', 'S6A-LIC');
+  v_ref := public.wf6_record_regulatory_reference(v_ed, 'S6A-DOC', 'M-1', 'S-1', 'P-1', 'sim://s6a', repeat('a', 64), 'INTERNAL');
+  v_rev := public.wf6_record_regulatory_review(v_ed, 'S6A change', 'S6A impact', 'ACCEPTED');
+  begin
+    perform public.wf6_record_regulatory_reference(v_ed, 'S6A-DOC2', null, null, null, null, 'NOT-A-HASH', 'INTERNAL');
+    v_bad := 'NOT_REFUSED';
+  exception when sqlstate '22023' then v_bad := 'REFUSED:' || sqlerrm;
+  end;
+  begin
+    perform public.wf6_record_regulatory_review(v_ed, 'S6A change', 'S6A impact', 'MAYBE');
+    v_dec := 'NOT_REFUSED';
+  exception when sqlstate '22023' then v_dec := 'REFUSED:' || sqlerrm;
+  end;
+  perform public.s5b_as_postgres();
+  raise exception using errcode = 'P9001', message = 'SRC=' || (v_src is not null) || '|ED=' || (v_ed is not null) || '|REF=' || (v_ref is not null) || '|REV=' || (v_rev is not null) || '|BAD=' || v_bad || '|DEC=' || v_dec;
+end $$;
+
+-- Case: M19 acknowledge once as INSTRUMENT_OFFICER (0051). An alert is inserted as postgres, then rolled back.
+create or replace function public.s6a_m19_case() returns void language plpgsql as $$
+declare v_id uuid; v_first text := 'NO_ERR'; v_second text := 'NO_ERR'; v_status text; v_by text;
+begin
+  insert into public.resource_alerts (resource_type, resource_id, alert_type, severity, generated_at, status)
+  values ('INSTRUMENT', 'S6A-RES-1', 'UTILIZATION', 'HIGH', now(), 'Open') returning id into v_id;
+  perform public.s5b_as_user('test.instrument-officer');
+  begin
+    perform public.wf6_acknowledge_resource_alert(v_id);
+    v_first := 'OK';
+  exception when others then v_first := 'ERR:' || sqlstate;
+  end;
+  begin
+    perform public.wf6_acknowledge_resource_alert(v_id);
+    v_second := 'NOT_REFUSED';
+  exception when sqlstate '22023' then v_second := 'REFUSED:' || sqlerrm;
+  end;
+  perform public.s5b_as_postgres();
+  select a.status, a.acknowledged_by into v_status, v_by from public.resource_alerts a where a.id = v_id;
+  raise exception using errcode = 'P9001', message = 'FIRST=' || v_first || '|SECOND=' || v_second || '|STATUS=' || v_status || '|BY=' || coalesce(v_by, 'NULL');
+end $$;
+
 create or replace function public.run_station6a_db_tests()
 returns table (test_id text, description text, passed boolean, detail text)
 language plpgsql as $$
@@ -166,6 +212,37 @@ begin
     left(public.s5b_try('demo.analyst', 'select * from public.wf_list_resource_status_snapshots(1)'), 10),
     left(public.s5b_try('test.ai-service', 'select * from public.wf_list_resource_status_snapshots(1)'), 10));
   insert into s6a_results values ('S6A-20', 'PG-RES-USAGE: ANALYST and AI_SERVICE refused (42501)', v_res = 'ERR:42501:,ERR:42501:', v_res);
+
+  -- 0051 / M17: write path for QA_OFFICER; validation refused; analyst denied
+  v_res := public.s5b_capture('select public.s6a_m17_case()');
+  insert into s6a_results values ('S6A-21', 'M17: QA_OFFICER creates source, edition, reference and review; bad checksum and bad decision refused (0051)',
+    v_res = 'SRC=true|ED=true|REF=true|REV=true|BAD=REFUSED:INVALID_CHECKSUM_SHA256|DEC=REFUSED:INVALID_REVIEW_DECISION', v_res);
+  v_res := public.s5b_try('demo.analyst', 'select public.wf6_create_regulatory_source(''S6A-X'', ''X'', null, null, null)');
+  insert into s6a_results values ('S6A-22', 'M17: ANALYST cannot create a regulatory source (42501)', v_res like 'ERR:42501:%', v_res);
+  v_res := public.s5b_try('test.reception', 'select * from public.wf6_list_regulatory_sources()');
+  insert into s6a_results values ('S6A-23', 'M17: RECEPTION_OFFICER cannot read regulatory sources (42501)', v_res like 'ERR:42501:%', v_res);
+  v_res := concat_ws(',', public.s5b_try('test.auditor', 'select * from public.wf6_list_regulatory_sources()'), public.s5b_try('test.lab-director', 'select * from public.wf6_list_regulatory_sources()'));
+  insert into s6a_results values ('S6A-24', 'M17: AUDITOR and LAB_DIRECTOR can read regulatory sources', v_res = 'OK,OK', v_res);
+
+  -- 0051 / M19: alerts readable by the PG-RES-USAGE roles; acknowledged once by an authorised role
+  v_res := public.s5b_capture('select public.s6a_m19_case()');
+  insert into s6a_results values ('S6A-25', 'M19: alert acknowledged once (Open to Acknowledged, actor recorded); second attempt refused (22023)',
+    v_res = 'FIRST=OK|SECOND=REFUSED:ALERT_NOT_OPEN|STATUS=Acknowledged|BY=test.instrument-officer', v_res);
+  v_res := concat_ws(',', public.s5b_try('test.auditor', 'select * from public.wf6_list_resource_alerts(1)'), public.s5b_try('test.instrument-officer', 'select * from public.wf6_list_resource_alerts(1)'));
+  insert into s6a_results values ('S6A-26', 'M19: AUDITOR and INSTRUMENT_OFFICER can list resource alerts', v_res = 'OK,OK', v_res);
+  v_res := public.s5b_try('test.auditor', 'select public.wf6_acknowledge_resource_alert(gen_random_uuid())');
+  insert into s6a_results values ('S6A-27', 'M19: AUDITOR cannot acknowledge an alert (42501)', left(v_res, 10) = 'ERR:42501:', v_res);
+
+  -- 0051: audit and no-delete triggers on the five written tables; zero direct grants; EXECUTE only for authenticated
+  select count(*) into v_n from pg_trigger t join pg_class c on c.oid = t.tgrelid
+   where t.tgname in ('trg_w6_audit', 'trg_w6_no_delete') and c.relname in ('regulatory_sources', 'regulatory_editions', 'regulatory_references', 'regulatory_change_reviews', 'resource_alerts');
+  insert into s6a_results values ('S6A-28', 'DEC-14 / DEC-09: audit and no-delete triggers on the five M17/M19 tables (10 expected)', v_n = 10, 'count=' || v_n);
+  select count(*) into v_n from information_schema.role_table_grants where table_schema = 'public'
+   and table_name in ('regulatory_sources', 'regulatory_editions', 'regulatory_references', 'regulatory_change_reviews', 'resource_alerts') and grantee in ('PUBLIC', 'anon', 'authenticated');
+  insert into s6a_results values ('S6A-29', 'DEC-67: zero direct grants on the five M17/M19 tables', v_n = 0, 'count=' || v_n);
+  select count(*) into v_n from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'wf6_%'
+   and has_function_privilege('anon', p.oid, 'execute');
+  insert into s6a_results values ('S6A-30', 'DEC-67: no wf6_* function is executable by anon', v_n = 0, 'count=' || v_n);
 
   return query select r.test_id, r.description, r.passed, r.detail from s6a_results r order by r.test_id;
 end $$;
