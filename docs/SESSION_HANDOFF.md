@@ -1,3 +1,12 @@
+## Wave 6 · production READY on `main` · DEC-112 · owner instruction in the session
+
+- **Decision:** DEC-112 in `docs/PROJECT_DECISIONS.md`. Official update of DEC-70: `Ignored Build Step` changed from `[ "$VERCEL_ENV" = "production" ] && exit 0 || exit 1` to `exit 1`, so `main` builds in production.
+- **Production:** `52ce649` deployed as `dpl_7W2RyYvrJmApvMjFpkzjcPsEjeXP`, **READY** and PROMOTED. Alias is behind Vercel Authentication; read check from sandbox got 302 and no 5xx.
+- **Still open:** `QA_SignOff` empty (DEC-49). AT-14, AT-34 and independent acceptance PARTIAL until human QA. The software release `v1.0-RC` comes before human QA sign-off.
+- **Secrets:** token file mode 600, unprinted. The owner rotates and deletes it.
+
+---
+
 ## Wave 6 · CLOSED · software promotion to `main` (release `v1.0-RC`) · DEC-111 · owner instruction in the session
 
 - **Decision:** DEC-111 in `docs/PROJECT_DECISIONS.md`. Wave 6 close (`docs/WAVE6_CLOSE_REPORT.md`, `64b7016`) approved. `staging/wave-6` is merged into `origin/main` by a non-forced merge commit. No code, no migration, `Ignored Build Step` unchanged.
