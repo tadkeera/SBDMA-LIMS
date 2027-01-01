@@ -87,6 +87,13 @@ Playwright configuration: `web/playwright.5c1.config.ts`. Specs: `web/tests/e2e/
 
 Note on smoke: `web/tests/smoke.mjs` reads `SUPABASE_SERVICE_ROLE_KEY` from the environment (it is a test file, not a 5B file, and it is not imported by the app). The rule "no `service_role` outside `wf4.ts`" applies to the application code; the check above covers it.
 
+### 4.1 Vercel build incident (first push, fixed)
+
+- The first push (`f053722`) produced a Vercel preview in **ERROR** (`dpl_59HW8wF79s8uGqCY51grdAts3qpJ`, errorCode `missing_export`). The build's type check stopped on `tests/e2e/w5-5c1/role-matrix.spec.ts(6,80): TS2305: Module './helpers' has no exported member 'login'`.
+- Cause: the re-sign-in branch added to the role-matrix spec imported `login` from `helpers.ts`, which did not re-export it. I added that import after the last `tsc` run, so the local check did not see it.
+- Fix: `helpers.ts` re-exports `login`. Re-run: `tsc --noEmit` exit 0, and `next build` exit 0 (`next_build_5c1_fix.log`). Port 3000 was freed by PID again before this build. The app code is unchanged by the fix (test helper only), so the earlier browser results still apply to this build.
+- The commit that carries this fix is the one that reports the preview state. Vercel is checked again on that SHA (see handoff).
+
 ## 5. AT status after 5C-1
 
 | AT | Status | Why |

@@ -6,6 +6,7 @@
 - **Gates:** tsc 0, next build 0, port 3000 killed by PID and confirmed free before the final build, smoke 33/33, DB suites 0 FAIL, AT-33 PASS, derived roles PASS, oq-api ungated 69/34/2 and gated 89/20/2 with 0 FAIL, secret scan 0 blocking hits.
 - **Findings pending owner decision:** D-5C1-1 (page gates narrowed to the 5B API for 4 screens), D-5C1-2 (QA_OFFICER removed from PG-RPT-AUDIT), D-5C1-4 (only own-session end), D-5C1-6 (**sign-in does not record sessions**, GAP-5C1-SESSION-NOT-RECORDED).
 - **AT status:** AT-10 browser part PASS, not closed (unified close). AT-13 and AT-33 PASS. AT-14 and AT-34 PARTIAL until Wave 6.
+- **Vercel:** first push `f053722` built with ERROR (test helper did not export `login`, TS2305). Fixed in the next commit. Preview for the fixed SHA is checked in the final message.
 - **Stop point:** no 5C-2 until owner review of `docs/WAVE5_5C1_REPORT.md`.
 
 ## Wave 5 · STATION 5B EXECUTED (DEC-95) · API layer · STOPPED before 5C-1

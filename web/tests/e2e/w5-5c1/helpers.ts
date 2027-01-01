@@ -1,6 +1,6 @@
 // Station 5C-1 helpers (DEC-96). Login and persona contexts come from the 4C-2 helpers (same demo accounts).
 import path from 'node:path';
-export { personaContext, anonymousContext, ACCOUNTS, type Persona } from '../w4-4c2/helpers';
+export { personaContext, anonymousContext, login, ACCOUNTS, type Persona } from '../w4-4c2/helpers';
 export const evidenceDir = path.resolve(__dirname, '../../../../tests/evidence/w5-5c1');
 
 // The 12 M15 screens of Station 5C-1. Roles mirror lib/w1/pages.ts (the page gate), narrowed in 5C-1 to the roles the 5B API accepts (DEC-96 deviation D-5C1-1).
