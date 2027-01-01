@@ -1,0 +1,14 @@
+{
+  "project_ref": "fuibcbzujdhrbwrnkzxu",
+  "date": "2026-12-27",
+  "writes": "none (SELECT only)",
+  "checks": [
+    {"name": "direct privileges on the 9 Wave 5 tables for anon, authenticated, PUBLIC", "query_kind": "information_schema.table_privileges", "result_rows": 0, "expected": 0, "ok": true},
+    {"name": "Wave 5 tables present", "result": 9, "expected": 9, "ok": true},
+    {"name": "SELF_REVIEW_FORBIDDEN present in public functions (0047)", "result": 2, "ok": true},
+    {"name": "wf_* functions in public", "result": 193},
+    {"name": "RLS-enabled public tables", "result": 121},
+    {"name": "system_settings rows matching %mfa%", "result": 0, "ok": "not confirmed: the key is not in this table; verify in configuration"},
+    {"name": "Supabase CLI migration ledger entries", "result": 12, "note": "waves 3-5 applied through the project runner; GAP-W4-MIGRATION-LEDGER"}
+  ]
+}

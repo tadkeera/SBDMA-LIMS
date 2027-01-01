@@ -1,0 +1,10 @@
+# Migration logs present for 0044-0047 (dry run and live)
+tests/evidence/w5-5a/migration_0044_dry_run.log bytes=134
+tests/evidence/w5-5a/migration_0044_live.log bytes=138
+tests/evidence/w5-5a/migration_0045_dry_run.log bytes=117
+tests/evidence/w5-5a/migration_0045_live.log bytes=73
+tests/evidence/w5-5b/migration_0046_dry_run.log bytes=3
+tests/evidence/w5-5b/migration_0046_live.log bytes=3
+tests/evidence/w5-5c3/migration_0047_dry_run.log bytes=45
+tests/evidence/w5-5c3/migration_0047_live.log bytes=45
+extra: tests/evidence/w5-5b/migration_0046_live_attempt1.log bytes=3

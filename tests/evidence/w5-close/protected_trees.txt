@@ -1,0 +1,22 @@
+# Protected trees: files changed between origin/main and 12e3199 (Wave 5 additions are expected; the close stage must add none)
+tests/evidence/oq-latest main_to_HEAD_files=0
+tests/evidence/oq-ungated main_to_HEAD_files=0
+tests/evidence/oq-w3-gated main_to_HEAD_files=0
+tests/evidence/w3-3c1 main_to_HEAD_files=0
+tests/evidence/w3-3c2 main_to_HEAD_files=0
+tests/evidence/w3-3c3 main_to_HEAD_files=0
+tests/evidence/w3-3c4 main_to_HEAD_files=0
+tests/evidence/w3-3c5 main_to_HEAD_files=0
+tests/evidence/w3-close main_to_HEAD_files=0
+tests/evidence/w4-4a main_to_HEAD_files=0
+tests/evidence/w4-4b main_to_HEAD_files=0
+tests/evidence/w4-4c1 main_to_HEAD_files=0
+tests/evidence/w4-4c2 main_to_HEAD_files=0
+tests/evidence/w4-4c3 main_to_HEAD_files=0
+tests/evidence/w4-close main_to_HEAD_files=0
+tests/evidence/w5-5a main_to_HEAD_files=7
+tests/evidence/w5-5a0 main_to_HEAD_files=1
+tests/evidence/w5-5b main_to_HEAD_files=15
+tests/evidence/w5-5c1 main_to_HEAD_files=14
+tests/evidence/w5-5c2 main_to_HEAD_files=16
+tests/evidence/w5-5c3 main_to_HEAD_files=28

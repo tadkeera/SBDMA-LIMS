@@ -1,0 +1,17 @@
+{
+  "source": "read-only SELECT on live project fuibcbzujdhrbwrnkzxu, 2026-12-27",
+  "method": "row_to_json text match for tags SIMULATED-5A, 5B, 5C1, 5C2, 5C3",
+  "rows": [
+    {"table": "backup_restore_tests", "total": 2, "sim_5a": 0, "sim_5b": 0, "sim_5c1": 0, "sim_5c2": 0, "sim_5c3": 0, "note": "5B linked to backup_runs; no tag column"},
+    {"table": "backup_runs", "total": 2, "sim_5a": 0, "sim_5b": 2, "sim_5c1": 0, "sim_5c2": 0, "sim_5c3": 0},
+    {"table": "document_reviews", "total": 8, "sim_5a": 0, "sim_5b": 1, "sim_5c1": 0, "sim_5c2": 5, "sim_5c3": 2},
+    {"table": "document_versions", "total": 9, "sim_5a": 0, "sim_5b": 2, "sim_5c1": 0, "sim_5c2": 5, "sim_5c3": 2},
+    {"table": "export_jobs", "total": 5, "sim_5a": 0, "sim_5b": 2, "sim_5c1": 3, "sim_5c2": 0, "sim_5c3": 0},
+    {"table": "login_history", "total": 4, "sim_5a": 0, "sim_5b": 2, "sim_5c1": 2, "sim_5c2": 0, "sim_5c3": 0},
+    {"table": "monitoring_snapshots", "total": 2, "sim_5a": 0, "sim_5b": 0, "sim_5c1": 0, "sim_5c2": 0, "sim_5c3": 0, "note": "5B, no text field"},
+    {"table": "sop_assignments", "total": 10, "sim_5a": 0, "sim_5b": 0, "sim_5c1": 0, "sim_5c2": 8, "sim_5c3": 2},
+    {"table": "user_sessions", "total": 4, "sim_5a": 0, "sim_5b": 2, "sim_5c1": 2, "sim_5c2": 0, "sim_5c3": 0}
+  ],
+  "totals": {"rows": 46, "sim_5a": 0, "sim_5b_tagged_text": 11, "sim_5c1": 7, "sim_5c2": 18, "sim_5c3": 6, "attributed_5b_incl_untagged": 15},
+  "deleted": 0
+}

@@ -1,0 +1,15 @@
+# git diff --stat origin/main..HEAD (taken at 12e3199, before the close commit)
+ 171 files changed, 31677 insertions(+), 24 deletions(-)
+
+# name-status, supabase/migrations
+A	supabase/migrations/0044_wave5_5a_m15_rbac_audit_backup.sql
+A	supabase/migrations/0045_wave5_5a_m22_m24_docs_workflow_sites.sql
+A	supabase/migrations/0046_wave5_5b_session_end_export_org.sql
+A	supabase/migrations/0047_wave5_5c3_review_guard_training_list.sql
+
+# changes to 0001-0043 (must be empty)
+0
+
+# migration files on origin/main vs HEAD
+43
+47

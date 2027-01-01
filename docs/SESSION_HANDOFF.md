@@ -1,3 +1,19 @@
+## Wave 5 · UNIFIED CLOSE EXECUTED (DEC-99) · Directive 33 · STOPPED before merge to main and before Wave 6
+
+- **Owner file (33):** 5C-3 closed. Decisions on the 5C-3 findings recorded in DEC-99 (§1 to §6). Report: `docs/WAVE5_CLOSE_REPORT.md`. Evidence: `tests/evidence/w5-close/`.
+- **Branch:** `origin/staging/wave-5` only. `origin/main` stays `bde3718` (not touched). No merge to `main`. No Wave 6 work.
+- **Code state:** last code commit `322d273` (unchanged). This close added documentation and evidence only. No migration, no application code, no new Playwright or HTTP run, no new SIMULATED rows.
+- **Acceptance criteria:** AT-10 PASS, AT-13 PASS, AT-33 PASS (caveat: `samples` not in DB list, moved to 6A), AT-14 PARTIAL (until M21 and `GAP-W5-PROD-BACKUP-RPO-RTO`), AT-34 PARTIAL (until M21, Wave 6).
+- **Migrations:** `0044–0047` are the only Wave 5 changes. `0001–0043` have 0 diff against `origin/main`. Live read-only check: 9 Wave 5 tables present, 0 direct privileges for anon, authenticated or PUBLIC. `0046` logs are thin (`GAP-W5-0046-LOG`).
+- **Manifest:** 46/173 IMPLEMENTED in `page-manifest.json`. 140 screens are registered in `pages.ts` (DEC-64 count). The 94 registered W1–W3 screens still read `SPECIFIED (ID only)`. Owner decides the tags before Wave 6 (`GAP-W5-MANIFEST-STATUS`). Manifest not changed.
+- **Gaps:** `GAP-5C3-IMPORT-SAMPLES-DB` moved to 6A (`0048`). `GAP-5C3-LAB-DIRECTOR-M24` kept fail-closed and open (DEC-36). `GAP-5C3-DEPT-MANAGER-POSITIVE` open, low. `GAP-5C2-SELF-REVIEW` closed (DEC-98), removed from the blockers. Seven 5C-2 deferred gaps stay OPEN.
+- **Gates on `322d273`:** `tsc --noEmit` exit 0 (`tsc_5c3_final.log`). `next build` exit 0. Smoke 33/33. DB suites 0 FAIL. `oq-api` gated 89/0 FAIL, ungated 69/0 FAIL. Secret scan 0 blocking hits. Credential files mode 600 (stat only).
+- **Vercel:** `322d273` is READY (`dpl_98fohkbbhqp32D2Dqaiv1naPv867`). The docs-only commits after it are checked in the delivery record below.
+- **QA_SignOff:** empty (DEC-49). `require_mfa_aal2` stays off. `Ignored Build Step` unchanged.
+- **Next exact step:** owner reviews `docs/WAVE5_CLOSE_REPORT.md` and gives explicit approval to (a) merge `staging/wave-5` into `main`, and (b) start Wave 6 (Station 6A, migration `0048`). Until then: no merge, no Wave 6.
+
+---
+
 ## Wave 5 · STATION 5C-3 EXECUTED (DEC-98) · M24 UI and migration 0047 · STOPPED before the unified Wave 5 close
 
 - **Owner file (32):** 5C-2 decisions recorded (DEC-98). 5C-3 approved. Report: `docs/WAVE5_5C3_REPORT.md`.
@@ -6,7 +22,7 @@
 - **Closed gaps:** GAP-5C2-SELF-REVIEW, GAP-5C2-TRAINCO-DOCLIST. **Still deferred:** GAP-5C2-DOC-UPLOAD, GAP-W4-COA-STORAGE, GAP-5C2-NEW-DOCUMENT, GAP-5C2-USER-PICKER, GAP-5C2-MY-ASSIGNMENTS, GAP-5C2-WORKFLOW-WRITE, GAP-5C2-DOC-LABEL-SYNC.
 - **New gaps:** GAP-5C3-IMPORT-SAMPLES-DB (DB check omits `samples`), GAP-5C3-LAB-DIRECTOR-M24 (D-5C3-1, owner decision), GAP-5C3-DEPT-MANAGER-POSITIVE (positive manager case not browser-tested).
 - **AT status:** AT-10 not PASS until the unified Wave 5 close. AT-14 and AT-34 PARTIAL until Wave 6.
-- **Stop point:** the unified Wave 5 close has not started. Waiting for owner review of `docs/WAVE5_5C3_REPORT.md`.
+- **Stop point (superseded by DEC-99):** the unified Wave 5 close was executed in the next directive (see top section).
 - **Delivery:** code `322d273` pushed to `staging/wave-5`. Vercel preview `dpl_98fohkbbhqp32D2Dqaiv1naPv867` READY.
 
 ## Wave 5 · STATION 5C-2 EXECUTED (DEC-97) · M22 and M23 UI · STOPPED before 5C-3

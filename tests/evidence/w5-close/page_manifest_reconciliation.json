@@ -1,0 +1,131 @@
+{
+  "source_files": [
+    "web/lib/page-manifest.json",
+    "web/lib/w1/pages.ts",
+    "docs/PAGE_SPEC_MASTER_APPROVED_173.csv"
+  ],
+  "manifest_rows": 173,
+  "csv_rows": 173,
+  "ids_match_csv": true,
+  "manifest_status_counts": {
+    "SPECIFIED (ID only)": 127,
+    "IMPLEMENTED (Station 3C-1, UI click-tested)": 6,
+    "IMPLEMENTED (Station 4C-1, UI click-tested, SIMULATED-4C1)": 5,
+    "IMPLEMENTED (Station 4C-2, UI click-tested, SIMULATED-4C2)": 4,
+    "IMPLEMENTED (Station 4C-3, UI click-tested, SIMULATED-4C3)": 10,
+    "IMPLEMENTED (Station 5C-1, DEC-96, browser-tested SIMULATED-5C1)": 12,
+    "IMPLEMENTED (Station 5C-3, DEC-98, browser-tested SIMULATED-5C3)": 3,
+    "IMPLEMENTED (Station 5C-2, DEC-97, browser-tested SIMULATED-5C2)": 5,
+    "IMPLEMENTED (Station 5C-2, DEC-97; 5C-3 DEC-98 adds TRAINING_COORDINATOR, browser-tested SIMULATED-5C3)": 1
+  },
+  "manifest_class_counts": {
+    "SPECIFIED": 127,
+    "IMPLEMENTED": 46
+  },
+  "csv_owner_status_counts": {
+    "APPROVED_BY_OWNER": 173
+  },
+  "pages_ts_registered": 140,
+  "by_wave": {
+    "W1": {
+      "manifest_rows": 24,
+      "registered_in_pages_ts": 24,
+      "tagged_IMPLEMENTED": 0,
+      "tagged_SPECIFIED": 24
+    },
+    "W2": {
+      "manifest_rows": 34,
+      "registered_in_pages_ts": 34,
+      "tagged_IMPLEMENTED": 0,
+      "tagged_SPECIFIED": 34
+    },
+    "W3": {
+      "manifest_rows": 43,
+      "registered_in_pages_ts": 43,
+      "tagged_IMPLEMENTED": 7,
+      "tagged_SPECIFIED": 36
+    },
+    "W4": {
+      "manifest_rows": 18,
+      "registered_in_pages_ts": 18,
+      "tagged_IMPLEMENTED": 18,
+      "tagged_SPECIFIED": 0
+    },
+    "W5": {
+      "manifest_rows": 21,
+      "registered_in_pages_ts": 21,
+      "tagged_IMPLEMENTED": 21,
+      "tagged_SPECIFIED": 0
+    },
+    "W6": {
+      "manifest_rows": 33,
+      "registered_in_pages_ts": 0,
+      "tagged_IMPLEMENTED": 0,
+      "tagged_SPECIFIED": 33
+    }
+  },
+  "registered_but_tagged_SPECIFIED": 94,
+  "not_registered": [
+    "PG-AI-CHAT",
+    "PG-AI-FEEDBACK",
+    "PG-AI-INSIGHTS",
+    "PG-AI-OOS",
+    "PG-AI-PDF",
+    "PG-AI-SEARCH",
+    "PG-AI-SOURCES",
+    "PG-OFF-CACHE",
+    "PG-OFF-CONFLICTS",
+    "PG-OFF-DRAFTS",
+    "PG-OFF-FAILED",
+    "PG-OFF-HISTORY",
+    "PG-OFF-POLICY",
+    "PG-OFF-QUEUE",
+    "PG-OFF-STATUS",
+    "PG-REG-EDITIONS",
+    "PG-REG-LICENSE",
+    "PG-REG-REFS",
+    "PG-REG-SOURCES",
+    "PG-RES-USAGE",
+    "PG-VAL-CHANGE",
+    "PG-VAL-DS",
+    "PG-VAL-EVIDENCE",
+    "PG-VAL-FS",
+    "PG-VAL-IQ",
+    "PG-VAL-OQ",
+    "PG-VAL-PQ",
+    "PG-VAL-PROJECT",
+    "PG-VAL-PROTOCOLS",
+    "PG-VAL-RISK",
+    "PG-VAL-SUMMARY",
+    "PG-VAL-TRACE",
+    "PG-VAL-URS"
+  ],
+  "tagged_by_station": {
+    "IMPLEMENTED": 46
+  },
+  "tagged_by_station_detail": {
+    "IMPLEMENTED (Station 3C-1, UI click-tested)": 6,
+    "IMPLEMENTED (Station 4C-1, UI click-tested, SIMULATED-4C1)": 5,
+    "IMPLEMENTED (Station 4C-2, UI click-tested, SIMULATED-4C2)": 4,
+    "IMPLEMENTED (Station 4C-3, UI click-tested, SIMULATED-4C3)": 10,
+    "IMPLEMENTED (Station 5C-1, DEC-96, browser-tested SIMULATED-5C1)": 12,
+    "IMPLEMENTED (Station 5C-3, DEC-98, browser-tested SIMULATED-5C3)": 3,
+    "IMPLEMENTED (Station 5C-2, DEC-97, browser-tested SIMULATED-5C2)": 5,
+    "IMPLEMENTED (Station 5C-2, DEC-97; 5C-3 DEC-98 adds TRAINING_COORDINATOR, browser-tested SIMULATED-5C3)": 1
+  },
+  "tagged_spec_registered_by_module": {
+    "CC": 5,
+    "M01": 5,
+    "M02": 12,
+    "M03": 7,
+    "M04": 4,
+    "M05": 9,
+    "M06": 8,
+    "M07": 8,
+    "M08": 9,
+    "M09": 9,
+    "M10": 10,
+    "M13": 6,
+    "M16": 2
+  }
+}
