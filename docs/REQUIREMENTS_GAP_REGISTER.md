@@ -191,3 +191,32 @@ Found while building the 8 M20 offline screens (`PG-OFF-*`) against the live 6B 
 | GAP-6C2-12 | POLICY | Role id shown, not role name. No per-rule change history. No Change Control route (AT-28). | Shown on the page. | Open. |
 | GAP-6C2-13 | CACHE, POLICY | `max_age` is read as seconds. Owner must confirm the unit. | Shown on the page. | Open. |
 | GAP-6C2-14 | HISTORY | Gate refusal audit rows carry no device id, so the owner cannot see their own refused attempts (only SUPER_ADMIN, QA_OFFICER, AUDITOR see them). | Shown on the page. | Open. |
+
+---
+## 6. Station 6C-3 gaps (2026-12-27, owner file 40, DEC-108)
+
+Found while building the 13 validation screens (`PG-VAL-*`) against the live 6B validation API. Each row is a named limitation shown on the page. Full list: `docs/WAVE6_6C3_REPORT.md`. **None fixed in 6C-3** (owner rule). Status for all rows: Open.
+
+| Gap ID | Screen | Gap | Action taken | Status |
+| --- | --- | --- | --- | --- |
+| GAP-6C3-01 | PROJECT | Closing a project (Validated or Archived) with the AT-27 and AT-29 gate checks is not served: no separate close route, and the status list on save does not run the gate checks. | Shown on the page. | Open. |
+| GAP-6C3-02 | URS | Editing a URS after approval is refused by the DB (DOCUMENT_APPROVED_IMMUTABLE), but there is no UI path tied to Change Control (AT-28). | Shown on the page. | Open. |
+| GAP-6C3-03 | TRACE | The UI does not check the URS status before linking; accepting a link to an unapproved requirement is left to the DB and was not verified in this station. | Shown on the page. | Open. |
+| GAP-6C3-04 | DS | A design change after DS is frozen requires Change Control (AT-28): no UI link between editing an approved DS and a change request. | Shown on the page. | Open. |
+| GAP-6C3-05 | PROTOCOLS, OQ, PQ | Pre-execution approval of a protocol is not supported: test approval requires Pass or Fail. | Shown on the page. | Open. |
+| GAP-6C3-06 | RISK, TRACE | Attached FMEA detail (GAP-02) and the AT-27 rule for high-risk requirements (explicit OQ/PQ link) are not enforced in the UI; they appear as coverage gaps. | Shown on the page. | Open. |
+| GAP-6C3-07 | TRACE | Exporting the trace matrix (a file) is not served: no export route in the 6B API. | Shown on the page. | Open. |
+| GAP-6C3-08 | IQ | The IQ run does not check that the executor is the one authorized in the plan; the DB enforces roles and SoD at approval only (0059). | Shown on the page. | Open. |
+| GAP-6C3-09 | OQ | AT-29 gate (no OQ close with a failed test or open deviation) is not enforced in the UI: no OQ close route; an open deviation is shown in the list only. | Shown on the page. | Open. |
+| GAP-6C3-10 | PQ | The OQ-before-PQ gate (AT-29, DEC-07) is not enforced in the UI: approval and execution are separate DB paths. | Shown on the page. | Open. |
+| GAP-6C3-11 | EVIDENCE | Evidence page limited to CSV-approved roles (SUPER_ADMIN, QA_OFFICER, LAB_DIRECTOR, AUDITOR); the DB also accepts test executors. Page not changed. | Shown on the page. | Open. |
+| GAP-6C3-12 | EVIDENCE | SHA-256 entered by hand, format checked on the server (64 hex); no binary upload and no server-side hashing in this station. | Shown on the page. | Open. |
+| GAP-6C3-13 | CHANGE | Recording implemented_at and closing a change is not served by the API; blocking a release without an approved change control (AT-28) is not enforced from this screen. | Shown on the page. | Open. |
+| GAP-6C3-14 | SUMMARY | No VSR approval RPC exists. QA_SignOff stays empty (DEC-49); AT-14 and AT-34 stay PARTIAL. | Read-only badge "Pending Human QA Sign-Off". | Open. |
+| GAP-6C3-15 | URS, FS, DS | Non-VSR document approval: DB (`wf6_val_document_approve`) accepts QA_OFFICER only; the CSV also lists AUTH_APPROVER and LAB_DIRECTOR. AUTH_APPROVER gets 403 FORBIDDEN_ROLE. **CSV vs DB mismatch. Owner triage needed.** | Shown on the page. | Open. |
+| GAP-6C3-16 | PQ | PG-VAL-PQ is allowed to ANALYST, TECH_REVIEWER and AUTH_APPROVER (CSV), but the deviation list (`wf6_val_deviation_list`) accepts QA_OFFICER, SUPER_ADMIN, DEPT_MANAGER, LAB_DIRECTOR and AUDITOR only. Those roles see a could-not-load message in the deviations section. **CSV vs DB mismatch. Owner triage needed.** | Shown on the page. | Open. |
+| GAP-6C3-17 | EVIDENCE | The available-files list (`documents`, wf5) does not accept LAB_DIRECTOR; only that section shows a could-not-load message; the evidence list works. **CSV vs DB mismatch. Owner triage needed.** | Shown on the page. | Open. |
+| GAP-6C3-PROTOCOL-DOCTYPE | PROTOCOLS, IQ, OQ, PQ | No separate protocol document type: `doc_type` accepts only URS, FS, DS, VSR (DEC-60). Protocols are managed as test cases with a `protocol_id`; the type was not widened (no new migration). | Shown on the page. | Open. |
+
+Also open, not a gap row: `wf6_val_deviation_disposition` has no SoD check (noted in the 6C-3 report, for owner triage). `ActionPanel` `pathParam` is free text.
+

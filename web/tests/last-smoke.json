@@ -67,9 +67,9 @@
   },
   {
     "id": "T-APP-13",
-    "desc": "page detail renders for a Page ID (structure only, status SPECIFIED)",
+    "desc": "manifest 173 IMPLEMENTED / 0 SPECIFIED; page detail for PG-VAL-PROJECT renders its 6C-3 status",
     "ok": true,
-    "detail": "status 200"
+    "detail": "status 200; implemented 173; specified 0"
   },
   {
     "id": "T-APP-14",

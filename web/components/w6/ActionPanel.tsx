@@ -46,6 +46,22 @@ const LABELS: Record<string, { ar: string; en: string }> = {
   BAD_JSON: { ar: "نص JSON غير صالح.", en: "The JSON text is not valid." },
   UNAUTHENTICATED: { ar: "انتهت الجلسة. سجّل الدخول مجدداً.", en: "Your session expired. Sign in again." },
   INTERNAL: { ar: "تعذر إكمال الطلب. أعد المحاولة لاحقاً.", en: "The request could not be completed. Try again later." },
+  // Station 6C-3 (M21) refusal codes (whitelist; raw server text is never shown).
+  CHECKSUM_NOT_SHA256: { ar: "البصمة يجب أن تكون SHA-256 من 64 خانة سداسية عشرية.", en: "The checksum must be a 64-character hexadecimal SHA-256." },
+  INVALID_CHECKSUM_SHA256: { ar: "البصمة يجب أن تكون SHA-256 من 64 خانة سداسية عشرية.", en: "The checksum must be a 64-character hexadecimal SHA-256." },
+  TEST_APPROVED_IMMUTABLE: { ar: "الاختبار معتمد ولا يمكن تعديله.", en: "The test is approved and cannot be changed." },
+  TEST_NOT_EXECUTED: { ar: "لا يمكن اعتماد اختبار لم يُنفَّذ بعد (Pass أو Fail مطلوب).", en: "A test that has not been executed (Pass or Fail) cannot be approved." },
+  TEST_NOT_FOUND: { ar: "الاختبار غير موجود.", en: "The test was not found." },
+  ALREADY_APPROVED: { ar: "تم الاعتماد مسبقاً.", en: "Already approved." },
+  INVALID_DECISION: { ar: "القرار غير صالح (Approved أو Rejected).", en: "The decision is not valid (Approved or Rejected)." },
+  CHANGE_NOT_FOUND: { ar: "طلب التغيير غير موجود.", en: "The change request was not found." },
+  INVALID_STATE: { ar: "الحالة الحالية لا تسمح بهذا الإجراء.", en: "The current state does not allow this action." },
+  DOCUMENT_APPROVED_IMMUTABLE: { ar: "المستند معتمد ولا يمكن تعديله دون Change Control.", en: "The document is approved and cannot be changed without Change Control." },
+  DOCUMENT_NOT_FOUND: { ar: "المستند غير موجود.", en: "The document was not found." },
+  DEVIATION_NOT_FOUND: { ar: "الانحراف غير موجود.", en: "The deviation was not found." },
+  INVALID_PHASE: { ar: "المرحلة غير صالحة (IQ أو OQ أو PQ).", en: "The phase is not valid (IQ, OQ or PQ)." },
+  INVALID_TEST_STATUS: { ar: "حالة الاختبار غير صالحة (Planned أو Pass أو Fail).", en: "The test status is not valid (Planned, Pass or Fail)." },
+  PROJECT_NOT_FOUND: { ar: "مشروع التحقق غير موجود.", en: "The validation project was not found." },
 };
 
 export function refusalText(lang: "ar" | "en", code: string, status: number): string {

@@ -1,0 +1,47 @@
+[
+  {
+    "url": "/projects",
+    "http": 403,
+    "code": "FORBIDDEN_ROLE"
+  },
+  {
+    "url": "/documents",
+    "http": 403,
+    "code": "FORBIDDEN_ROLE"
+  },
+  {
+    "url": "/requirements",
+    "http": 403,
+    "code": "FORBIDDEN_ROLE"
+  },
+  {
+    "url": "/risks",
+    "http": 403,
+    "code": "FORBIDDEN_ROLE"
+  },
+  {
+    "url": "/tests",
+    "http": 403,
+    "code": "FORBIDDEN_ROLE"
+  },
+  {
+    "url": "/evidence",
+    "http": 403,
+    "code": "FORBIDDEN_ROLE"
+  },
+  {
+    "url": "/changes",
+    "http": 403,
+    "code": "FORBIDDEN_ROLE"
+  },
+  {
+    "url": "/trace-links",
+    "http": 403,
+    "code": "FORBIDDEN_ROLE"
+  },
+  {
+    "url": "/deviations",
+    "http": 403,
+    "code": "FORBIDDEN_ROLE"
+  }
+]

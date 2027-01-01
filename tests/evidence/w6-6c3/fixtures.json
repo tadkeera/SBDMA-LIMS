@@ -1,0 +1,35 @@
+{
+  "personas": {
+    "admin": "ac5de5ef-9dac-494f-a257-451dd93dfe05",
+    "analyst": "1e0aa8c7-c047-4508-b397-4a5394381d6f",
+    "qa": "8a2f47fb-7f44-446d-aa1d-f76a08754033",
+    "reception": "ce5a9fed-c3a0-488c-8aad-f5bed9c1fb28",
+    "dept": "c7c688b8-c310-4a4c-896c-a7b1c0de5ca4",
+    "trainco": "28b7d1f2-7849-4320-b440-00bf1c278aea",
+    "instoff": "55638920-6bef-49aa-9858-6c3efb64897a",
+    "inventory": "80c73fe5-df83-4167-bb38-703fc1dd8f4e",
+    "tech": "28db21b3-b6cc-43a5-86ce-0d11091e0b49",
+    "approver": "b5d0b818-4de7-46cc-9ff5-274c9564b9cb",
+    "labdir": "0d32e8fc-2d85-478b-99f3-4b3f44ff6443",
+    "auditor": "9b85b444-17e2-4ee2-bd23-3cddf18c6a65"
+  },
+  "usernames": {
+    "admin": "demo.admin",
+    "analyst": "demo.analyst",
+    "qa": "demo.qa",
+    "reception": "test.reception",
+    "dept": "test.dept-manager",
+    "trainco": "test.training-coordinator",
+    "instoff": "test.instrument-officer",
+    "inventory": "test.inventory-officer",
+    "tech": "test.tech-reviewer",
+    "approver": "test.auth-approver",
+    "labdir": "test.lab-director",
+    "auditor": "test.auditor"
+  },
+  "missing": [],
+  "document": {
+    "id": "303c38cb-682b-444a-b6e3-393311a7115d",
+    "type": "TRAINING_RECORD"
+  }
+}

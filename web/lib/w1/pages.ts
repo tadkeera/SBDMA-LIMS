@@ -3,7 +3,7 @@
 // and the write RPCs (wf_require_role). An empty roles list means "any signed-in user" (public pages are listed with public: true).
 export type W1Page = {
   id: string;
-  module: "CC" | "M01" | "M17" | "M18" | "M19" | "M20" | "M02" | "M03" | "M04" | "M05" | "M06" | "M07" | "M08" | "M09" | "M10" | "M11" | "M12" | "M13" | "M14" | "M15" | "M16" | "M22" | "M23" | "M24";
+  module: "CC" | "M01" | "M17" | "M18" | "M19" | "M20" | "M21" | "M02" | "M03" | "M04" | "M05" | "M06" | "M07" | "M08" | "M09" | "M10" | "M11" | "M12" | "M13" | "M14" | "M15" | "M16" | "M22" | "M23" | "M24";
   route: string; // path after the locale segment
   ar: string;
   en: string;
@@ -180,6 +180,20 @@ export const W1_PAGES: W1Page[] = [
   { id: "PG-OFF-FAILED", module: "M20", route: "/off/failed", ar: "عمليات المزامنة الفاشلة (Failed Sync)", en: "Failed sync", roles: ["ANALYST", "RECEPTION_OFFICER", "SUPER_ADMIN", "QA_OFFICER", "AUDITOR"], nav: true },
   { id: "PG-OFF-HISTORY", module: "M20", route: "/off/history", ar: "سجل وتدقيق المزامنة (Sync History)", en: "Sync history", roles: ["ANALYST", "RECEPTION_OFFICER", "SUPER_ADMIN", "QA_OFFICER", "AUDITOR"], nav: true },
   { id: "PG-OFF-POLICY", module: "M20", route: "/off/policy", ar: "سياسات البيانات والأجهزة دون اتصال (Device Data Policy)", en: "Device data policy", roles: ["SUPER_ADMIN", "QA_OFFICER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  // Station 6C-3 (DEC-108): M21 validation screens, SIMULATED-6C3. Roles = approved CSV "Roles allowed".
+  { id: "PG-VAL-PROJECT", module: "M21", route: "/val/project", ar: "مشاريع التحقق الحاسوبي للنظام (Validation Project)", en: "Validation Project", roles: ["SUPER_ADMIN", "QA_OFFICER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-VAL-URS", module: "M21", route: "/val/urs", ar: "متطلبات المستخدم التنظيمية (URS)", en: "URS", roles: ["SUPER_ADMIN", "QA_OFFICER", "AUTH_APPROVER", "LAB_DIRECTOR", "DEPT_MANAGER", "AUDITOR"], nav: true },
+  { id: "PG-VAL-FS", module: "M21", route: "/val/fs", ar: "المواصفات الوظيفية للتحقق (FS)", en: "FS", roles: ["SUPER_ADMIN", "QA_OFFICER", "LAB_DIRECTOR", "DEPT_MANAGER", "AUDITOR"], nav: true },
+  { id: "PG-VAL-DS", module: "M21", route: "/val/ds", ar: "مواصفات التصميم التقني للتحقق (DS)", en: "DS", roles: ["SUPER_ADMIN", "QA_OFFICER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-VAL-RISK", module: "M21", route: "/val/risk", ar: "سجل تقييم مخاطر التحقق (Risk Register - GAMP 5)", en: "Risk Register", roles: ["SUPER_ADMIN", "QA_OFFICER", "LAB_DIRECTOR", "DEPT_MANAGER", "AUDITOR"], nav: true },
+  { id: "PG-VAL-TRACE", module: "M21", route: "/val/trace", ar: "مصفوفة التتبع الشاملة للتحقق (Traceability Matrix)", en: "Traceability Matrix", roles: ["SUPER_ADMIN", "QA_OFFICER", "LAB_DIRECTOR", "DEPT_MANAGER", "AUDITOR"], nav: true },
+  { id: "PG-VAL-PROTOCOLS", module: "M21", route: "/val/protocols", ar: "بروتوكولات اختبارات التحقق (Test Protocols)", en: "Test Protocols", roles: ["SUPER_ADMIN", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], nav: true },
+  { id: "PG-VAL-IQ", module: "M21", route: "/val/iq", ar: "تنفيذ تأهيل التركيب والبيئة (IQ Execution)", en: "IQ", roles: ["SUPER_ADMIN", "QA_OFFICER", "AUDITOR"], nav: true },
+  { id: "PG-VAL-OQ", module: "M21", route: "/val/oq", ar: "تنفيذ التأهيل التشغيلي للنظام (OQ Execution)", en: "OQ", roles: ["QA_OFFICER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-VAL-PQ", module: "M21", route: "/val/pq", ar: "تنفيذ تأهيل الأداء في بيئة المختبر (PQ Execution)", en: "PQ", roles: ["QA_OFFICER", "AUTH_APPROVER", "LAB_DIRECTOR", "DEPT_MANAGER", "TECH_REVIEWER", "ANALYST", "AUDITOR"], nav: true },
+  { id: "PG-VAL-EVIDENCE", module: "M21", route: "/val/evidence", ar: "مستودع أدلة التحقق الموثّقة (Evidence Repository)", en: "Evidence Repository", roles: ["SUPER_ADMIN", "QA_OFFICER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-VAL-CHANGE", module: "M21", route: "/val/change", ar: "إدارة التغيير المنضبطة (Change Control)", en: "Change Control", roles: ["SUPER_ADMIN", "QA_OFFICER", "AUTH_APPROVER", "LAB_DIRECTOR", "DEPT_MANAGER", "AUDITOR"], nav: true },
+  { id: "PG-VAL-SUMMARY", module: "M21", route: "/val/summary", ar: "تقرير ملخص التحقق وقرار الإطلاق (Validation Summary Report - VSR)", en: "Validation Summary", roles: ["SUPER_ADMIN", "QA_OFFICER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
 ];
 
 export const pageByRoute = (route: string) => W1_PAGES.find((p) => p.route === route);

@@ -117,6 +117,20 @@ export const NAV: NavItem[] = [
   { key: "offFailed", href: "/off/failed", perm: null, role: null, roles: ["ANALYST", "RECEPTION_OFFICER", "SUPER_ADMIN", "QA_OFFICER", "AUDITOR"], label: { ar: "عمليات المزامنة الفاشلة (Failed Sync)", en: "Failed sync" } },
   { key: "offHistory", href: "/off/history", perm: null, role: null, roles: ["ANALYST", "RECEPTION_OFFICER", "SUPER_ADMIN", "QA_OFFICER", "AUDITOR"], label: { ar: "سجل وتدقيق المزامنة (Sync History)", en: "Sync history" } },
   { key: "offPolicy", href: "/off/policy", perm: null, role: null, roles: ["SUPER_ADMIN", "QA_OFFICER", "LAB_DIRECTOR", "AUDITOR"], label: { ar: "سياسات البيانات والأجهزة دون اتصال (Device Data Policy)", en: "Device data policy" } },
+  // Station 6C-3 (DEC-108): M21 validation screens (SIMULATED-6C3).
+  { key: "valProject", href: "/val/project", perm: null, role: null, roles: ["SUPER_ADMIN", "QA_OFFICER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR"], label: { ar: "مشاريع التحقق الحاسوبي للنظام (Validation Project)", en: "Validation Project" } },
+  { key: "valUrs", href: "/val/urs", perm: null, role: null, roles: ["SUPER_ADMIN", "QA_OFFICER", "AUTH_APPROVER", "LAB_DIRECTOR", "DEPT_MANAGER", "AUDITOR"], label: { ar: "متطلبات المستخدم التنظيمية (URS)", en: "URS" } },
+  { key: "valFs", href: "/val/fs", perm: null, role: null, roles: ["SUPER_ADMIN", "QA_OFFICER", "LAB_DIRECTOR", "DEPT_MANAGER", "AUDITOR"], label: { ar: "المواصفات الوظيفية للتحقق (FS)", en: "FS" } },
+  { key: "valDs", href: "/val/ds", perm: null, role: null, roles: ["SUPER_ADMIN", "QA_OFFICER", "LAB_DIRECTOR", "AUDITOR"], label: { ar: "مواصفات التصميم التقني للتحقق (DS)", en: "DS" } },
+  { key: "valRisk", href: "/val/risk", perm: null, role: null, roles: ["SUPER_ADMIN", "QA_OFFICER", "LAB_DIRECTOR", "DEPT_MANAGER", "AUDITOR"], label: { ar: "سجل تقييم مخاطر التحقق (Risk Register - GAMP 5)", en: "Risk Register" } },
+  { key: "valTrace", href: "/val/trace", perm: null, role: null, roles: ["SUPER_ADMIN", "QA_OFFICER", "LAB_DIRECTOR", "DEPT_MANAGER", "AUDITOR"], label: { ar: "مصفوفة التتبع الشاملة للتحقق (Traceability Matrix)", en: "Traceability Matrix" } },
+  { key: "valProtocols", href: "/val/protocols", perm: null, role: null, roles: ["SUPER_ADMIN", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], label: { ar: "بروتوكولات اختبارات التحقق (Test Protocols)", en: "Test Protocols" } },
+  { key: "valIq", href: "/val/iq", perm: null, role: null, roles: ["SUPER_ADMIN", "QA_OFFICER", "AUDITOR"], label: { ar: "تنفيذ تأهيل التركيب والبيئة (IQ Execution)", en: "IQ" } },
+  { key: "valOq", href: "/val/oq", perm: null, role: null, roles: ["QA_OFFICER", "LAB_DIRECTOR", "AUDITOR"], label: { ar: "تنفيذ التأهيل التشغيلي للنظام (OQ Execution)", en: "OQ" } },
+  { key: "valPq", href: "/val/pq", perm: null, role: null, roles: ["QA_OFFICER", "AUTH_APPROVER", "LAB_DIRECTOR", "DEPT_MANAGER", "TECH_REVIEWER", "ANALYST", "AUDITOR"], label: { ar: "تنفيذ تأهيل الأداء في بيئة المختبر (PQ Execution)", en: "PQ" } },
+  { key: "valEvidence", href: "/val/evidence", perm: null, role: null, roles: ["SUPER_ADMIN", "QA_OFFICER", "LAB_DIRECTOR", "AUDITOR"], label: { ar: "مستودع أدلة التحقق الموثّقة (Evidence Repository)", en: "Evidence Repository" } },
+  { key: "valChange", href: "/val/change", perm: null, role: null, roles: ["SUPER_ADMIN", "QA_OFFICER", "AUTH_APPROVER", "LAB_DIRECTOR", "DEPT_MANAGER", "AUDITOR"], label: { ar: "إدارة التغيير المنضبطة (Change Control)", en: "Change Control" } },
+  { key: "valSummary", href: "/val/summary", perm: null, role: null, roles: ["SUPER_ADMIN", "QA_OFFICER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR"], label: { ar: "تقرير ملخص التحقق وقرار الإطلاق (Validation Summary Report - VSR)", en: "Validation Summary" } },
 ];
 
 /**

@@ -92,7 +92,11 @@ const idCount = (r.body.match(/data-page-id="PG-|data-page-id="ADD-|data-page-id
 record("T-APP-12", "page index lists all 173 Page IDs from the inventory", r.status === 200 && idCount === 173, `status ${r.status} rows=${idCount}`);
 
 r = await get("/ar/dashboard/pages/PG-VAL-PROJECT", analystCookie);
-record("T-APP-13", "page detail renders for a Page ID (structure only, status SPECIFIED)", r.status === 200 && r.body.includes("SPECIFIED (ID only)") && r.body.includes("PG-VAL-PROJECT"), `status ${r.status}`);
+// Station 6C-3 (DEC-108): the manifest must reach 173 IMPLEMENTED and 0 SPECIFIED; PG-VAL-PROJECT shows the 6C-3 status.
+const manifestRows = JSON.parse(fs.readFileSync(new URL("../lib/page-manifest.json", import.meta.url), "utf8"));
+const implementedCount = manifestRows.filter((x) => x.status.startsWith("IMPLEMENTED")).length;
+const specifiedCount = manifestRows.filter((x) => x.status.startsWith("SPECIFIED")).length;
+record("T-APP-13", "manifest 173 IMPLEMENTED / 0 SPECIFIED; page detail for PG-VAL-PROJECT renders its 6C-3 status", r.status === 200 && implementedCount === 173 && specifiedCount === 0 && r.body.includes("IMPLEMENTED (Station 6C-3") && r.body.includes("PG-VAL-PROJECT"), `status ${r.status}; implemented ${implementedCount}; specified ${specifiedCount}`);
 
 r = await get("/ar/dashboard/pages/PG-DOES-NOT-EXIST", analystCookie);
 record("T-APP-14", "unknown Page ID returns 404", r.status === 404, `status ${r.status}`);
