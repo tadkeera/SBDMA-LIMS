@@ -1,3 +1,13 @@
+## Production fix · DEC-113 · correction to DEC-112
+
+- **Correction:** DEC-112 called production READY, but the app returned `500` on `/ar` because the Supabase variables and `APP_ENV` were missing for Production. Fixed under DEC-113 without code change.
+- **Fixed:** `ssoProtection` on the project set to `all` (production protected, was `all_except_custom_domains`). Supabase variables and `APP_ENV` added for Production. Fresh build without cache: `dpl_HyTDu6gL1LXd1MNaToPRSqwmtmC6` READY / PROMOTED.
+- **Check:** `/`, `/ar`, `/ar/login` return `302` to Vercel SSO, not `500`. Browser check by the owner.
+- **Still open:** `QA_SignOff` empty (DEC-49). AT-14, AT-34, independent acceptance PARTIAL. `APP_ENV` non-production. Production database not yet separated from the SIMULATED data.
+- **Secrets:** the token file stays mode 600, unprinted; the owner rotates and deletes it.
+
+---
+
 ## Wave 6 · production READY on `main` · DEC-112 · owner instruction in the session
 
 - **Decision:** DEC-112 in `docs/PROJECT_DECISIONS.md`. Official update of DEC-70: `Ignored Build Step` changed from `[ "$VERCEL_ENV" = "production" ] && exit 0 || exit 1` to `exit 1`, so `main` builds in production.
