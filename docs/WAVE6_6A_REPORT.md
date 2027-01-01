@@ -74,14 +74,19 @@
 | M18: المحرك الحتمي واستخراج PDF. لا يوجد إلا الجدول والبوابة | لم يُبنَ |
 | M21: دوال المشروع والمتطلبات والمخاطر والتتبع والاختبارات والأدلة (SHA-256) وطلبات التغيير؛ 13 شاشة | لم تُبنَ. لا يوجد إلا SoD |
 | `0049`/`0050` في سجل الهجرات `supabase_migrations.schema_migrations` | غير مُسجَّلة (الأدلة فقط) |
-| الدفع إلى `origin/staging/wave-6` والتحقق من Vercel `READY` | انظر §6 |
+| الدفع إلى `origin/staging/wave-6` والتحقق من Vercel `READY` | **تم**: `origin/staging/wave-6` على `b3ef649`، ومعاينة Vercel `dpl_4Lm4LzXTXzBbWrhrB2qRamTm5toD` بحالة `READY` |
 
 ## 5. ملاحظات مفتوحة
 - `analyst_capacity_snapshots` و`bottleneck_observations`: لهما `SELECT` مباشر لـ `authenticated`، وتقرآهما `dash/workload`. خارج قائمة M17–M21، فلم تُغيَّر.
 - أصل النشر الملغى `dpl_Apad7…` (`51d5a5b`): إغلاقه مذكور في ملف المالك (DEC-93). لم أتحقق منه بنفسي.
 - تصحيحات `WAVE5_CLOSE_REPORT.md` §8 و§7.1: الوثيقة تاريخية مغلقة ولم تُعدَّل. التصحيح موثّق في `docs/WAVE6_6A0_GAP_NOTE.md` §6.
 
-## 6. القيود المحفوظة
+## 6. الدفع والنشر
+- الدفع: `origin/staging/wave-6` فقط، من `8976ebd` إلى `b3ef649`. بتوكن GitHub من ملف المالك المرفوع، ولم يُحفظ في أي ملف أو إعداد.
+- Vercel: `dpl_4Lm4LzXTXzBbWrhrB2qRamTm5toD` على `b3ef649`: `READY`.
+- `origin/main` بقي على `51d5a5b`.
+
+## 6a. القيود المحفوظة
 - لم تُلمس `origin/main` (`51d5a5b`) ولا `Ignored Build Step`.
 - `QA_SignOff` لم يُمس.
 - لم تُقرأ ملفات الاعتماد ولم تُطبع. `load_tokens.sh` بقي بصلاحية `600`.
