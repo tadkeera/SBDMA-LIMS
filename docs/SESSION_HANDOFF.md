@@ -1,3 +1,13 @@
+## Wave 5 · STATION 5C-3 EXECUTED (DEC-98) · M24 UI and migration 0047 · STOPPED before the unified Wave 5 close
+
+- **Owner file (32):** 5C-2 decisions recorded (DEC-98). 5C-3 approved. Report: `docs/WAVE5_5C3_REPORT.md`.
+- **Migration `0047`** (additive, EXECUTE to `authenticated` only): `wf_record_document_review` refuses self-review (`SELF_REVIEW_FORBIDDEN`, 403). `wf_list_documents` accepts TRAINING_COORDINATOR. Dry run and live logs in `tests/evidence/w5-5c3/`. Migrations `0001–0046` untouched.
+- **Screens (3 M24):** PG-ADM-DEPTS, PG-ADM-SITES, PG-ADM-IMPORT (dry run only). PG-DOC-TRAINING now also opens for TRAINING_COORDINATOR. Wave 5 screens: 21/21 (12 + 6 + 3). The manifest shows 46/173 IMPLEMENTED; the directive figure of 140/173 could not be reproduced from the manifest and must be reconciled at the unified Wave 5 close.
+- **Closed gaps:** GAP-5C2-SELF-REVIEW, GAP-5C2-TRAINCO-DOCLIST. **Still deferred:** GAP-5C2-DOC-UPLOAD, GAP-W4-COA-STORAGE, GAP-5C2-NEW-DOCUMENT, GAP-5C2-USER-PICKER, GAP-5C2-MY-ASSIGNMENTS, GAP-5C2-WORKFLOW-WRITE, GAP-5C2-DOC-LABEL-SYNC.
+- **New gaps:** GAP-5C3-IMPORT-SAMPLES-DB (DB check omits `samples`), GAP-5C3-LAB-DIRECTOR-M24 (D-5C3-1, owner decision), GAP-5C3-DEPT-MANAGER-POSITIVE (positive manager case not browser-tested).
+- **AT status:** AT-10 not PASS until the unified Wave 5 close. AT-14 and AT-34 PARTIAL until Wave 6.
+- **Stop point:** the unified Wave 5 close has not started. Waiting for owner review of `docs/WAVE5_5C3_REPORT.md`.
+
 ## Wave 5 · STATION 5C-2 EXECUTED (DEC-97) · M22 and M23 UI · STOPPED before 5C-3
 
 - **Owner file (31):** 5C-1 approved (DEC-97). 5C-2 approved with six screens. Report: `docs/WAVE5_5C2_REPORT.md`.

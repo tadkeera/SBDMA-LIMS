@@ -1,0 +1,115 @@
+{
+ "steps": [
+  {
+   "step": "admin: department list readable",
+   "ok": true,
+   "status": 200,
+   "count": 2
+  },
+  {
+   "step": "admin: PG-ADM-DEPTS opens (no refusal)",
+   "ok": true
+  },
+  {
+   "step": "admin: department updated with the known version (version +1)",
+   "ok": true,
+   "before": 5,
+   "after": 6
+  },
+  {
+   "step": "admin: manager preserved by a name-only edit (no silent clear)",
+   "ok": true,
+   "manager_before_set": false
+  },
+  {
+   "step": "admin: API bump with the current version accepted",
+   "ok": true,
+   "status": 200
+  },
+  {
+   "step": "admin: stale department write refused with VERSION_CONFLICT (409)",
+   "ok": true,
+   "status": 409
+  },
+  {
+   "step": "admin: site created and listed",
+   "ok": true,
+   "found": true
+  },
+  {
+   "step": "admin: location created and listed under the site",
+   "ok": true
+  },
+  {
+   "step": "qa: dry run for departments recorded",
+   "ok": true
+  },
+  {
+   "step": "qa: regulated entity refused and no batch row created",
+   "ok": true
+  },
+  {
+   "step": "qa: version created for the self-review probe",
+   "ok": true,
+   "status": 201
+  },
+  {
+   "step": "GAP-5C2-SELF-REVIEW: QA author refused with SELF_REVIEW_FORBIDDEN and no review row",
+   "ok": true,
+   "code": "SELF_REVIEW_FORBIDDEN",
+   "reviews": 0
+  },
+  {
+   "step": "GAP-5C2-SELF-REVIEW: a different reviewer (TECH_REVIEWER) is still allowed",
+   "ok": true,
+   "status": 201
+  },
+  {
+   "step": "trainco: PG-DOC-TRAINING opens in en (no refusal)",
+   "ok": true
+  },
+  {
+   "step": "trainco: document list is visible",
+   "ok": true
+  },
+  {
+   "step": "trainco: PG-DOC-TRAINING opens in ar (no refusal)",
+   "ok": true
+  },
+  {
+   "step": "trainco: /en/doc/control still refused",
+   "ok": true,
+   "route": "/en/doc/control"
+  },
+  {
+   "step": "trainco: /en/doc/review still refused",
+   "ok": true,
+   "route": "/en/doc/review"
+  },
+  {
+   "step": "a document without this SOP assignment exists",
+   "ok": true
+  },
+  {
+   "step": "trainco: SOP assignment created through the UI",
+   "ok": true
+  },
+  {
+   "step": "trainco: version creation refused (403)",
+   "ok": true,
+   "status": 403,
+   "code": "FORBIDDEN_ROLE"
+  },
+  {
+   "step": "trainco: review refused (403)",
+   "ok": true,
+   "status": 403,
+   "code": "FORBIDDEN_ROLE"
+  }
+ ],
+ "failures": [],
+ "rest_requests": 0,
+ "relogins": [],
+ "pass": 22,
+ "fail": 0
+}

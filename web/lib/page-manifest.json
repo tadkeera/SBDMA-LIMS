@@ -1103,14 +1103,14 @@
   "name": "Departments",
   "module": "M24",
   "route": "/[locale]/adm/depts",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 5C-3, DEC-98, browser-tested SIMULATED-5C3)"
  },
  {
   "id": "PG-ADM-SITES",
   "name": "Sites / Branches",
   "module": "M24",
   "route": "/[locale]/adm/sites",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 5C-3, DEC-98, browser-tested SIMULATED-5C3)"
  },
  {
   "id": "PG-ADM-WORKFLOW",
@@ -1152,7 +1152,7 @@
   "name": "Document Training Assignment",
   "module": "M22",
   "route": "/[locale]/doc/training",
-  "status": "IMPLEMENTED (Station 5C-2, DEC-97, browser-tested SIMULATED-5C2)"
+  "status": "IMPLEMENTED (Station 5C-2, DEC-97; 5C-3 DEC-98 adds TRAINING_COORDINATOR, browser-tested SIMULATED-5C3)"
  },
  {
   "id": "PG-ADM-AUDIT",
@@ -1201,7 +1201,7 @@
   "name": "Import / Export (ADD page ID, not in MBS catalog)",
   "module": "M24",
   "route": "/[locale]/adm/import",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 5C-3, DEC-98, browser-tested SIMULATED-5C3)"
  },
  {
   "id": "PG-SEC-SETTINGS",

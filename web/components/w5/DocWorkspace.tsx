@@ -81,8 +81,11 @@ export default function DocWorkspace({ lang, mode, docs, roles }: { lang: Lang; 
 
   async function loadVersions(id: string) {
     if (!id) return;
-    const v = await getJson(`/api/v1/wf5/documents/${id}/versions`);
-    setVersions(v.ok ? { ok: true, rows: v.data } : { ok: false, rows: [], code: v.code });
+    // Training mode (DEC-98): the versions read is not part of this screen and the training coordinator is not allowed it.
+    if (mode !== "training") {
+      const v = await getJson(`/api/v1/wf5/documents/${id}/versions`);
+      setVersions(v.ok ? { ok: true, rows: v.data } : { ok: false, rows: [], code: v.code });
+    }
     if (mode === "training") {
       const s = await getJson(`/api/v1/wf5/documents/${id}/sop`);
       setExtra(s.ok ? { ok: true, rows: s.data } : { ok: false, rows: [], code: s.code });
@@ -145,12 +148,16 @@ export default function DocWorkspace({ lang, mode, docs, roles }: { lang: Lang; 
               </select>
             </label>
           </p>
-          <h2>{t("إصدارات الوثيقة", "Document versions")}</h2>
-          {versions.ok ? (
-            <Table rows={versions.rows} cols={["version_no", "version_label", "content_hash", "created_at"]} empty={t("لا توجد إصدارات.", "No versions.")} />
-          ) : (
-            <p className="card alert" role="alert">{t(`تعذر تحميل الإصدارات (${versions.code}).`, `Could not load versions (${versions.code}).`)}</p>
-          )}
+          {mode !== "training" ? (
+            <>
+              <h2>{t("إصدارات الوثيقة", "Document versions")}</h2>
+              {versions.ok ? (
+                <Table rows={versions.rows} cols={["version_no", "version_label", "content_hash", "created_at"]} empty={t("لا توجد إصدارات.", "No versions.")} />
+              ) : (
+                <p className="card alert" role="alert">{t(`تعذر تحميل الإصدارات (${versions.code}).`, `Could not load versions (${versions.code}).`)}</p>
+              )}
+            </>
+          ) : null}
         </section>
       )}
 

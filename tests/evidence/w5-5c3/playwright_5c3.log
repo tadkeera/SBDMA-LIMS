@@ -1,0 +1,37 @@
+
+Running 2 tests using 1 worker
+
+[1/2] [chromium] › tests/e2e/w5-5c3/flow.spec.ts:58:3 › Station 5C-3 flow (SIMULATED-5C3) › M24 screens, 0047 proofs and zero /rest/v1/
+  1) [chromium] › tests/e2e/w5-5c3/flow.spec.ts:58:3 › Station 5C-3 flow (SIMULATED-5C3) › M24 screens, 0047 proofs and zero /rest/v1/ 
+
+    Error: flow failures
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "admin: location created and listed under the site",
+    + ]
+
+      202 |       fs.writeFileSync(`${evidenceDir}/flow_5c3.json`, JSON.stringify({ steps, failures, rest_requests: restTotal, relogins, pass: steps.length - failed, fail: failed }, null, 1));
+      203 |     }
+    > 204 |     expect(failures, 'flow failures').toEqual([]);
+          |                                       ^
+      205 |     expect(restTotal, 'zero /rest/v1/ requests').toBe(0);
+      206 |   });
+      207 | });
+        at /home/user/repo/web/tests/e2e/w5-5c3/flow.spec.ts:204:39
+
+    Error Context: ../tests/evidence/w5-5c3/pw-artifacts/e2e-w5-5c3-flow-Station-5C-1810f-47-proofs-and-zero-rest-v1--chromium/error-context.md
+
+
+[2/2] [chromium] › tests/e2e/w5-5c3/role-matrix.spec.ts:20:1 › role matrix: 6 screens, 8 personas, ar and en, zero /rest/v1/ (SIMULATED-5C3)
+  Slow test file: [chromium] › tests/e2e/w5-5c3/role-matrix.spec.ts (6.7m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    [chromium] › tests/e2e/w5-5c3/flow.spec.ts:58:3 › Station 5C-3 flow (SIMULATED-5C3) › M24 screens, 0047 proofs and zero /rest/v1/ 
+  1 passed (7.9m)
+PW_EXIT=1

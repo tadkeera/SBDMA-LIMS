@@ -7,9 +7,11 @@ import { useRouter } from "next/navigation";
 export type Field = {
   name: string;
   label: string;
-  kind: "text" | "select" | "reason";
-  options?: { value: string; label: string }[];
+  kind: "text" | "select" | "reason" | "number";
+  options?: { value: string; label: string; /** Values copied into other fields when this option is chosen (e.g. the current version). */ extra?: Record<string, string> }[];
   bool?: boolean;
+  /** An empty optional field is left out of the body (the server then applies its default). */
+  optional?: boolean;
 };
 export type FormSpec = {
   id: string;
@@ -17,6 +19,10 @@ export type FormSpec = {
   heading: string;
   submit: string;
   endpoint: string;
+  /** HTTP method (default POST). PATCH is used for a per-record update. */
+  method?: "POST" | "PATCH";
+  /** Name of a select field whose value is appended to the endpoint as /<value> and kept out of the body. */
+  pathField?: string;
   fields: Field[];
   download?: string;
   note?: string;
@@ -27,9 +33,17 @@ export default function AdmForm({ spec }: { spec: FormSpec }) {
   const router = useRouter();
   const [values, setValues] = useState<Record<string, string>>(() => {
     const v: Record<string, string> = {};
-    for (const f of spec.fields) v[f.name] = f.options?.[0]?.value ?? "";
+    for (const f of spec.fields) {
+      const first = f.options?.[0];
+      v[f.name] = first?.value ?? "";
+      Object.assign(v, first?.extra ?? {});
+    }
     return v;
   });
+  const pick = (f: Field, value: string) => {
+    const opt = f.options?.find((o) => o.value === value);
+    setValues((prev) => ({ ...prev, [f.name]: value, ...(opt?.extra ?? {}) }));
+  };
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ tone: "ok" | "err"; text: string } | null>(null);
 
@@ -38,12 +52,18 @@ export default function AdmForm({ spec }: { spec: FormSpec }) {
     setBusy(true);
     setMsg(null);
     const body: Record<string, unknown> = {};
+    let path = spec.endpoint;
     for (const f of spec.fields) {
       const raw = values[f.name] ?? "";
-      body[f.name] = f.bool ? raw === "true" : raw;
+      if (f.name === spec.pathField) {
+        path = `${spec.endpoint}/${encodeURIComponent(raw)}`;
+        continue;
+      }
+      if (f.optional && raw === "") continue;
+      body[f.name] = f.bool ? raw === "true" : f.kind === "number" ? Number(raw) : raw;
     }
     try {
-      const r = await fetch(spec.endpoint, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+      const r = await fetch(path, { method: spec.method ?? "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
       if (r.ok && spec.download) {
         const blob = await r.blob();
         const m = /filename="([^"]+)"/.exec(r.headers.get("content-disposition") ?? "");
@@ -77,7 +97,7 @@ export default function AdmForm({ spec }: { spec: FormSpec }) {
           <label>
             {f.label}{" "}
             {f.kind === "select" ? (
-              <select name={f.name} value={values[f.name]} onChange={(e) => setValues({ ...values, [f.name]: e.target.value })} dir="ltr">
+              <select name={f.name} value={values[f.name]} onChange={(e) => pick(f, e.target.value)} dir="ltr">
                 {(f.options ?? []).map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
               </select>
             ) : (
@@ -87,6 +107,7 @@ export default function AdmForm({ spec }: { spec: FormSpec }) {
                 value={values[f.name]}
                 onChange={(e) => setValues({ ...values, [f.name]: e.target.value })}
                 dir={f.kind === "reason" ? undefined : "ltr"}
+                inputMode={f.kind === "number" ? "numeric" : undefined}
               />
             )}
           </label>

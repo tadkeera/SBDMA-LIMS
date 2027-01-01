@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+[1/1] [chromium] › tests/e2e/w5-5c3/flow.spec.ts:58:3 › Station 5C-3 flow (SIMULATED-5C3) › M24 screens, 0047 proofs and zero /rest/v1/
+  1 passed (1.5m)
+PW_EXIT=0
