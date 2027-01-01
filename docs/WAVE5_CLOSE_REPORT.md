@@ -2,7 +2,7 @@
 
 Date: 2026-12-27. Owner directive 33 (`عمل ممتاز ومنضب (33)`), decisions recorded in `DEC-99`.
 
-**Status: Wave 5 CLOSED on `staging/wave-5`. NOT merged to `main` (`bde3718`). Wave 6 NOT started.**
+**Status: Wave 5 CLOSED (approved in DEC-100). Merged to `main` by fast-forward (see `docs/SESSION_HANDOFF.md`). Wave 6 station 6A-0 started on `staging/wave-6`; migration `0048` NOT authorised.**
 `QA_SignOff` is empty (DEC-49). Merge needs the owner's explicit approval.
 
 Scope of this close: read-only verification, owner decisions, and documentation. No application code, no database change, no new migration, no Playwright mutating re-run, no `http_5b` re-run, no new SIMULATED rows. Evidence is in `tests/evidence/w5-close/`.

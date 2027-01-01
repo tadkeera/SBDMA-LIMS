@@ -1,3 +1,12 @@
+## Wave 5 · FINAL CLOSE APPROVED (DEC-100) · Directive 34 · merge to main authorised
+
+- **Owner file (34):** Wave 5 close approved. Manifest option 2 chosen (retag of verified W1–W3 screens, executed in 6A-0 on `staging/wave-6`). `GAP-W5-0046-LOG` accepted as historical. Ten pre-production blockers approved.
+- **Merge:** `staging/wave-5` to `main` by fast-forward, no force. The merged `main` SHA is recorded below in the Wave 6 section once `staging/wave-6` exists.
+- **Expected:** production deployment of `main` CANCELED by the Ignored Build Step (intended, DEC-93). Not a failure.
+- **Next:** Wave 6 station 6A-0 on `staging/wave-6` (plan, gap note, manifest audit). Stop before migration `0048`.
+
+---
+
 ## Wave 5 · UNIFIED CLOSE EXECUTED (DEC-99) · Directive 33 · STOPPED before merge to main and before Wave 6
 
 - **Owner file (33):** 5C-3 closed. Decisions on the 5C-3 findings recorded in DEC-99 (§1 to §6). Report: `docs/WAVE5_CLOSE_REPORT.md`. Evidence: `tests/evidence/w5-close/`.
