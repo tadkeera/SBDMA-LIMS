@@ -4,6 +4,10 @@
 - **Merge:** `staging/wave-5` to `main` by fast-forward, no force. The merged `main` SHA is recorded below in the Wave 6 section once `staging/wave-6` exists.
 - **Expected:** production deployment of `main` CANCELED by the Ignored Build Step (intended, DEC-93). Not a failure.
 - **Next:** Wave 6 station 6A-0 on `staging/wave-6` (plan, gap note, manifest audit). Stop before migration `0048`.
+- **Merged `main` SHA:** `a80ce52` (fast-forward from `bde3718`, pushed). `staging/wave-5` is also at `a80ce52`.
+- **Wave 6 station 6A-0:** branch `staging/wave-6` at `d89edbf` (cut from `origin/main`). Manifest verified retag: 94 of 94 W1–W3 screens passed the file audit; status 140 IMPLEMENTED / 33 SPECIFIED. `tsc --noEmit` exit 0; `next build` exit 0. Secret scan on added lines: 0 hits. Plan: `docs/WAVE6_PLAN.md`; gap note: `docs/WAVE6_6A0_GAP_NOTE.md`.
+- **Vercel:** `a80ce52` on `main`: production CANCELED by Ignored Build Step (expected, DEC-93). `a80ce52` on `staging/wave-5`: READY (`dpl_8pKFbxU5dgQRsMomSLqCYN9Fmq3b`). `d89edbf` on `staging/wave-6`: BUILDING at last check (`dpl_4CFS5YD8hEytm1h6UhgKJnXJP22Y`); not yet confirmed READY.
+- **Stop point:** 6A-0 closed pending the Vercel READY check. `0048` and all Wave 6 app code NOT authorised.
 
 ---
 
