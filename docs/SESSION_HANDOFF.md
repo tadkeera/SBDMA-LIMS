@@ -2,7 +2,8 @@
 
 - **Owner file (35):** complete 6A-0 on `staging/wave-6` only. Stop before `0048` and before any app code. Owner approves under DEC-101 after reading `docs/WAVE6_PLAN.md` and `docs/WAVE6_6A0_GAP_NOTE.md`, including §6 of the plan.
 - **PR #4 (`staging/wave-6` → `main`)** was merged by the owner on GitHub as `51d5a5b`. Its tree equals `41ab050`. No app code changed. Recorded in the gap note §1.
-- **Vercel preview of the last pushed SHA:** see the entry below this section for the final SHA, deployment ID and state.
+- **Vercel (plan commit `cafb744`):** preview READY, deployment `dpl_6dJ5KfrBcHx2y2WP8ZpStzcTmRjZ`, branch `staging/wave-6`.
+- **Last pushed SHA:** the commit that adds this line. Its own Vercel state is checked separately and recorded in the reply to the owner.
 - **Live DB (read-only):** `require_mfa_aal2 = false` in `public.wave4_controls`; `ck_import_blocks_regulated_records` does not list `samples` (`GAP-5C3-IMPORT-SAMPLES-DB` confirmed); DEC-67 grant conflict on `resource_status_snapshots` and `sync_devices` raised for owner decision.
 - **Stop point:** no `0048`, no Wave 6 app code, no DDL/DML on the live DB.
 
