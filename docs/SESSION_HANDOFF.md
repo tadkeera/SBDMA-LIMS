@@ -1,3 +1,11 @@
+## Production database · DEC-114 (clean project)
+
+- **Production** now uses the clean Supabase project `umlxodmoxfeqewvfcmqy`, with migrations `0001–0060` applied in order. Demo and SIMULATED seed data were removed in one transaction (Annex A, option 2). Preview and Development still use the old project as staging.
+- **Vercel:** Production `APP_ENV=production` (owner-authorised exception to DEC-70, production only). Deployment `dpl_CU9wngRu1QtxNv7ghWaK5pBKUNGy` (build of `main` at `dac8e5f`) is READY, and `ssoProtection` is still `all`.
+- **Open:** (a) no `SUPER_ADMIN` user yet; the owner creates it in Supabase Auth and sends the UUID, then the bootstrap SQL runs. (b) `authenticated` has direct SELECT on 29 tables (DEC-67 permits this); owner to decide. (c) `QA_SignOff` empty (DEC-49). (d) AT-14, AT-34 and independent acceptance PARTIAL. (e) the token file stays mode 600; the owner rotates and deletes it.
+
+---
+
 ## Production fix · DEC-113 · correction to DEC-112
 
 - **Correction:** DEC-112 called production READY, but the app returned `500` on `/ar` because the Supabase variables and `APP_ENV` were missing for Production. Fixed under DEC-113 without code change.
