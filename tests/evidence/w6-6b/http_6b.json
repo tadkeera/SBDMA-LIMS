@@ -1,0 +1,333 @@
+{
+  "tag": "SIMULATED-6B",
+  "base": "http://localhost:3000",
+  "passed": 54,
+  "failed": 0,
+  "total": 54,
+  "results": [
+    {
+      "id": "6B-A1",
+      "name": "no token on a read gives 401",
+      "pass": true,
+      "detail": "status 401"
+    },
+    {
+      "id": "6B-A2",
+      "name": "no token on a write gives 401, never 200",
+      "pass": true,
+      "detail": "status 401"
+    },
+    {
+      "id": "6B-B1",
+      "name": "ANALYST cannot create a regulatory source (403 FORBIDDEN_ROLE)",
+      "pass": true,
+      "detail": "403 FORBIDDEN_ROLE"
+    },
+    {
+      "id": "6B-B2",
+      "name": "ANALYST cannot read resource alerts (403)",
+      "pass": true,
+      "detail": "status 403"
+    },
+    {
+      "id": "6B-B3",
+      "name": "QA_OFFICER can read resource alerts (200)",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "id": "6B-B4",
+      "name": "AUDITOR write is refused (403), read-only on M21",
+      "pass": true,
+      "detail": "403 FORBIDDEN_ROLE"
+    },
+    {
+      "id": "6B-B5",
+      "name": "AUDITOR can read validation projects (200)",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "id": "6B-B6",
+      "name": "AUDITOR cannot register an offline device (403)",
+      "pass": true,
+      "detail": "status 403"
+    },
+    {
+      "id": "6B-C1",
+      "name": "invalid SHA-256 is refused (422 VALIDATION)",
+      "pass": true,
+      "detail": "422 VALIDATION"
+    },
+    {
+      "id": "6B-C2",
+      "name": "unknown field is refused (strict schema, 422)",
+      "pass": true,
+      "detail": "status 422"
+    },
+    {
+      "id": "6B-C3",
+      "name": "malformed JSON gives 400 BAD_JSON, not 200",
+      "pass": true,
+      "detail": "400 BAD_JSON"
+    },
+    {
+      "id": "6B-C4",
+      "name": "non-UUID path id gives 422",
+      "pass": true,
+      "detail": "status 422"
+    },
+    {
+      "id": "6B-C5",
+      "name": "external AI deployment is refused (no external provider, 422)",
+      "pass": true,
+      "detail": "422 DEPLOYMENT_TYPE_NOT_ALLOWED"
+    },
+    {
+      "id": "6B-D1",
+      "name": "QA creates a regulatory source (201)",
+      "pass": true,
+      "detail": "201 null"
+    },
+    {
+      "id": "6B-D2",
+      "name": "QA lists regulatory sources (200)",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "id": "6B-D3",
+      "name": "QA creates a regulatory edition (201)",
+      "pass": true,
+      "detail": "201 null"
+    },
+    {
+      "id": "6B-D4",
+      "name": "editions list filtered by source (200)",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "id": "6B-D5",
+      "name": "ANALYST cannot read editions (403)",
+      "pass": true,
+      "detail": "status 403"
+    },
+    {
+      "id": "6B-E1",
+      "name": "AI output to APPROVE is blocked (403 AI_OUTPUT_BLOCKED, never 200)",
+      "pass": true,
+      "detail": "403 AI_OUTPUT_BLOCKED"
+    },
+    {
+      "id": "6B-E2",
+      "name": "AI output to SIGN is blocked (403)",
+      "pass": true,
+      "detail": "403 AI_OUTPUT_BLOCKED"
+    },
+    {
+      "id": "6B-E3",
+      "name": "unknown AI action is blocked (403), never 200",
+      "pass": true,
+      "detail": "403 AI_OUTPUT_BLOCKED"
+    },
+    {
+      "id": "6B-E4",
+      "name": "advisory SEARCH is allowed (200 ALLOWED)",
+      "pass": true,
+      "detail": "200 \"ALLOWED\""
+    },
+    {
+      "id": "6B-E5",
+      "name": "blocked attempts are logged in ai_policy_events (read via API)",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "id": "6B-E6",
+      "name": "ANALYST cannot read the policy-event log (403)",
+      "pass": true,
+      "detail": "status 403"
+    },
+    {
+      "id": "6B-E7",
+      "name": "ANALYST starts an advisory session (201)",
+      "pass": true,
+      "detail": "201"
+    },
+    {
+      "id": "6B-E8",
+      "name": "ACL: another user cannot ask in this session (409 SESSION_NOT_OWNED_OR_CLOSED)",
+      "pass": true,
+      "detail": "409 SESSION_NOT_OWNED_OR_CLOSED"
+    },
+    {
+      "id": "6B-E9",
+      "name": "owner asks in own session (200, advisory answer)",
+      "pass": true,
+      "detail": "200 NO_VISIBLE_SOURCE"
+    },
+    {
+      "id": "6B-E10",
+      "name": "feedback on another user's assistant message is refused (403)",
+      "pass": true,
+      "detail": "403 FEEDBACK_ONLY_OWN_ASSISTANT_MESSAGE"
+    },
+    {
+      "id": "6B-E11",
+      "name": "owner closes session (200)",
+      "pass": true,
+      "detail": "200"
+    },
+    {
+      "id": "6B-E12",
+      "name": "ANALYST cannot save a PDF draft (403)",
+      "pass": true,
+      "detail": "403"
+    },
+    {
+      "id": "6B-E13",
+      "name": "QA saves an advisory draft only (201, pending human review)",
+      "pass": true,
+      "detail": "201 DRAFT_SAVED_PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "6B-E14",
+      "name": "insights are advisory and on the fly (200 GENERATED_ON_THE_FLY, binding=false)",
+      "pass": true,
+      "detail": "200"
+    },
+    {
+      "id": "6B-F1",
+      "name": "ANALYST registers an offline device (201)",
+      "pass": true,
+      "detail": "201 null"
+    },
+    {
+      "id": "6B-F2",
+      "name": "all six offline-blocked operations are refused (403 OFFLINE_OPERATION_PROHIBITED, never 200)",
+      "pass": true,
+      "detail": "ESIGN:403 APPROVE_RESULT:403 ISSUE_COA:403 CLOSE_OOS:403 RBAC_CHANGE:403 AUDIT_EXPORT:403"
+    },
+    {
+      "id": "6B-F3",
+      "name": "each blocked attempt keeps its audit row (read by QA via API from sync_audit_events)",
+      "pass": true,
+      "detail": "history status 200"
+    },
+    {
+      "id": "6B-F5",
+      "name": "ANALYST sees only own-device audit rows, not the gate rows (history is scoped)",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "id": "6B-F4",
+      "name": "QA sets an offline policy rule (201)",
+      "pass": true,
+      "detail": "201 null"
+    },
+    {
+      "id": "6B-G1",
+      "name": "QA creates a validation project (200 uuid)",
+      "pass": true,
+      "detail": "200 null"
+    },
+    {
+      "id": "6B-G2",
+      "name": "QA_OFFICER saves a URS document (200)",
+      "pass": true,
+      "detail": "200 null"
+    },
+    {
+      "id": "6B-G3",
+      "name": "SoD: creator cannot approve own document (403 SELF_APPROVAL_FORBIDDEN)",
+      "pass": true,
+      "detail": "403 SELF_APPROVAL_FORBIDDEN"
+    },
+    {
+      "id": "6B-G3b",
+      "name": "LAB_DIRECTOR cannot approve a URS (403 FORBIDDEN_ROLE, role rule before SoD)",
+      "pass": true,
+      "detail": "403 FORBIDDEN_ROLE"
+    },
+    {
+      "id": "6B-G4",
+      "name": "QA adds a requirement (200)",
+      "pass": true,
+      "detail": "200 null"
+    },
+    {
+      "id": "6B-G5",
+      "name": "QA saves a risk assessment (200)",
+      "pass": true,
+      "detail": "200 null"
+    },
+    {
+      "id": "6B-G6",
+      "name": "SoD: assessor cannot approve own risk (403 SELF_APPROVAL_FORBIDDEN)",
+      "pass": true,
+      "detail": "403 SELF_APPROVAL_FORBIDDEN"
+    },
+    {
+      "id": "6B-G7",
+      "name": "non-hex 64-char checksum is refused (422)",
+      "pass": true,
+      "detail": "422 VALIDATION"
+    },
+    {
+      "id": "6B-G8",
+      "name": "QA records an executed IQ test (200)",
+      "pass": true,
+      "detail": "200 null"
+    },
+    {
+      "id": "6B-G9",
+      "name": "SoD: executor cannot approve own test (403 SELF_APPROVAL_FORBIDDEN)",
+      "pass": true,
+      "detail": "403 SELF_APPROVAL_FORBIDDEN"
+    },
+    {
+      "id": "6B-G10",
+      "name": "QA records a deviation (201)",
+      "pass": true,
+      "detail": "201 null"
+    },
+    {
+      "id": "6B-G11",
+      "name": "ANALYST cannot disposition a deviation (403, QA_OFFICER only)",
+      "pass": true,
+      "detail": "403 FORBIDDEN_ROLE"
+    },
+    {
+      "id": "6B-G12",
+      "name": "QA submits a change control (201)",
+      "pass": true,
+      "detail": "201 null"
+    },
+    {
+      "id": "6B-G13",
+      "name": "SoD: requester cannot decide own change (403 SELF_APPROVAL_FORBIDDEN)",
+      "pass": true,
+      "detail": "403 SELF_APPROVAL_FORBIDDEN"
+    },
+    {
+      "id": "6B-G14",
+      "name": "validation summary for a project (200)",
+      "pass": true,
+      "detail": "200"
+    },
+    {
+      "id": "6B-G15",
+      "name": "traceability matrix readable by QA (200)",
+      "pass": true,
+      "detail": "200"
+    },
+    {
+      "id": "6B-H1",
+      "name": "refusals never contain raw PostgreSQL text and are never 200",
+      "pass": true,
+      "detail": "422 DOCUMENT_NOT_FOUND | 403 FORBIDDEN_ROLE | 403 FORBIDDEN_ROLE | 409 SESSION_NOT_OWNED_OR_CLOSED"
+    }
+  ]
+}

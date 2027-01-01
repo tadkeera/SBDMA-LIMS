@@ -6,7 +6,7 @@
 create or replace function public.s6a_m20_m18_case() returns void language plpgsql as $$
 declare
   v_out text := '';
-  v_t text; v_t2 text; v_t3 text; v_t4 text; v_j jsonb; v_n integer; v_b integer; v_a integer; v_s text;
+  v_t text; v_t2 text; v_t3 text; v_t4 text; v_j jsonb; v_n integer; v_b integer; v_a integer; v_s text; v_g integer;
   u_an uuid; a_an uuid; u_qa uuid; a_qa uuid; a_rec uuid; a_aud uuid; a_dm uuid;
   d_an uuid; d_qa uuid; d_rev uuid; q_an uuid; q_qa uuid; c_an uuid; c_qa uuid;
   doc uuid; src_all uuid; src_qa uuid; oos uuid; sess_an uuid; sess_qa uuid; m_an uuid; pdf uuid;
@@ -221,8 +221,11 @@ begin
   select count(*) into v_s from pg_proc p join pg_namespace ns on ns.oid = p.pronamespace
     where ns.nspname = 'public' and (p.proname like 'wf6\_off\_%' escape '\' or p.proname like 'wf6\_ai\_%' escape '\' or p.proname like 'w6\_ai\_%' escape '\' or p.proname like 'w6\_is\_own%' escape '\' or p.proname like 'w6\_forbid\_self\_approval\_%' escape '\')
       and has_function_privilege('anon', p.oid, 'execute');
-  v_out := v_out || 'S6A-47:' || case when v_n = 0 and v_b = 22 and v_a = 35 and v_s::integer = 0 then 'PASS' else 'FAIL' end
-    || ' [direct_grants=' || v_n || ',triggers=' || v_b || ',functions=' || v_a || ',anon_exec=' || v_s || '] ';
+  -- 0058 (6B) adds 4 trg_w6_auditor_readonly guards on the M20 write targets. They are counted separately so the 6A baseline of 22 stays exact.
+  select count(*) into v_g from pg_trigger t where not t.tgisinternal and t.tgname = 'trg_w6_auditor_readonly';
+  -- v_a baseline 36 = 35 at 6A close + wf6_ai_list_models added by 0057 (6B read function). Changed here, documented in DEC-105.
+  v_out := v_out || 'S6A-47:' || case when v_n = 0 and v_b = 22 and v_a = 36 and v_s::integer = 0 and v_g = 4 then 'PASS' else 'FAIL' end
+    || ' [direct_grants=' || v_n || ',triggers=' || v_b || ',auditor_guards=' || v_g || ',functions=' || v_a || ',anon_exec=' || v_s || '] ';
 
   raise exception using errcode = 'P9001', message = 'RESULTS|' || v_out;
 end $$;

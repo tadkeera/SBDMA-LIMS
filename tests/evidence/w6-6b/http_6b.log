@@ -1,0 +1,61 @@
+SIMULATED-6B HTTP run | base http://localhost:3000 | started 2027-01-01T08:16:34.259Z
+session admin: signed in
+session qa: signed in
+session analyst: signed in
+session auditor: signed in
+session labdir: signed in
+PASS 6B-A1 no token on a read gives 401 | status 401
+PASS 6B-A2 no token on a write gives 401, never 200 | status 401
+PASS 6B-B1 ANALYST cannot create a regulatory source (403 FORBIDDEN_ROLE) | 403 FORBIDDEN_ROLE
+PASS 6B-B2 ANALYST cannot read resource alerts (403) | status 403
+PASS 6B-B3 QA_OFFICER can read resource alerts (200) | status 200
+PASS 6B-B4 AUDITOR write is refused (403), read-only on M21 | 403 FORBIDDEN_ROLE
+PASS 6B-B5 AUDITOR can read validation projects (200) | status 200
+PASS 6B-B6 AUDITOR cannot register an offline device (403) | status 403
+PASS 6B-C1 invalid SHA-256 is refused (422 VALIDATION) | 422 VALIDATION
+PASS 6B-C2 unknown field is refused (strict schema, 422) | status 422
+PASS 6B-C3 malformed JSON gives 400 BAD_JSON, not 200 | 400 BAD_JSON
+PASS 6B-C4 non-UUID path id gives 422 | status 422
+PASS 6B-C5 external AI deployment is refused (no external provider, 422) | 422 DEPLOYMENT_TYPE_NOT_ALLOWED
+PASS 6B-D1 QA creates a regulatory source (201) | 201 null
+PASS 6B-D2 QA lists regulatory sources (200) | status 200
+PASS 6B-D3 QA creates a regulatory edition (201) | 201 null
+PASS 6B-D4 editions list filtered by source (200) | status 200
+PASS 6B-D5 ANALYST cannot read editions (403) | status 403
+PASS 6B-E1 AI output to APPROVE is blocked (403 AI_OUTPUT_BLOCKED, never 200) | 403 AI_OUTPUT_BLOCKED
+PASS 6B-E2 AI output to SIGN is blocked (403) | 403 AI_OUTPUT_BLOCKED
+PASS 6B-E3 unknown AI action is blocked (403), never 200 | 403 AI_OUTPUT_BLOCKED
+PASS 6B-E4 advisory SEARCH is allowed (200 ALLOWED) | 200 "ALLOWED"
+PASS 6B-E5 blocked attempts are logged in ai_policy_events (read via API) | status 200
+PASS 6B-E6 ANALYST cannot read the policy-event log (403) | status 403
+PASS 6B-E7 ANALYST starts an advisory session (201) | 201
+PASS 6B-E8 ACL: another user cannot ask in this session (409 SESSION_NOT_OWNED_OR_CLOSED) | 409 SESSION_NOT_OWNED_OR_CLOSED
+PASS 6B-E9 owner asks in own session (200, advisory answer) | 200 NO_VISIBLE_SOURCE
+PASS 6B-E10 feedback on another user's assistant message is refused (403) | 403 FEEDBACK_ONLY_OWN_ASSISTANT_MESSAGE
+PASS 6B-E11 owner closes session (200) | 200
+PASS 6B-E12 ANALYST cannot save a PDF draft (403) | 403
+PASS 6B-E13 QA saves an advisory draft only (201, pending human review) | 201 DRAFT_SAVED_PENDING_HUMAN_REVIEW
+PASS 6B-E14 insights are advisory and on the fly (200 GENERATED_ON_THE_FLY, binding=false) | 200
+PASS 6B-F1 ANALYST registers an offline device (201) | 201 null
+PASS 6B-F2 all six offline-blocked operations are refused (403 OFFLINE_OPERATION_PROHIBITED, never 200) | ESIGN:403 APPROVE_RESULT:403 ISSUE_COA:403 CLOSE_OOS:403 RBAC_CHANGE:403 AUDIT_EXPORT:403
+PASS 6B-F3 each blocked attempt keeps its audit row (read by QA via API from sync_audit_events) | history status 200
+PASS 6B-F5 ANALYST sees only own-device audit rows, not the gate rows (history is scoped) | status 200
+PASS 6B-F4 QA sets an offline policy rule (201) | 201 null
+PASS 6B-G1 QA creates a validation project (200 uuid) | 200 null
+PASS 6B-G2 QA_OFFICER saves a URS document (200) | 200 null
+PASS 6B-G3 SoD: creator cannot approve own document (403 SELF_APPROVAL_FORBIDDEN) | 403 SELF_APPROVAL_FORBIDDEN
+PASS 6B-G3b LAB_DIRECTOR cannot approve a URS (403 FORBIDDEN_ROLE, role rule before SoD) | 403 FORBIDDEN_ROLE
+PASS 6B-G4 QA adds a requirement (200) | 200 null
+PASS 6B-G5 QA saves a risk assessment (200) | 200 null
+PASS 6B-G6 SoD: assessor cannot approve own risk (403 SELF_APPROVAL_FORBIDDEN) | 403 SELF_APPROVAL_FORBIDDEN
+PASS 6B-G7 non-hex 64-char checksum is refused (422) | 422 VALIDATION
+PASS 6B-G8 QA records an executed IQ test (200) | 200 null
+PASS 6B-G9 SoD: executor cannot approve own test (403 SELF_APPROVAL_FORBIDDEN) | 403 SELF_APPROVAL_FORBIDDEN
+PASS 6B-G10 QA records a deviation (201) | 201 null
+PASS 6B-G11 ANALYST cannot disposition a deviation (403, QA_OFFICER only) | 403 FORBIDDEN_ROLE
+PASS 6B-G12 QA submits a change control (201) | 201 null
+PASS 6B-G13 SoD: requester cannot decide own change (403 SELF_APPROVAL_FORBIDDEN) | 403 SELF_APPROVAL_FORBIDDEN
+PASS 6B-G14 validation summary for a project (200) | 200
+PASS 6B-G15 traceability matrix readable by QA (200) | 200
+PASS 6B-H1 refusals never contain raw PostgreSQL text and are never 200 | 422 DOCUMENT_NOT_FOUND | 403 FORBIDDEN_ROLE | 403 FORBIDDEN_ROLE | 409 SESSION_NOT_OWNED_OR_CLOSED
+SUMMARY SIMULATED-6B: 54 PASS / 0 FAIL of 54

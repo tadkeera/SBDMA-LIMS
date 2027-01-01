@@ -1,3 +1,13 @@
+## Wave 6 · 6B CLOSED (API layer M17–M21) · DEC-105 · owner file (37)
+
+- **Report:** `docs/WAVE6_6B_REPORT.md`. **Stop point:** 6B closed on the API scope. **6C-1 not started.**
+- **Migrations live:** `0057_wave6_6b_read_functions` (read functions, dry run HTTP 201), `0058_wave6_6b_auditor_readonly_m20` (AUDITOR read-only guard on the 4 M20 write targets, dry run HTTP 201). Found by the HTTP test 6B-B6.
+- **Gates:** HTTP 54/54; full DB suite exit 0, 0 FAIL; route-to-catalog 65/65, 0 problems; smoke 33/33; OQ ungated 69 PASS, 0 FAIL; `tsc` and `next build` exit 0; secret scan 0 hits.
+- **Decisions:** P0002 → 422 (no 404; owner rule). `owner_id` nullable. S6A-47 function baseline 35 → 36 (`wf6_ai_list_models` from 0057), documented.
+- **Open:** DEC-104 conflict (owner memo asked DEC-104 for batch-1 deviations and the dpl closure; the existing DEC-104 is batch 2). AT-14/AT-34 PARTIAL until QA runs OQ/PQ. Delete the upload token file at session end.
+
+---
+
 ## Wave 6 · 6A BATCH 2 APPLIED (M21 + close) · 6A closed on DB scope, AT-14/AT-34 PARTIAL · DEC-104 · owner file (36)
 
 - **Live migration:** `0056_wave6_6a_m21_validation_functions` (registry `20270101071853`). Dry run in BEGIN/ROLLBACK first, with a non-empty post-check. Evidence: `tests/evidence/w6-6a/migration_0056_dry_run.log`. The live apply sent the same SQL without the file's header comments (disclosed in report §5 and §9.4).
