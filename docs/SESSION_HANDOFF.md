@@ -1,8 +1,8 @@
 # Session handoff (SBDMA-LIMS, Wave 2)
 
-## Wave 4 · UNIFIED CLOSE (M11, M12, M14) · CLOSED ON staging/wave-4, PENDING OWNER MERGE APPROVAL · QA_SignOff: (empty, DEC-49)
+## Wave 4 · FINAL CLOSE (M11, M12, M14) · APPROVED (DEC-92) · merge to main authorised · QA_SignOff: (empty, DEC-49)
 
-Owner files (26) and DEC-91 (AT-07 Option B, PASS). Decisions DEC-90, DEC-91. Report: `docs/WAVE4_CLOSE_REPORT.md`. Evidence: `tests/evidence/w4-close/` and `tests/evidence/w4-4c3/`.
+Owner files (26), (27). Decisions DEC-90, DEC-91, DEC-92 (final close, OOS second result approved, token file mode 600, merge to `main` authorised, Wave 5 plan only). Report: `docs/WAVE4_CLOSE_REPORT.md`. Evidence: `tests/evidence/w4-close/` and `tests/evidence/w4-4c3/`.
 
 - **Scope:** 18 new Wave 4 screens (4C-1: 4, 4C-2: 4, 4C-3: 10) plus the `PG-QLT-QA-REVIEW` activation.
 - **Migrations:** `0040`–`0043` (Wave 4). `0039` is Wave 3. `0001–0038` unchanged against `origin/main`. No new migration in the close.
