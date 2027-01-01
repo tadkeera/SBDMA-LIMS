@@ -872,7 +872,7 @@
   "name": "Report: Audit",
   "module": "M15",
   "route": "/[locale]/rpt/audit",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 5C-1, DEC-96, browser-tested SIMULATED-5C1)"
  },
  {
   "id": "PG-AI-CHAT",
@@ -1075,28 +1075,28 @@
   "name": "Users",
   "module": "M15",
   "route": "/[locale]/adm/users",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 5C-1, DEC-96, browser-tested SIMULATED-5C1)"
  },
  {
   "id": "PG-ADM-ROLES",
   "name": "Roles",
   "module": "M15",
   "route": "/[locale]/adm/roles",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 5C-1, DEC-96, browser-tested SIMULATED-5C1)"
  },
  {
   "id": "PG-ADM-PERM",
   "name": "Permissions",
   "module": "M15",
   "route": "/[locale]/adm/perm",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 5C-1, DEC-96, browser-tested SIMULATED-5C1)"
  },
  {
   "id": "PG-ADM-ROLEMATRIX",
   "name": "Role Matrix",
   "module": "M15",
   "route": "/[locale]/adm/rolematrix",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 5C-1, DEC-96, browser-tested SIMULATED-5C1)"
  },
  {
   "id": "PG-ADM-DEPTS",
@@ -1124,7 +1124,7 @@
   "name": "System Settings",
   "module": "M15",
   "route": "/[locale]/adm/settings",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 5C-1, DEC-96, browser-tested SIMULATED-5C1)"
  },
  {
   "id": "PG-DOC-CONTROL",
@@ -1159,35 +1159,35 @@
   "name": "Audit Trail",
   "module": "M15",
   "route": "/[locale]/adm/audit",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 5C-1, DEC-96, browser-tested SIMULATED-5C1)"
  },
  {
   "id": "PG-ADM-LOGINS",
   "name": "Login History",
   "module": "M15",
   "route": "/[locale]/adm/logins",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 5C-1, DEC-96, browser-tested SIMULATED-5C1)"
  },
  {
   "id": "PG-ADM-BACKUP",
   "name": "Backup / Restore Status",
   "module": "M15",
   "route": "/[locale]/adm/backup",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 5C-1, DEC-96, browser-tested SIMULATED-5C1)"
  },
  {
   "id": "PG-ADM-MONITOR",
   "name": "Monitoring",
   "module": "M15",
   "route": "/[locale]/adm/monitor",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 5C-1, DEC-96, browser-tested SIMULATED-5C1)"
  },
  {
   "id": "PG-ADM-FLAGS",
   "name": "Feature Flags",
   "module": "M15",
   "route": "/[locale]/adm/flags",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 5C-1, DEC-96, browser-tested SIMULATED-5C1)"
  },
  {
   "id": "PG-NOTIF-INBOX",
@@ -1208,6 +1208,6 @@
   "name": "Security Settings (Readiness §4 prefix SEC)",
   "module": "M15",
   "route": "/[locale]/sec/settings",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 5C-1, DEC-96, browser-tested SIMULATED-5C1)"
  }
 ]

@@ -3,7 +3,7 @@
 // and the write RPCs (wf_require_role). An empty roles list means "any signed-in user" (public pages are listed with public: true).
 export type W1Page = {
   id: string;
-  module: "CC" | "M01" | "M02" | "M03" | "M04" | "M05" | "M06" | "M07" | "M08" | "M09" | "M10" | "M11" | "M12" | "M13" | "M14" | "M16";
+  module: "CC" | "M01" | "M02" | "M03" | "M04" | "M05" | "M06" | "M07" | "M08" | "M09" | "M10" | "M11" | "M12" | "M13" | "M14" | "M15" | "M16";
   route: string; // path after the locale segment
   ar: string;
   en: string;
@@ -137,6 +137,18 @@ export const W1_PAGES: W1Page[] = [
   { id: "PG-STB-TRENDS", module: "M09", route: "/stb/trends", ar: "مخططات اتجاه الثباتية (مؤقت)", en: "Trend charts (provisional)", roles: ["QA_OFFICER", "TECH_REVIEWER", "DEPT_MANAGER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
   { id: "PG-STB-REPORTS", module: "M09", route: "/stb/reports", ar: "تقارير الثباتية (مؤقت)", en: "Stability reports (provisional)", roles: ["QA_OFFICER", "AUTH_APPROVER", "DEPT_MANAGER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
   { id: "PG-RES-SDS", module: "M08", route: "/res/sds", ar: "صحائف بيانات السلامة (SDS)", en: "Safety data sheets (SDS)", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "ANALYST", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR", "INSTRUMENT_OFFICER", "RECEPTION_OFFICER"], nav: true },
+  { id: "PG-RPT-AUDIT", module: "M15", route: "/rpt/audit", ar: "تقرير سجل التدقيق", en: "Report: Audit trail", roles: ["AUDITOR", "SUPER_ADMIN"], nav: true },
+  { id: "PG-ADM-USERS", module: "M15", route: "/adm/users", ar: "المستخدمون", en: "Users", roles: ["SUPER_ADMIN"], nav: true },
+  { id: "PG-ADM-ROLES", module: "M15", route: "/adm/roles", ar: "الأدوار", en: "Roles", roles: ["SUPER_ADMIN"], nav: true },
+  { id: "PG-ADM-PERM", module: "M15", route: "/adm/perm", ar: "الصلاحيات", en: "Permissions", roles: ["SUPER_ADMIN", "AUDITOR", "QA_OFFICER"], nav: true },
+  { id: "PG-ADM-ROLEMATRIX", module: "M15", route: "/adm/rolematrix", ar: "مصفوفة الأدوار", en: "Role matrix", roles: ["SUPER_ADMIN"], nav: true },
+  { id: "PG-ADM-AUDIT", module: "M15", route: "/adm/audit", ar: "سجل التدقيق", en: "Audit trail", roles: ["SUPER_ADMIN", "AUDITOR"], nav: true },
+  { id: "PG-ADM-LOGINS", module: "M15", route: "/adm/logins", ar: "سجل الدخول والجلسات", en: "Login history", roles: ["SUPER_ADMIN", "AUDITOR"], nav: true },
+  { id: "PG-ADM-BACKUP", module: "M15", route: "/adm/backup", ar: "حالة النسخ الاحتياطي", en: "Backup / restore status", roles: ["SUPER_ADMIN"], nav: true },
+  { id: "PG-ADM-MONITOR", module: "M15", route: "/adm/monitor", ar: "المراقبة", en: "Monitoring", roles: ["SUPER_ADMIN"], nav: true },
+  { id: "PG-ADM-FLAGS", module: "M15", route: "/adm/flags", ar: "مفاتيح الميزات", en: "Feature flags", roles: ["SUPER_ADMIN"], nav: true },
+  { id: "PG-ADM-SETTINGS", module: "M15", route: "/adm/settings", ar: "إعدادات النظام", en: "System settings", roles: ["SUPER_ADMIN", "AUDITOR"], nav: true },
+  { id: "PG-SEC-SETTINGS", module: "M15", route: "/sec/settings", ar: "إعدادات الأمان", en: "Security settings", roles: ["SUPER_ADMIN", "AUDITOR"], nav: true },
 ];
 
 export const pageByRoute = (route: string) => W1_PAGES.find((p) => p.route === route);

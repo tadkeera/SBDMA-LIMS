@@ -1,0 +1,45 @@
+{
+ "rest_requests": 0,
+ "steps": [
+  {
+   "step": "revoke QA_OFFICER/admin",
+   "message": "Done."
+  },
+  {
+   "step": "grant QA_OFFICER/admin with original scope note",
+   "message": "Done."
+  },
+  {
+   "step": "grant AUDITOR/approve_sign (derived role)",
+   "message": "Refused by the server (DERIVED_ROLE_NO_APPROVE_SIGN)."
+  },
+  {
+   "step": "matrix shows original scope note",
+   "restored": true
+  },
+  {
+   "step": "AUDITOR sees role_permissions write on PG-ADM-AUDIT",
+   "seen": true
+  },
+  {
+   "step": "AUDITOR POST role-matrix refused",
+   "status": 403
+  },
+  {
+   "step": "AUDITOR CSV export on PG-RPT-AUDIT",
+   "name": "audit-events-PROVISIONAL.csv",
+   "std21": true,
+   "provisional": true,
+   "name_ok": true,
+   "lines": 1004
+  },
+  {
+   "step": "record sign-in session (sessions/login)",
+   "status": 201
+  },
+  {
+   "step": "admin ends own session (PG-ADM-LOGINS)",
+   "status": 200
+  }
+ ]
+}

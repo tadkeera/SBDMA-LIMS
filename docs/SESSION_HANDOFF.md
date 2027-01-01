@@ -1,3 +1,13 @@
+## Wave 5 · STATION 5C-1 EXECUTED (DEC-96) · UI for M15 · STOPPED before 5C-2
+
+- **Owner file (30):** 5B closed (DEC-96). `QA_OFFICER/admin` scope note restored to `quality setup` (seed 0006 line 61). 5C-1 approved.
+- **Screens (12):** PG-RPT-AUDIT, PG-ADM-USERS, ROLES, PERM, ROLEMATRIX, AUDIT, LOGINS, BACKUP, MONITOR, FLAGS, SETTINGS, PG-SEC-SETTINGS. Plan lists 11 IDs; the 12th is PG-SEC-SETTINGS from the page-spec master. Code: `web/components/w5/` and `web/app/[locale]/{adm,rpt/audit,sec}/`. No migration. Migrations 0001–0046 untouched.
+- **Browser:** role matrix 120/120 PASS (12 screens × 5 personas × ar/en), zero `/rest/v1/`. Admin flow PASS (write, derived refusal DEC-58, audit view, CSV `PROVISIONAL` + STD-21, refused AUDITOR write 403, session end 200).
+- **Gates:** tsc 0, next build 0, port 3000 killed by PID and confirmed free before the final build, smoke 33/33, DB suites 0 FAIL, AT-33 PASS, derived roles PASS, oq-api ungated 69/34/2 and gated 89/20/2 with 0 FAIL, secret scan 0 blocking hits.
+- **Findings pending owner decision:** D-5C1-1 (page gates narrowed to the 5B API for 4 screens), D-5C1-2 (QA_OFFICER removed from PG-RPT-AUDIT), D-5C1-4 (only own-session end), D-5C1-6 (**sign-in does not record sessions**, GAP-5C1-SESSION-NOT-RECORDED).
+- **AT status:** AT-10 browser part PASS, not closed (unified close). AT-13 and AT-33 PASS. AT-14 and AT-34 PARTIAL until Wave 6.
+- **Stop point:** no 5C-2 until owner review of `docs/WAVE5_5C1_REPORT.md`.
+
 ## Wave 5 · STATION 5B EXECUTED (DEC-95) · API layer · STOPPED before 5C-1
 
 - **Owner file (29):** 5A closed under DEC-95. 5B approved. Pre-production gates listed in DEC-95.

@@ -1,0 +1,9 @@
+{
+ "mapping": "QA_OFFICER/admin",
+ "seed_source": "0006_rbac_seed.sql line 61",
+ "expected": "quality setup",
+ "scope_note_before": "quality setup",
+ "scope_note_after": "quality setup",
+ "steps": [],
+ "restored": true
+}
