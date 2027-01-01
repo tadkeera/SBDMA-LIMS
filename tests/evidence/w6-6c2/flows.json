@@ -1,0 +1,152 @@
+{
+  "idb_offline_sync": {
+    "device_registered": {
+      "status": "ACTIVE",
+      "device_prefix": "b95c45eb"
+    },
+    "blocked_online": {
+      "op": "ESIGN",
+      "result": "refused locally, nothing stored"
+    },
+    "offline": {
+      "connection": "Offline",
+      "allowed_saved": 2,
+      "blocked_op": "CLOSE_OOS",
+      "blocked_saved": false
+    },
+    "restored_after_reload": 2,
+    "synced": {
+      "queue_items": 2,
+      "statuses": [
+        "QUEUED",
+        "QUEUED"
+      ]
+    },
+    "sent_drafts_shown": 2
+  },
+  "server_gate": {
+    "ui_gate_check": "refused: This operation is prohibited in offline mode.",
+    "api_offline_true": [
+      {
+        "op": "ESIGN",
+        "http": 403,
+        "code": "OFFLINE_OPERATION_PROHIBITED"
+      },
+      {
+        "op": "APPROVE_RESULT",
+        "http": 403,
+        "code": "OFFLINE_OPERATION_PROHIBITED"
+      },
+      {
+        "op": "ISSUE_COA",
+        "http": 403,
+        "code": "OFFLINE_OPERATION_PROHIBITED"
+      },
+      {
+        "op": "CLOSE_OOS",
+        "http": 403,
+        "code": "OFFLINE_OPERATION_PROHIBITED"
+      },
+      {
+        "op": "RBAC_CHANGE",
+        "http": 403,
+        "code": "OFFLINE_OPERATION_PROHIBITED"
+      },
+      {
+        "op": "AUDIT_EXPORT",
+        "http": 403,
+        "code": "OFFLINE_OPERATION_PROHIBITED"
+      }
+    ],
+    "api_offline_false": [
+      {
+        "op": "ESIGN",
+        "http": 403,
+        "code": "OFFLINE_POLICY_NOT_ALLOWED"
+      },
+      {
+        "op": "APPROVE_RESULT",
+        "http": 403,
+        "code": "OFFLINE_POLICY_NOT_ALLOWED"
+      },
+      {
+        "op": "ISSUE_COA",
+        "http": 403,
+        "code": "OFFLINE_POLICY_NOT_ALLOWED"
+      },
+      {
+        "op": "CLOSE_OOS",
+        "http": 403,
+        "code": "OFFLINE_POLICY_NOT_ALLOWED"
+      },
+      {
+        "op": "RBAC_CHANGE",
+        "http": 403,
+        "code": "OFFLINE_POLICY_NOT_ALLOWED"
+      },
+      {
+        "op": "AUDIT_EXPORT",
+        "http": 403,
+        "code": "OFFLINE_POLICY_NOT_ALLOWED"
+      }
+    ],
+    "visible_to_qa": true,
+    "visible_to_analyst": false
+  },
+  "at26_and_conflict": {
+    "at26": {
+      "revoke_http": 200,
+      "sync_after_revoke_http": 409,
+      "code": "DEVICE_NOT_ACTIVE"
+    },
+    "conflict": {
+      "result_http": 200,
+      "propose_http": 200,
+      "decision_by_analyst_http": 403,
+      "decision_by_qa_http": 200,
+      "final_status": "APPROVED"
+    }
+  },
+  "auditor": {
+    "gate_check_panel_count": 0,
+    "retry_panel_count": 0,
+    "probes_all_403": true,
+    "probes": [
+      {
+        "route": "POST /offline/queue",
+        "status": 403,
+        "code": "DEVICE_NOT_OWNED"
+      },
+      {
+        "route": "POST /offline/devices",
+        "status": 403,
+        "code": "FORBIDDEN_ROLE"
+      },
+      {
+        "route": "POST /offline/policies",
+        "status": 403,
+        "code": "FORBIDDEN_ROLE"
+      },
+      {
+        "route": "POST /offline/conflicts/{id}/propose (open conflict)",
+        "status": 403,
+        "code": "NOT_OWNER"
+      },
+      {
+        "route": "POST /offline/conflicts/{id}/decision (open conflict)",
+        "status": 403,
+        "code": "FORBIDDEN_ROLE"
+      },
+      {
+        "route": "POST /offline/queue/{id}/retry (FAILED item)",
+        "status": 403,
+        "code": "NOT_OWNER"
+      },
+      {
+        "route": "POST /offline/devices/{id}/revoke",
+        "status": 403,
+        "code": "FORBIDDEN_ROLE"
+      }
+    ]
+  }
+}

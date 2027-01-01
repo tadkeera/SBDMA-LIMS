@@ -76,10 +76,13 @@ const analyst = await signIn("demo.analyst@example.com");
 const analystCookie = sessionCookies(analyst);
 r = await get("/ar/dashboard/rbac", analystCookie);
 record("T-APP-08", "analyst is denied the RBAC screen (no admin permission)", r.status === 200 && r.body.includes("لمسؤول النظام"), `status ${r.status}`);
-r = await get("/ar/dashboard/samples", analystCookie);
 // DEC-68 addendum (Station 2C-1): ANALYST sees the sample assigned to them (SMP-2026-00510) and does NOT see the unassigned DEMO-S-0001.
+// Station 6D-CLOSE: each sample is looked up by exact number (?q=, the page's own filter). The unfiltered list shows only the
+// newest 200 visible rows, and accumulated test data pushes SMP-2026-00510 past that cut-off. RLS is unchanged.
 // One record with both conditions: the positive case and the negative case must both hold.
-record("T-APP-09", "analyst sees assigned sample SMP-2026-00510 and not unassigned DEMO-S-0001 (DEC-68)", r.status === 200 && r.body.includes("SMP-2026-00510") && !r.body.includes("DEMO-S-0001"), `status ${r.status} assigned=${r.body.includes("SMP-2026-00510")} unassigned_visible=${r.body.includes("DEMO-S-0001")}`);
+const rAssigned = await get("/ar/dashboard/samples?q=SMP-2026-00510", analystCookie);
+const rUnassigned = await get("/ar/dashboard/samples?q=DEMO-S-0001", analystCookie);
+record("T-APP-09", "analyst sees assigned sample SMP-2026-00510 and not unassigned DEMO-S-0001 (DEC-68)", rAssigned.status === 200 && rAssigned.body.includes('<td dir="ltr">SMP-2026-00510</td>') && rUnassigned.status === 200 && !rUnassigned.body.includes('<td dir="ltr">DEMO-S-0001</td>'), `status ${rAssigned.status}/${rUnassigned.status} assigned=${rAssigned.body.includes('<td dir="ltr">SMP-2026-00510</td>')} unassigned_visible=${rUnassigned.body.includes('<td dir="ltr">DEMO-S-0001</td>')}`);
 
 // 3b. Phase 7 additions
 const qa = await signIn("demo.qa@example.com");
@@ -91,8 +94,12 @@ r = await get("/ar/dashboard/pages", adminCookie);
 const idCount = (r.body.match(/data-page-id="PG-|data-page-id="ADD-|data-page-id="[A-Z]+-/g) ?? []).length;
 record("T-APP-12", "page index lists all 173 Page IDs from the inventory", r.status === 200 && idCount === 173, `status ${r.status} rows=${idCount}`);
 
-r = await get("/ar/dashboard/pages/PG-AUTH-LOGIN", analystCookie);
-record("T-APP-13", "page detail renders for a Page ID (structure only, status SPECIFIED)", r.status === 200 && r.body.includes("SPECIFIED (ID only)") && r.body.includes("PG-AUTH-LOGIN"), `status ${r.status}`);
+r = await get("/ar/dashboard/pages/PG-VAL-PROJECT", analystCookie);
+// Station 6C-3 (DEC-108): the manifest must reach 173 IMPLEMENTED and 0 SPECIFIED; PG-VAL-PROJECT shows the 6C-3 status.
+const manifestRows = JSON.parse(fs.readFileSync(new URL("../lib/page-manifest.json", import.meta.url), "utf8"));
+const implementedCount = manifestRows.filter((x) => x.status.startsWith("IMPLEMENTED")).length;
+const specifiedCount = manifestRows.filter((x) => x.status.startsWith("SPECIFIED")).length;
+record("T-APP-13", "manifest 173 IMPLEMENTED / 0 SPECIFIED; page detail for PG-VAL-PROJECT renders its 6C-3 status", r.status === 200 && implementedCount === 173 && specifiedCount === 0 && r.body.includes("IMPLEMENTED (Station 6C-3") && r.body.includes("PG-VAL-PROJECT"), `status ${r.status}; implemented ${implementedCount}; specified ${specifiedCount}`);
 
 r = await get("/ar/dashboard/pages/PG-DOES-NOT-EXIST", analystCookie);
 record("T-APP-14", "unknown Page ID returns 404", r.status === 404, `status ${r.status}`);

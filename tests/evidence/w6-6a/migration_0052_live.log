@@ -1,0 +1,3 @@
+HTTP 201
+[{"post_check":{"fk_count":1,"fk_target":"regulatory_sources"}}]
+EXIT=0

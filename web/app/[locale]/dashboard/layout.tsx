@@ -5,7 +5,7 @@ import { getSessionUser } from "@/lib/session";
 import { getLang, t } from "@/lib/lang";
 import { NAV, canSee, localizedHref } from "@/lib/nav";
 import { MODULES } from "@/lib/modules";
-import { signOut } from "@/lib/actions";
+import { SignOutForm } from "@/components/w6/SignOutForm";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const user = await getSessionUser();
@@ -48,11 +48,11 @@ export default async function DashboardLayout({ children }: { children: React.Re
             </div>
             <div className="actions">
               <LangSwitch current={lang} />
-              <form action={signOut}>
+              <SignOutForm>
                 <button className="btn" type="submit">
                   {d.shell.signOut}
                 </button>
-              </form>
+              </SignOutForm>
             </div>
           </header>
           <div className="content">{children}</div>

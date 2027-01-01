@@ -326,14 +326,14 @@
   "name": "Standard Sources",
   "module": "M17",
   "route": "/[locale]/reg/sources",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-1, DEC-106, browser-tested SIMULATED-6C1)"
  },
  {
   "id": "PG-REG-EDITIONS",
   "name": "Edition Register",
   "module": "M17",
   "route": "/[locale]/reg/editions",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-1, DEC-106, browser-tested SIMULATED-6C1)"
  },
  {
   "id": "PG-SPEC-EFFECTIVE",
@@ -361,14 +361,14 @@
   "name": "Reference Documents",
   "module": "M17",
   "route": "/[locale]/reg/refs",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-1, DEC-106, browser-tested SIMULATED-6C1)"
  },
  {
   "id": "PG-REG-LICENSE",
   "name": "License / Access Metadata",
   "module": "M17",
   "route": "/[locale]/reg/license",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-1, DEC-106, browser-tested SIMULATED-6C1)"
  },
  {
   "id": "PG-LES-MY-WORK",
@@ -543,7 +543,7 @@
   "name": "Instrument Usage",
   "module": "M19",
   "route": "/[locale]/res/usage",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-1, DEC-106, browser-tested SIMULATED-6C1)"
  },
  {
   "id": "PG-RES-QUAL",
@@ -879,196 +879,196 @@
   "name": "Chat / Ask",
   "module": "M18",
   "route": "/[locale]/ai/chat",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-1, DEC-106, browser-tested SIMULATED-6C1)"
  },
  {
   "id": "PG-AI-SEARCH",
   "name": "Search Results",
   "module": "M18",
   "route": "/[locale]/ai/search",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-1, DEC-106, browser-tested SIMULATED-6C1)"
  },
  {
   "id": "PG-AI-SOURCES",
   "name": "Source Viewer",
   "module": "M18",
   "route": "/[locale]/ai/sources",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-1, DEC-106, browser-tested SIMULATED-6C1)"
  },
  {
   "id": "PG-AI-PDF",
   "name": "PDF Extraction",
   "module": "M18",
   "route": "/[locale]/ai/pdf",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-1, DEC-106, browser-tested SIMULATED-6C1)"
  },
  {
   "id": "PG-AI-OOS",
   "name": "OOS Summary",
   "module": "M18",
   "route": "/[locale]/ai/oos",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-1, DEC-106, browser-tested SIMULATED-6C1)"
  },
  {
   "id": "PG-AI-INSIGHTS",
   "name": "Management Insights",
   "module": "M18",
   "route": "/[locale]/ai/insights",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-1, DEC-106, browser-tested SIMULATED-6C1)"
  },
  {
   "id": "PG-AI-FEEDBACK",
   "name": "Feedback / Confidence",
   "module": "M18",
   "route": "/[locale]/ai/feedback",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-1, DEC-106, browser-tested SIMULATED-6C1)"
  },
  {
   "id": "PG-OFF-STATUS",
   "name": "Offline Status",
   "module": "M20",
   "route": "/[locale]/off/status",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-2, DEC-107, browser-tested SIMULATED-6C2)"
  },
  {
   "id": "PG-OFF-CACHE",
   "name": "Cached Work Queue",
   "module": "M20",
   "route": "/[locale]/off/cache",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-2, DEC-107, browser-tested SIMULATED-6C2)"
  },
  {
   "id": "PG-OFF-DRAFTS",
   "name": "Local Drafts",
   "module": "M20",
   "route": "/[locale]/off/drafts",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-2, DEC-107, browser-tested SIMULATED-6C2)"
  },
  {
   "id": "PG-OFF-QUEUE",
   "name": "Sync Queue",
   "module": "M20",
   "route": "/[locale]/off/queue",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-2, DEC-107, browser-tested SIMULATED-6C2)"
  },
  {
   "id": "PG-OFF-CONFLICTS",
   "name": "Conflict Resolution",
   "module": "M20",
   "route": "/[locale]/off/conflicts",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-2, DEC-107, browser-tested SIMULATED-6C2)"
  },
  {
   "id": "PG-OFF-FAILED",
   "name": "Failed Sync",
   "module": "M20",
   "route": "/[locale]/off/failed",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-2, DEC-107, browser-tested SIMULATED-6C2)"
  },
  {
   "id": "PG-OFF-HISTORY",
   "name": "Sync History",
   "module": "M20",
   "route": "/[locale]/off/history",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-2, DEC-107, browser-tested SIMULATED-6C2)"
  },
  {
   "id": "PG-OFF-POLICY",
   "name": "Device Data Policy",
   "module": "M20",
   "route": "/[locale]/off/policy",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-2, DEC-107, browser-tested SIMULATED-6C2)"
  },
  {
   "id": "PG-VAL-PROJECT",
   "name": "Validation Project",
   "module": "M21",
   "route": "/[locale]/val/project",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-3, DEC-108, browser-tested SIMULATED-6C3)"
  },
  {
   "id": "PG-VAL-URS",
   "name": "URS",
   "module": "M21",
   "route": "/[locale]/val/urs",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-3, DEC-108, browser-tested SIMULATED-6C3)"
  },
  {
   "id": "PG-VAL-FS",
   "name": "FS",
   "module": "M21",
   "route": "/[locale]/val/fs",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-3, DEC-108, browser-tested SIMULATED-6C3)"
  },
  {
   "id": "PG-VAL-DS",
   "name": "DS",
   "module": "M21",
   "route": "/[locale]/val/ds",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-3, DEC-108, browser-tested SIMULATED-6C3)"
  },
  {
   "id": "PG-VAL-RISK",
   "name": "Risk Register",
   "module": "M21",
   "route": "/[locale]/val/risk",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-3, DEC-108, browser-tested SIMULATED-6C3)"
  },
  {
   "id": "PG-VAL-TRACE",
   "name": "Traceability Matrix",
   "module": "M21",
   "route": "/[locale]/val/trace",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-3, DEC-108, browser-tested SIMULATED-6C3)"
  },
  {
   "id": "PG-VAL-PROTOCOLS",
   "name": "Test Protocols",
   "module": "M21",
   "route": "/[locale]/val/protocols",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-3, DEC-108, browser-tested SIMULATED-6C3)"
  },
  {
   "id": "PG-VAL-IQ",
   "name": "IQ",
   "module": "M21",
   "route": "/[locale]/val/iq",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-3, DEC-108, browser-tested SIMULATED-6C3)"
  },
  {
   "id": "PG-VAL-OQ",
   "name": "OQ",
   "module": "M21",
   "route": "/[locale]/val/oq",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-3, DEC-108, browser-tested SIMULATED-6C3)"
  },
  {
   "id": "PG-VAL-PQ",
   "name": "PQ",
   "module": "M21",
   "route": "/[locale]/val/pq",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-3, DEC-108, browser-tested SIMULATED-6C3)"
  },
  {
   "id": "PG-VAL-EVIDENCE",
   "name": "Evidence Repository",
   "module": "M21",
   "route": "/[locale]/val/evidence",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-3, DEC-108, browser-tested SIMULATED-6C3)"
  },
  {
   "id": "PG-VAL-CHANGE",
   "name": "Change Control",
   "module": "M21",
   "route": "/[locale]/val/change",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-3, DEC-108, browser-tested SIMULATED-6C3)"
  },
  {
   "id": "PG-VAL-SUMMARY",
   "name": "Validation Summary",
   "module": "M21",
   "route": "/[locale]/val/summary",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-3, DEC-108, browser-tested SIMULATED-6C3)"
  },
  {
   "id": "PG-ADM-USERS",

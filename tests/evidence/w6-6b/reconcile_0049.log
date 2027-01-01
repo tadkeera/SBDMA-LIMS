@@ -1,0 +1,21 @@
+RECONCILE 0049 (live vs repo) | read-only SELECT | utc 2027-01-01T08:04:35.215133Z
+FUNC w6_forbid_self_approval_change     body_match_repo_0049=True
+FUNC w6_forbid_self_approval_test       body_match_repo_0049=True
+FUNC wf6_ai_output_gate                 body_match_repo_0049=True
+FUNC wf6_offline_operation_gate         body_match_repo_0049=True
+FUNC_COUNT_REPO_0049 4 LIVE 4
+TRIGGER trg_w6_sod_change_control on change_controls enabled=O
+TRIGGER trg_w6_sod_validation_test on validation_tests enabled=O
+GRANT wf6_ai_output_gate anon=False authenticated=True
+GRANT wf6_offline_operation_gate anon=False authenticated=True
+M20_AUDIT_TRIGGERS_ON_LISTED_TABLES [{"n_m20_tables_with_audit":4}]
+M20_TABLES_FROM_0053 []
+M20_WRITE_TARGETS_FROM_0053 ['offline_policy_rules', 'sync_audit_events', 'sync_conflicts', 'sync_devices', 'sync_queue_items']
+M20_TRIGGERS offline_policy_rules         audit=1 no_delete=1
+M20_TRIGGERS sync_audit_events            audit=0 no_delete=0
+M20_TRIGGERS sync_conflicts               audit=1 no_delete=1
+M20_TRIGGERS sync_devices                 audit=1 no_delete=1
+M20_TRIGGERS sync_queue_items             audit=1 no_delete=1
+M20_TABLES_FOUND_LIVE 5 OF 5
+SYNC_AUDIT_EVENTS_GUARDS [{"k":"grant","v":"postgres:INSERT"},{"k":"grant","v":"postgres:SELECT"},{"k":"grant","v":"postgres:UPDATE"},{"k":"grant","v":"postgres:DELETE"},{"k":"grant","v":"postgres:TRUNCATE"},{"k":"grant","v":"postgres:REFERENCES"},{"k":"grant","v":"postgres:TRIGGER"},{"k":"grant","v":"service_role:INSERT"},{"k":"grant","v":"service_role:SELECT"},{"k":"grant","v":"service_role:UPDATE"},{"k":"grant","v":"service_role:DELETE"},{"k":"grant","v":"service_role:TRUNCATE"},{"k":"grant","v":"service_role:REFERENCES"},{"k":"grant","v":"service_role:TRIGGER"},{"k":"rls","v":"true"},{"k":"fn_forbid_physical_delete","v":"1"},{"k":"trg_any","v":"trg_append_only,trg_row_meta"}]
+APPEND_ONLY_CHECK [{"tgname":"trg_append_only","d":"CREATE TRIGGER trg_append_only BEFORE DELETE OR UPDATE ON public.sync_audit_events FOR EACH ROW EXECUTE FUNCTION forbid_mutation()","proname":"forbid_mutation","src":"\nbegin\n  raise exception 'append-only table %: % is not allowed', tg_table_name, tg_op using errcode = 'check_violation';\nend "}]

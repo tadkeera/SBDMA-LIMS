@@ -1,0 +1,88 @@
+{
+  "flows": {
+    "chain": {
+      "project": "08dd0c7f",
+      "document": "9332db84",
+      "requirement": "a10cac2e",
+      "risk": "7e6de92f",
+      "trace_rows": 1
+    },
+    "sod_document": {
+      "creator_self": {
+        "status": 403,
+        "code": "SELF_APPROVAL_FORBIDDEN"
+      },
+      "auth_approver_role_gate": {
+        "status": 403,
+        "code": "FORBIDDEN_ROLE"
+      },
+      "independent_acceptance": "PARTIAL: needs a second QA_OFFICER persona; the demo set has one"
+    },
+    "sod_test": {
+      "self": {
+        "status": 403,
+        "code": "SELF_APPROVAL_FORBIDDEN"
+      },
+      "independent": {
+        "status": 200
+      }
+    },
+    "sod_change": {
+      "self": {
+        "status": 403,
+        "code": "SELF_APPROVAL_FORBIDDEN"
+      },
+      "independent": {
+        "status": 200
+      }
+    },
+    "sod_risk": {
+      "self": {
+        "status": 403,
+        "code": "SELF_APPROVAL_FORBIDDEN"
+      },
+      "independent": "PARTIAL: only one QA_OFFICER persona exists in the demo set"
+    },
+    "evidence": {
+      "bad_checksum": {
+        "status": 422,
+        "code": "VALIDATION"
+      },
+      "valid_checksum": {
+        "status": 201,
+        "rows_for_test": 1
+      }
+    },
+    "ui_self_approval": {
+      "panel": "PG-VAL-OQ Approve an OQ result",
+      "shown": "The creator of a record cannot approve it."
+    },
+    "auditor_probes": {
+      "total": 9,
+      "all_403": true
+    },
+    "summary": {
+      "keys": [
+        "evidence",
+        "documents",
+        "requirements",
+        "tests_failed",
+        "tests_approved",
+        "open_deviations",
+        "pending_changes",
+        "documents_approved"
+      ],
+      "qa_signoff": "Pending Human QA Sign-Off (empty, no write path)"
+    }
+  },
+  "matrix": {
+    "total": 312,
+    "pass": 312,
+    "ar": 156,
+    "en": 156,
+    "rtl": 156,
+    "ltr": 156
+  },
+  "rest_requests": [],
+  "server_5xx": []
+}

@@ -1,0 +1,102 @@
+{
+  "route": "/ai/insights",
+  "generated_by": "tests/e2e/w6close/insights-roles.spec.ts",
+  "rows": [
+    {
+      "role": "DEPT_MANAGER",
+      "locale": "ar",
+      "http": 200,
+      "forbidden_shown": true,
+      "expected_allowed": false,
+      "insights_api_calls": 0,
+      "could_not_load": 0,
+      "rest_v1_requests": 0,
+      "http_5xx": 0,
+      "pass": true
+    },
+    {
+      "role": "DEPT_MANAGER",
+      "locale": "en",
+      "http": 200,
+      "forbidden_shown": true,
+      "expected_allowed": false,
+      "insights_api_calls": 0,
+      "could_not_load": 0,
+      "rest_v1_requests": 0,
+      "http_5xx": 0,
+      "pass": true
+    },
+    {
+      "role": "LAB_DIRECTOR",
+      "locale": "ar",
+      "http": 200,
+      "forbidden_shown": false,
+      "expected_allowed": true,
+      "insights_api_calls": 0,
+      "could_not_load": 0,
+      "rest_v1_requests": 0,
+      "http_5xx": 0,
+      "pass": true
+    },
+    {
+      "role": "LAB_DIRECTOR",
+      "locale": "en",
+      "http": 200,
+      "forbidden_shown": false,
+      "expected_allowed": true,
+      "insights_api_calls": 0,
+      "could_not_load": 0,
+      "rest_v1_requests": 0,
+      "http_5xx": 0,
+      "pass": true
+    },
+    {
+      "role": "QA_OFFICER",
+      "locale": "ar",
+      "http": 200,
+      "forbidden_shown": false,
+      "expected_allowed": true,
+      "insights_api_calls": 0,
+      "could_not_load": 0,
+      "rest_v1_requests": 0,
+      "http_5xx": 0,
+      "pass": true
+    },
+    {
+      "role": "QA_OFFICER",
+      "locale": "en",
+      "http": 200,
+      "forbidden_shown": false,
+      "expected_allowed": true,
+      "insights_api_calls": 0,
+      "could_not_load": 0,
+      "rest_v1_requests": 0,
+      "http_5xx": 0,
+      "pass": true
+    },
+    {
+      "role": "AUDITOR",
+      "locale": "ar",
+      "http": 200,
+      "forbidden_shown": false,
+      "expected_allowed": true,
+      "insights_api_calls": 0,
+      "could_not_load": 0,
+      "rest_v1_requests": 0,
+      "http_5xx": 0,
+      "pass": true
+    },
+    {
+      "role": "AUDITOR",
+      "locale": "en",
+      "http": 200,
+      "forbidden_shown": false,
+      "expected_allowed": true,
+      "insights_api_calls": 0,
+      "could_not_load": 0,
+      "rest_v1_requests": 0,
+      "http_5xx": 0,
+      "pass": true
+    }
+  ]
+}

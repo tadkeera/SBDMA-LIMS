@@ -137,7 +137,9 @@ Rule (MBS §5, SRS §4): conflicts are recorded with both statements, the source
 | GAP-5C2-NEW-DOCUMENT | Medium | No route creates a new controlled document. PG-DOC-CONTROL can only create a new version of an existing document. | Owner decides the create path and its roles. | Open. |
 | GAP-5C2-SELF-REVIEW | High | `wf_record_document_review` does not block an author from reviewing their own version. CSV says the author may not approve their own document. | Closed in 5C-3 (DEC-98): migration `0047` refuses the author with `SELF_REVIEW_FORBIDDEN` (403). Proved by DB tests S5C3-04/05 and browser flow (SIMULATED-5C3). | Closed. |
 | GAP-5C2-TRAINCO-DOCLIST | Medium | `wf_list_documents` does not accept TRAINING_COORDINATOR, so that role cannot see PG-DOC-TRAINING in the UI (D-5C2-4). The API accepts its SOP assignment (201). | Closed in 5C-3 (DEC-98): `0047` adds the role to `wf_list_documents`, and the page gate and the training-mode versions read were updated. Proved by DB test S5C3-06 and browser flow and role matrix (SIMULATED-5C3). | Closed. |
-| GAP-5C3-IMPORT-SAMPLES-DB | Medium | `ck_import_blocks_regulated_records` (0014) lists test_results, certificates, electronic_signatures, audit_events, custody_events and ai_policy_events, but not `samples`. The route refuses `samples` (REGULATED_TARGETS), so the database alone would accept a `samples` batch. | A later additive migration adds `samples` to the check (0014 cannot be edited). Owner approval needed. | Open. Carried to Station 6A (migration `0048`) per DEC-99 §1. No `0048` in the Wave 5 close. The API already refuses `samples`. The import stays dry-run only (`GAP-W5-IMPORT-COMMIT`). |
+| GAP-5C3-IMPORT-SAMPLES-DB | Medium | `ck_import_blocks_regulated_records` (0014) lists test_results, certificates, electronic_signatures, audit_events, custody_events and ai_policy_events, but not `samples`. The route refuses `samples` (REGULATED_TARGETS), so the database alone would accept a `samples` batch. | A later additive migration adds `samples` to the check (0014 cannot be edited). Owner approval needed. | **Closed in 6A** (`0048`, DEC-101). Live post-check: `samples` present in the check. DB test S6A-01 PASS. The API already refused `samples`. The import stays dry-run only (`GAP-W5-IMPORT-COMMIT`). |
+| GAP-W6-DEC67-READS | High | DEC-67 conflict: `resource_status_snapshots` and `sync_devices` had direct SELECT for `authenticated`, and three screens read them directly (`dash/exec`, `dash/workload`, `auth/sessions`). | Revoke direct SELECT and repoint the screens to EXECUTE-only functions (owner choice, DEC-101). | **Closed in 6A** (`0048` and `0050`, DEC-101). Screens repointed in `7ce11ac`. DB tests S6A-02, S6A-03, S6A-18, S6A-19 and S6A-20 PASS. Not yet deployed (push pending at record time). |
+| GAP-W6-EDITIONS-FK | High | `regulatory_editions.source_id` referenced `ai_sources(id)` (0001), so no regulatory edition could be created. | Owner decision (DEC-102): repoint to `regulatory_sources(id)`. | **Closed in 6A** (`0052`, live post-check `fk_target = regulatory_sources`). Tables were empty at apply time. |
 | GAP-5C3-LAB-DIRECTOR-M24 | Low | The CSV lists LAB_DIRECTOR (view) for PG-ADM-DEPTS and PG-ADM-SITES, but the 0045 list functions do not accept LAB_DIRECTOR. The page gate follows the database (D-5C3-1). | Owner decides whether LAB_DIRECTOR gets read access (additive DB change). | Open, deferred. Fail-closed gate kept (DEC-99 §2), matching the `0045` list functions. Waits for lab confirmation (DEC-36). |
 | GAP-5C3-DEPT-MANAGER-POSITIVE | Low | The manager-preservation path is covered by code and by a null-manager test only. The only demo department has no manager, so a positive browser test was not run. | Add the positive case when a department with a manager exists in a test fixture. | Open, low, deferred (DEC-99 §3). Accepted as a test gap. Demo data is not altered to force the case. |
 | GAP-W5-MANIFEST-STATUS | Medium | `web/lib/page-manifest.json` shows 46/173 IMPLEMENTED. `web/lib/w1/pages.ts` registers 140 screens (the DEC-64 cumulative count). The 94 registered W1–W3 screens (W1 24, W2 34, W3 36) still carry `SPECIFIED (ID only)`. The tags were not updated in Waves 1–3. | Owner decides whether to retag the 94 screens with their station labels before Wave 6. | Open (owner decision, DEC-99 §5). Manifest values are not changed by the close. Evidence: `tests/evidence/w5-close/page_manifest_reconciliation.json`. |
@@ -146,3 +148,233 @@ Rule (MBS §5, SRS §4): conflicts are recorded with both statements, the source
 | GAP-5C2-MY-ASSIGNMENTS | Low | CSV asks for the employee's own SOP assignments. No route or screen exists. | Add later with the training-record station. | Open. |
 | GAP-5C2-WORKFLOW-WRITE | Low | PG-ADM-WORKFLOW is read only. Creating a workflow version has no route. The DB list is empty (0 definitions), so the screen shows the empty state. | Later station, with change control. | Open. |
 | GAP-5C2-DOC-LABEL-SYNC | Low | Creating a version does not update `documents.version_label` or `documents.status`. The library list shows the document's own label, and the latest version is shown in the version list. | Owner decides whether the create function should sync the document row. | Open. |
+
+## 4. Station 6C-1 gaps (2026-12-27, owner file 38, DEC-106)
+
+Found while building the 12 M17/M18/M19 screens against the live 6B API. Each row is a named limitation shown on the page or in the role matrix (`docs/WAVE6_6C1_REPORT.md` §6–7). No gap is hidden.
+
+| Gap ID | Priority | Gap | Action taken | Status |
+| --- | --- | --- | --- | --- |
+| GAP-6C1-01 | Medium | `/reg/sources`: the 6B API has no update or disable route for a source. Read is refused for AUTH_APPROVER and ANALYST (CSV allows both). The page shows the standard error state for those two roles. Write form shown to QA_OFFICER only (CSV). | Screen built. Add the update/disable route and the read roles in a later DB station (new migration, dry run first). | Partly closed (6D-FIX, DEC-109): read guard fixed in 0060. Edit and disable still open. |
+| GAP-6C1-02 | Medium | `/reg/editions`: the editions read is refused for AUTH_APPROVER (CSV allows it). The page shows the standard error state. | Screen built. Owner decides whether AUTH_APPROVER reads editions (DB change in a later migration). | Closed (6D-FIX, DEC-109): AUTH_APPROVER can read editions (0060). |
+| GAP-6C1-03 | Medium | `/reg/refs`: 6B has only POST for references. No list read, no link to specifications, no file preview or download. Only QA_OFFICER can record; other CSV roles see only the gap note. | Screen built (write form). Add a list route later. | Partly closed (6D-FIX, DEC-109): reference list added on PG-REG-REFS (GET route). Link to specifications, preview and download still open. |
+| GAP-6C1-04 | Low | `/reg/license`: no licence update route and no expiry alerts in 6B. Read-only screen. | Screen built read-only. Add the update route with the licence station. | Open. |
+| GAP-6C1-05 | Low | `/res/usage`: no read for bottleneck observations, no report export, no aggregated utilisation view. | Screen built with snapshots and alerts. Add the reads later. | Open. |
+| GAP-6C1-06 | High | `/ai/chat`: `wf6_ai_ask` returns only status, message id and citation count, not the answer text. The chat cannot show the answer from the API, and there is no list of earlier sessions. | Screen built, shows the gap on the page. Owner decides whether the answer text is returned by a later DB function (new migration with dry run). | Closed for the answer text (6D-FIX, DEC-109): local deterministic answer (`DETERMINISTIC_LOCAL`), not saved, no external provider. Citation text not shown. |
+| GAP-6C1-07 | Medium | `/ai/search`: no semantic or keyword search route and no snippet results with scores. | Screen built with the visible source list only. | Closed (6D-FIX, DEC-109): local deterministic search over visible sections on PG-AI-SEARCH (ACL applied). No snippet text. |
+| GAP-6C1-08 | Low | `/ai/sources`: no document picker, no chunk or checksum view. The model registry is not served to ANALYST. | Screen built. Add picker and chunk view later. | Open. |
+| GAP-6C1-09 | High | `/ai/pdf`: no file upload and no automatic extraction in 6B (JSON only via `wf6_ai_save_pdf_draft`). No page or confidence view per value. No SHA-256 path. | Screen built: values entered as JSON, saved as draft only. Add upload and extraction in a later station (no auto-save to structured tables). | Open. |
+| GAP-6C1-10 | Low | `/ai/oos`: the summary is aggregated counts and states only. No per-sentence citation links and no working-note export. No OOS export route. | Screen built, advisory label shown. Add export later. | Open. |
+| GAP-6C1-11 | Low | `/ai/insights`: aggregated only, no period or department filter, no links to source records. DEPT_MANAGER is allowed by the CSV but refused by the API (`wf6_ai_insights`), so that role sees the standard error state. | Screen built. Owner decides whether DEPT_MANAGER reads insights (DB change later). | DEFERRED (DEC-110): department-scoped insights after MVP. DEPT_MANAGER removed from the screen roles (pages.ts, nav.ts) to match the DB guard of wf6_ai_insights (LAB_DIRECTOR, QA_OFFICER, AUDITOR). |
+| GAP-6C1-12 | Low | `/ai/feedback`: no per-user feedback read, no policy-event export, no period filter. Reading the logs is limited to QA_OFFICER, SUPER_ADMIN and AUDITOR. | Screen built. Add later. | Open. |
+
+Also open (not a new gap): the 6B API has no OOS export route (GAP-6C1-10) and no update or disable route for regulatory sources (GAP-6C1-01).
+
+---
+## 5. Station 6C-2 gaps (2026-12-27, owner file 39, DEC-107)
+
+Found while building the 8 M20 offline screens (`PG-OFF-*`) against the live 6B API. Each row is a named limitation shown on the page. Full list and evidence: `docs/WAVE6_6C2_REPORT.md` §8–9. **None fixed in 6C-2.** Status for all rows: Open. Owner triage is pending.
+
+| Gap ID | Screen | Gap | Action taken | Status |
+| --- | --- | --- | --- | --- |
+| GAP-6C2-01 | QUEUE | No server batch sync route. | Shown as unavailable. | Open. |
+| GAP-6C2-02 | QUEUE | No cancel before sync. | Shown as unavailable. | Open. |
+| GAP-6C2-03 | STATUS | No all-devices read for SUPER_ADMIN, QA_OFFICER, AUDITOR (6B returns only the caller's devices). | Shown on the page. | Closed (6D-FIX, DEC-109): all-devices list for SUPER_ADMIN, QA_OFFICER and AUDITOR (PG-OFF-STATUS). |
+| GAP-6C2-04 | CONFLICTS | No mandatory reason; no "resubmit as correction" option. | Shown on the page. | Open. |
+| GAP-6C2-05 | HISTORY | No export, no period or user filter, no offline view of the last 20 events. | Shown on the page. | Open. |
+| GAP-6C2-06 | DRAFTS | Live policy rule covers ANALYST (RECORD_NOTE) only; RECEPTION_OFFICER drafts refused `OFFLINE_POLICY_NOT_ALLOWED`. | Shown on the page. | Closed (6D-FIX, DEC-109): RECORD_NOTE policy rule for RECEPTION_OFFICER (0060). |
+| GAP-6C2-07 | CACHE | No route returns assigned task data to cache. | Shown on the page. | Open. |
+| GAP-6C2-08 | STATUS | No automatic wipe on sign-out; manual wipe only. | Shown on the page. | Partly closed (6D-FIX, DEC-109): IndexedDB cleared in this browser on sign-out. No server-side wipe. |
+| GAP-6C2-09 | FAILED | Failure reason and trace code (STD-28) not joined to the item. | Shown on the page. | Open. |
+| GAP-6C2-10 | FAILED | No dismissal of a permanently rejected item. | Shown as unavailable. | Open. |
+| GAP-6C2-11 | POLICY | Save form shows for SUPER_ADMIN (CSV), but 6B writes are QA_OFFICER only, so SUPER_ADMIN is refused by the API. **Mismatch between CSV and DB. Owner triage needed.** | Shown on the page. | Closed (6D-FIX, DEC-109): save form hidden from SUPER_ADMIN; QA_OFFICER only, as the DB guard. |
+| GAP-6C2-12 | POLICY | Role id shown, not role name. No per-rule change history. No Change Control route (AT-28). | Shown on the page. | Open. |
+| GAP-6C2-13 | CACHE, POLICY | `max_age` is read as seconds. Owner must confirm the unit. | Shown on the page. | Closed (6D-FIX, DEC-109): max_age labelled in seconds on PG-OFF-CACHE and PG-OFF-POLICY. |
+| GAP-6C2-14 | HISTORY | Gate refusal audit rows carry no device id, so the owner cannot see their own refused attempts (only SUPER_ADMIN, QA_OFFICER, AUDITOR see them). | Shown on the page. | Closed (6D-FIX, DEC-109): caller sees own refused attempts (0060). Browser check covers the page load only. |
+
+---
+## 6. Station 6C-3 gaps (2026-12-27, owner file 40, DEC-108)
+
+Found while building the 13 validation screens (`PG-VAL-*`) against the live 6B validation API. Each row is a named limitation shown on the page. Full list: `docs/WAVE6_6C3_REPORT.md`. **None fixed in 6C-3** (owner rule). Status for all rows: Open.
+
+| Gap ID | Screen | Gap | Action taken | Status |
+| --- | --- | --- | --- | --- |
+| GAP-6C3-01 | PROJECT | Closing a project (Validated or Archived) with the AT-27 and AT-29 gate checks is not served: no separate close route, and the status list on save does not run the gate checks. | Shown on the page. | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-02 | URS | Editing a URS after approval is refused by the DB (DOCUMENT_APPROVED_IMMUTABLE), but there is no UI path tied to Change Control (AT-28). | Shown on the page. | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-03 | TRACE | The UI does not check the URS status before linking; accepting a link to an unapproved requirement is left to the DB and was not verified in this station. | Shown on the page. | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-04 | DS | A design change after DS is frozen requires Change Control (AT-28): no UI link between editing an approved DS and a change request. | Shown on the page. | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-05 | PROTOCOLS, OQ, PQ | Pre-execution approval of a protocol is not supported: test approval requires Pass or Fail. | Shown on the page. | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-06 | RISK, TRACE | Attached FMEA detail (GAP-02) and the AT-27 rule for high-risk requirements (explicit OQ/PQ link) are not enforced in the UI; they appear as coverage gaps. | Shown on the page. | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-07 | TRACE | Exporting the trace matrix (a file) is not served: no export route in the 6B API. | Shown on the page. | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-08 | IQ | The IQ run does not check that the executor is the one authorized in the plan; the DB enforces roles and SoD at approval only (0059). | Shown on the page. | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-09 | OQ | AT-29 gate (no OQ close with a failed test or open deviation) is not enforced in the UI: no OQ close route; an open deviation is shown in the list only. | Shown on the page. | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-10 | PQ | The OQ-before-PQ gate (AT-29, DEC-07) is not enforced in the UI: approval and execution are separate DB paths. | Shown on the page. | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-11 | EVIDENCE | Evidence page limited to CSV-approved roles (SUPER_ADMIN, QA_OFFICER, LAB_DIRECTOR, AUDITOR); the DB also accepts test executors. Page not changed. | Shown on the page. | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-12 | EVIDENCE | SHA-256 entered by hand, format checked on the server (64 hex); no binary upload and no server-side hashing in this station. | Shown on the page. | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-13 | CHANGE | Recording implemented_at and closing a change is not served by the API; blocking a release without an approved change control (AT-28) is not enforced from this screen. | Shown on the page. | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-14 | SUMMARY | No VSR approval RPC exists. QA_SignOff stays empty (DEC-49); AT-14 and AT-34 stay PARTIAL. | Read-only badge "Pending Human QA Sign-Off". | Open. |
+| GAP-6C3-15 | URS, FS, DS | Non-VSR document approval: DB (`wf6_val_document_approve`) accepts QA_OFFICER only; the CSV also lists AUTH_APPROVER and LAB_DIRECTOR. AUTH_APPROVER gets 403 FORBIDDEN_ROLE. **CSV vs DB mismatch. Owner triage needed.** | Shown on the page. | Closed (6D-FIX, DEC-109): QA_OFFICER, AUTH_APPROVER and LAB_DIRECTOR can approve URS, FS and DS (0060). Self-approval refused (SELF_APPROVAL_FORBIDDEN, 42501). Browser approval not run. |
+| GAP-6C3-16 | PQ | PG-VAL-PQ is allowed to ANALYST, TECH_REVIEWER and AUTH_APPROVER (CSV), but the deviation list (`wf6_val_deviation_list`) accepts QA_OFFICER, SUPER_ADMIN, DEPT_MANAGER, LAB_DIRECTOR and AUDITOR only. Those roles see a could-not-load message in the deviations section. **CSV vs DB mismatch. Owner triage needed.** | Shown on the page. | Closed (6D-FIX, DEC-109): deviation list for ANALYST, TECH_REVIEWER and AUTH_APPROVER (0060). |
+| GAP-6C3-17 | EVIDENCE | The available-files list (`documents`, wf5) does not accept LAB_DIRECTOR; only that section shows a could-not-load message; the evidence list works. **CSV vs DB mismatch. Owner triage needed.** | Shown on the page. | Closed (6D-FIX, DEC-109): files list for LAB_DIRECTOR via `/api/v1/wf6/validation/files` (0060). |
+| GAP-6C3-PROTOCOL-DOCTYPE | PROTOCOLS, IQ, OQ, PQ | No separate protocol document type: `doc_type` accepts only URS, FS, DS, VSR (DEC-60). Protocols are managed as test cases with a `protocol_id`; the type was not widened (no new migration). | Shown on the page. | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+
+Also open, not a gap row: `wf6_val_deviation_disposition` has no SoD check (noted in the 6C-3 report, for owner triage). `ActionPanel` `pathParam` is free text.
+
+
+## 7. Consolidated status, Wave 6 close (DEC-110, station 6D-CLOSE)
+
+Every gap row in sections 1–6 is listed once. The consolidated status was normalized mechanically from the register's status column. Rules: text containing "defer" → DEFERRED; "partly/partially/partial" or "pending" → PARTLY CLOSED; starts with "closed" → CLOSED, unless the text says "not shown", "no snippet", "still open" or "open" (→ PARTLY CLOSED) or needs owner confirmation (→ OPEN); "—" → NOT STATED; else OPEN. The raw status text is kept in the last column so each mapping can be checked. AT-14, AT-34 and independent acceptance stay PARTIAL under DEC-49 (acceptance criteria, not gaps).
+
+| Gap ID | Section | Consolidated status | Register status (raw) |
+| --- | --- | --- | --- |
+| GAP-01 | 1. Gaps | **PARTLY CLOSED** | Partially closed — rows SPECIFIED; tests NOT EXECUTED; per-row test case authoring pending. |
+| GAP-02 | 1. Gaps | **PARTLY CLOSED** | Closed structurally; UI pending |
+| GAP-03 | 1. Gaps | **OPEN** | Phase 5 partly done |
+| GAP-04 | 1. Gaps | **OPEN** | Phase 5 partly done |
+| GAP-05 | 1. Gaps | **OPEN** | OPEN — policy approval needed (C-08). |
+| GAP-06 | 1. Gaps | **PARTLY CLOSED** | Partially closed — tests not written or executed. |
+| GAP-07 | 1. Gaps | **PARTLY CLOSED** | Partially closed — owner must confirm (STD-42). |
+| GAP-08 | 1. Gaps | **CLOSED** | Closed for template; applied at each phase end. |
+| GAP-09 | 1. Gaps | **OPEN** | OPEN — Phase 3. |
+| GAP-10 | 1. Gaps | **CLOSED** | CLOSED 2026-12-28. Owner-approved page specification for all 173 pages (APPROVED_BY_OWNER, docs/PAGE_SPEC_M... |
+| GAP-3A-DIRECT-SELECT | 1. Gaps | **CLOSED** | Closed (DEC-88). Live check (`has_table_privilege`, 4C-1 session): `authenticated` and `anon` have no SELEC... |
+| GAP-11 | 1. Gaps | **OPEN** | OPEN — Phase 5. |
+| GAP-12 | 1. Gaps | **OPEN** | OPEN — UI tests Phase 7/11. |
+| GAP-13 | 1. Gaps | **OPEN** | Design done; proof open |
+| GAP-14 | 1. Gaps | **OPEN** | Closed by decision proposal — owner confirm. |
+| GAP-15 | 1. Gaps | **OPEN** | OPEN — Phase 5 RBAC matrix. |
+| GAP-16 | 1. Gaps | **PARTLY CLOSED** | Partly closed (Phase 6) |
+| GAP-17 | 3. Phase 4 additions | **NOT STATED** | — |
+| GAP-18 | 3. Phase 4 additions | **NOT STATED** | — |
+| GAP-3C1-ANALYST-SCOPE | 3. Phase 4 additions | **OPEN** | Open, fail-closed (kept open by owner directive 18; DEC-78 kept) |
+| GAP-3C1-AUTH-APPROVER-READ | 3. Phase 4 additions | **OPEN** | Open. Owner decision needed on whether the API read gate should match each page. |
+| GAP-3C1-AUTH-DELEGATION | 3. Phase 4 additions | **OPEN** | Open (before Wave 6 signoff). |
+| GAP-3C1-REG-REFERENCES | 3. Phase 4 additions | **OPEN** | Open |
+| GAP-3C1-EFFECTIVE-EDIT | 3. Phase 4 additions | **OPEN** | Open |
+| GAP-3C3-RAW-BYTES | 3. Phase 4 additions | **DEFERRED** | Open (deferred; needs owner decision on upload scope) |
+| GAP-3C3-QC-WRITE | 3. Phase 4 additions | **OPEN** | Open (needs a cumulative migration with a ROLLBACK test before build) |
+| GAP-3C3-DEVIATION-CAPTURE | 3. Phase 4 additions | **OPEN** | Open (form to build in a later station; no migration needed) |
+| GAP-3C3-ELN-SIGN | 3. Phase 4 additions | **OPEN** | Open (needs owner decision on scope and a migration) |
+| GAP-3C4-LOT-READ-ROLES | 3. Phase 4 additions | **DEFERRED** | Open, deferred (owner directive 18); fail-closed until lab confirmation (DEC-36) |
+| GAP-3C5-STAB-ANALYST-SCOPE | 3. Phase 4 additions | **OPEN** | Open, fail-closed (kept open by owner directive 18) |
+| GAP-3C5-PROTOCOL-AUTH-APPROVER | 3. Phase 4 additions | **DEFERRED** | Open, deferred (owner directive 18) |
+| GAP-3C5-BATCH-DEPOSIT | 3. Phase 4 additions | **DEFERRED** | Open, deferred (owner directive 18) |
+| GAP-3C5-SCHEDULE-DUE-DATE | 3. Phase 4 additions | **DEFERRED** | Open, deferred (owner directive 18) |
+| GAP-3C5-WF-REPORT-DEFECT | 3. Phase 4 additions | **CLOSED** | Closed (0039 live; approved retroactively, DEC-82, directive 18) |
+| GAP-SHARED-FROMDBERROR-23514 | 3. Phase 4 additions | **CLOSED** | Closed (toApiError maps 23514 to 422 CHECK_VIOLATION; unit tests 4/4; directive 18) |
+| GAP-3C5-TREND-CHART | 3. Phase 4 additions | **OPEN** | Open |
+| GAP-3C5-REPORT-EXPORT | 3. Phase 4 additions | **OPEN** | Open |
+| GAP-3C5-PRIV-SET | 3. Phase 4 additions | **CLOSED** | Closed (directive 18: 29 approved; 34 not reproducible, no 34-table proof) |
+| GAP-3C5-AT07-BROWSER | 3. Phase 4 additions | **CLOSED** | Closed (DEC-91). AT-07 PASS. Observation for the owner: a second result can be entered on a sample already ... |
+| GAP-3C4-KNOWN-DEFECTS | 3. Phase 4 additions | **OPEN** | Open |
+| GAP-W4-ESIG-RECORD-HASH | 3. Phase 4 additions | **CLOSED** | Closed in 4A (DEC-85, 0040). record_hash SHA-256 by wf4_sign. Tests S4A-13, S4A-31. |
+| GAP-W4-ESIG-REAUTH | 3. Phase 4 additions | **PARTLY CLOSED** | Partly closed in 4A (DEC-85): re-auth within 5 min and auth_aal enforced. MFA enforcement open (GAP-W4-MFA-... |
+| GAP-W4-CERT-VERIFY-TOKEN | 3. Phase 4 additions | **CLOSED** | Closed in 4A (DEC-85, 0040). Token SHA-256 only, shown once. Tests S4A-20, S4A-21. |
+| GAP-W4-CERT-TYPES | 3. Phase 4 additions | **CLOSED** | Closed in 4A (DEC-85, 0040). current_version integer; issued timestamptz. |
+| GAP-W4-RESULT-REVIEW-SHAPE | 3. Phase 4 additions | **CLOSED** | Closed in 4A (DEC-85, 0040). CHECKs, review_type, signature_id, result_version, partial unique index. Tests... |
+| GAP-W4-REVIEW-STATE | 3. Phase 4 additions | **CLOSED** | Closed in 4A (DEC-85). Derived from result_reviews. |
+| GAP-W4-CERT-DIRECT-SELECT | 3. Phase 4 additions | **CLOSED** | Closed in 4A (DEC-85, 0040, 0041). Revoked; direct web reads moved to RPCs. Test S4A-02. |
+| GAP-W4-REVOKE-FIELDS | 3. Phase 4 additions | **CLOSED** | Closed in 4A (DEC-85, 0040). Tests S4A-26, S4A-34. |
+| GAP-W4-CORE-FUNCTIONS | 3. Phase 4 additions | **OPEN** | DB closed in 4A (DEC-85). API (4B) and UI (4C) open. |
+| GAP-W4-REPORT-RPC | 3. Phase 4 additions | **OPEN** | DB reads closed in 4A (10 functions). API and UI built in 4C-3 (CSV export, PROVISIONAL). PDF and XLSX open... |
+| GAP-W4-AT10-M15 | 3. Phase 4 additions | **OPEN** | Decision DEC-85 §8: partial close in wave 4 (AT-10 PARTIAL). M15 pages open (wave 5). |
+| GAP-W4-MFA-DEMO-ENROLLMENT | 3. Phase 4 additions | **OPEN** | Open (**pre-production blocker**, DEC-87; does not block 4C). |
+| GAP-W4-AUTH-EVENT-ID | 3. Phase 4 additions | **OPEN** | Open (decision) |
+| GAP-W4-DELEGATION-MODEL | 3. Phase 4 additions | **OPEN** | Open |
+| GAP-W4-REJECTED-QA-SEMANTICS | 3. Phase 4 additions | **OPEN** | Open (decision) |
+| GAP-W4-COA-STORAGE | 3. Phase 4 additions | **OPEN** | Open (**pre-production blocker**, DEC-87; does not block 4C). Saving the signed PDF to a private bucket is ... |
+| GAP-W4-RPT-PDF-XLSX | 3. Phase 4 additions | **OPEN** | Open |
+| GAP-W4-REPORT-DEPT-SCOPE | 3. Phase 4 additions | **DEFERRED** | Open (DEFERRED, DEC-89) |
+| GAP-W4-RESULT-FIXTURE-DELETE | 3. Phase 4 additions | **OPEN** | Open (**pre-production blocker**, DEC-87). |
+| GAP-W4-EXEC-CERT-ROLE | 3. Phase 4 additions | **CLOSED** | Closed (DEC-88). Owner directive 22 confirmed the six certificate roles (AUTH_APPROVER, QA_OFFICER, LAB_DIR... |
+| GAP-W4-UI-BROWSER | 3. Phase 4 additions | **CLOSED** | Closed (4C-1, SIMULATED-4C1). |
+| GAP-W4-MIGRATION-LEDGER | 3. Phase 4 additions | **OPEN** | Open (decision) |
+| GAP-W4-SIMULATED-4A | 3. Phase 4 additions | **OPEN** | Open (owner) |
+| GAP-W4-TOKEN-ENTROPY | 3. Phase 4 additions | **OPEN** | Open (**pre-production blocker**, DEC-86/DEC-87; does not block 4C). |
+| GAP-W4-COA-QR-TOKEN | 3. Phase 4 additions | **OPEN** | Open (decision). |
+| GAP-W4-COA-PDF | 3. Phase 4 additions | **PARTLY CLOSED** | Partly closed in 4B (DEC-86). |
+| GAP-W4-PDF-ARABIC | 3. Phase 4 additions | **OPEN** | Open. |
+| GAP-W4-VERIFY-RATE-LIMIT | 3. Phase 4 additions | **OPEN** | Open (**pre-production blocker**, DEC-87). In-memory limit per instance (partly closed in 4B, DEC-86). |
+| GAP-W4-SMOKE-SERVICE-ROLE | 3. Phase 4 additions | **CLOSED** | Closed (DEC-87). |
+| GAP-W4-AUTH-FLAKE | 3. Phase 4 additions | **OPEN** | Open. |
+| GAP-W4-CRED-EXPOSURE | 3. Phase 4 additions | **OPEN** | Open (**pre-production blocker**, DEC-87; decision on rotation stays with the owner). |
+| GAP-W4-REVIEW-INBOX | 3. Phase 4 additions | **CLOSED** | Closed (4C-1). |
+| GAP-W4-CONTENT-HASH-SCOPE | 3. Phase 4 additions | **OPEN** | Open (decision). |
+| GAP-W4-DASH-DEV-ROLE | 3. Phase 4 additions | **CLOSED** | Closed (4C-1, SIMULATED-4C1 matrix). |
+| GAP-W4-SHELL-H1 | 3. Phase 4 additions | **OPEN** | Open. |
+| GAP-W4-AMEND-REREVIEW | 3. Phase 4 additions | **CLOSED** | Closed (DEC-88). Owner directive 22 confirmed the return to `Under_Technical_Review` is intended GxP behavi... |
+| GAP-W4-REVIEW-EMPTY-STATE | 3. Phase 4 additions | **OPEN** | Open. |
+| GAP-W5-PROD-BACKUP-RPO-RTO | 3. Phase 4 additions | **OPEN** | Open (pre-production gate). |
+| GAP-W5-SNAPSHOT-SCOPE | 3. Phase 4 additions | **OPEN** | Open. |
+| GAP-W5-LOGIN-FAILED-CAPTURE | 3. Phase 4 additions | **DEFERRED** | Open, deferred to pre-production (DEC-95 §1.4). No anon function and no widened `service_role`. Cover throu... |
+| GAP-W5-SESSION-END | 3. Phase 4 additions | **CLOSED** | Closed in 5B (DEC-95). Migration 0046 adds `wf_end_my_session` and `wf_end_user_session`. Route `POST /api/... |
+| GAP-W5-EXPORT-FILE | 3. Phase 4 additions | **PARTLY CLOSED** | Closed for the audit path in 5B (DEC-95). `POST /api/v1/wf5/audit/export` returns a STD-21 CSV with PROVISI... |
+| GAP-W5-IMPORT-COMMIT | 3. Phase 4 additions | **OPEN** | Dry run only in Wave 5 (DEC-95 §1.6). Regulated targets refused in the route (REGULATED_ENTITY_BLOCKED) and... |
+| GAP-W5-USER-WRITES | 3. Phase 4 additions | **OPEN** | Decided (DEC-95 §1.3): PG-ADM-USERS stays read-only in Wave 5. Create and deactivate need Supabase Auth Adm... |
+| GAP-W5-ROLE-REVOKE-DELETE | 3. Phase 4 additions | **OPEN** | Decided (DEC-95 §1.2): hard delete of a `role_permissions` row is approved as an explicit exception for thi... |
+| GAP-W5-OLD-TABLES-DELETE-GUARD | 3. Phase 4 additions | **OPEN** | Open. |
+| GAP-5C1-SESSION-NOT-RECORDED | 3. Phase 4 additions | **OPEN** | Open. Pre-production blocker (DEC-97, D-5C1-6), with GAP-W5-LOGIN-FAILED-CAPTURE, GAP-W5-USER-WRITES and GA... |
+| GAP-5C1-ROLE-NARROW | 3. Phase 4 additions | **OPEN** | Open. Gates kept narrow for Wave 5 (DEC-97, D-5C1-1..3). Revisit when the lab tests the screens. |
+| GAP-5C1-SESSION-FLAKE | 3. Phase 4 additions | **OPEN** | Open, observed once. |
+| GAP-5C1-USER-END-SESSION | 3. Phase 4 additions | **DEFERRED** | Open, deferred. |
+| GAP-5C2-DOC-UPLOAD | 3. Phase 4 additions | **OPEN** | Open. |
+| GAP-5C2-NEW-DOCUMENT | 3. Phase 4 additions | **OPEN** | Open. |
+| GAP-5C2-SELF-REVIEW | 3. Phase 4 additions | **CLOSED** | Closed. |
+| GAP-5C2-TRAINCO-DOCLIST | 3. Phase 4 additions | **CLOSED** | Closed. |
+| GAP-5C3-IMPORT-SAMPLES-DB | 3. Phase 4 additions | **OPEN** | **Closed in 6A** (`0048`, DEC-101). Live post-check: `samples` present in the check. DB test S6A-01 PASS. T... |
+| GAP-W6-DEC67-READS | 3. Phase 4 additions | **PARTLY CLOSED** | **Closed in 6A** (`0048` and `0050`, DEC-101). Screens repointed in `7ce11ac`. DB tests S6A-02, S6A-03, S6A... |
+| GAP-W6-EDITIONS-FK | 3. Phase 4 additions | **OPEN** | **Closed in 6A** (`0052`, live post-check `fk_target = regulatory_sources`). Tables were empty at apply time. |
+| GAP-5C3-LAB-DIRECTOR-M24 | 3. Phase 4 additions | **DEFERRED** | Open, deferred. Fail-closed gate kept (DEC-99 §2), matching the `0045` list functions. Waits for lab confir... |
+| GAP-5C3-DEPT-MANAGER-POSITIVE | 3. Phase 4 additions | **DEFERRED** | Open, low, deferred (DEC-99 §3). Accepted as a test gap. Demo data is not altered to force the case. |
+| GAP-W5-MANIFEST-STATUS | 3. Phase 4 additions | **OPEN** | Open (owner decision, DEC-99 §5). Manifest values are not changed by the close. Evidence: `tests/evidence/w... |
+| GAP-W5-0046-LOG | 3. Phase 4 additions | **OPEN** | Open (owner decision). |
+| GAP-5C2-USER-PICKER | 3. Phase 4 additions | **OPEN** | Open. |
+| GAP-5C2-MY-ASSIGNMENTS | 3. Phase 4 additions | **OPEN** | Open. |
+| GAP-5C2-WORKFLOW-WRITE | 3. Phase 4 additions | **OPEN** | Open. |
+| GAP-5C2-DOC-LABEL-SYNC | 3. Phase 4 additions | **OPEN** | Open. |
+| GAP-6C1-01 | 4. Station 6C-1 gaps | **PARTLY CLOSED** | Partly closed (6D-FIX, DEC-109): read guard fixed in 0060. Edit and disable still open. |
+| GAP-6C1-02 | 4. Station 6C-1 gaps | **CLOSED** | Closed (6D-FIX, DEC-109): AUTH_APPROVER can read editions (0060). |
+| GAP-6C1-03 | 4. Station 6C-1 gaps | **PARTLY CLOSED** | Partly closed (6D-FIX, DEC-109): reference list added on PG-REG-REFS (GET route). Link to specifications, p... |
+| GAP-6C1-04 | 4. Station 6C-1 gaps | **OPEN** | Open. |
+| GAP-6C1-05 | 4. Station 6C-1 gaps | **OPEN** | Open. |
+| GAP-6C1-06 | 4. Station 6C-1 gaps | **PARTLY CLOSED** | Closed for the answer text (6D-FIX, DEC-109): local deterministic answer (`DETERMINISTIC_LOCAL`), not saved... |
+| GAP-6C1-07 | 4. Station 6C-1 gaps | **PARTLY CLOSED** | Closed (6D-FIX, DEC-109): local deterministic search over visible sections on PG-AI-SEARCH (ACL applied). N... |
+| GAP-6C1-08 | 4. Station 6C-1 gaps | **OPEN** | Open. |
+| GAP-6C1-09 | 4. Station 6C-1 gaps | **OPEN** | Open. |
+| GAP-6C1-10 | 4. Station 6C-1 gaps | **OPEN** | Open. |
+| GAP-6C1-11 | 4. Station 6C-1 gaps | **DEFERRED** | DEFERRED (DEC-110): department-scoped insights after MVP. DEPT_MANAGER removed from the screen roles (pages... |
+| GAP-6C1-12 | 4. Station 6C-1 gaps | **OPEN** | Open. |
+| GAP-6C2-01 | 5. Station 6C-2 gaps | **OPEN** | Open. |
+| GAP-6C2-02 | 5. Station 6C-2 gaps | **OPEN** | Open. |
+| GAP-6C2-03 | 5. Station 6C-2 gaps | **CLOSED** | Closed (6D-FIX, DEC-109): all-devices list for SUPER_ADMIN, QA_OFFICER and AUDITOR (PG-OFF-STATUS). |
+| GAP-6C2-04 | 5. Station 6C-2 gaps | **OPEN** | Open. |
+| GAP-6C2-05 | 5. Station 6C-2 gaps | **OPEN** | Open. |
+| GAP-6C2-06 | 5. Station 6C-2 gaps | **CLOSED** | Closed (6D-FIX, DEC-109): RECORD_NOTE policy rule for RECEPTION_OFFICER (0060). |
+| GAP-6C2-07 | 5. Station 6C-2 gaps | **OPEN** | Open. |
+| GAP-6C2-08 | 5. Station 6C-2 gaps | **PARTLY CLOSED** | Partly closed (6D-FIX, DEC-109): IndexedDB cleared in this browser on sign-out. No server-side wipe. |
+| GAP-6C2-09 | 5. Station 6C-2 gaps | **OPEN** | Open. |
+| GAP-6C2-10 | 5. Station 6C-2 gaps | **OPEN** | Open. |
+| GAP-6C2-11 | 5. Station 6C-2 gaps | **CLOSED** | Closed (6D-FIX, DEC-109): save form hidden from SUPER_ADMIN; QA_OFFICER only, as the DB guard. |
+| GAP-6C2-12 | 5. Station 6C-2 gaps | **OPEN** | Open. |
+| GAP-6C2-13 | 5. Station 6C-2 gaps | **CLOSED** | Closed (6D-FIX, DEC-109): max_age labelled in seconds on PG-OFF-CACHE and PG-OFF-POLICY. |
+| GAP-6C2-14 | 5. Station 6C-2 gaps | **CLOSED** | Closed (6D-FIX, DEC-109): caller sees own refused attempts (0060). Browser check covers the page load only. |
+| GAP-6C3-01 | 6. Station 6C-3 gaps | **DEFERRED** | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-02 | 6. Station 6C-3 gaps | **DEFERRED** | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-03 | 6. Station 6C-3 gaps | **DEFERRED** | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-04 | 6. Station 6C-3 gaps | **DEFERRED** | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-05 | 6. Station 6C-3 gaps | **DEFERRED** | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-06 | 6. Station 6C-3 gaps | **DEFERRED** | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-07 | 6. Station 6C-3 gaps | **DEFERRED** | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-08 | 6. Station 6C-3 gaps | **DEFERRED** | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-09 | 6. Station 6C-3 gaps | **DEFERRED** | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-10 | 6. Station 6C-3 gaps | **DEFERRED** | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-11 | 6. Station 6C-3 gaps | **DEFERRED** | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-12 | 6. Station 6C-3 gaps | **DEFERRED** | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-13 | 6. Station 6C-3 gaps | **DEFERRED** | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+| GAP-6C3-14 | 6. Station 6C-3 gaps | **OPEN** | Open. |
+| GAP-6C3-15 | 6. Station 6C-3 gaps | **CLOSED** | Closed (6D-FIX, DEC-109): QA_OFFICER, AUTH_APPROVER and LAB_DIRECTOR can approve URS, FS and DS (0060). Sel... |
+| GAP-6C3-16 | 6. Station 6C-3 gaps | **CLOSED** | Closed (6D-FIX, DEC-109): deviation list for ANALYST, TECH_REVIEWER and AUTH_APPROVER (0060). |
+| GAP-6C3-17 | 6. Station 6C-3 gaps | **CLOSED** | Closed (6D-FIX, DEC-109): files list for LAB_DIRECTOR via `/api/v1/wf6/validation/files` (0060). |
+| GAP-6C3-PROTOCOL-DOCTYPE | 6. Station 6C-3 gaps | **DEFERRED** | DEFERRED (6D-FIX, DEC-109): outside the 6D-FIX scope. Not built in this station. |
+
+**Counts:** CLOSED 32, DEFERRED 25, NOT STATED 2, OPEN 76, PARTLY CLOSED 14. Total 149.

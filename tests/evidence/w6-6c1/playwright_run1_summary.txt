@@ -1,0 +1,7 @@
+Run 1 of the 6C-1 browser spec (playwright.w6c1.config.ts), console list output, transcribed:
+  role matrix ar/en for admin, analyst, qa, reception, dept, trainco, instoff, inventory, tech, approver, labdir, auditor: 12 of 12 PASS
+  AUDITOR write probes return 403: PASS
+  blocked AI action is refused with a clear message and logged (QA): PASS
+  advisory chat session: start, ask, rate, close (QA): FAIL (test bug: locator "Useful" matched "Not useful"; the app reached that step)
+  Result: 14 passed, 1 failed. Run 2 (chat test only, after the locator fix): PASS, see playwright_run2_chat.log.
+  The JSON reporter did not write a file in this Playwright version; the matrix rows are in matrix-<persona>.json.

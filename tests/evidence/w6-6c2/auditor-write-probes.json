@@ -1,0 +1,41 @@
+{
+  "gate_check_panel_count": 0,
+  "retry_panel_count": 0,
+  "probes": [
+    {
+      "route": "POST /offline/queue",
+      "status": 403,
+      "code": "DEVICE_NOT_OWNED"
+    },
+    {
+      "route": "POST /offline/devices",
+      "status": 403,
+      "code": "FORBIDDEN_ROLE"
+    },
+    {
+      "route": "POST /offline/policies",
+      "status": 403,
+      "code": "FORBIDDEN_ROLE"
+    },
+    {
+      "route": "POST /offline/conflicts/{id}/propose (open conflict)",
+      "status": 403,
+      "code": "NOT_OWNER"
+    },
+    {
+      "route": "POST /offline/conflicts/{id}/decision (open conflict)",
+      "status": 403,
+      "code": "FORBIDDEN_ROLE"
+    },
+    {
+      "route": "POST /offline/queue/{id}/retry (FAILED item)",
+      "status": 403,
+      "code": "NOT_OWNER"
+    },
+    {
+      "route": "POST /offline/devices/{id}/revoke",
+      "status": 403,
+      "code": "FORBIDDEN_ROLE"
+    }
+  ]
+}

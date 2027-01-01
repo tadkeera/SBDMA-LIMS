@@ -12,7 +12,7 @@ export default async function WorkloadPage() {
   const supa = await createSupabaseServerClient();
   const [cap, res, bn] = await Promise.all([
     supa.from("analyst_capacity_snapshots").select("analyst_id, available_minutes, assigned_minutes, captured_at").order("captured_at", { ascending: false }).limit(200),
-    supa.from("resource_status_snapshots").select("resource_type, resource_id, status, utilization_pct, captured_at").order("captured_at", { ascending: false }).limit(200),
+    supa.rpc("wf_list_resource_status_snapshots", { p_limit: 200 }), // DEC-67: read via EXECUTE-only function (0048)
     supa.from("bottleneck_observations").select("workflow_id, queue_age, queue_size, observed_at").order("observed_at", { ascending: false }).limit(100),
   ]);
   const err = cap.error || res.error || bn.error;

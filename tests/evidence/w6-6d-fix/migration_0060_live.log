@@ -1,0 +1,3 @@
+# migration 0060 LIVE APPLY (full file incl. post-check)
+HTTP 201
+[{"reception_rule_rows":1}]

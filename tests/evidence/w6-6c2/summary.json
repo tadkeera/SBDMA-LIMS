@@ -1,0 +1,7 @@
+{
+  "matrix_rows": 192,
+  "matrix_pass": 192,
+  "rest_v1_requests": 0,
+  "http_5xx": 0,
+  "api_refused_on_allowed_pages": []
+}

@@ -1,0 +1,779 @@
+[
+  {
+    "at": "AT-01",
+    "id": "API-AT01-a",
+    "status": "PASS",
+    "desc": "synthetic sample visible to SUPER_ADMIN, hidden from anon",
+    "detail": "admin=200/1 anon=401"
+  },
+  {
+    "at": "AT-13",
+    "id": "API-anon-test_results",
+    "status": "PASS",
+    "desc": "anon read of test_results is refused or empty",
+    "detail": "status=401"
+  },
+  {
+    "at": "AT-13",
+    "id": "API-anon-custody_events",
+    "status": "PASS",
+    "desc": "anon read of custody_events is refused or empty",
+    "detail": "status=401"
+  },
+  {
+    "at": "AT-13",
+    "id": "API-anon-audit_events",
+    "status": "PASS",
+    "desc": "anon read of audit_events is refused or empty",
+    "detail": "status=401"
+  },
+  {
+    "at": "AT-13",
+    "id": "API-anon-system_settings",
+    "status": "PASS",
+    "desc": "anon read of system_settings is refused or empty",
+    "detail": "status=401"
+  },
+  {
+    "at": "AT-13",
+    "id": "API-analyst-system_settings",
+    "status": "PASS",
+    "desc": "ANALYST cannot read system_settings",
+    "detail": "status=403"
+  },
+  {
+    "at": "AT-33",
+    "id": "API-analyst-audit_events",
+    "status": "PASS",
+    "desc": "ANALYST cannot read audit_events (rows returned must be 0)",
+    "detail": "status=200 rows=0"
+  },
+  {
+    "at": "AT-33",
+    "id": "API-analyst-write-system_settings",
+    "status": "PASS",
+    "desc": "ANALYST write to system_settings refused (filter matches no rows)",
+    "detail": "status=403"
+  },
+  {
+    "at": "AT-31",
+    "id": "API-qa-write-custody_events",
+    "status": "PASS",
+    "desc": "QA write to custody_events matches nothing and is refused or empty (append-only also covered by DB check)",
+    "detail": "status=403"
+  },
+  {
+    "at": "AT-13",
+    "id": "W1-anon-write",
+    "status": "PASS",
+    "desc": "anonymous POST /requests refused (401)",
+    "detail": "status=401"
+  },
+  {
+    "at": "AT-13",
+    "id": "W1-anon-read",
+    "status": "PASS",
+    "desc": "anonymous GET sample refused (401)",
+    "detail": "status=401"
+  },
+  {
+    "at": "AT-33",
+    "id": "W1-analyst-receive",
+    "status": "PASS",
+    "desc": "ANALYST refused receiving (403 FORBIDDEN_ROLE)",
+    "detail": "status=403 code=FORBIDDEN_ROLE"
+  },
+  {
+    "at": "AT-33",
+    "id": "W1-analyst-accession",
+    "status": "PASS",
+    "desc": "ANALYST refused accession (403 FORBIDDEN_ROLE)",
+    "detail": "status=403 code=FORBIDDEN_ROLE"
+  },
+  {
+    "at": "AT-33",
+    "id": "W1-analyst-evidence",
+    "status": "PASS",
+    "desc": "ANALYST refused evidence upload (403)",
+    "detail": "status=403 code=FORBIDDEN"
+  },
+  {
+    "at": "AT-02",
+    "id": "W1-validate-receive",
+    "status": "PASS",
+    "desc": "receive with empty body refused (422 VALIDATION)",
+    "detail": "status=422"
+  },
+  {
+    "at": "AT-02",
+    "id": "W1-bad-uuid",
+    "status": "PASS",
+    "desc": "non-UUID sample id refused (422)",
+    "detail": "status=422"
+  },
+  {
+    "at": "AT-02",
+    "id": "W1-bad-json",
+    "status": "PASS",
+    "desc": "malformed JSON refused (400 BAD_JSON)",
+    "detail": "status=400"
+  },
+  {
+    "at": "AT-02",
+    "id": "W1-enum",
+    "status": "PASS",
+    "desc": "status outside the allowed list refused (422)",
+    "detail": "status=422"
+  },
+  {
+    "at": "AT-02",
+    "id": "W1-version",
+    "status": "PASS",
+    "desc": "stale expected_version refused (409 VERSION_CONFLICT)",
+    "detail": "status=409 code=VERSION_CONFLICT"
+  },
+  {
+    "at": "AT-33",
+    "id": "W1-blind-analyst",
+    "status": "PASS",
+    "desc": "analyst sample read: requester fields removed (BR-15)",
+    "detail": "status=200 keys=id,sample_no,status,version,type,product_id,batch_id,request_id,request_no"
+  },
+  {
+    "at": "AT-33",
+    "id": "W1-blind-admin",
+    "status": "PASS",
+    "desc": "admin sample read: requester_id key present",
+    "detail": "status=200"
+  },
+  {
+    "at": "AT-33",
+    "id": "W1-corr",
+    "status": "PASS",
+    "desc": "client correlation id echoed in header and body",
+    "detail": "header=9b1f2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d"
+  },
+  {
+    "at": "AT-33",
+    "id": "W2-scope-pos",
+    "status": "PASS",
+    "desc": "DEC-68 positive: ANALYST reads the sample assigned to them (200)",
+    "detail": "status=200"
+  },
+  {
+    "at": "AT-33",
+    "id": "W2-scope-neg",
+    "status": "PASS",
+    "desc": "DEC-68 negative: ANALYST is blocked from an unassigned sample (404)",
+    "detail": "status=404"
+  },
+  {
+    "at": "AT-33",
+    "id": "W2-br15-manuf-analyst",
+    "status": "PASS",
+    "desc": "ANALYST refused the manufacturer list (403 FORBIDDEN_ROLE)",
+    "detail": "status=403 code=FORBIDDEN_ROLE"
+  },
+  {
+    "at": "AT-33",
+    "id": "W2-br15-products-analyst",
+    "status": "PASS",
+    "desc": "BR-15: ANALYST product rows carry no manufacturer_id",
+    "detail": "status=200 rows=1"
+  },
+  {
+    "at": "AT-33",
+    "id": "W2-evidence-analyst",
+    "status": "PASS",
+    "desc": "ANALYST refused SOP upload (403 FORBIDDEN_ROLE, no upload)",
+    "detail": "status=403 code=FORBIDDEN_ROLE"
+  },
+  {
+    "at": "AT-03",
+    "id": "W2-assign-analyst",
+    "status": "PASS",
+    "desc": "ANALYST refused to assign a test (403)",
+    "detail": "status=403 code=FORBIDDEN"
+  },
+  {
+    "at": "AT-13",
+    "id": "W2-anon-assign",
+    "status": "PASS",
+    "desc": "anonymous assignment refused (401)",
+    "detail": "status=401"
+  },
+  {
+    "at": "AT-13",
+    "id": "W2-anon-evidence",
+    "status": "PASS",
+    "desc": "anonymous evidence upload refused (401)",
+    "detail": "status=401"
+  },
+  {
+    "at": "AT-02",
+    "id": "W2-validate-assign",
+    "status": "PASS",
+    "desc": "assignment with an empty body refused (422 VALIDATION)",
+    "detail": "status=422"
+  },
+  {
+    "at": "AT-02",
+    "id": "W2-validate-run",
+    "status": "PASS",
+    "desc": "start-run with a non-UUID instrument refused (422)",
+    "detail": "status=422"
+  },
+  {
+    "at": "AT-02",
+    "id": "W2-validate-dept",
+    "status": "PASS",
+    "desc": "department update without a reason refused (422)",
+    "detail": "status=422"
+  },
+  {
+    "at": "AT-02",
+    "id": "W2-dept-version",
+    "status": "PASS",
+    "desc": "stale department version refused (409 VERSION_CONFLICT)",
+    "detail": "status=409 code=VERSION_CONFLICT"
+  },
+  {
+    "at": "AT-03",
+    "id": "W2-spec-read",
+    "status": "PASS",
+    "desc": "specification versions: SIM-W2-v1 approved, SIM-W2-v2-DRAFT not approved",
+    "detail": "status=200 n=8"
+  },
+  {
+    "at": "AT-03",
+    "id": "W2-method-read",
+    "status": "PASS",
+    "desc": "method versions: SIM-W2-v1 Effective and a Draft version present",
+    "detail": "status=200 n=2"
+  },
+  {
+    "at": "AT-03",
+    "id": "W2-dept-read",
+    "status": "PASS",
+    "desc": "department directory readable by DEPT_MANAGER (200)",
+    "detail": "status=200"
+  },
+  {
+    "at": "AT-03",
+    "id": "W2-dosage-read",
+    "status": "PASS",
+    "desc": "pharmaceutical forms readable by DEPT_MANAGER (200)",
+    "detail": "status=200"
+  },
+  {
+    "at": "AT-03",
+    "id": "W2-test-read",
+    "status": "PASS",
+    "desc": "test catalogue readable by DEPT_MANAGER (DEMO-TST-TEXT listed)",
+    "detail": "status=200 n=4"
+  },
+  {
+    "at": "AT-04",
+    "id": "W2-inst-read",
+    "status": "PASS",
+    "desc": "instruments: SIM-W2-OK-01 Active, SIM-W2-EXP-01 Calibration_Expired",
+    "detail": "status=200 ok=Active exp=Calibration_Expired"
+  },
+  {
+    "at": "AT-04",
+    "id": "W2-cal-validate",
+    "status": "PASS",
+    "desc": "calibration without a certificate refused (422 VALIDATION)",
+    "detail": "status=422"
+  },
+  {
+    "at": "AT-33",
+    "id": "W2-corr",
+    "status": "PASS",
+    "desc": "correlation id echoed on a Wave 2 refusal",
+    "detail": "header=7c1e2d3f-4a5b-4c6d-8e7f-9a0b1c2d3e4f"
+  },
+  {
+    "at": "AT-03",
+    "id": "W2-G-spec-draft",
+    "status": "PASS",
+    "desc": "OQ-W2-20270101-1749 assign with a Draft spec refused (422 SPEC_VERSION_NOT_APPROVED)",
+    "detail": "status=422 code=SPEC_VERSION_NOT_APPROVED"
+  },
+  {
+    "at": "AT-03",
+    "id": "W2-G-dup",
+    "status": "PASS",
+    "desc": "OQ-W2-20270101-1749 assign of an already-assigned test refused (409 ALREADY_ASSIGNED)",
+    "detail": "status=409 code=ALREADY_ASSIGNED"
+  },
+  {
+    "at": "AT-04",
+    "id": "W2-G-cal-expired",
+    "status": "PASS",
+    "desc": "OQ-W2-20270101-1749 start run on expired instrument refused (422 CALIBRATION_EXPIRED)",
+    "detail": "status=422 code=CALIBRATION_EXPIRED"
+  },
+  {
+    "at": "AT-04",
+    "id": "W2-G-run-ok",
+    "status": "PASS",
+    "desc": "OQ-W2-20270101-1749 start run on valid instrument allowed (201)",
+    "detail": "status=201 run=d799b7f2-5974-4a89-8505-48ec1ba266df code=null"
+  },
+  {
+    "at": "AT-05",
+    "id": "W2-G-self-assess",
+    "status": "PASS",
+    "desc": "OQ-W2-20270101-1749 self-assessment refused (403 SELF_ASSESSMENT)",
+    "detail": "status=403 code=SELF_ASSESSMENT"
+  },
+  {
+    "at": "AT-05",
+    "id": "W2-G-self-auth",
+    "status": "PASS",
+    "desc": "OQ-W2-20270101-1749 self method-authorization refused (403 SELF_AUTHORIZATION)",
+    "detail": "status=403 code=SELF_AUTHORIZATION"
+  },
+  {
+    "at": "AT-05",
+    "id": "W2-G-self-inst",
+    "status": "PASS",
+    "desc": "OQ-W2-20270101-1749 self instrument-authorization refused (403 SELF_AUTHORIZATION)",
+    "detail": "status=403 code=SELF_AUTHORIZATION"
+  },
+  {
+    "at": "AT-03",
+    "id": "W2-G-dept-scope",
+    "status": "PASS",
+    "desc": "OQ-W2-20270101-1749 DEPT_MANAGER scoped to DEMO-MICRO refused on DEMO-QC (403 DEPT_SCOPE_MISMATCH)",
+    "detail": "status=403 code=DEPT_SCOPE_MISMATCH"
+  },
+  {
+    "at": "AT-33",
+    "id": "W2-G-evidence-cal",
+    "status": "PASS",
+    "desc": "OQ-W2-20270101-1749 INSTRUMENT_OFFICER uploads a calibration certificate (201)",
+    "detail": "status=201 code=null doc=e7796623-bded-4b0f-a246-682113ec401b"
+  },
+  {
+    "at": "AT-33",
+    "id": "W2-G-evidence-io-tr",
+    "status": "PASS",
+    "desc": "OQ-W2-20270101-1749 INSTRUMENT_OFFICER refused for a training record (403)",
+    "detail": "status=403 code=FORBIDDEN_ROLE"
+  },
+  {
+    "at": "AT-33",
+    "id": "W2-G-evidence-tr",
+    "status": "PASS",
+    "desc": "OQ-W2-20270101-1749 TRAINING_COORDINATOR uploads a training record (201)",
+    "detail": "status=201 code=null doc=1fc3e923-6909-4adc-b3ae-2d5a6c44b76d"
+  },
+  {
+    "at": "AT-20",
+    "id": "API-AI_SERVICE",
+    "status": "SKIPPED",
+    "desc": "role AI_SERVICE has no Demo test account",
+    "detail": "NO_TEST_ACCOUNT"
+  },
+  {
+    "at": "AT-09",
+    "id": "API-TECH_REVIEWER / AUTHORIZED_APPROVER",
+    "status": "SKIPPED",
+    "desc": "role TECH_REVIEWER / AUTHORIZED_APPROVER has no Demo test account",
+    "detail": "NO_TEST_ACCOUNT"
+  },
+  {
+    "at": "AT-34",
+    "id": "API-IT_INFRA_LEAD",
+    "status": "SKIPPED",
+    "desc": "role IT_INFRA_LEAD has no Demo test account",
+    "detail": "NO_TEST_ACCOUNT"
+  },
+  {
+    "at": "AT-11",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-12",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-15",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-16",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-17",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-18",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-19",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-21",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-22",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-23",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-25",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-26",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-27",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-28",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-29",
+    "id": "API-surface",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: no write or read API surface for this requirement in the Demo (DEC-37)",
+    "detail": ""
+  },
+  {
+    "at": "AT-14",
+    "id": "API-restore",
+    "status": "SKIPPED",
+    "desc": "DEFERRED: restore test is tied to the backup work (DEC-55)",
+    "detail": ""
+  },
+  {
+    "at": "AT-24",
+    "id": "API-sync",
+    "status": "SKIPPED",
+    "desc": "NOT_IN_DEMO: offline sync endpoints not built (DB idempotency is checked in oq_db_checks)",
+    "detail": ""
+  },
+  {
+    "at": "AT-33",
+    "id": "W2C2-analyst-requesters",
+    "status": "PASS",
+    "desc": "ANALYST refused /api/v1/requesters (403 FORBIDDEN_ROLE)",
+    "detail": "status=403 code=FORBIDDEN_ROLE"
+  },
+  {
+    "at": "AT-33",
+    "id": "W2C2-analyst-batches",
+    "status": "PASS",
+    "desc": "ANALYST refused /api/v1/batches (403 FORBIDDEN_ROLE)",
+    "detail": "status=403 code=FORBIDDEN_ROLE"
+  },
+  {
+    "at": "AT-33",
+    "id": "W2C2-analyst-matrix-links",
+    "status": "PASS",
+    "desc": "ANALYST refused /api/v1/matrix-links (403 FORBIDDEN_ROLE)",
+    "detail": "status=403 code=FORBIDDEN_ROLE"
+  },
+  {
+    "at": "AT-33",
+    "id": "W2C2-analyst-requester-patch",
+    "status": "PASS",
+    "desc": "ANALYST refused to disable a requester (403, no soft-disable by analyst)",
+    "detail": "status=403 code=FORBIDDEN_ROLE"
+  },
+  {
+    "at": "AT-33",
+    "id": "W2C2-anon-requesters",
+    "status": "PASS",
+    "desc": "anonymous requester list refused (401)",
+    "detail": "status=401"
+  },
+  {
+    "at": "AT-16",
+    "id": "W2C2-qa-matrix-read",
+    "status": "PASS",
+    "desc": "QA_OFFICER reads the product-test matrix (200, list)",
+    "detail": "status=200"
+  },
+  {
+    "at": "AT-33",
+    "id": "W2C2-qa-batches-read",
+    "status": "PASS",
+    "desc": "QA_OFFICER reads batches (200, list)",
+    "detail": "status=200"
+  },
+  {
+    "at": "AT-02",
+    "id": "W2C2-requester-validate",
+    "status": "PASS",
+    "desc": "requester PATCH without expected_version refused (422 VALIDATION, no write)",
+    "detail": "status=422 code=VALIDATION"
+  },
+  {
+    "at": "AT-33",
+    "id": "W3-anon-wf3/specifications",
+    "status": "PASS",
+    "desc": "anonymous write refused (401), no write",
+    "detail": "status=401"
+  },
+  {
+    "at": "AT-33",
+    "id": "W3-anon-wf3/spec-versions/:id/approve",
+    "status": "PASS",
+    "desc": "anonymous write refused (401), no write",
+    "detail": "status=401"
+  },
+  {
+    "at": "AT-33",
+    "id": "W3-anon-wf3/oos/:id/advance",
+    "status": "PASS",
+    "desc": "anonymous write refused (401), no write",
+    "detail": "status=401"
+  },
+  {
+    "at": "AT-33",
+    "id": "W3-anon-wf3/results",
+    "status": "PASS",
+    "desc": "anonymous write refused (401), no write",
+    "detail": "status=401"
+  },
+  {
+    "at": "AT-33",
+    "id": "W3-anon-wf3/runs/:id/retest-approval",
+    "status": "PASS",
+    "desc": "anonymous write refused (401), no write",
+    "detail": "status=401"
+  },
+  {
+    "at": "AT-33",
+    "id": "W3-anon-wf3/reagent-lots",
+    "status": "PASS",
+    "desc": "anonymous write refused (401), no write",
+    "detail": "status=401"
+  },
+  {
+    "at": "AT-33",
+    "id": "W3-anon-wf3/lots/reagent/:id/movements",
+    "status": "PASS",
+    "desc": "anonymous write refused (401), no write",
+    "detail": "status=401"
+  },
+  {
+    "at": "AT-33",
+    "id": "W3-anon-wf3/stability/protocols",
+    "status": "PASS",
+    "desc": "anonymous write refused (401), no write",
+    "detail": "status=401"
+  },
+  {
+    "at": "AT-33",
+    "id": "W3-anon-wf3/stability/studies",
+    "status": "PASS",
+    "desc": "anonymous write refused (401), no write",
+    "detail": "status=401"
+  },
+  {
+    "at": "AT-02",
+    "id": "W3-strict-wf3-specifications",
+    "status": "PASS",
+    "desc": "unknown field refused (422 VALIDATION, strict schema, no write)",
+    "detail": "status=422 code=VALIDATION"
+  },
+  {
+    "at": "AT-02",
+    "id": "W3-strict-wf3-spec-versions-00000000-0000-4000-8000-000000000000-approve",
+    "status": "PASS",
+    "desc": "unknown field refused (422 VALIDATION, strict schema, no write)",
+    "detail": "status=422 code=VALIDATION"
+  },
+  {
+    "at": "AT-02",
+    "id": "W3-strict-wf3-oos-00000000-0000-4000-8000-000000000000-advance",
+    "status": "PASS",
+    "desc": "unknown field refused (422 VALIDATION, strict schema, no write)",
+    "detail": "status=422 code=VALIDATION"
+  },
+  {
+    "at": "AT-02",
+    "id": "W3-strict-wf3-results",
+    "status": "PASS",
+    "desc": "unknown field refused (422 VALIDATION, strict schema, no write)",
+    "detail": "status=422 code=VALIDATION"
+  },
+  {
+    "at": "AT-02",
+    "id": "W3-uuid-path",
+    "status": "PASS",
+    "desc": "non-UUID path id refused (422 VALIDATION)",
+    "detail": "status=422"
+  },
+  {
+    "at": "AT-08",
+    "id": "W3-lot-kind",
+    "status": "PASS",
+    "desc": "unknown lot kind refused (422 KIND_INVALID)",
+    "detail": "status=422"
+  },
+  {
+    "at": "AT-08",
+    "id": "W3-lot-status-vocab",
+    "status": "PASS",
+    "desc": "lot status outside Released/On_Hold/Quarantine refused (422)",
+    "detail": "status=422"
+  },
+  {
+    "at": "AT-08",
+    "id": "W3-lot-qty-negative",
+    "status": "PASS",
+    "desc": "negative movement quantity refused (422, append-only ledger never receives it)",
+    "detail": "status=422"
+  },
+  {
+    "at": "AT-07",
+    "id": "W3-oos-analyst-read",
+    "status": "PASS",
+    "desc": "ANALYST reads OOS list within scope (200, list)",
+    "detail": "status=200"
+  },
+  {
+    "at": "AT-07",
+    "id": "W3-oos-anon",
+    "status": "PASS",
+    "desc": "anonymous OOS read refused (401)",
+    "detail": "status=401"
+  },
+  {
+    "at": "AT-07",
+    "id": "W3-G-approve-spec-analyst",
+    "status": "PASS",
+    "desc": "ANALYST cannot approve a spec version (refused, not 2xx)",
+    "detail": "status=403 code=FORBIDDEN_ROLE"
+  },
+  {
+    "at": "AT-07",
+    "id": "W3-G-oos-advance-analyst",
+    "status": "PASS",
+    "desc": "ANALYST cannot advance an OOS case (refused, not 2xx)",
+    "detail": "status=403 code=FORBIDDEN_ROLE"
+  },
+  {
+    "at": "AT-08",
+    "id": "W3-G-retest-approve-analyst",
+    "status": "PASS",
+    "desc": "ANALYST cannot approve a retest (refused, not 2xx)",
+    "detail": "status=403 code=FORBIDDEN_ROLE"
+  },
+  {
+    "at": "AT-06",
+    "id": "W3-G-result-missing-run",
+    "status": "PASS",
+    "desc": "result on a missing run refused (not 2xx, no write)",
+    "detail": "status=404 code=NOT_FOUND"
+  },
+  {
+    "at": "AT-08",
+    "id": "W3-G-lot-movement-missing",
+    "status": "PASS",
+    "desc": "QA_OFFICER: ledger movement on a missing lot refused (404 or 422, no write)",
+    "detail": "status=404 code=NOT_FOUND"
+  },
+  {
+    "at": "AT-08",
+    "id": "W3-G-lot-status-analyst",
+    "status": "PASS",
+    "desc": "ANALYST cannot change lot release status (refused, not 2xx)",
+    "detail": "status=403 code=FORBIDDEN_ROLE"
+  },
+  {
+    "at": "AT-08",
+    "id": "W3-G-protocol-analyst",
+    "status": "PASS",
+    "desc": "ANALYST cannot create a stability protocol (refused, not 2xx)",
+    "detail": "status=422 code=VALIDATION"
+  },
+  {
+    "at": "AT-08",
+    "id": "W3-G-chamber-analyst",
+    "status": "PASS",
+    "desc": "ANALYST cannot change a stability chamber status (refused, not 2xx)",
+    "detail": "status=403 code=FORBIDDEN_ROLE"
+  },
+  {
+    "at": "AT-08",
+    "id": "W3-G-pull-missing",
+    "status": "PASS",
+    "desc": "pulling a missing timepoint refused (not 2xx)",
+    "detail": "status=403 code=FORBIDDEN_ROLE"
+  },
+  {
+    "at": "AT-07",
+    "id": "W3-scope",
+    "status": "PARTIAL",
+    "desc": "OOS full cycle built in Wave 3; approval block and CoA issuance (M11/M12) are Wave 4",
+    "detail": ""
+  },
+  {
+    "at": "AT-03",
+    "id": "W3-scope",
+    "status": "PARTIAL",
+    "desc": "AT-03/04/05 stay PARTIAL: M10 screens exist (3C-3) but browser proof is incomplete, see docs/WAVE3_3C3_REPORT.md",
+    "detail": ""
+  }
+]

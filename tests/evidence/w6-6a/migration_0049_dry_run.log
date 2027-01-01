@@ -1,0 +1,3 @@
+HTTP 201
+[{"post_check":{"ai_rls":true,"ai_triggers":3,"sod_triggers":2,"gate_exec_anon":false,"gate_exec_auth":true,"ai_direct_grants":0,"offline_setting_present":1,"existing_change_self_approved":0}}]
+EXIT=0

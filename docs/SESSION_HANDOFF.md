@@ -1,3 +1,97 @@
+## Wave 6 · CLOSED · software promotion to `main` (release `v1.0-RC`) · DEC-111 · owner instruction in the session
+
+- **Decision:** DEC-111 in `docs/PROJECT_DECISIONS.md`. Wave 6 close (`docs/WAVE6_CLOSE_REPORT.md`, `64b7016`) approved. `staging/wave-6` is merged into `origin/main` by a non-forced merge commit. No code, no migration, `Ignored Build Step` unchanged.
+- **Still open:** `QA_SignOff` empty (DEC-49). AT-14, AT-34 and independent acceptance PARTIAL until human QA. OQ gated not re-run on 6D-CLOSE.
+- **Secrets:** the token file stays mode 600 and unprinted. The owner rotates and deletes it.
+- **Production:** the `main` SHA and its Vercel production deployment are recorded in the chat reply after READY, not in this file, to avoid a further commit.
+
+---
+
+## Wave 6 · 6D-CLOSE · Wave 6 closed on `staging/wave-6` · DEC-110 · owner file (41)
+
+- **Report:** `docs/WAVE6_CLOSE_REPORT.md`. **Stop point:** Wave 6 closed on the branch and the report shared. **`main` promotion NOT started** (DEC-110; waits for owner approval).
+- **Change:** GAP-6C1-11 closed fail-closed. DEPT_MANAGER removed from `/ai/insights` roles (`web/lib/w1/pages.ts`, `web/lib/nav.ts`, 6C-1 spec). DB guard already refused this role. No new feature. Gap register section 7 added (149 rows: OPEN 76, CLOSED 32, DEFERRED 25, PARTLY CLOSED 14, NOT STATED 2).
+- **Gates (final tree):** `tsc` 0; `next build` 0; smoke **33/33** (`T-APP-09` changed to exact-number lookup, disclosed in the report); `/ai/insights` role check **8/8**; OQ API ungated 69 PASS / 0 FAIL; `run_db_suites.py` 0 FAIL. OQ gated not re-run (it writes SIMULATED rows; six `SIMULATED-6DFIX-` rows kept).
+- **Manifest:** 173 / 173 IMPLEMENTED.
+- **Constraints kept:** no migration `0061`; `0001–0060` frozen; `origin/main` stays `51d5a5b`; `Ignored Build Step` unchanged; `QA_SignOff` empty (DEC-49); AT-14, AT-34 and independent acceptance PARTIAL; token file mode 600, not printed; only `staging/wave-6` pushed.
+- **Pushed SHA and Vercel state:** the commit that adds this section is the 6D-CLOSE commit on `origin/staging/wave-6` (see `git log -1`). Its Vercel state is recorded in the chat reply, not here, to avoid a second commit.
+- **6C-3 report:** unedited. Reference `5905065`, Vercel `dpl_6EPqwvZ4jDXxqtJMKzozUJdqGoMW`.
+
+---
+
+## Wave 6 · 6C-1 BUILT (M17, M18, M19: 12 screens) · DEC-106 · owner file (38)
+
+- **Report:** `docs/WAVE6_6C1_REPORT.md`. **Stop point:** 6C-1 built and tested; report shared. **6C-2 (M20) and 6C-3 (M21) not started.**
+- **Screens:** PG-REG-SOURCES, PG-REG-EDITIONS, PG-REG-REFS, PG-REG-LICENSE, PG-RES-USAGE, PG-AI-CHAT, PG-AI-SEARCH, PG-AI-SOURCES, PG-AI-PDF, PG-AI-OOS, PG-AI-INSIGHTS, PG-AI-FEEDBACK. Registry `web/lib/w1/pages.ts` and `web/lib/nav.ts`. Manifest **152 IMPLEMENTED / 21 SPECIFIED**, tagged `SIMULATED-6C1`.
+- **Gates:** `tsc` 0; `next build` 0; smoke **33/33**; browser role matrix **288/288** (12 personas × 12 screens × ar/en), 0 `/rest/v1/` calls, 0 HTTP 5xx, AUDITOR writes **403** (3 probes); blocked AI action refused and visible in PG-AI-FEEDBACK; advisory chat flow PASS; `run_db_suites.py` **0 FAIL**; OQ API ungated 69 PASS / 0 FAIL, gated 89 PASS / 0 FAIL (both with `--out` into `tests/evidence/w6-6c1/`); `0049` reconcile PASS; secret scan 0 hits (512 files).
+- **Smoke `T-APP-13`** retargeted from `PG-REG-SOURCES` to `PG-VAL-PROJECT` (disclosed).
+- **Corrections:** DEC-105 endpoint count is **66 handlers in 49 route files** (not 65). Stale `web/app/api/v1/ai/output-requests/route.ts` (outside wf6) removed. 6B verifier and its log (post-`3fb3b16` changes) committed here.
+- **API gaps:** GAP-6C1-01..12 in `docs/REQUIREMENTS_GAP_REGISTER.md` §4. Key ones: no answer text from `wf6_ai_ask` (-06), PDF is JSON only (-09), no references list (-03), no search route (-07). Three API refusals narrower than the CSV (-01, -02, -11).
+- **Not open:** `dpl_Apad7XERszqtoqqkhdxBmt4EBuET` is closed (DEC-93, DEC-101).
+- **Open:** AT-14 and AT-34 PARTIAL until QA runs OQ/PQ (DEC-49). `QA_SignOff` empty. `origin/main` at `51d5a5b`. Token file kept at mode 600 until project end (directive 38).
+- **Pushed SHA and Vercel state:** `6fd55e6` (full `6fd55e60df15a147608d0d6a77e262124a07114d`) on `origin/staging/wave-6`. Vercel `dpl_BrAFRJ77FyXuQmqp8ttRz28d77Ar` **READY** (project `sbdma-lims`). `origin/main` stays `51d5a5b`. Sandbox `website-9bcdcb01` not checked (no tool reaches it).
+
+---
+
+## Wave 6 · 6B CLOSED (API layer M17–M21) · DEC-105 · owner file (37)
+
+- **Report:** `docs/WAVE6_6B_REPORT.md`. **Stop point:** 6B closed on the API scope (6C-1 since built, see top section).
+- **Migrations live:** `0057_wave6_6b_read_functions` (read functions, dry run HTTP 201), `0058_wave6_6b_auditor_readonly_m20` (AUDITOR read-only guard on the 4 M20 write targets, dry run HTTP 201). Found by the HTTP test 6B-B6.
+- **Gates:** HTTP 54/54; full DB suite exit 0, 0 FAIL; route-to-catalog 65/65, 0 problems; smoke 33/33; OQ ungated 69 PASS, 0 FAIL; `tsc` and `next build` exit 0; secret scan 0 hits.
+- **Decisions:** P0002 → 422 (no 404; owner rule). `owner_id` nullable. S6A-47 function baseline 35 → 36 (`wf6_ai_list_models` from 0057), documented.
+- **Open:** DEC-104 conflict (owner memo asked DEC-104 for batch-1 deviations and the dpl closure; the existing DEC-104 is batch 2). AT-14/AT-34 PARTIAL until QA runs OQ/PQ. Token file: keep at mode 600 until project end; delete and revoke together at final closure (directive 38).
+
+---
+
+## Wave 6 · 6A BATCH 2 APPLIED (M21 + close) · 6A closed on DB scope, AT-14/AT-34 PARTIAL · DEC-104 · owner file (36)
+
+- **Live migration:** `0056_wave6_6a_m21_validation_functions` (registry `20270101071853`). Dry run in BEGIN/ROLLBACK first, with a non-empty post-check. Evidence: `tests/evidence/w6-6a/migration_0056_dry_run.log`. The live apply sent the same SQL without the file's header comments (disclosed in report §5 and §9.4).
+- **Owner's FK decision:** `validation_trace_links.test_id` and `validation_deviations.test_id` now reference `validation_tests(id)`. Both tables were empty (0 rows).
+- **Built:** 26 functions (24 `wf6_val_*`, 2 helpers `w6_val_*`) for the 13 PG-VAL screens. Role gating, `SELF_APPROVAL_FORBIDDEN` on documents and risks, the 0049 triggers on `validation_tests` and `change_controls`, SHA-256 append-only evidence, EXECUTE to `authenticated` only, 0 direct grants, zero new tables. `QA_SignOff` empty.
+- **Tests:** `station6a_m21` 8/8 PASS (S6A-48 to S6A-55), registered in `tools/run_db_suites.py`. Full `run_db_suites.py`: 0 FAIL. station5a 45/45 unchanged (S5A-41 = 19, S5A-42 = 10). oq_db_checks 36 PASS, 0 FAIL. Evidence: `tests/evidence/w6-6a/db_suites_batch2.json` / `.log`.
+- **Gates:** `tsc` exit 0; `next build` exit 0; smoke 33/33; secret scan 0 hits (1072 files).
+- **Test fix (disclosed):** S6A-51 expected `P0001` for a refused DELETE; the guard raises `23514` with the DEC-09 message. Expectation corrected. Logic unchanged.
+- **dpl_Apad7XERszqtoqqkhdxBmt4EBuET: closed, not open.** Closed under DEC-93 and DEC-101 (owner's memo). Read-only Vercel check: production deployment of `51d5a5b` from `main`, state `CANCELED`. It is no longer listed as an open item.
+- **Open (not closed by this batch):** AT-14 and AT-34 stay PARTIAL until QA runs OQ/PQ (DEC-49). `0049` live-vs-repo reconciliation not yet run. PG-VAL role sets need owner review (report §3, item 5). M18/M20 UI and all 13 PG-VAL HTTP and UI: 6B.
+- **Last pushed SHA and its Vercel state:** recorded in the reply to the owner after push.
+- **Stop point:** batch 2 done. **6B not started.** It needs the owner's go-ahead. Delete `/home/user/uploads/Supabase-vercel-github access token.txt` at session end.
+
+---
+
+## Wave 6 · 6A-0 PLANNING COMPLETE · awaiting DEC-101 · Directive 35
+
+- **Owner file (35):** complete 6A-0 on `staging/wave-6` only. Stop before `0048` and before any app code. Owner approves under DEC-101 after reading `docs/WAVE6_PLAN.md` and `docs/WAVE6_6A0_GAP_NOTE.md`, including §6 of the plan.
+- **PR #4 (`staging/wave-6` → `main`)** was merged by the owner on GitHub as `51d5a5b`. Its tree equals `41ab050`. No app code changed. Recorded in the gap note §1.
+- **Vercel (plan commit `cafb744`):** preview READY, deployment `dpl_6dJ5KfrBcHx2y2WP8ZpStzcTmRjZ`, branch `staging/wave-6`.
+- **Last pushed SHA:** the commit that adds this line. Its own Vercel state is checked separately and recorded in the reply to the owner.
+- **Live DB (read-only):** `require_mfa_aal2 = false` in `public.wave4_controls`; `ck_import_blocks_regulated_records` does not list `samples` (`GAP-5C3-IMPORT-SAMPLES-DB` confirmed); DEC-67 grant conflict on `resource_status_snapshots` and `sync_devices` raised for owner decision.
+- **Stop point:** no `0048`, no Wave 6 app code, no DDL/DML on the live DB.
+
+---
+
+## Wave 6 · 6A BATCH 1 APPLIED (M20 + M18 + revoke) · 6A still PARTIAL · DEC-103 · owner file (2)
+
+- **Live migrations:** `0053` (M20, `20270101064725`), `0054` (M18, `20270101064752`), `0055` revoke (`20270101065520`).
+- **Deviation:** `0053` and `0054` applied live **without a dry run**. Recorded in DEC-103 and WAVE6_6A_REPORT §8. `0055` had a dry run.
+- **Anon finding:** `w6_forbid_self_approval_change()` and `w6_forbid_self_approval_test()` (0049) were executable by anon. Revoked by `0055`. 0049 not edited. S6A-47 now checks them.
+- **Tests:** station6a 31/31; station6a_m20_m18 17/17; full suite all PASS (see `tests/evidence/w6-6a/db_suites_batch1.*`). station5a S5A-41 = 19 and S5A-42 = 10 unchanged.
+- **Test changes:** integrity T-DB-18 uses a rolled-back probe instead of DELETE (DEC-09). Station6a M20/M18 tests are a case function plus runner function.
+- **Open:** `0049` live-vs-repo reconciliation (`list_migrations` not yet run). Unresolved owner item: `dpl_Apad7XERszqtoqqkhdxBmt4EBuET` (owner-asserted closed, not verified). Delete `/home/user/uploads/Supabase-vercel-github access token.txt` at session end. Advise the owner to revoke the exposed tokens.
+- **Stop point:** batch 1 only. No `0056` (M21). 6A not closed. No 6B.
+
+---
+
+## Wave 6 · 6A PARTIAL (gates green for delivered scope, not closed) · Directive 37
+
+- **Owner file (37):** close 6A and push. **Not done as asked:** 6A is not closed. The M17, M19, M20 and M21 function sets and the M18 engine are not built (see `docs/WAVE6_6A_REPORT.md` §4). Delivered scope is complete and gated.
+- **Migrations applied live (SBDMA-LIMS `fuibcbzujdhrbwrnkzxu`), each dry-run first in BEGIN/ROLLBACK:** `0048` (samples CHECK, DEC-67 revoke and repoint), `0049` (`ai_pdf_extractions`, AI output gate, offline gate, SoD triggers), `0050` (sync devices visible to QA_OFFICER and AUDITOR). Logs in `tests/evidence/w6-6a/`.
+- **Gates (local, on the delivered commit):** `tsc --noEmit` exit 0; `next build` exit 0; smoke 33/33; secret scan 0 hits; `run_db_suites.py` 0 FAIL (`station6a` 21/21; `oq_db_checks` 36 PASS, 0 FAIL, 9 SKIPPED as before); AT-33 PASS (3 of 3); `derived_roles_no_approve_sign` PASS.
+- **Test-expectation changes (disclosed):** `station5a` S5A-41 and S5A-42 expected counts 18→19 and 9→10 (adds `ai_pdf_extractions`). `smoke.mjs` T-APP-13 retargeted from PG-AUTH-LOGIN (now IMPLEMENTED after 6A-0 reconciliation) to PG-REG-SOURCES (still SPECIFIED).
+- **Pushed and deployed:** `origin/staging/wave-6` at `b3ef649`; Vercel `dpl_4Lm4LzXTXzBbWrhrB2qRamTm5toD` is `READY`. The three repointed screens work again on this deployment.
+- **Not in the migration ledger:** `supabase_migrations.schema_migrations` does not list `0048`–`0050`. Recorded in the evidence logs only.
+- **Flagged, not changed:** `analyst_capacity_snapshots` and `bottleneck_observations` keep direct SELECT for `authenticated` and are read by `dash/workload`. They are outside the M17–M21 list.
+- **Next:** build the remaining 6A function sets (M17, M19, M20, M21, M18 engine), then re-run gates and decide closure. 6B not started.
+
 ## Wave 5 · FINAL CLOSE APPROVED (DEC-100) · Directive 34 · merge to main authorised
 
 - **Owner file (34):** Wave 5 close approved. Manifest option 2 chosen (retag of verified W1–W3 screens, executed in 6A-0 on `staging/wave-6`). `GAP-W5-0046-LOG` accepted as historical. Ten pre-production blockers approved.
@@ -342,3 +436,11 @@ Updated with every push (DEC-72). A new session can resume from here without the
 - **Vercel production for `13871b2`: BLOCKED.** Deployment `dpl_J9277RuZLpAmXigvRgidvyiRPn21` ended **CANCELED** with the project's Ignored Build Step (`[ "$VERCEL_ENV" = "production" ] && exit 0 || exit 1`, which exits 0 and skips the build for production). The owner said not to change that step, so it is unchanged. Earlier `main` deployments (`a571026`, `1726bc6`, `f6ea482`, and others) were also CANCELED by the same step.
 - **Not done because the READY gate failed:** `/coa/verify` read check on the `main` deployment; creation of `staging/wave-5`; `docs/WAVE5_PLAN.md`.
 - **Owner decision needed:** (a) approve a one-time production build for `13871b2` (for example a manual production redeploy in the Vercel dashboard), or (b) approve a change to the Ignored Build Step. Then re-verify `READY` and the read checks, and proceed with the Wave 5 plan.
+
+## Wave 6 · Station 6C-2 (M20 Offline, 8 screens) · built and gated, stop point
+- Screens: `PG-OFF-STATUS`, `CACHE`, `DRAFTS`, `QUEUE`, `CONFLICTS`, `FAILED`, `HISTORY`, `POLICY` (`web/app/[locale]/off/*`), all on `/api/v1/wf6/` only. Registered in `web/lib/w1/pages.ts` and `web/lib/nav.ts`; `web/lib/modules.ts` unchanged (as in 6C-1). Manifest 160 IMPLEMENTED / 13 SPECIFIED (`SIMULATED-6C2`).
+- IndexedDB layer: `web/lib/offline/idb.ts`. Blocked operations refused client-side with `OFFLINE_OPERATION_PROHIBITED`, never stored.
+- No migration (`0001–0058` untouched). `T-APP-13` stays on `PG-VAL-PROJECT`.
+- Evidence (`tests/evidence/w6-6c2/`): browser matrix 192/192; flow tests 4/4; smoke 33/33; `run_db_suites` 0 FAIL; OQ API ungated 69/0, gated 89/0; secret scan 0 hits.
+- Gaps: GAP-6C2-01..14 (`docs/REQUIREMENTS_GAP_REGISTER.md` §5). None fixed in 6C-2. GAP-6C2-11 (policy save form vs QA_OFFICER-only DB write) needs owner triage.
+- **Stop point:** report `docs/WAVE6_6C2_REPORT.md` is shared. 6C-3 not started and not merged with 6C-2.
