@@ -1,3 +1,12 @@
+## Wave 5 · STATION 5B EXECUTED (DEC-95) · API layer · STOPPED before 5C-1
+
+- **Owner file (29):** 5A closed under DEC-95. 5B approved. Pre-production gates listed in DEC-95.
+- **Migration `0046`** (cumulative, applied live after dry run): `wf_end_my_session` (GAP-W5-SESSION-END closed), `wf_end_user_session`, `wf_upsert_location`, AUDITOR may request the PG-RPT-AUDIT CSV export only. Dry run and live logs in `tests/evidence/w5-5b/`. The first apply created a stray `wf_update_department` overload; the same file drops it (attempt log kept as `migration_0046_live_attempt1.log`).
+- **API:** `web/app/api/v1/wf5/` (27 route files). Audit CSV, users, roles, role matrix, login history, sessions, backup and rehearsal, monitoring, feature flags, settings, documents, versions, reviews, SOP, workflows, notifications, departments, sites, locations, dry-run imports.
+- **Tests:** `tests/w5-5b/http_5b.mjs` 61/61 PASS (`SIMULATED-5B`). `tests/db/station5b_tests.sql` 14/14 PASS, registered. Full DB suites 0 FAIL, AT-33 PASS, `derived_roles_no_approve_sign` PASS. `tsc`, `next build`, smoke 33/33, `oq-api` 0 FAIL (ungated and gated).
+- **AT status:** AT-10 API part PASS, closes in 5C. AT-13 and AT-33 PASS. AT-14 and AT-34 PARTIAL until Wave 6.
+- **Stop point:** no 5C-1 until owner review of `docs/WAVE5_5B_REPORT.md`.
+
 ## Wave 5 · STATION 5A CLOSED (DEC-94) · DB layer only · STOPPED before 5B
 
 - **Migrations (live, re-checked):** `0044` (M15, RBAC, audit, locked settings, backup, monitoring, sessions) and `0045` (M22 to M24). Dry runs and live logs in `tests/evidence/w5-5a/`.

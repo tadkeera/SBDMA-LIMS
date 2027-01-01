@@ -35,6 +35,19 @@ const CODE_STATUS: Record<string, number> = {
   ALIQUOT_NOT_ALLOWED: 422,
   SAMPLE_CLOSED: 422,
   NO_CONTAINER: 422,
+  // Wave 5 (DEC-95): locked baseline keys, DEC-58 derived roles, session and export rules.
+  LOCKED_SETTING: 409,
+  DERIVED_ROLE_NO_APPROVE_SIGN: 422,
+  SESSION_NOT_ACTIVE: 409,
+  SOP_ALREADY_ASSIGNED: 409,
+  USER_NOT_ACTIVE: 422,
+  REGULATED_ENTITY_BLOCKED: 422,
+  FLAG_KEY_INVALID: 422,
+  VERSION_LABEL_REQUIRED: 422,
+  CONTENT_HASH_INVALID: 422,
+  SITE_CODE_AND_NAME_REQUIRED: 422,
+  LOCATION_CODE_REQUIRED: 422,
+  DEPARTMENT_NAME_REQUIRED: 422,
 };
 
 /** Converts a PostgREST/RPC error to an API error. Unknown errors are 500 and never echo the database message. */

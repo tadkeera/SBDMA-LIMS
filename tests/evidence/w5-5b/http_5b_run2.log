@@ -1,0 +1,63 @@
+PASS AT10-01 AUDITOR reads audit events (200) - HTTP 200 code -
+PASS AT10-02 SUPER_ADMIN reads audit events (200) - HTTP 200 code -
+PASS AT10-03 ANALYST refused audit events (403 FORBIDDEN_ROLE) - HTTP 403 code FORBIDDEN_ROLE
+PASS AT10-04 AUDITOR reads login history (200) - HTTP 200 code -
+PASS AT10-05 ANALYST refused login history (403 FORBIDDEN_ROLE) - HTTP 403 code FORBIDDEN_ROLE
+PASS AT10-06 QA_OFFICER refused audit events (403 FORBIDDEN_ROLE) - HTTP 403 code FORBIDDEN_ROLE
+PASS AT10-07 AUDITOR exports the audit CSV: 200, text/csv, STD-21 and PROVISIONAL header, job id returned - HTTP 200
+PASS AT10-08 ANALYST refused the audit CSV export (403 FORBIDDEN_ROLE) - HTTP 403 code FORBIDDEN_ROLE
+PASS AT10-09 AUDITOR refused a write: role-matrix change (403 FORBIDDEN_ROLE) - HTTP 403 code FORBIDDEN_ROLE
+PASS AT10-10 SUPER_ADMIN sets a feature flag (200) - HTTP 200
+PASS AT10-11 AUDITOR sees an audit event written after the admin change - events_since_start=2
+PASS AT13-01 SUPER_ADMIN reads the role matrix (200) - HTTP 200 code -
+PASS AT13-02 SUPER_ADMIN revokes and restores one mapping (200, 200) and the mapping is back - HTTP 200/200
+PASS AT13-03 DEC-58: approve_sign for a derived role refused (422 DERIVED_ROLE_NO_APPROVE_SIGN) - HTTP 422 code DERIVED_ROLE_NO_APPROVE_SIGN
+PASS AT13-04 DEC-58: approve_sign for AI_SERVICE refused (422) - HTTP 422 code DERIVED_ROLE_NO_APPROVE_SIGN
+PASS AT13-05 ANALYST refused role-matrix write (403 FORBIDDEN_ROLE) - HTTP 403 code FORBIDDEN_ROLE
+PASS AT13-06-backup.rpo_rto_targets locked key backup.rpo_rto_targets refused (409 LOCKED_SETTING) - HTTP 409 code LOCKED_SETTING
+PASS AT13-06-offline.prohibited_operations locked key offline.prohibited_operations refused (409 LOCKED_SETTING) - HTTP 409 code LOCKED_SETTING
+PASS AT13-06-security.baseline_controls locked key security.baseline_controls refused (409 LOCKED_SETTING) - HTTP 409 code LOCKED_SETTING
+PASS AT13-07 ANALYST refused a setting change (403 FORBIDDEN_ROLE) - HTTP 403 code FORBIDDEN_ROLE
+PASS AT13-08 flag set to false again (200): restores the probe flag - HTTP 200 code -
+PASS SES-01 sign-in event recorded for the analyst (201) - HTTP 201 code -
+PASS SES-02 analyst ends own session (200) - HTTP 200 code -
+PASS SES-03 AUDITOR sees the ended session with status ENDED - tagged=2
+PASS SES-04 ending again with no ACTIVE session refused (409 SESSION_NOT_ACTIVE) - HTTP 409 code SESSION_NOT_ACTIVE
+PASS SES-05 sign-in event without a session refused (401 UNAUTHENTICATED) - HTTP 401 code UNAUTHENTICATED
+PASS AT14-01 SUPER_ADMIN records a logical snapshot (201) - HTTP 201 code -
+PASS AT14-02 non-destructive rehearsal returns PASS - HTTP 200 result=PASS
+PASS AT14-03 restore test recorded with live_tables_touched = false - found=true
+PASS AT14-04 snapshot is labelled PROVISIONAL / FREE-PLAN DEMO - HTTP 200
+PASS AT14-05 AUDITOR refused a snapshot (403 FORBIDDEN_ROLE) - HTTP 403 code FORBIDDEN_ROLE
+PASS AT14-06 ANALYST refused the backup list (403 FORBIDDEN_ROLE) - HTTP 403 code FORBIDDEN_ROLE
+PASS AT14-07 monitoring snapshot captured (201) - HTTP 201 code -
+PASS AT14-08 AUDITOR refused monitoring (403 FORBIDDEN_ROLE) - HTTP 403 code FORBIDDEN_ROLE
+PASS M22-01 QA_OFFICER lists documents (200) - HTTP 200 code -
+PASS M22-02 QA_OFFICER creates a document version (201) - HTTP 201 code -
+PASS M22-03 the new version is listed - HTTP 200
+PASS M22-04 TECH_REVIEWER records a review (201) - HTTP 201 code -
+PASS M22-04b unknown review decision refused by the database (422 CHECK_VIOLATION) - HTTP 422 code CHECK_VIOLATION
+PASS M22-05 ANALYST refused a review (403 FORBIDDEN_ROLE) - HTTP 403 code FORBIDDEN_ROLE
+PASS M22-06 invalid content hash refused (422 VALIDATION) - HTTP 422 code VALIDATION
+PASS M22-07 bad document id refused (422 VALIDATION) - HTTP 422 code VALIDATION
+PASS M23-01 QA_OFFICER lists workflow definitions (200) - HTTP 200 code -
+PASS M23-02 analyst reads own notifications (200) - HTTP 200 code -
+PASS M23-03 marking an unknown notification read (404 NOT_FOUND) - HTTP 404 code NOT_FOUND
+PASS M24-01 QA_OFFICER lists departments (200) - HTTP 200 code -
+PASS M24-02 SUPER_ADMIN updates a department with the current version (200) - HTTP 200 code -
+PASS M24-03 stale version refused (409 VERSION_CONFLICT) - HTTP 409 code VERSION_CONFLICT
+PASS M24-04 QA_OFFICER refused a site write (403 FORBIDDEN_ROLE) - HTTP 403 code FORBIDDEN_ROLE
+PASS M24-05 SUPER_ADMIN upserts a site (200) - HTTP 200 code -
+PASS M24-06 SUPER_ADMIN upserts a location on that site (200) - HTTP 200 code -
+PASS M24-07 QA_OFFICER refused a location write (403 FORBIDDEN_ROLE) - HTTP 403 code FORBIDDEN_ROLE
+PASS M24-08 regulated entity refused for import (422 REGULATED_ENTITY_BLOCKED) - HTTP 422 code REGULATED_ENTITY_BLOCKED
+PASS M24-09 audit_events import refused (422 REGULATED_ENTITY_BLOCKED) - HTTP 422 code REGULATED_ENTITY_BLOCKED
+PASS M24-10 allowed dry run recorded (201) - HTTP 201 code -
+PASS M24-11 analyst refused an import dry run (403 FORBIDDEN_ROLE) - HTTP 403 code FORBIDDEN_ROLE
+PASS AUTH-01 unauthenticated audit read refused (401 UNAUTHENTICATED) - HTTP 401 code UNAUTHENTICATED
+PASS AUTH-02 unauthenticated settings write refused (401) - HTTP 401 code UNAUTHENTICATED
+PASS VAL-01 short reason refused (422 VALIDATION) - HTTP 422 code VALIDATION
+PASS VAL-02 lower-case role code refused (422 VALIDATION) - HTTP 422 code VALIDATION
+PASS VAL-03 limit out of range refused (422 VALIDATION) - HTTP 422 code VALIDATION
+
+SUMMARY 61/61 PASS, 0 FAIL -> tests/evidence/w5-5b/http_5b_results.json
