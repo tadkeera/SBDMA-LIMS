@@ -117,6 +117,11 @@ The DB suite (`station5b_tests.sql`) writes nothing that persists. Every check i
 - **G-5A-06:** present in `docs/WAVE5_5A0_GAP_NOTE.md`. It is not mirrored as a row in `REQUIREMENTS_GAP_REGISTER.md`. The 9 `GAP-W5-*` rows are there.
 - **Pre-5A open items from the 5A report:** the function count (36 live, all from 0044 and 0045, confirmed in this session; the earlier "12" was not reproduced) and the pre-existing table question (see 5A report §1; new-table OIDs are all above the highest existing table OID, which is consistent with creation by 0044 and 0045 but is not a formal proof).
 
-## 9. Stop point
+## 9. Delivery
+
+- Commit `e1e0921` pushed to `origin/staging/wave-5` (non-force, `2859665..e1e0921`). `origin/main` unchanged at `bde3718`.
+- Vercel preview `dpl_6Z47Xp7BamK9T4r7feLeSUmsYRhJ` for `e1e0921`: **READY** (aliased to `sbdma-lims-git-staging-wave-5-tadkeeras-projects.vercel.app`). Production not deployed. Ignored Build Step unchanged.
+
+## 10. Stop point
 
 5B is executed. No 5C-1 or UI work has started. Owner review of this report is required first.

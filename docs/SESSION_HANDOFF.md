@@ -5,6 +5,7 @@
 - **API:** `web/app/api/v1/wf5/` (27 route files). Audit CSV, users, roles, role matrix, login history, sessions, backup and rehearsal, monitoring, feature flags, settings, documents, versions, reviews, SOP, workflows, notifications, departments, sites, locations, dry-run imports.
 - **Tests:** `tests/w5-5b/http_5b.mjs` 61/61 PASS (`SIMULATED-5B`). `tests/db/station5b_tests.sql` 14/14 PASS, registered. Full DB suites 0 FAIL, AT-33 PASS, `derived_roles_no_approve_sign` PASS. `tsc`, `next build`, smoke 33/33, `oq-api` 0 FAIL (ungated and gated).
 - **AT status:** AT-10 API part PASS, closes in 5C. AT-13 and AT-33 PASS. AT-14 and AT-34 PARTIAL until Wave 6.
+- **Delivery:** `e1e0921` on `origin/staging/wave-5`. Vercel preview `dpl_6Z47Xp7BamK9T4r7feLeSUmsYRhJ` READY. `main` unchanged at `bde3718`.
 - **Stop point:** no 5C-1 until owner review of `docs/WAVE5_5B_REPORT.md`.
 
 ## Wave 5 · STATION 5A CLOSED (DEC-94) · DB layer only · STOPPED before 5B
