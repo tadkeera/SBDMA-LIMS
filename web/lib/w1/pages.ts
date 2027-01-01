@@ -3,7 +3,7 @@
 // and the write RPCs (wf_require_role). An empty roles list means "any signed-in user" (public pages are listed with public: true).
 export type W1Page = {
   id: string;
-  module: "CC" | "M01" | "M02" | "M03" | "M04" | "M05" | "M06" | "M07" | "M08" | "M09" | "M10" | "M13" | "M16";
+  module: "CC" | "M01" | "M02" | "M03" | "M04" | "M05" | "M06" | "M07" | "M08" | "M09" | "M10" | "M11" | "M12" | "M13" | "M14" | "M16";
   route: string; // path after the locale segment
   ar: string;
   en: string;
@@ -100,6 +100,25 @@ export const W1_PAGES: W1Page[] = [
   { id: "PG-QLT-CAPA", module: "M06", route: "/qlt/capa", ar: "سجل الإجراءات التصحيحية والوقائية (CAPA)", en: "CAPA register", roles: ["QA_OFFICER", "DEPT_MANAGER", "INSTRUMENT_OFFICER", "INVENTORY_OFFICER", "TRAINING_COORDINATOR", "LAB_DIRECTOR", "AUDITOR"] },
   { id: "PG-QLT-CAPA-EFF", module: "M06", route: "/qlt/capa-eff", ar: "التحقق من فعالية CAPA (CAPA Effectiveness)", en: "CAPA effectiveness", roles: ["QA_OFFICER", "LAB_DIRECTOR", "DEPT_MANAGER", "AUDITOR"] },
   { id: "PG-QLT-QA-REVIEW", module: "M06", route: "/qlt/qa-review", ar: "مراجعة ضمان الجودة (QA Review)", en: "QA review", roles: ["QA_OFFICER", "LAB_DIRECTOR", "AUTH_APPROVER", "AUDITOR"] },
+  // Station 4C-1 (DEC-87): M11 review screens. Writes go through /api/v1/wf4/ (refusals come from the database).
+  { id: "PG-REV-INBOX", module: "M11", route: "/rev/inbox", ar: "صندوق المراجعة", en: "Review inbox", roles: ["TECH_REVIEWER", "QA_OFFICER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR", "DEPT_MANAGER"], nav: true },
+  { id: "PG-REV-TECH", module: "M11", route: "/rev/tech", ar: "المراجعة الفنية", en: "Technical review", roles: ["TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"] },
+  { id: "PG-REV-APPROVAL", module: "M11", route: "/rev/approval", ar: "قائمة الاعتماد", en: "Approval list", roles: ["AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR"] },
+  { id: "PG-REV-SIGN", module: "M11", route: "/rev/sign", ar: "التوقيع الإلكتروني", en: "Signature capture", roles: ["TECH_REVIEWER", "QA_OFFICER", "AUTH_APPROVER"] },
+  { id: "PG-COA-BUILDER", module: "M12", route: "/coa/builder", ar: "إصدار شهادة التحليل (CoA)", en: "CoA builder and issue", roles: ["AUTH_APPROVER", "QA_OFFICER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-COA-VERSIONS", module: "M12", route: "/coa/versions", ar: "سجل شهادات التحليل", en: "CoA versions", roles: ["AUTH_APPROVER", "QA_OFFICER", "LAB_DIRECTOR", "DEPT_MANAGER", "AUDITOR", "RECEPTION_OFFICER"], nav: true },
+  { id: "PG-COA-REVOKE", module: "M12", route: "/coa/revoke", ar: "إبطال الشهادات", en: "CoA revocation", roles: ["AUTH_APPROVER", "QA_OFFICER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-COA-VERIFY", module: "M12", route: "/coa/verify", ar: "التحقق العام من شهادة التحليل", en: "CoA public verification", roles: "any", public: true, nav: true },
+  { id: "PG-RPT-INTAKE", module: "M14", route: "/rpt/intake", ar: "تقرير استقبال وتسجيل العينات", en: "Report: Sample Intake", roles: ["RECEPTION_OFFICER", "DEPT_MANAGER", "QA_OFFICER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-RPT-STATUS", module: "M14", route: "/rpt/status", ar: "تقرير حالات العينات ومتابعة التقدم", en: "Report: Sample Status", roles: ["RECEPTION_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "QA_OFFICER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-RPT-TAT", module: "M14", route: "/rpt/tat", ar: "تقرير أزمنة الإنجاز والالتزام بـ SLA", en: "Report: TAT", roles: ["DEPT_MANAGER", "QA_OFFICER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-RPT-OOS", module: "M14", route: "/rpt/oos", ar: "تقرير حالات OOS/OOT والانحرافات وCAPA", en: "Report: OOS/OOT", roles: ["QA_OFFICER", "LAB_DIRECTOR", "AUTH_APPROVER", "AUDITOR", "DEPT_MANAGER"], nav: true },
+  { id: "PG-RPT-QC", module: "M14", route: "/rpt/qc", ar: "تقرير ضبط الجودة", en: "Report: QC", roles: ["QA_OFFICER", "TECH_REVIEWER", "DEPT_MANAGER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-RPT-PRODUCTIVITY", module: "M14", route: "/rpt/productivity", ar: "تقرير إنتاجية المحللين", en: "Report: Analyst Productivity", roles: ["LAB_DIRECTOR", "QA_OFFICER", "AUDITOR"], nav: true },
+  { id: "PG-RPT-INSTR", module: "M14", route: "/rpt/instr", ar: "تقرير استغلال ومعايرة الأجهزة", en: "Report: Instrument Utilization", roles: ["INSTRUMENT_OFFICER", "DEPT_MANAGER", "QA_OFFICER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-RPT-REAGENT", module: "M14", route: "/rpt/reagent", ar: "تقرير استهلاك وصلاحية الكواشف والمواد", en: "Report: Reagent Consumption", roles: ["INVENTORY_OFFICER", "DEPT_MANAGER", "QA_OFFICER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-RPT-STABILITY", module: "M14", route: "/rpt/stability", ar: "تقرير ملخص برامج الثباتية", en: "Report: Stability", roles: ["QA_OFFICER", "DEPT_MANAGER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-RPT-COA", module: "M14", route: "/rpt/coa", ar: "سجل وتقرير شهادات التحليل الصادرة", en: "Report: CoA", roles: ["AUTH_APPROVER", "QA_OFFICER", "RECEPTION_OFFICER", "DEPT_MANAGER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
   { id: "PG-RES-REAGENT-CAT", module: "M08", route: "/res/reagent-cat", ar: "كتالوج الكواشف والمواد الكيميائية", en: "Reagent catalog", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "ANALYST", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"], nav: true },
   { id: "PG-RES-REAGENT-LOTS", module: "M08", route: "/res/reagent-lots", ar: "دفعات الكواشف وصلاحيتها", en: "Reagent lots", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], nav: true },
   { id: "PG-RES-STD-CAT", module: "M08", route: "/res/std-cat", ar: "كتالوج المواد القياسية المرجعية", en: "Reference standards", roles: ["INVENTORY_OFFICER", "QA_OFFICER", "DEPT_MANAGER", "ANALYST", "TECH_REVIEWER", "LAB_DIRECTOR", "AUDITOR"], nav: true },

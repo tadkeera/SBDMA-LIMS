@@ -1,0 +1,26 @@
+
+Running 1 test using 1 worker
+
+[1/1] [chromium] › tests/e2e/w4-4c1/review-flow.spec.ts:32:1 › review flow: AT-09 cycle, AT-07 gate, AT-10 amendment (SIMULATED-4C1)
+  1) [chromium] › tests/e2e/w4-4c1/review-flow.spec.ts:32:1 › review flow: AT-09 cycle, AT-07 gate, AT-10 amendment (SIMULATED-4C1) 
+
+    TimeoutError: locator.click: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Sign and submit' })
+
+
+      24 |   const [resp] = await Promise.all([
+      25 |     page.waitForResponse((r) => r.request().method() === 'POST' && r.url().includes('/api/v1/wf4/'), { timeout: 60_000 }),
+    > 26 |     page.getByRole('button', { name: button }).click(),
+         |                                                ^
+      27 |   ]);
+      28 |   return { http: resp.status(), body: await resp.json().catch(() => null) as unknown };
+      29 | }
+        at submit (/home/user/repo/web/tests/e2e/w4-4c1/review-flow.spec.ts:26:48)
+        at /home/user/repo/web/tests/e2e/w4-4c1/review-flow.spec.ts:88:18
+
+    Error Context: ../tests/evidence/w4-4c1/pw-artifacts/e2e-w4-4c1-review-flow-rev-f0e72-10-amendment-SIMULATED-4C1--chromium/error-context.md
+
+
+  1 failed
+    [chromium] › tests/e2e/w4-4c1/review-flow.spec.ts:32:1 › review flow: AT-09 cycle, AT-07 gate, AT-10 amendment (SIMULATED-4C1) 

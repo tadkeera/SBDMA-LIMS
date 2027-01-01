@@ -1,0 +1,20 @@
+{
+ "tag": "SIMULATED-4C2-20261231231116",
+ "A": {
+  "run_id": "bc6ce4d2-4bdf-46ca-a454-3086d4c2243b",
+  "sample_id": "8cdd1c09-872a-4af1-9fa3-ad7a793e450e",
+  "assignment_id": "d8af2de9-8903-4791-9550-d3251cff3e2f"
+ },
+ "B": {
+  "run_id": "14e7a37f-3e4c-4f85-b16d-74769d100a19",
+  "sample_id": "8f596898-813a-48b0-b903-ccc0101cfd77",
+  "assignment_id": "d5ebca8b-1eca-4e56-ad95-5c57f8bbbc96"
+ },
+ "C": {
+  "run_id": "6a5f8872-3c12-4d93-aaeb-b0af513116aa",
+  "sample_id": "0a04cb9b-418d-4424-a1c5-28e40ebfd231",
+  "assignment_id": "df6c78c0-5dff-4918-a8dc-d057c0f5bf2f"
+ },
+ "unit_id": "b218173f-802a-4054-9aa4-82bad7e8d442",
+ "test_definition_id": "90347eec-8a81-4dd6-b52d-6cf2e97b41d9"
+}

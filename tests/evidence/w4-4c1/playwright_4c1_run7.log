@@ -1,0 +1,27 @@
+
+Running 1 test using 1 worker
+
+[1/1] [chromium] › tests/e2e/w4-4c1/review-flow.spec.ts:34:1 › review flow: AT-09 cycle, AT-07 gate, AT-10 amendment (SIMULATED-4C1)
+  1) [chromium] › tests/e2e/w4-4c1/review-flow.spec.ts:34:1 › review flow: AT-09 cycle, AT-07 gate, AT-10 amendment (SIMULATED-4C1) 
+
+    Error: expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "Under_QA_Review"
+
+    Call Log:
+    - Timeout 30000ms exceeded while waiting on the predicate
+
+      108 |       const ok = await submit(qp.page, 'Sign and submit', passwordFor('qa'));
+      109 |       expect(ok.http, `QA approval ${name}`).toBeLessThan(300);
+    > 110 |       await expect.poll(() => status(qp.ctx, s.sample_id), { timeout: 30_000 }).not.toBe('Under_QA_Review');
+          |                                                                                     ^
+      111 |       log(`QA approval on ${name}`, true, `HTTP ${ok.http}, status ${await status(qp.ctx, s.sample_id)}`);
+      112 |     }
+      113 |
+        at /home/user/repo/web/tests/e2e/w4-4c1/review-flow.spec.ts:110:85
+
+    Error Context: ../tests/evidence/w4-4c1/pw-artifacts/e2e-w4-4c1-review-flow-rev-f0e72-10-amendment-SIMULATED-4C1--chromium/error-context.md
+
+
+  1 failed
+    [chromium] › tests/e2e/w4-4c1/review-flow.spec.ts:34:1 › review flow: AT-09 cycle, AT-07 gate, AT-10 amendment (SIMULATED-4C1) 

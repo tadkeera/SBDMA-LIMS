@@ -3,7 +3,7 @@ import { getLang, t } from "@/lib/lang";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getSessionUser } from "@/lib/session";
 import { canSee } from "@/lib/nav";
-import { MODULES } from "@/lib/modules";
+import { MODULES, rowsFromRpc } from "@/lib/modules";
 import Link from "next/link";
 
 async function count(table: string): Promise<number> {
@@ -39,6 +39,10 @@ export default async function DashboardPage() {
   const visible = user ? MODULES.filter((m) => canSee(m, user)) : [];
   const workspace = await Promise.all(
     visible.map(async (m) => {
+      if (m.rpc) {
+        const r = await supa.rpc(m.rpc);
+        return { m, n: r.error ? 0 : rowsFromRpc(r.data).length };
+      }
       const { count: n } = await supa.from(m.table).select("*", { count: "exact", head: true });
       return { m, n: n ?? 0 };
     }),

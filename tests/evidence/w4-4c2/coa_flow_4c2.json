@@ -1,0 +1,108 @@
+{
+ "tag": "SIMULATED-4C2",
+ "steps": [
+  {
+   "step": "setup: sample A to Approved (analyst result, technical request, three approvals)",
+   "ok": true,
+   "detail": "HTTP 200/200/201/201/201, status Approved"
+  },
+  {
+   "step": "setup: sample B to Approved (analyst result, technical request, three approvals)",
+   "ok": true,
+   "detail": "HTTP 200/200/201/201/201, status Approved"
+  },
+  {
+   "step": "setup: open OOS case on sample B (fixture)",
+   "ok": true,
+   "detail": "Approved sample with one open OOS case"
+  },
+  {
+   "step": "AT-07 M12: issue refused on sample B while an OOS case is open (UI and server)",
+   "ok": true,
+   "detail": "HTTP 422, code OOS_OPEN"
+  },
+  {
+   "step": "AT-11: issue refused without a password (REAUTH_REQUIRED)",
+   "ok": true,
+   "detail": "HTTP 401, code REAUTH_REQUIRED"
+  },
+  {
+   "step": "AT-11: issue on approved sample A shows CoA number, SHA-256 (64 hex) and the one-time key",
+   "ok": true,
+   "detail": "HTTP 201, certificate CoA-2026-000015, SHA-256 length 64, key shown once (not recorded)"
+  },
+  {
+   "step": "AT-11: PDF with the verification code downloads as a valid PDF",
+   "ok": true,
+   "detail": "HTTP 200, application/pdf, 5049 bytes"
+  },
+  {
+   "step": "AT-11: the verification key is not on the page after the panel is dismissed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "AT-11: register, detail and list JSON never show the key; PDF without the key still downloads",
+   "ok": true,
+   "detail": "list JSON and detail HTML checked, PDF without key HTTP 200"
+  },
+  {
+   "step": "AT-12: anonymous check of a valid key shows Valid and exactly the seven public fields",
+   "ok": true,
+   "detail": "fields 7, leaked tokens 0, URL kept, /rest/v1/ requests 0"
+  },
+  {
+   "step": "AT-12: Arabic public page is right-to-left and shows Valid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "AT-11: amending a result of a sample with an active CoA is refused (COA_ACTIVE_LOCK)",
+   "ok": true,
+   "detail": "HTTP 409, code COA_ACTIVE_LOCK"
+  },
+  {
+   "step": "AT-11: revocation with a reason under 15 characters is refused (REASON_REQUIRED)",
+   "ok": true,
+   "detail": "HTTP 422, code REASON_REQUIRED"
+  },
+  {
+   "step": "AT-11: revocation without a password is refused (REAUTH_REQUIRED)",
+   "ok": true,
+   "detail": "HTTP 401, code REAUTH_REQUIRED"
+  },
+  {
+   "step": "AT-11: revocation with a reason of 15+ characters and a password succeeds (CoA Revoke signed)",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "step": "AT-11: second revocation of the same version is refused (ALREADY_REVOKED)",
+   "ok": true,
+   "detail": "HTTP 409, code ALREADY_REVOKED"
+  },
+  {
+   "step": "AT-11: revocation history lists the revoked certificate",
+   "ok": true,
+   "detail": "CoA-2026-000015"
+  },
+  {
+   "step": "AT-12: public check after revocation shows Revoked with revoked_at",
+   "ok": true,
+   "detail": "revoked_at present: true"
+  },
+  {
+   "step": "AT-12: unknown key shows Not Found",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "AT-12: empty key is refused by the server (422 VALIDATION) and shown as an input error",
+   "ok": true,
+   "detail": "HTTP 422"
+  }
+ ],
+ "passed": 20,
+ "total": 20,
+ "note": "No verification key, password or token is recorded here."
+}

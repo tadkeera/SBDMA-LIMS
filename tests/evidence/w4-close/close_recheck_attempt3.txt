@@ -1,0 +1,16 @@
+POST-CHANGE RE-CHECK (DEC-91), run against the running build on port 3000
+Original 33/33 smoke runner is NOT in the workspace. smoke_close.log (33/33, pre-change) stands. This is a live subset, not a 33/33 re-run.
+  GET /en/auth/login                 200  (login page serves)
+  GET /ar/auth/login                 200  (login page serves, Arabic)
+  GET /en/dashboard                  307 -> /en/auth/login
+  GET /en/dashboard/rbac             307 -> /en/auth/login
+  GET /en/les/results                307 -> /en/auth/login
+  GET /en/qlt/oos                    307 -> /en/auth/login
+  GET /en/manufacturers              307 -> /en/auth/login
+  served HTML, login page: service-role text hits 0
+Secret scan (work/secret_scan.py): BLOCKING_HITS 0, FILES_WITH_HITS [], CREDENTIAL_VALUES_LOADED 14 (values not printed). The close log showed 15 loaded; the count differs and is noted.
+Secret scan (work/secret_scan2.py): reports 'text files scanned 0', so it is not a valid gate and is not used.
+Credential and env file modes (stat only, contents not read):
+  600 work/supabase_keys.env, work/demo_credentials.txt, work/test_accounts_credentials.txt, repo/web/.env.local
+  absent repo/web/.env
+  644 work/load_tokens.sh  <- FLAG: not 600. Holds token loading. Not changed here; owner to decide.

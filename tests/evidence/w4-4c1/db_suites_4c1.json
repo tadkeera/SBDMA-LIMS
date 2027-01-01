@@ -1,0 +1,2042 @@
+{
+ "install_wave1": {
+  "http": 201,
+  "body": "[]"
+ },
+ "rls": {
+  "http": 201,
+  "rows": [
+   {
+    "test_id": "T-RLS-01",
+    "description": "anon cannot read samples (no grant)",
+    "passed": true,
+    "detail": "permission denied for table samples"
+   },
+   {
+    "test_id": "T-RLS-02",
+    "description": "authenticated without a session sees 0 samples",
+    "passed": true,
+    "detail": "rows=0"
+   },
+   {
+    "test_id": "T-RLS-03",
+    "description": "analyst (view) reads a sample assigned to them (DEC-68 positive)",
+    "passed": true,
+    "detail": "assigned=65 visible_assigned=65"
+   },
+   {
+    "test_id": "T-RLS-03b",
+    "description": "analyst cannot read an unassigned sample without custody link (DEC-68 negative)",
+    "passed": true,
+    "detail": "unassigned_in_db=68 visible_unassigned=0"
+   },
+   {
+    "test_id": "T-RLS-04",
+    "description": "analyst sees only own user profile",
+    "passed": true,
+    "detail": "rows=1"
+   },
+   {
+    "test_id": "T-RLS-05",
+    "description": "analyst cannot read role_permissions",
+    "passed": true,
+    "detail": "rows=0"
+   },
+   {
+    "test_id": "T-RLS-06",
+    "description": "QA officer cannot read roles",
+    "passed": true,
+    "detail": "rows=0"
+   },
+   {
+    "test_id": "T-RLS-07",
+    "description": "QA officer sees only own user profile",
+    "passed": true,
+    "detail": "rows=1"
+   },
+   {
+    "test_id": "T-RLS-08",
+    "description": "Super Administrator reads 13 roles",
+    "passed": true,
+    "detail": "rows=13"
+   },
+   {
+    "test_id": "T-RLS-09",
+    "description": "Super Administrator reads all user profiles",
+    "passed": true,
+    "detail": "rows=14"
+   },
+   {
+    "test_id": "T-RLS-10",
+    "description": "authenticated cannot insert samples (no write grant)",
+    "passed": true,
+    "detail": "permission denied for table samples"
+   },
+   {
+    "test_id": "T-RLS-11",
+    "description": "my_permissions() for analyst contains view and not admin",
+    "passed": true,
+    "detail": "perms=create,edit,execute,export,view"
+   },
+   {
+    "test_id": "T-RLS-12",
+    "description": "analyst cannot read the audit trail",
+    "passed": true,
+    "detail": "rows=0"
+   },
+   {
+    "test_id": "T-RLS-13",
+    "description": "Super Administrator reads the audit trail",
+    "passed": true,
+    "detail": "rows=1746"
+   },
+   {
+    "test_id": "T-RLS-14",
+    "description": "notification visible to recipient only (not to another user)",
+    "passed": true,
+    "detail": "recipient=1 other=0"
+   },
+   {
+    "test_id": "T-RLS-15",
+    "description": "analyst is denied requesters (BR-15); Super Administrator and QA see the seeded requester",
+    "passed": true,
+    "detail": "analyst=0 admin=1 qa=1"
+   },
+   {
+    "test_id": "T-RLS-16",
+    "description": "analyst sees no custody event where the analyst is neither sender nor recipient",
+    "passed": true,
+    "detail": "seeded=true foreign_visible=0"
+   },
+   {
+    "test_id": "T-RLS-17",
+    "description": "analyst is denied the four management snapshot tables (view is not enough)",
+    "passed": true,
+    "detail": "analyst_capacity_snapshots=0 resource_status_snapshots=0 bottleneck_observations=0 calculation_versions=-1 "
+   },
+   {
+    "test_id": "T-RLS-18",
+    "description": "AI_SERVICE is denied all sensitive and operational rows added by 0017",
+    "passed": true,
+    "detail": "requesters=0 custody_events=0 custody_acknowledgements=0 sample_movements=0 sample_containers=0 sample_aliquots=0 test_assignments=0 oos_cases=-1 analyst_capacity_snapshots=0 resource_status_snapshots=0 bottleneck_observations=0 calculation_versions=-1 "
+   },
+   {
+    "test_id": "T-RLS-19",
+    "description": "every SELECT policy on the sensitive tables excludes AI_SERVICE (catalog)",
+    "passed": true,
+    "detail": "policies_without_AI_SERVICE_exclusion=0"
+   },
+   {
+    "test_id": "T-RLS-19b",
+    "description": "every SELECT policy on the four analytics tables excludes ANALYST and AI_SERVICE (catalog)",
+    "passed": true,
+    "detail": "analytics policies lacking an exclusion=0"
+   },
+   {
+    "test_id": "T-RLS-20",
+    "description": "the 19 tables opened by 0017 have RLS on and no INSERT, UPDATE or DELETE grant to authenticated or anon",
+    "passed": true,
+    "detail": "rls_off=0"
+   },
+   {
+    "test_id": "T-RLS-22",
+    "description": "analyst is denied test_requests (requester_id blinding, 0019); admin still reads the seeded request",
+    "passed": true,
+    "detail": "analyst=0 admin=127"
+   },
+   {
+    "test_id": "T-RLS-23",
+    "description": "every SELECT policy on test_requests excludes ANALYST (catalog)",
+    "passed": true,
+    "detail": "policies_without_ANALYST_exclusion=0"
+   },
+   {
+    "test_id": "T-RLS-21",
+    "description": "positive control: QA officer reads the seeded analytics row (the deny is not a blanket block)",
+    "passed": true,
+    "detail": "qa_visible=1"
+   }
+  ]
+ },
+ "integrity_and_wave1": {
+  "http": 201,
+  "rows": [
+   {
+    "test_id": "T-DB-01",
+    "description": "duplicate sample_no is rejected",
+    "passed": true,
+    "detail": "unique_violation"
+   },
+   {
+    "test_id": "T-DB-02",
+    "description": "sample with unknown request_id is rejected",
+    "passed": true,
+    "detail": "foreign_key_violation"
+   },
+   {
+    "test_id": "T-DB-03",
+    "description": "negative inventory quantity is rejected",
+    "passed": true,
+    "detail": "check_violation"
+   },
+   {
+    "test_id": "T-DB-04",
+    "description": "batch expiry before manufacture is rejected",
+    "passed": true,
+    "detail": "check_violation"
+   },
+   {
+    "test_id": "T-DB-05",
+    "description": "audit_events UPDATE is blocked",
+    "passed": true,
+    "detail": "check_violation"
+   },
+   {
+    "test_id": "T-DB-05b",
+    "description": "audit_events DELETE is blocked",
+    "passed": true,
+    "detail": "check_violation"
+   },
+   {
+    "test_id": "T-DB-06",
+    "description": "duplicate idempotency_key is rejected",
+    "passed": true,
+    "detail": "unique_violation"
+   },
+   {
+    "test_id": "T-DB-07",
+    "description": "update increments version (optimistic lock)",
+    "passed": true,
+    "detail": "version=2"
+   },
+   {
+    "test_id": "T-DB-08",
+    "description": "RLS enabled on all public tables",
+    "passed": true,
+    "detail": "tables without RLS=0"
+   },
+   {
+    "test_id": "T-DB-09",
+    "description": "anon has no table grants; authenticated SELECT-only on allow-list (40 tables: 21 Phase 7 + 19 Wave 1 read paths, 0017)",
+    "passed": true,
+    "detail": "anon=0 authenticated_outside_allowlist=0"
+   },
+   {
+    "test_id": "T-DB-10",
+    "description": "sbdma-files bucket exists and is private",
+    "passed": true,
+    "detail": "matches=1"
+   },
+   {
+    "test_id": "T-DB-11",
+    "description": "every public table has a primary key",
+    "passed": true,
+    "detail": "without PK=0"
+   },
+   {
+    "test_id": "T-DB-13",
+    "description": "chain_of_custody_events is a view (C-11 resolved)",
+    "passed": true,
+    "detail": "views=1"
+   },
+   {
+    "test_id": "T-RBAC-01",
+    "description": "13 roles present",
+    "passed": true,
+    "detail": "roles=13"
+   },
+   {
+    "test_id": "T-RBAC-02",
+    "description": "9 permission actions present",
+    "passed": true,
+    "detail": "permissions=9"
+   },
+   {
+    "test_id": "T-RBAC-03",
+    "description": "admin + approval only with delegation (separation of duties)",
+    "passed": true,
+    "detail": "unconditional violations=0"
+   },
+   {
+    "test_id": "T-RBAC-07",
+    "description": "every approve_sign grant is conditional on delegation",
+    "passed": true,
+    "detail": "unconditional approve grants=0"
+   },
+   {
+    "test_id": "T-RBAC-04",
+    "description": "Super Administrator has no approve_sign",
+    "passed": true,
+    "detail": "grants=0"
+   },
+   {
+    "test_id": "T-RBAC-05",
+    "description": "AI service identity can only view",
+    "passed": true,
+    "detail": "non-view grants=0"
+   },
+   {
+    "test_id": "T-RBAC-06",
+    "description": "every role has at least one permission",
+    "passed": true,
+    "detail": "roles without permission=0"
+   },
+   {
+    "test_id": "T-SEC-01",
+    "description": "authenticated role without a session reads 0 samples",
+    "passed": true,
+    "detail": "rows=0"
+   },
+   {
+    "test_id": "T-SEC-02",
+    "description": "anon role cannot insert into roles",
+    "passed": true,
+    "detail": "permission denied for table roles"
+   },
+   {
+    "test_id": "T-DB-14",
+    "description": "test_results rejects a result with no value",
+    "passed": true,
+    "detail": "rejected: F3: NUMERIC result needs a numeric value"
+   },
+   {
+    "test_id": "T-DB-15",
+    "description": "test_results rejects both numeric and text value",
+    "passed": true,
+    "detail": "rejected: F3: NUMERIC result cannot carry text"
+   },
+   {
+    "test_id": "T-DB-16",
+    "description": "test_results accepts a numeric-only result",
+    "passed": true,
+    "detail": "numeric result accepted"
+   },
+   {
+    "test_id": "T-DB-17",
+    "description": "relevance_score rejects a value above 1",
+    "passed": true,
+    "detail": "check_violation"
+   },
+   {
+    "test_id": "T-DB-18",
+    "description": "relevance_score accepts a value between 0 and 1",
+    "passed": true,
+    "detail": "numeric score accepted"
+   },
+   {
+    "test_id": "T-DB-19",
+    "description": "samples.status rejects a value outside the MBS lifecycle",
+    "passed": true,
+    "detail": "check_violation"
+   },
+   {
+    "test_id": "T-DB-20",
+    "description": "utilization_pct rejects a value above 100",
+    "passed": true,
+    "detail": "check_violation"
+   },
+   {
+    "test_id": "T-DB-21",
+    "description": "container and limit units are references (no text unit column)",
+    "passed": true,
+    "detail": "text unit columns=0"
+   },
+   {
+    "test_id": "T-DB-22",
+    "description": "custody event update is blocked (append-only, AT-31)",
+    "passed": true,
+    "detail": "check_violation"
+   },
+   {
+    "test_id": "T-DB-23",
+    "description": "regulatory_sources rejects an invalid source_category (0014)",
+    "passed": true,
+    "detail": "check_violation"
+   },
+   {
+    "test_id": "T-DB-24",
+    "description": "validation_documents rejects an invalid doc_type (0014)",
+    "passed": true,
+    "detail": "check_violation"
+   },
+   {
+    "test_id": "T-DB-25",
+    "description": "policy exception cannot exempt BR11_SOD (BR-02 guardrail)",
+    "passed": true,
+    "detail": "check_violation"
+   },
+   {
+    "test_id": "T-DB-26",
+    "description": "import batch cannot commit into a regulated entity (FR-048)",
+    "passed": true,
+    "detail": "check_violation"
+   },
+   {
+    "test_id": "T-DB-27",
+    "description": "test_definitions rejects an unknown rounding_rule (DEC-57)",
+    "passed": true,
+    "detail": "check_violation"
+   },
+   {
+    "test_id": "T-DB-28",
+    "description": "reference standard potency must be > 0 (F7)",
+    "passed": true,
+    "detail": "check_violation"
+   },
+   {
+    "test_id": "T-DB-29",
+    "description": "NFR-12 RPO/RTO baseline present and RLS enabled on 11 new tables (DEC-61, GAP-02)",
+    "passed": true,
+    "detail": "baseline=1 rls_tables=11"
+   },
+   {
+    "test_id": "T-DB-12",
+    "description": "demo organization present and labelled SIMULATED",
+    "passed": true,
+    "detail": "matches=1"
+   },
+   {
+    "test_id": "T-DB-30",
+    "description": "AT-01: receive creates a Received sample, RECEIVED custody event and audit row with correlation id",
+    "passed": true,
+    "detail": "sample_no=SMP-2026-01095"
+   },
+   {
+    "test_id": "T-DB-31",
+    "description": "AT-13/AT-33: AUDITOR is refused the receive RPC on the server",
+    "passed": true,
+    "detail": "42501 FORBIDDEN:create"
+   },
+   {
+    "test_id": "T-DB-32",
+    "description": "FR-002: duplicate intake needs a justification; with one a new sample_no is issued",
+    "passed": true,
+    "detail": "DUPLICATE_INTAKE | with justification: SMP-2026-01096"
+   },
+   {
+    "test_id": "T-DB-33",
+    "description": "AT-02: accept blocked by a broken seal; reject needs a reason; decision audited",
+    "passed": true,
+    "detail": "ACCEPT_BLOCKED:valid_container | status=Rejected"
+   },
+   {
+    "test_id": "T-DB-34",
+    "description": "AT-02: a Rejected sample cannot be accepted, moved or split",
+    "passed": true,
+    "detail": "ILLEGAL_TRANSITION:Rejected->Accepted; SAMPLE_CLOSED; ALIQUOT_NOT_ALLOWED:Rejected"
+   },
+   {
+    "test_id": "T-DB-35",
+    "description": "BR-02: expired batch blocks acceptance (batch_expired)",
+    "passed": true,
+    "detail": "ACCEPT_BLOCKED:batch_expired"
+   },
+   {
+    "test_id": "T-DB-36",
+    "description": "AT-30: handover recorded; only the recipient acknowledges; recipient becomes custodian",
+    "passed": true,
+    "detail": "NOT_RECIPIENT | custodian=analyst:true"
+   },
+   {
+    "test_id": "T-DB-37",
+    "description": "AT-32: seal mismatch opens a linked quality event and puts the sample On_Hold",
+    "passed": true,
+    "detail": "sample_status=On_Hold"
+   },
+   {
+    "test_id": "T-DB-38",
+    "description": "AT-31: correction is a linked new event; reason mandatory; review only; original unchanged",
+    "passed": true,
+    "detail": "FORBIDDEN:review | REASON_REQUIRED"
+   },
+   {
+    "test_id": "T-DB-39",
+    "description": "Optimistic lock: stale version refused with 40001 (VERSION_CONFLICT)",
+    "passed": true,
+    "detail": "40001 VERSION_CONFLICT"
+   },
+   {
+    "test_id": "T-DB-40",
+    "description": "Aliquot: quantity over the container balance refused; valid split debits the parent",
+    "passed": true,
+    "detail": "INSUFFICIENT_QUANTITY | child=SMP-2026-01104-A01"
+   },
+   {
+    "test_id": "T-DB-41",
+    "description": "AT-13: helper functions closed to app roles; write RPCs open to authenticated only",
+    "passed": true,
+    "detail": "helpers closed, RPC open to authenticated"
+   },
+   {
+    "test_id": "T-DB-42",
+    "description": "DEC-58: the five derived-role test accounts have no approve_sign",
+    "passed": true,
+    "detail": "test.auditor=false test.instrument-officer=false test.inventory-officer=false test.training-coordinator=false test.ai-service=false"
+   },
+   {
+    "test_id": "T-DB-43",
+    "description": "DEC-65: audit row carries the correlation id in its own column (reason stays plain text)",
+    "passed": true,
+    "detail": "correlation_id matches=true"
+   },
+   {
+    "test_id": "T-DB-44",
+    "description": "AT-02: rejection creates an unread notification for the QA officer",
+    "passed": true,
+    "detail": "qa notified=true"
+   },
+   {
+    "test_id": "T-DB-45",
+    "description": "AT-32: unknown condition code refused; seal mismatch notifies QA with the quality event id",
+    "passed": true,
+    "detail": "UNKNOWN_CONDITION_CODE | qa notified=true"
+   },
+   {
+    "test_id": "T-DB-46",
+    "description": "DEC-65: evidence needs a 64-hex SHA-256, a key under the sample, an existing object; valid link stored",
+    "passed": true,
+    "detail": "INVALID_HASH | KEY_OUTSIDE_SAMPLE | OBJECT_NOT_FOUND | valid link=true"
+   },
+   {
+    "test_id": "T-DB-47",
+    "description": "DEC-65 storage policy: writes limited to evidence/ keys and edit permission",
+    "passed": true,
+    "detail": "new row violates row-level security policy for table \"objects\" | evidence/ write allowed for reception"
+   },
+   {
+    "test_id": "T-DB-48",
+    "description": "DEC-65: request is created as Draft and submitted once; stale version refused",
+    "passed": true,
+    "detail": "VERSION_CONFLICT | ILLEGAL_TRANSITION:Submitted->Submitted"
+   },
+   {
+    "test_id": "T-DB-49",
+    "description": "AT-13: AUDITOR is refused request creation on the server",
+    "passed": true,
+    "detail": "FORBIDDEN:create"
+   },
+   {
+    "test_id": "T-DB-50",
+    "description": "AT-33: ANALYST holds create but is refused receiving (role gate FORBIDDEN_ROLE)",
+    "passed": true,
+    "detail": "42501 FORBIDDEN_ROLE"
+   },
+   {
+    "test_id": "T-DB-51",
+    "description": "AT-33: ANALYST holds edit but is refused accepting a sample (role gate)",
+    "passed": true,
+    "detail": "FORBIDDEN_ROLE"
+   },
+   {
+    "test_id": "T-DB-52",
+    "description": "BR-15: ANALYST sees no requester rows; reception sees them (0017 policies)",
+    "passed": true,
+    "detail": "analyst=0 reception=2"
+   },
+   {
+    "test_id": "T-DB-53",
+    "description": "AT-13: anonymous caller refused on custody_events (no grant)",
+    "passed": true,
+    "detail": "permission denied (expected)"
+   },
+   {
+    "test_id": "T-DB-54",
+    "description": "AT-33: ANALYST sees no custody events of other users (0017 policy)",
+    "passed": true,
+    "detail": "foreign events visible to analyst=0"
+   }
+  ]
+ },
+ "wave2": {
+  "http": 201,
+  "rows": [
+   {
+    "test_id": "W2-AT03-A",
+    "description": "draft method version refused (METHOD_VERSION_NOT_EFFECTIVE), audit row written",
+    "passed": true,
+    "detail": "code=METHOD_VERSION_NOT_EFFECTIVE audit_delta=1"
+   },
+   {
+    "test_id": "W2-AT03-B",
+    "description": "unapproved specification version refused (SPEC_VERSION_NOT_APPROVED)",
+    "passed": true,
+    "detail": "code=SPEC_VERSION_NOT_APPROVED"
+   },
+   {
+    "test_id": "W2-AT03-C",
+    "description": "method version of another test refused (METHOD_NOT_FOR_TEST)",
+    "passed": true,
+    "detail": "code=METHOD_NOT_FOR_TEST"
+   },
+   {
+    "test_id": "W2-AT03-D",
+    "description": "effective method, approved spec, qualified analyst: assignment accepted with version ids pinned",
+    "passed": true,
+    "detail": "ok=true pinned_rows=1"
+   },
+   {
+    "test_id": "W2-AT03-E",
+    "description": "analyst cannot assign a test (FORBIDDEN)",
+    "passed": true,
+    "detail": "FORBIDDEN:assign"
+   },
+   {
+    "test_id": "W2-AT04-A",
+    "description": "expired calibration blocks the test run (CALIBRATION_EXPIRED), refusal audited, no run row",
+    "passed": true,
+    "detail": "code=CALIBRATION_EXPIRED runs_delta=0 audit_delta=1"
+   },
+   {
+    "test_id": "W2-AT04-B",
+    "description": "valid calibration and authorization: run starts on that instrument (positive control)",
+    "passed": true,
+    "detail": "ok=true run_instrument_is_ok=true"
+   },
+   {
+    "test_id": "W2-AT04-C",
+    "description": "another analyst cannot start a run on this assignment (NOT_ASSIGNED_TO_CALLER)",
+    "passed": true,
+    "detail": "code=NOT_ASSIGNED_TO_CALLER"
+   },
+   {
+    "test_id": "W2-AT05-A",
+    "description": "analyst without method authorization blocked at assignment (METHOD_AUTH_MISSING)",
+    "passed": true,
+    "detail": "code=METHOD_AUTH_MISSING"
+   },
+   {
+    "test_id": "W2-AT05-B",
+    "description": "analyst without a COMPETENT assessment blocked at assignment (COMPETENCY_NOT_CURRENT)",
+    "passed": true,
+    "detail": "code=COMPETENCY_NOT_CURRENT"
+   },
+   {
+    "test_id": "W2-AT05-C",
+    "description": "valid calibration without instrument authorization: run blocked (INSTRUMENT_AUTH_MISSING)",
+    "passed": true,
+    "detail": "code=INSTRUMENT_AUTH_MISSING"
+   },
+   {
+    "test_id": "W2-AT05-D",
+    "description": "self-assessment refused (SELF_ASSESSMENT) and blocked by ck_competency_assessor_not_self",
+    "passed": true,
+    "detail": "code=SELF_ASSESSMENT"
+   },
+   {
+    "test_id": "W2-AT05-E",
+    "description": "self-authorization refused for method and instrument (SELF_AUTHORIZATION)",
+    "passed": true,
+    "detail": "{\"method\": \"SELF_AUTHORIZATION\", \"instrument\": \"SELF_AUTHORIZATION\"}"
+   },
+   {
+    "test_id": "W2-AT05-F",
+    "description": "four-eyes: the requester cannot approve their own authorization (FOUR_EYES)",
+    "passed": true,
+    "detail": "code=FOUR_EYES"
+   },
+   {
+    "test_id": "W2-BR15-A",
+    "description": "manufacturers: analyst refused via RPC (FORBIDDEN_ROLE), QA reads, no direct grant (BR-15 partial)",
+    "passed": true,
+    "detail": "analyst=FORBIDDEN_ROLE qa_sees_test_row=1"
+   },
+   {
+    "test_id": "W2-BR15-B",
+    "description": "analyst cannot create a manufacturer (FORBIDDEN_ROLE)",
+    "passed": true,
+    "detail": "FORBIDDEN_ROLE"
+   },
+   {
+    "test_id": "W2-FIX-A",
+    "description": "fixture assignment pins an Effective method version and an approved spec version",
+    "passed": true,
+    "detail": "fixture assignment pins Effective method and approved spec: 1"
+   },
+   {
+    "test_id": "W2-L-A",
+    "description": "ANALYST refused the specification-version list (FORBIDDEN_ROLE)",
+    "passed": true,
+    "detail": "FORBIDDEN_ROLE"
+   },
+   {
+    "test_id": "W2-L-B",
+    "description": "DEPT_MANAGER reads the seeded Draft spec and Effective method versions",
+    "passed": true,
+    "detail": "draft spec and effective method rows=2"
+   },
+   {
+    "test_id": "W2-M03-A",
+    "description": "product with an unknown dosage form refused (UNKNOWN_DOSAGE_FORM)",
+    "passed": true,
+    "detail": "UNKNOWN_DOSAGE_FORM"
+   },
+   {
+    "test_id": "W2-M07-A",
+    "description": "analyst cannot create an instrument (FORBIDDEN)",
+    "passed": true,
+    "detail": "FORBIDDEN_ROLE"
+   },
+   {
+    "test_id": "W2-M07-B",
+    "description": "calibration without a certificate document refused (CERTIFICATE_REQUIRED)",
+    "passed": true,
+    "detail": "CERTIFICATE_REQUIRED"
+   },
+   {
+    "test_id": "W2-M07-C",
+    "description": "QA officer cannot register a calibration certificate (FORBIDDEN_ROLE)",
+    "passed": true,
+    "detail": "FORBIDDEN_ROLE"
+   },
+   {
+    "test_id": "W2-M07-D",
+    "description": "evidence key outside the calibration folder refused (KEY_OUTSIDE_KIND)",
+    "passed": true,
+    "detail": "KEY_OUTSIDE_KIND"
+   },
+   {
+    "test_id": "W2-S-A",
+    "description": "organization-scoped DEPT_MANAGER passes the department scope check",
+    "passed": true,
+    "detail": "org-scoped manager, any department: true"
+   },
+   {
+    "test_id": "W2-S-B",
+    "description": "DEPT_MANAGER scoped to another department refused (DEPT_SCOPE_MISMATCH)",
+    "passed": true,
+    "detail": "DEPT_SCOPE_MISMATCH"
+   },
+   {
+    "test_id": "W2-S-C",
+    "description": "scoped DEPT_MANAGER cannot edit another department; refusal audited",
+    "passed": true,
+    "detail": "DEPT_SCOPE_MISMATCH audit_rows=19"
+   },
+   {
+    "test_id": "W2-S-D",
+    "description": "department update with a stale version refused (VERSION_CONFLICT)",
+    "passed": true,
+    "detail": "VERSION_CONFLICT"
+   },
+   {
+    "test_id": "W2-S-E",
+    "description": "organization-scoped DEPT_MANAGER updates department name (rolled back)",
+    "passed": true,
+    "detail": "true"
+   },
+   {
+    "test_id": "W2-S-F",
+    "description": "INSTRUMENT_OFFICER uploads a calibration certificate to evidence/calibration_cert/",
+    "passed": true,
+    "detail": "calibration_cert folder accepted"
+   },
+   {
+    "test_id": "W2-S-F2",
+    "description": "INSTRUMENT_OFFICER refused for the SOP folder (42501)",
+    "passed": true,
+    "detail": "refused (42501)"
+   }
+  ]
+ },
+ "station2c": {
+  "http": 201,
+  "rows": [
+   {
+    "test_id": "S2C-01",
+    "description": "RECEPTION_OFFICER creates a batch; row exists",
+    "passed": true,
+    "detail": "{\"ok\": true, \"batch_id\": \"ebe8a612-b3fb-4aec-b094-30fa670a9dc9\", \"correlation_id\": \"6f6c6d6a-286a-4e76-8a22-352ce6660d7b\"}"
+   },
+   {
+    "test_id": "S2C-02",
+    "description": "duplicate batch returns DUPLICATE_BATCH and no second row",
+    "passed": true,
+    "detail": "{\"ok\": false, \"code\": \"DUPLICATE_BATCH\", \"correlation_id\": \"178b33f8-29f7-441c-8ba5-ddf3b6287e3f\"} rows=1"
+   },
+   {
+    "test_id": "S2C-03",
+    "description": "ANALYST blocked from batch creation (42501)",
+    "passed": true,
+    "detail": "FORBIDDEN_ROLE"
+   },
+   {
+    "test_id": "S2C-04",
+    "description": "course update with stale version returns VERSION_CONFLICT",
+    "passed": true,
+    "detail": "{\"ok\": false, \"code\": \"VERSION_CONFLICT\", \"correlation_id\": \"bfd1894b-38e9-4a49-9b0f-30eac21620f2\"}"
+   },
+   {
+    "test_id": "S2C-05",
+    "description": "course update with current version succeeds and bumps version",
+    "passed": true,
+    "detail": "{\"ok\": true, \"course_id\": \"299bb7e0-f797-4d67-8f4e-0a47e116d108\", \"correlation_id\": \"ec569457-6ec4-4879-82f5-ae7623818670\"} version=2"
+   },
+   {
+    "test_id": "S2C-06",
+    "description": "training record with wrong document type is refused",
+    "passed": true,
+    "detail": "DOCUMENT_TYPE_MISMATCH"
+   },
+   {
+    "test_id": "S2C-07",
+    "description": "training record with correct document is written as Completed",
+    "passed": true,
+    "detail": "{\"ok\": true, \"status\": \"Completed\", \"correlation_id\": \"a17e36d3-aace-4e47-986f-b90635d4815d\", \"training_record_id\": \"1b4594b2-bb05-4a3b-88f9-df8de0eae3d8\"}"
+   },
+   {
+    "test_id": "S2C-08",
+    "description": "competency with wrong evidence document type is refused",
+    "passed": true,
+    "detail": "DOCUMENT_TYPE_MISMATCH"
+   },
+   {
+    "test_id": "S2C-09",
+    "description": "anon has no EXECUTE on new write RPCs",
+    "passed": true,
+    "detail": "has_function_privilege"
+   },
+   {
+    "test_id": "S2C-10",
+    "description": "authenticated has no direct INSERT/UPDATE/DELETE on batches, training_courses, training_records",
+    "passed": true,
+    "detail": "grants=0"
+   },
+   {
+    "test_id": "S2C-11",
+    "description": "Wave 1 storage insert policy excludes calibration_cert and training_record",
+    "passed": true,
+    "detail": "policy text checked"
+   },
+   {
+    "test_id": "S2C-12",
+    "description": "requester create ok; duplicate code refused (DUPLICATE_CODE)",
+    "passed": true,
+    "detail": "{\"ok\": true, \"requester_id\": \"9367e1bf-5e55-4174-9f84-aed61cb487cb\", \"correlation_id\": \"5b28558e-85a6-4aa7-80cd-6060cd4a310f\"} | {\"ok\": false, \"code\": \"DUPLICATE_CODE\", \"correlation_id\": \"1e9792fb-718b-45ee-ba14-8b85c9b2a67d\"}"
+   },
+   {
+    "test_id": "S2C-13",
+    "description": "requester stale version refused; disable without delete",
+    "passed": true,
+    "detail": "{\"ok\": false, \"code\": \"VERSION_CONFLICT\", \"correlation_id\": \"34c08798-b86d-4aae-87bf-11286deb24df\"} | {\"ok\": true, \"requester_id\": \"45335c1a-6f48-4355-ab9d-77d09eb0f874\", \"correlation_id\": \"d6df19f7-2ba4-4f27-8a24-b9b093280141\"}"
+   },
+   {
+    "test_id": "S2C-14",
+    "description": "ANALYST blocked from requester writes (42501)",
+    "passed": true,
+    "detail": "FORBIDDEN_ROLE"
+   },
+   {
+    "test_id": "S2C-15",
+    "description": "matrix Approved refused for non-Effective method version (AT-16)",
+    "passed": true,
+    "detail": "{\"ok\": false, \"code\": \"METHOD_VERSION_NOT_EFFECTIVE\", \"correlation_id\": \"e2188b1c-977d-40f7-ac2a-e62c608f1fec\"}"
+   },
+   {
+    "test_id": "S2C-16",
+    "description": "DEPT_MANAGER saves Draft link; Approved refused (APPROVAL_REQUIRES_QA)",
+    "passed": true,
+    "detail": "{\"ok\": true, \"link_id\": \"922f0634-6318-437c-8dfa-b9a01b6dc427\", \"correlation_id\": \"660f2343-2281-45d3-be8e-1a397af6e1f5\"} | {\"ok\": false, \"code\": \"APPROVAL_REQUIRES_QA\", \"correlation_id\": \"3c57ac0b-e8a4-47da-b138-e3042104c4ba\"}"
+   }
+  ]
+ },
+ "station2c2": {
+  "http": 201,
+  "rows": [
+   {
+    "test_id": "S2C2-01",
+    "description": "QA_OFFICER can read requesters, batches and matrix links",
+    "passed": true,
+    "detail": "lists readable"
+   },
+   {
+    "test_id": "S2C2-02",
+    "description": "ANALYST blocked from requesters (42501)",
+    "passed": true,
+    "detail": "FORBIDDEN_ROLE"
+   },
+   {
+    "test_id": "S2C2-03",
+    "description": "ANALYST blocked from batches and matrix links (42501)",
+    "passed": true,
+    "detail": "FORBIDDEN_ROLE"
+   },
+   {
+    "test_id": "S2C2-04",
+    "description": "anon has no EXECUTE on requester, batch and matrix read RPCs",
+    "passed": true,
+    "detail": "has_function_privilege"
+   }
+  ]
+ },
+ "station2c3": {
+  "http": 201,
+  "rows": [
+   {
+    "test_id": "S2C3-01",
+    "description": "QA_OFFICER reads calibrations, courses and authorizations",
+    "passed": true,
+    "detail": "lists readable"
+   },
+   {
+    "test_id": "S2C3-02",
+    "description": "ANALYST blocked from calibrations (42501)",
+    "passed": true,
+    "detail": "FORBIDDEN_ROLE"
+   },
+   {
+    "test_id": "S2C3-03",
+    "description": "ANALYST sees own rows only (training, method auth, assignments)",
+    "passed": true,
+    "detail": "foreign rows=0"
+   },
+   {
+    "test_id": "S2C3-04",
+    "description": "anon has no EXECUTE on the 8 read functions",
+    "passed": true,
+    "detail": "anon executable=0"
+   }
+  ]
+ },
+ "station2c4b": {
+  "http": 201,
+  "rows": [
+   {
+    "test_id": "S2C4B-01",
+    "description": "QA_OFFICER lists sample evidence (allowed role)",
+    "passed": true,
+    "detail": "fixture rows=1"
+   },
+   {
+    "test_id": "S2C4B-02",
+    "description": "ANALYST assigned to the sample reads its evidence",
+    "passed": true,
+    "detail": "fixture rows=1"
+   },
+   {
+    "test_id": "S2C4B-03",
+    "description": "ANALYST not assigned is refused (FORBIDDEN_SCOPE)",
+    "passed": true,
+    "detail": "FORBIDDEN_SCOPE"
+   },
+   {
+    "test_id": "S2C4B-04",
+    "description": "anon blocked; authenticated may execute wf_list_sample_evidence",
+    "passed": true,
+    "detail": "anon=false authenticated=true"
+   },
+   {
+    "test_id": "S2C4B-05",
+    "description": "no direct SELECT grant on sample_evidence_links for authenticated",
+    "passed": true,
+    "detail": "authenticated select on sample_evidence_links=false"
+   }
+  ]
+ },
+ "station3a": {
+  "http": 201,
+  "rows": [
+   {
+    "test_id": "S3A-01",
+    "description": "authenticated cannot INSERT a Wave 3 table directly (DEC-67)",
+    "passed": true,
+    "detail": "permission denied as required"
+   },
+   {
+    "test_id": "S3A-02",
+    "description": "M10 HALF_UP rounds 2.345 to 2.35",
+    "passed": true,
+    "detail": "got 2.35"
+   },
+   {
+    "test_id": "S3A-03",
+    "description": "M10 HALF_EVEN banker rounding",
+    "passed": true,
+    "detail": "checked 2.5 and 3.5"
+   },
+   {
+    "test_id": "S3A-04",
+    "description": "M10 unknown rounding rule is refused",
+    "passed": true,
+    "detail": "RULE_NOT_CONFIGURED"
+   },
+   {
+    "test_id": "S3A-05",
+    "description": "M10 retest approval refuses an empty reason",
+    "passed": true,
+    "detail": "REASON_REQUIRED"
+   },
+   {
+    "test_id": "S3A-06",
+    "description": "M10 retest refused until approved (RETEST_NOT_APPROVED)",
+    "passed": true,
+    "detail": "RETEST_NOT_APPROVED"
+   },
+   {
+    "test_id": "S3A-07",
+    "description": "M08 ledger refuses DELETE",
+    "passed": true,
+    "detail": "LEDGER_APPEND_ONLY"
+   },
+   {
+    "test_id": "S3A-08",
+    "description": "M08 issue above balance refused (INSUFFICIENT_BALANCE)",
+    "passed": true,
+    "detail": "{\"ok\": false, \"code\": \"INSUFFICIENT_BALANCE\", \"balance\": 5.0000, \"correlation_id\": \"38feb6c2-b954-4552-971f-946b7aacb491\"}"
+   },
+   {
+    "test_id": "S3A-09",
+    "description": "M08 expired lot cannot be issued (LOT_EXPIRED)",
+    "passed": true,
+    "detail": "LOT_EXPIRED"
+   },
+   {
+    "test_id": "S3A-10",
+    "description": "M08 quarantined lot cannot be issued (LOT_NOT_ISSUABLE)",
+    "passed": true,
+    "detail": "LOT_NOT_ISSUABLE"
+   },
+   {
+    "test_id": "S3A-11",
+    "description": "M06 analyst cannot create a specification",
+    "passed": true,
+    "detail": "refused for analyst"
+   },
+   {
+    "test_id": "S3A-12",
+    "description": "M06 spec version without limits cannot be approved (NO_LIMITS)",
+    "passed": true,
+    "detail": "NO_LIMITS"
+   },
+   {
+    "test_id": "S3A-13",
+    "description": "M09 study refused on a draft protocol (PROTOCOL_NOT_APPROVED)",
+    "passed": true,
+    "detail": "PROTOCOL_NOT_APPROVED"
+   }
+  ]
+ },
+ "station3c1": {
+  "http": 201,
+  "rows": [
+   {
+    "test_id": "S3C1-01",
+    "description": "AT-16: approval refused with no regulatory link (REGULATORY_LINK_REQUIRED)",
+    "passed": true,
+    "detail": "REGULATORY_LINK_REQUIRED"
+   },
+   {
+    "test_id": "S3C1-02",
+    "description": "AT-16: a Pending regulatory link does not allow approval",
+    "passed": true,
+    "detail": "REGULATORY_LINK_REQUIRED"
+   },
+   {
+    "test_id": "S3C1-03",
+    "description": "AT-16: approval succeeds with an Approved link and limits",
+    "passed": true,
+    "detail": "{\"ok\": true, \"spec_version_id\": \"5568293b-9487-41e2-8664-79cf40561140\"}"
+   },
+   {
+    "test_id": "S3C1-04",
+    "description": "approving an approved version is refused (ALREADY_APPROVED)",
+    "passed": true,
+    "detail": "ALREADY_APPROVED"
+   },
+   {
+    "test_id": "S3C1-05",
+    "description": "BR-03: overlapping approved versions are refused (SPEC_RANGE_OVERLAP)",
+    "passed": true,
+    "detail": "SPEC_RANGE_OVERLAP"
+   },
+   {
+    "test_id": "S3C1-06",
+    "description": "regulatory link status is limited to Pending or Approved",
+    "passed": true,
+    "detail": "APPROVAL_STATUS_INVALID"
+   },
+   {
+    "test_id": "S3C1-07",
+    "description": "a reference cannot be linked twice to one specification (DUPLICATE_LINK)",
+    "passed": true,
+    "detail": "DUPLICATE_LINK"
+   },
+   {
+    "test_id": "S3C1-08",
+    "description": "ANALYST reads an empty specification list (GAP-3C1-ANALYST-SCOPE)",
+    "passed": true,
+    "detail": "[]"
+   },
+   {
+    "test_id": "S3C1-09",
+    "description": "TRAINING_COORDINATOR refused on the M06 specification list (FORBIDDEN_ROLE)",
+    "passed": true,
+    "detail": "FORBIDDEN_ROLE"
+   },
+   {
+    "test_id": "S3C1-10",
+    "description": "DEC-09: approved spec cannot be disabled (SPEC_IN_USE); unused spec is disabled, not deleted",
+    "passed": true,
+    "detail": "SPEC_IN_USE"
+   },
+   {
+    "test_id": "S3C1-11",
+    "description": "F8: limit rows carry the unit code from units_of_measure",
+    "passed": true,
+    "detail": "{\"limits\": [{\"id\": \"20245f9b-b2d1-47f0-ad64-3b5ccff68397\", \"lower\": 1.000000, \"upper\": 2.000000, \"unit_id\": \"9359c387-2549-4fe2-beaa-127a297902d6\", \"version\": 1, \"parameter\": \"P1\", \"unit_code\": \"mg\", \"unit_name\": \"milligram\", \"comparator\": \"BETWEEN\", \"qualitative_rule\": null}], \"is_approved\": false, \"version_label\": \"v1\"}"
+   },
+   {
+    "test_id": "S3C1-12",
+    "description": "DEC-67: no direct SELECT on specification_versions for authenticated",
+    "passed": true,
+    "detail": "permission denied (42501)"
+   },
+   {
+    "test_id": "S3C1-13",
+    "description": "AT-17: limits are frozen after approval (SPEC_VERSION_LOCKED)",
+    "passed": true,
+    "detail": "SPEC_VERSION_LOCKED"
+   },
+   {
+    "test_id": "S3C1-14",
+    "description": "PG-SPEC-LIMITS: DEPT_MANAGER cannot add a limit (FORBIDDEN_ROLE)",
+    "passed": true,
+    "detail": "FORBIDDEN_ROLE"
+   },
+   {
+    "test_id": "S3C1-15",
+    "description": "DEC-09: authenticated cannot physically delete a specification",
+    "passed": true,
+    "detail": "permission denied (42501)"
+   },
+   {
+    "test_id": "S3C1-16",
+    "description": "QA_OFFICER reads a new specification through wf_list_specifications",
+    "passed": true,
+    "detail": "listed"
+   }
+  ]
+ },
+ "station3c3": {
+  "http": 201,
+  "rows": [
+   {
+    "test_id": "S3C3-01",
+    "description": "ANALYST does not see a run on another analyst's assignment (BR-15, DEC-71)",
+    "passed": true,
+    "detail": "foreign run hidden: true, own rows returned: 90"
+   },
+   {
+    "test_id": "S3C3-02",
+    "description": "ANALYST gets no results for a run on another analyst's assignment",
+    "passed": true,
+    "detail": "returned 0 rows for a foreign run"
+   },
+   {
+    "test_id": "S3C3-03",
+    "description": "QA_OFFICER sees every run",
+    "passed": true,
+    "detail": "returned 108 of 108"
+   },
+   {
+    "test_id": "S3C3-04",
+    "description": "TRAINING_COORDINATOR refused on the run list (FORBIDDEN_ROLE)",
+    "passed": true,
+    "detail": "FORBIDDEN_ROLE"
+   },
+   {
+    "test_id": "S3C3-05",
+    "description": "no direct SELECT on test_runs for authenticated (DEC-67)",
+    "passed": true,
+    "detail": "permission denied (42501)"
+   },
+   {
+    "test_id": "S3C3-06",
+    "description": "ANALYST records an ELN step on own run and sees it (AT-04/AT-05 path)",
+    "passed": true,
+    "detail": "entry created and step visible: true"
+   },
+   {
+    "test_id": "S3C3-07",
+    "description": "duplicate ELN step number refused (STEP_EXISTS)",
+    "passed": true,
+    "detail": "duplicate step refused: STEP_EXISTS: this step is already recorded"
+   },
+   {
+    "test_id": "S3C3-08",
+    "description": "ANALYST cannot record a step on another analyst's run (NOT_ASSIGNED)",
+    "passed": true,
+    "detail": "foreign run refused: NOT_ASSIGNED: this run is not on your assignment"
+   },
+   {
+    "test_id": "S3C3-09",
+    "description": "raw-data metadata: bad SHA-256 refused, valid attach listed (AT-06/AT-04 evidence path)",
+    "passed": true,
+    "detail": "bad hash refused: true, valid attach listed: true"
+   },
+   {
+    "test_id": "S3C3-10",
+    "description": "ANALYST sees no deviations (fail-closed, DEC-71)",
+    "passed": true,
+    "detail": "analyst deviation list length: 0"
+   },
+   {
+    "test_id": "S3C3-11",
+    "description": "no direct SELECT on run_documents, eln_entries, eln_entry_steps for authenticated (DEC-67)",
+    "passed": true,
+    "detail": "direct SELECT denied on 3 of 3 tables (42501)"
+   }
+  ]
+ },
+ "station3c2": {
+  "http": 201,
+  "rows": [
+   {
+    "test_id": "S3C2-01",
+    "description": "authenticated has no direct SELECT on oos_cases, deviations, capa_actions, quality_events, calculation_versions (DEC-75)",
+    "passed": true,
+    "detail": "tables with no authenticated SELECT: 5 of 5"
+   },
+   {
+    "test_id": "S3C2-02",
+    "description": "units_of_measure keeps SELECT for authenticated (F8, DEC-75)",
+    "passed": true,
+    "detail": "has SELECT: true"
+   },
+   {
+    "test_id": "S3C2-03",
+    "description": "direct SELECT on oos_cases is refused for QA_OFFICER (42501)",
+    "passed": true,
+    "detail": "refused with 42501"
+   },
+   {
+    "test_id": "S3C2-04",
+    "description": "QA_OFFICER reads CAPA actions and quality events through the RPCs",
+    "passed": true,
+    "detail": "capa rows: 0, quality rows: 34"
+   },
+   {
+    "test_id": "S3C2-05",
+    "description": "ANALYST is refused wf_list_calculation_versions (42501)",
+    "passed": true,
+    "detail": "refused with 42501"
+   },
+   {
+    "test_id": "S3C2-06",
+    "description": "ANALYST is refused wf_list_investigation_actions (42501)",
+    "passed": true,
+    "detail": "refused with 42501"
+   },
+   {
+    "test_id": "S3C2-07",
+    "description": "no session is refused wf_list_capa_actions (42501)",
+    "passed": true,
+    "detail": "refused with 42501"
+   }
+  ]
+ },
+ "station3c4": {
+  "http": 201,
+  "rows": [
+   {
+    "test_id": "S3C4-01",
+    "description": "authenticated has no direct privilege on reagents, lots, standards, ledger, documents (DEC-67)",
+    "passed": true,
+    "detail": "direct privileges: 0"
+   },
+   {
+    "test_id": "S3C4-02",
+    "description": "ANALYST is refused wf_create_reagent (42501)",
+    "passed": true,
+    "detail": "refused with 42501"
+   },
+   {
+    "test_id": "S3C4-03",
+    "description": "QA_OFFICER is refused wf_receive_lot (42501)",
+    "passed": true,
+    "detail": "refused with 42501"
+   },
+   {
+    "test_id": "S3C4-04",
+    "description": "INVENTORY_OFFICER creates a reagent catalog item (SIMULATED-3C4)",
+    "passed": true,
+    "detail": "created 9f252e33-3cfa-4efc-a540-a05997262569"
+   },
+   {
+    "test_id": "S3C4-05",
+    "description": "duplicate reagent code is refused (DUPLICATE_CODE)",
+    "passed": true,
+    "detail": "refused with 23505"
+   },
+   {
+    "test_id": "S3C4-06",
+    "description": "receipt with a past expiry is refused and creates no lot (EXPIRY_NOT_FUTURE)",
+    "passed": true,
+    "detail": "EXPIRY_NOT_FUTURE"
+   },
+   {
+    "test_id": "S3C4-07",
+    "description": "valid receipt creates a Quarantine lot with balance 10 (SIMULATED-3C4)",
+    "passed": true,
+    "detail": "balance 10, status Quarantine"
+   },
+   {
+    "test_id": "S3C4-08",
+    "description": "issue from a Quarantine lot is refused (LOT_NOT_ISSUABLE)",
+    "passed": true,
+    "detail": "LOT_NOT_ISSUABLE"
+   },
+   {
+    "test_id": "S3C4-09",
+    "description": "released lot: issue of 3 accepted (balance 7), issue of 99 refused (INSUFFICIENT_BALANCE)",
+    "passed": true,
+    "detail": "balance after issue 7; over-issue code INSUFFICIENT_BALANCE"
+   },
+   {
+    "test_id": "S3C4-10",
+    "description": "a reagent with lots cannot be disabled (CATALOG_IN_USE)",
+    "passed": true,
+    "detail": "CATALOG_IN_USE"
+   },
+   {
+    "test_id": "S3C4-11",
+    "description": "standard lot without a CoA cannot be released (COA_REQUIRED)",
+    "passed": true,
+    "detail": "COA_REQUIRED"
+   },
+   {
+    "test_id": "S3C4-12",
+    "description": "issue from an expired lot is refused (LOT_EXPIRED)",
+    "passed": true,
+    "detail": "LOT_EXPIRED"
+   },
+   {
+    "test_id": "S3C4-13",
+    "description": "SDS: malformed hash refused; new version archives the previous one (no delete)",
+    "passed": true,
+    "detail": "one effective and one superseded version"
+   },
+   {
+    "test_id": "S3C4-14",
+    "description": "inventory ledger rows cannot be updated (append-only)",
+    "passed": true,
+    "detail": "LEDGER_APPEND_ONLY"
+   }
+  ]
+ },
+ "station3c5": {
+  "http": 201,
+  "rows": [
+   {
+    "test_id": "S3C5-01",
+    "description": "no direct grant to PUBLIC, anon or authenticated on the 29 wave-3 tables",
+    "passed": true,
+    "detail": "direct grants on wave-3 tables: 0 (tables checked: 29)"
+   },
+   {
+    "test_id": "S3C5-02",
+    "description": "units_of_measure: authenticated has SELECT only (F8)",
+    "passed": true,
+    "detail": "non-SELECT grants: 0"
+   },
+   {
+    "test_id": "S3C5-03",
+    "description": "11 stability read RPCs: EXECUTE for authenticated, not for anon",
+    "passed": true,
+    "detail": "matching: 11 of 11"
+   },
+   {
+    "test_id": "S3C5-04",
+    "description": "ANALYST is refused wf_list_stability_protocols (42501)",
+    "passed": true,
+    "detail": "refused with 42501"
+   },
+   {
+    "test_id": "S3C5-05",
+    "description": "ANALYST is refused wf_stability_report (42501)",
+    "passed": true,
+    "detail": "refused with 42501"
+   },
+   {
+    "test_id": "S3C5-06",
+    "description": "call without a session is refused (42501)",
+    "passed": true,
+    "detail": "refused with 42501"
+   },
+   {
+    "test_id": "S3C5-07",
+    "description": "QA_OFFICER reads the protocol list (array)",
+    "passed": true,
+    "detail": "type array"
+   },
+   {
+    "test_id": "S3C5-08",
+    "description": "DEPT_MANAGER is refused protocol approval (42501)",
+    "passed": true,
+    "detail": "refused with 42501"
+   },
+   {
+    "test_id": "S3C5-09",
+    "description": "DEPT_MANAGER is refused chamber creation (42501)",
+    "passed": true,
+    "detail": "refused with 42501"
+   },
+   {
+    "test_id": "S3C5-10",
+    "description": "INSTRUMENT_OFFICER creates a SIMULATED-3C5 chamber",
+    "passed": true,
+    "detail": "created 0ec5ea6e-94f7-4070-9c55-a8e07ac80c37"
+   },
+   {
+    "test_id": "S3C5-11",
+    "description": "unknown study returns NOT_FOUND from wf_stability_report",
+    "passed": true,
+    "detail": "{\"ok\": false, \"code\": \"NOT_FOUND\"}"
+   },
+   {
+    "test_id": "S3C5-12",
+    "description": "report is labelled PROVISIONAL and approval is deferred to Wave 4",
+    "passed": true,
+    "detail": "source label check"
+   },
+   {
+    "test_id": "S3C5-13",
+    "description": "no delete routine for stability records (DEC-09)",
+    "passed": true,
+    "detail": "delete routines: 0"
+   },
+   {
+    "test_id": "S3C5-14",
+    "description": "report returns a summary for an existing study (0039 regression)",
+    "passed": true,
+    "detail": "study_status Active"
+   }
+  ]
+ },
+ "w3close": {
+  "http": 201,
+  "rows": [
+   {
+    "test_id": "W3CL-01",
+    "description": "derived roles hold no approve_sign (DEC-58)",
+    "passed": true,
+    "detail": "derived roles with approve_sign: 0"
+   },
+   {
+    "test_id": "W3CL-02",
+    "description": "control: approve_sign is held by the non-derived approvers",
+    "passed": true,
+    "detail": "holders: AUTH_APPROVER,LAB_DIRECTOR,QA_OFFICER,TECH_REVIEWER"
+   },
+   {
+    "test_id": "W3CL-03a",
+    "description": "no grant to PUBLIC or anon on any public table",
+    "passed": true,
+    "detail": "grants: 0"
+   },
+   {
+    "test_id": "W3CL-03b",
+    "description": "authenticated holds SELECT only on public tables",
+    "passed": true,
+    "detail": "non-SELECT grants: 0"
+   },
+   {
+    "test_id": "W3CL-03c",
+    "description": "none of the 29 wave-3 tables has a direct grant to PUBLIC, anon or authenticated",
+    "passed": true,
+    "detail": "grants on wave-3 tables: 0 (set size 29)"
+   }
+  ]
+ },
+ "station4a": {
+  "http": 201,
+  "rows": [
+   {
+    "test_id": "S4A-01",
+    "description": "anon and authenticated have no direct privilege on result_reviews, electronic_signatures, certificates, certificate_versions, wave4_controls (DEC-67)",
+    "passed": true,
+    "detail": "roles with a direct privilege: 0"
+   },
+   {
+    "test_id": "S4A-02",
+    "description": "authenticated direct SELECT on certificates is refused (42501)",
+    "passed": true,
+    "detail": "ERR|42501|permission denied for table certificates"
+   },
+   {
+    "test_id": "S4A-03",
+    "description": "anon has no EXECUTE on any wave-4 function; verify is executable by service_role only (0041)",
+    "passed": true,
+    "detail": "anon-executable wave-4 routines: 0"
+   },
+   {
+    "test_id": "S4A-04",
+    "description": "self-review of a result the same user entered is refused (42501 SELF_REVIEW_FORBIDDEN)",
+    "passed": true,
+    "detail": "ERR|42501|SELF_REVIEW_FORBIDDEN"
+   },
+   {
+    "test_id": "S4A-05",
+    "description": "SUPER_ADMIN is refused review (BR-11)",
+    "passed": true,
+    "detail": "ERR|42501|FORBIDDEN_ROLE"
+   },
+   {
+    "test_id": "S4A-06",
+    "description": "AUDITOR (derived role) is refused review (DEC-58)",
+    "passed": true,
+    "detail": "ERR|42501|FORBIDDEN_ROLE"
+   },
+   {
+    "test_id": "S4A-07",
+    "description": "ANALYST is refused review",
+    "passed": true,
+    "detail": "ERR|42501|FORBIDDEN_ROLE"
+   },
+   {
+    "test_id": "S4A-08",
+    "description": "analyst requests technical review: sample becomes Under_Technical_Review",
+    "passed": true,
+    "detail": "OK|{\"ok\": true, \"sample_id\": \"aa134274-c374-47ef-bd93-8534e4833f9c\", \"sample_status\": \"Under_Technical_Review\"} status=Under_Technical_Review"
+   },
+   {
+    "test_id": "S4A-09",
+    "description": "review without re-authentication is refused (REAUTH_REQUIRED)",
+    "passed": true,
+    "detail": "ERR|42501|REAUTH_REQUIRED"
+   },
+   {
+    "test_id": "S4A-10",
+    "description": "a meaning that does not match the step is refused (MEANING_MISMATCH)",
+    "passed": true,
+    "detail": "ERR|P0001|MEANING_MISMATCH"
+   },
+   {
+    "test_id": "S4A-11",
+    "description": "a decision outside the step is refused (INVALID_DECISION)",
+    "passed": true,
+    "detail": "ERR|P0001|INVALID_DECISION"
+   },
+   {
+    "test_id": "S4A-12",
+    "description": "with require_mfa_aal2 on, an aal1 session is refused (MFA_REQUIRED)",
+    "passed": true,
+    "detail": "ERR|42501|MFA_REQUIRED"
+   },
+   {
+    "test_id": "S4A-13",
+    "description": "technical approval writes an e-signature (meaning, hash, aal) and moves the sample to Under_QA_Review",
+    "passed": true,
+    "detail": "OK|{\"ok\": true, \"review_id\": \"9cae426f-cede-478e-8a63-3f28e615fb04\", \"signature_id\": \"e1a9e67b-ba9f-4efb-bf4f-7016fc1a6986\", \"sample_status\": \"Under_QA_Review\"}"
+   },
+   {
+    "test_id": "S4A-14",
+    "description": "final approval before QA approval is refused (PRIOR_REVIEW_MISSING)",
+    "passed": true,
+    "detail": "ERR|P0001|PRIOR_REVIEW_MISSING"
+   },
+   {
+    "test_id": "S4A-14b",
+    "description": "QA approval recorded after technical approval",
+    "passed": true,
+    "detail": "OK|{\"ok\": true, \"review_id\": \"d0619ed8-ed0d-467f-927f-915a8a2b940a\", \"signature_id\": \"ba02fa30-f094-4d7f-b483-92eda8b91288\", \"sample_status\": \"Under_QA_Review\"}"
+   },
+   {
+    "test_id": "S4A-15",
+    "description": "AT-07: an open OOS blocks final approval (OOS_OPEN)",
+    "passed": true,
+    "detail": "ERR|P0001|OOS_OPEN"
+   },
+   {
+    "test_id": "S4A-16",
+    "description": "final approval by AUTH_APPROVER moves the sample to Approved",
+    "passed": true,
+    "detail": "OK|{\"ok\": true, \"review_id\": \"79d1a3c4-fc00-4d3b-9ed4-3f2d0ada0dfa\", \"signature_id\": \"0fbfa403-21be-406f-8a16-eb1f86176ad0\", \"sample_status\": \"Approved\"} status=Approved"
+   },
+   {
+    "test_id": "S4A-17",
+    "description": "QA_OFFICER cannot issue a CoA (42501)",
+    "passed": true,
+    "detail": "ERR|42501|FORBIDDEN_ROLE"
+   },
+   {
+    "test_id": "S4A-18",
+    "description": "AT-07: an open OOS blocks CoA issue (OOS_OPEN)",
+    "passed": true,
+    "detail": "ERR|P0001|OOS_OPEN"
+   },
+   {
+    "test_id": "S4A-19",
+    "description": "AUTH_APPROVER issues CoA: number CoA-<year>-<seq>, token returned, sample CoA_Issued",
+    "passed": true,
+    "detail": "OK|{\"ok\": true, \"token_note\": \"shown once; only its SHA-256 is stored\", \"version_id\": \"85f349e8-7918-4ddc-8869-b422189a9396\", \"version_no\": 1, \"content_hash\": \"f174f45a680974b561c4f0caa8f4ac3ecd28d002"
+   },
+   {
+    "test_id": "S4A-20",
+    "description": "the verification token is stored as SHA-256 only (AT-12)",
+    "passed": true,
+    "detail": "plain-token matches: 0"
+   },
+   {
+    "test_id": "S4A-21",
+    "description": "public verification (server route, service_role) returns Valid with only non-confidential fields (AT-12)",
+    "passed": true,
+    "detail": "OK|{\"status\": \"Valid\", \"issued_at\": \"2026-12-31T22:24:20.333653+00:00\", \"revoked_at\": null, \"version_no\": 1, \"verified_at\": \"2026-12-31T22:24:20.333653+00:00\", \"certificate_no\": \"CoA-2026-000011\", \"co"
+   },
+   {
+    "test_id": "S4A-22",
+    "description": "an unknown token returns Not Found",
+    "passed": true,
+    "detail": "OK|{\"status\": \"Not Found\", \"verified_at\": \"2026-12-31T22:24:20.333653+00:00\"}"
+   },
+   {
+    "test_id": "S4A-22b",
+    "description": "anon is refused wf_verify_coa_certificate (42501)",
+    "passed": true,
+    "detail": "ERR|42501|permission denied for function wf_verify_coa_certificate"
+   },
+   {
+    "test_id": "S4A-23",
+    "description": "a second CoA for the same sample is refused (COA_NOT_ALLOWED_STATUS)",
+    "passed": true,
+    "detail": "ERR|P0001|COA_NOT_ALLOWED_STATUS"
+   },
+   {
+    "test_id": "S4A-24",
+    "description": "amendment without a 15-character reason is refused (REASON_REQUIRED)",
+    "passed": true,
+    "detail": "ERR|P0001|REASON_REQUIRED"
+   },
+   {
+    "test_id": "S4A-25",
+    "description": "AT-10: an active CoA locks the approved result (COA_ACTIVE_LOCK)",
+    "passed": true,
+    "detail": "ERR|P0001|COA_ACTIVE_LOCK"
+   },
+   {
+    "test_id": "S4A-26",
+    "description": "revoke needs a 15-character reason; after revoke, verification shows Revoked",
+    "passed": true,
+    "detail": "OK|{\"status\": \"Revoked\", \"issued_at\": \"2026-12-31T22:24:20.333653+00:00\", \"revoked_at\": \"2026-12-31T22:24:20.333653+00:00\", \"version_no\": 1, \"verified_at\": \"202"
+   },
+   {
+    "test_id": "S4A-27",
+    "description": "a second revoke is refused (ALREADY_REVOKED)",
+    "passed": true,
+    "detail": "ERR|P0001|ALREADY_REVOKED"
+   },
+   {
+    "test_id": "S4A-28",
+    "description": "after revoke: amendment creates version_no 2 (13.00), keeps version 1 (12.35), sample back to review",
+    "passed": true,
+    "detail": "OK|{\"ok\": true, \"display\": \"13.00\", \"version_no\": 2, \"signature_id\": \"08204bf6-cb22-4951-b6e7-99276e568c19\", \"new_result_id\": \"1f344938-aef9-4e2e-8b7f-233b1efe2"
+   },
+   {
+    "test_id": "S4A-29",
+    "description": "UPDATE on test_results is refused (AT-10, DEC-14)",
+    "passed": true,
+    "detail": "refused with 23514"
+   },
+   {
+    "test_id": "S4A-30",
+    "description": "audit_events UPDATE and DELETE are refused (DEC-14)",
+    "passed": true,
+    "detail": "UPDATE refused with 23514; DELETE refused with 23514"
+   },
+   {
+    "test_id": "S4A-31",
+    "description": "electronic_signatures and result_reviews reject UPDATE (append-only)",
+    "passed": true,
+    "detail": "e-signature UPDATE refused; review UPDATE refused"
+   },
+   {
+    "test_id": "S4A-32",
+    "description": "CHECKs refuse an unknown meaning and an unknown decision (23514)",
+    "passed": true,
+    "detail": "bad meaning refused (23514); bad decision refused (23514)"
+   },
+   {
+    "test_id": "S4A-33",
+    "description": "a second effective approval at the same level is refused (23505)",
+    "passed": true,
+    "detail": "duplicate effective approval refused (23505)"
+   },
+   {
+    "test_id": "S4A-34",
+    "description": "revoke_reason under 15 characters is refused by CHECK (23514)",
+    "passed": true,
+    "detail": "short revoke reason refused (23514)"
+   },
+   {
+    "test_id": "S4A-35",
+    "description": "ANALYST is refused all ten M14 report reads (42501)",
+    "passed": true,
+    "detail": "refused: 10 of 10"
+   },
+   {
+    "test_id": "S4A-36",
+    "description": "QA_OFFICER reads wf_report_oos; output is marked provisional",
+    "passed": true,
+    "detail": "OK|{\"rows\": [{\"count\": 10, \"phase\": \"Closed\"}, {\"count\": 14, \"phase\": \"Phase_I\"}], \"report\": \"OOS_OOT\", \"provisional\": t"
+   },
+   {
+    "test_id": "S4A-37",
+    "description": "AUDITOR reads CoA counts and list; ANALYST refused; no token fields in the list",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "test_id": "S4A-38",
+    "description": "wave4_controls has row level security enabled (DEC-09)",
+    "passed": true,
+    "detail": ""
+   }
+  ]
+ },
+ "harness_drop": {
+  "http": 201,
+  "names": [
+   "rls_test_count",
+   "run_db_integrity_tests",
+   "run_rls_tests",
+   "run_rls_tests_0017",
+   "run_station2c2_db_tests",
+   "run_station2c3_db_tests",
+   "run_station2c4b_db_tests",
+   "run_station2c_db_tests",
+   "run_station3a_db_tests",
+   "run_station3c1_db_tests",
+   "run_station3c2_db_tests",
+   "run_station3c3_db_tests",
+   "run_station3c4_db_tests",
+   "run_station3c5_db_tests",
+   "run_station4a_db_tests",
+   "run_w3close_db_tests",
+   "run_wave1_db_tests",
+   "run_wave2_db_tests",
+   "s4a_as",
+   "w1_add",
+   "w1_as",
+   "w1_new_request"
+  ]
+ },
+ "oq_db_checks": {
+  "http": 201,
+  "rows": [
+   {
+    "at_id": "AT-01",
+    "check_code": "samples_request_fk",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "samples references test_requests"
+   },
+   {
+    "at_id": "AT-01",
+    "check_code": "samples_sample_no_unique",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "unique key on samples.sample_no"
+   },
+   {
+    "at_id": "AT-01",
+    "check_code": "samples_status_chk_lifecycle",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "MBS 15.4 lifecycle list (0012)"
+   },
+   {
+    "at_id": "AT-02",
+    "check_code": "samples_status_chk_exists",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "list constraint present (existence only); rejection behaviour is in T-DB-19; UI rejection flow NOT_IN_DEMO"
+   },
+   {
+    "at_id": "AT-03",
+    "check_code": "method_versions_effective_range",
+    "layer": "DB-CATALOG",
+    "status": "SKIPPED",
+    "detail": "SKIPPED: NOT_IN_DEMO write flow; no DB check defined for AT-03 in baseline"
+   },
+   {
+    "at_id": "AT-04",
+    "check_code": "ck_instruments_status_values",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "calibration and out-of-service states (0014)"
+   },
+   {
+    "at_id": "AT-05",
+    "check_code": "competency_assessor_not_self",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "0014"
+   },
+   {
+    "at_id": "AT-05",
+    "check_code": "instrument_auth_not_self",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "0014"
+   },
+   {
+    "at_id": "AT-06",
+    "check_code": "rounding_rule_list",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "DEC-57 list (0014)"
+   },
+   {
+    "at_id": "AT-06",
+    "check_code": "significant_figures_range",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "DEC-57 range 1..12 (0014)"
+   },
+   {
+    "at_id": "AT-07",
+    "check_code": "oos_phase_list",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "OOS phases (0014)"
+   },
+   {
+    "at_id": "AT-08",
+    "check_code": "retest_rules",
+    "layer": "DB-CATALOG",
+    "status": "SKIPPED",
+    "detail": "SKIPPED: NOT_IN_DEMO; no DB check defined for AT-08 in baseline"
+   },
+   {
+    "at_id": "AT-09",
+    "check_code": "derived_roles_no_approve_sign",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "DEC-58"
+   },
+   {
+    "at_id": "AT-10",
+    "check_code": "audit_events_append_only",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "trg_append_only (0002)"
+   },
+   {
+    "at_id": "AT-11",
+    "check_code": "coa_issue_rules",
+    "layer": "DB-CATALOG",
+    "status": "SKIPPED",
+    "detail": "SKIPPED: NOT_IN_DEMO; no DB check defined for AT-11 in baseline"
+   },
+   {
+    "at_id": "AT-12",
+    "check_code": "coa_verify_rules",
+    "layer": "DB-CATALOG",
+    "status": "SKIPPED",
+    "detail": "SKIPPED: NOT_IN_DEMO; no DB check defined for AT-12 in baseline"
+   },
+   {
+    "at_id": "AT-13",
+    "check_code": "authenticated_select_only_on_allowlist_new_tables",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "DEC-67 B: authenticated SELECT only, on the 0017/0018 allow-list; no USING (true) policy"
+   },
+   {
+    "at_id": "AT-13",
+    "check_code": "no_write_or_anon_grants_new_tables",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "DEC-67 A: no INSERT/UPDATE/DELETE/TRUNCATE to anon or authenticated; no grant to anon"
+   },
+   {
+    "at_id": "AT-13",
+    "check_code": "rls_enabled_new_tables",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "11 tables with RLS (0014)"
+   },
+   {
+    "at_id": "AT-14",
+    "check_code": "rpo_rto_baseline_present",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "DEC-61 values stored; restore test DEFERRED"
+   },
+   {
+    "at_id": "AT-15",
+    "check_code": "regulatory_source_category_list",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "F5 normalization (0014)"
+   },
+   {
+    "at_id": "AT-16",
+    "check_code": "specification_limits_bounds",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "lower <= upper (0014)"
+   },
+   {
+    "at_id": "AT-17",
+    "check_code": "regulatory_editions_effective_range",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "effective range check only; version history UI NOT_IN_DEMO"
+   },
+   {
+    "at_id": "AT-18",
+    "check_code": "relevance_score_range",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "0..1 (0010)"
+   },
+   {
+    "at_id": "AT-19",
+    "check_code": "ai_document_acl",
+    "layer": "DB-CATALOG",
+    "status": "SKIPPED",
+    "detail": "SKIPPED: NOT_IN_DEMO; no AI screen in Demo"
+   },
+   {
+    "at_id": "AT-20",
+    "check_code": "ai_policy_events_append_only",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "trg_append_only; AI_SERVICE role has no write path in Demo"
+   },
+   {
+    "at_id": "AT-21",
+    "check_code": "ai_abstention",
+    "layer": "DB-CATALOG",
+    "status": "SKIPPED",
+    "detail": "SKIPPED: NOT_IN_DEMO; no AI screen in Demo"
+   },
+   {
+    "at_id": "AT-22",
+    "check_code": "utilization_pct_bounds",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "0..100 (0013)"
+   },
+   {
+    "at_id": "AT-23",
+    "check_code": "queue_age_nonneg",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": ">= 0 (0014)"
+   },
+   {
+    "at_id": "AT-24",
+    "check_code": "offline_prohibited_operations_seeded",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "ADR-006 list (0014)"
+   },
+   {
+    "at_id": "AT-24",
+    "check_code": "sync_idempotency_unique",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "sync_queue_items"
+   },
+   {
+    "at_id": "AT-25",
+    "check_code": "sync_conflict_resolution",
+    "layer": "DB-CATALOG",
+    "status": "SKIPPED",
+    "detail": "SKIPPED: NOT_IN_DEMO; offline UI not built"
+   },
+   {
+    "at_id": "AT-26",
+    "check_code": "users_status_list",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "0014 status list"
+   },
+   {
+    "at_id": "AT-27",
+    "check_code": "fmea_rpn_generated",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "RPN is a stored generated column"
+   },
+   {
+    "at_id": "AT-27",
+    "check_code": "validation_doc_type_list",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "0014"
+   },
+   {
+    "at_id": "AT-28",
+    "check_code": "change_control_status_list",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "0014"
+   },
+   {
+    "at_id": "AT-28",
+    "check_code": "policy_exception_non_exemptable",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "BR-02 (0014)"
+   },
+   {
+    "at_id": "AT-29",
+    "check_code": "validation_project_status_list",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "0014"
+   },
+   {
+    "at_id": "AT-30",
+    "check_code": "custody_chain_rules",
+    "layer": "DB-CATALOG",
+    "status": "SKIPPED",
+    "detail": "SKIPPED: NOT_IN_DEMO write flow; no DB check defined for AT-30 in baseline"
+   },
+   {
+    "at_id": "AT-31",
+    "check_code": "custody_events_append_only",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "trg_append_only; behaviour in integrity T-DB-22"
+   },
+   {
+    "at_id": "AT-32",
+    "check_code": "receipt_mismatch_rules",
+    "layer": "DB-CATALOG",
+    "status": "SKIPPED",
+    "detail": "SKIPPED: NOT_IN_DEMO; no DB check defined for AT-32 in baseline"
+   },
+   {
+    "at_id": "AT-33",
+    "check_code": "derived_roles_no_approve_sign",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "DEC-58"
+   },
+   {
+    "at_id": "AT-33",
+    "check_code": "import_blocks_regulated_entities",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "0014 FR-048"
+   },
+   {
+    "at_id": "AT-33",
+    "check_code": "no_exposed_test_functions",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "Station 2C-4b: count of test-only routines executable by anon/authenticated must be 0 (expected 0)"
+   },
+   {
+    "at_id": "AT-34",
+    "check_code": "import_guard_present",
+    "layer": "DB-CATALOG",
+    "status": "PASS",
+    "detail": "guard only; portability PoC DEFERRED"
+   }
+  ]
+ }
+}

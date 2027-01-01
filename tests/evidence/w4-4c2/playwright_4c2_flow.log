@@ -1,0 +1,5 @@
+
+Running 1 test using 1 worker
+
+[1/1] [chromium] › tests/e2e/w4-4c2/coa-flow.spec.ts:32:1 › CoA flow: AT-07 M12 gate, AT-11 issue and revoke, AT-12 public verify (SIMULATED-4C2)
+  1 passed (1.5m)

@@ -65,8 +65,10 @@ const admin = await signIn("demo.admin@example.com");
 const adminCookie = sessionCookies(admin);
 r = await get("/ar/dashboard", adminCookie);
 record("T-APP-05", "super admin session reaches dashboard with demo banner", r.status === 200 && (r.body.includes("SIMULATED") || r.body.includes("محاكاة")), `status ${r.status}`);
-r = await get("/ar/dashboard/samples", adminCookie);
-record("T-APP-06", "samples list shows synthetic sample DEMO-S-0001", r.status === 200 && r.body.includes("DEMO-S-0001"), `status ${r.status}`);
+// 4C-3: exact search (?q=) so the check does not depend on the newest-200 list cap. The result cell is matched, not the
+// search box value (which echoes q back).
+r = await get("/ar/dashboard/samples?q=DEMO-S-0001", adminCookie);
+record("T-APP-06", "samples search returns synthetic sample DEMO-S-0001 (result cell)", r.status === 200 && r.body.includes('<td dir="ltr">DEMO-S-0001</td>'), `status ${r.status}`);
 r = await get("/ar/dashboard/rbac", adminCookie);
 record("T-APP-07", "RBAC matrix shows 13 roles and approve column for admin", r.status === 200 && r.body.includes("Super Administrator") && r.body.includes("Approve / Sign") && ["AUDITOR", "INSTRUMENT_OFFICER", "INVENTORY_OFFICER", "TRAINING_COORDINATOR", "AI_SERVICE"].every((c) => r.body.includes(c)), `status ${r.status}`);
 
@@ -102,10 +104,18 @@ r = await get("/ar/dashboard", analystCookie);
 record("T-APP-16", "analyst dashboard shows sample KPI and no admin-only KPI", r.status === 200 && !r.body.includes("سجلات التدقيق") && !r.body.includes("Audit events"), `status ${r.status}`);
 
 {
-  // Static check: the web app must not use the service-role key anywhere in its source.
+  // Static check: the service-role key is read in one server-only module (DEC-86: CoA verification route, migration 0041).
+  // Any other reference in web source (app, lib, components, proxy) fails the check, and components/ may never reference it.
   const { execSync } = await import("node:child_process");
-  const hits = execSync("grep -rl 'SUPABASE_SERVICE_ROLE_KEY' app lib components proxy.ts || true", { cwd: new URL("..", import.meta.url).pathname }).toString().trim();
-  record("T-APP-17", "no service-role key reference in web source (app, lib, components, proxy)", hits === "", hits || "none");
+  const hits = execSync("grep -rl 'SUPABASE_SERVICE_ROLE_KEY' app lib components proxy.ts || true", { cwd: new URL("..", import.meta.url).pathname }).toString().trim().split("\n").filter(Boolean);
+  const allowed = ["lib/server/wf4.ts"];
+  // DEC-87: the module must carry the server-only guard, and no component may import it.
+  const { readFileSync } = await import("node:fs");
+  const wf4Src = readFileSync(new URL("../lib/server/wf4.ts", import.meta.url), "utf8");
+  const guardOk = /^import "server-only";/m.test(wf4Src);
+  const importers = execSync("grep -rl 'server/wf4' components || true", { cwd: new URL("..", import.meta.url).pathname }).toString().trim();
+  const ok17 = hits.every((h) => allowed.includes(h)) && !hits.some((h) => h.startsWith("components")) && guardOk && importers === "";
+  record("T-APP-17", "service-role key only in lib/server/wf4.ts, which imports server-only; no reference in components (DEC-86/DEC-87)", ok17, `${hits.join(", ") || "none"}; server-only guard ${guardOk}; component importers ${importers || "none"}`);
 }
 
 // 3c. B2 module screens (DEC-37)

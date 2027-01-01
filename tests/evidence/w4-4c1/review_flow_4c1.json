@@ -1,0 +1,120 @@
+{
+  "tag": "SIMULATED-4C1-20261231220128",
+  "steps": [
+    {
+      "step": "analyst records result on A",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "step": "analyst records result on B",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "step": "technical reviewer records result on C",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "step": "dept manager requests technical review on A (inbox click)",
+      "ok": true,
+      "detail": "HTTP 200, Under_Technical_Review"
+    },
+    {
+      "step": "dept manager requests technical review on B (inbox click)",
+      "ok": true,
+      "detail": "HTTP 200, Under_Technical_Review"
+    },
+    {
+      "step": "dept manager requests technical review on C (inbox click)",
+      "ok": true,
+      "detail": "HTTP 200, Under_Technical_Review"
+    },
+    {
+      "step": "wrong password refused (REAUTH_REQUIRED)",
+      "ok": true,
+      "detail": "HTTP 401"
+    },
+    {
+      "step": "self-review refused (SELF_REVIEW_FORBIDDEN)",
+      "ok": true,
+      "detail": "HTTP 403"
+    },
+    {
+      "step": "technical approval on A",
+      "ok": true,
+      "detail": "HTTP 201, Under_QA_Review"
+    },
+    {
+      "step": "second technical review by the same reviewer refused (SOD_PRIOR_REVIEWER)",
+      "ok": true,
+      "detail": "HTTP 403"
+    },
+    {
+      "step": "technical approval on B",
+      "ok": true,
+      "detail": "HTTP 201, Under_QA_Review"
+    },
+    {
+      "step": "QA approval on A",
+      "ok": true,
+      "detail": "HTTP 201, QA review row APPROVED_QA, status Under_QA_Review"
+    },
+    {
+      "step": "QA approval on B",
+      "ok": true,
+      "detail": "HTTP 201, QA review row APPROVED_QA, status Under_QA_Review"
+    },
+    {
+      "step": "AT-07: approval page blocks final approval while OOS is open",
+      "ok": true,
+      "detail": "banner shown, no approve link"
+    },
+    {
+      "step": "AT-07: server refuses final approval while OOS is open (OOS_OPEN)",
+      "ok": true,
+      "detail": "HTTP 422"
+    },
+    {
+      "step": "final approval with wrong password refused (REAUTH_REQUIRED)",
+      "ok": true,
+      "detail": "HTTP 401"
+    },
+    {
+      "step": "final approval of A; sample status",
+      "ok": true,
+      "detail": "HTTP 201, Approved"
+    },
+    {
+      "step": "AT-10: approved result shown as locked",
+      "ok": true,
+      "detail": "badge shown"
+    },
+    {
+      "step": "AT-10: reason under 15 characters refused",
+      "ok": true,
+      "detail": "HTTP 422"
+    },
+    {
+      "step": "AT-10: amendment accepted",
+      "ok": true,
+      "detail": "HTTP 201"
+    },
+    {
+      "step": "AT-10: latest result is version 2 and version 1 is kept",
+      "ok": true,
+      "detail": "history versions 1,2"
+    },
+    {
+      "step": "AT-10: sample status after amendment (observed)",
+      "ok": true,
+      "detail": "status Under_Technical_Review"
+    },
+    {
+      "step": "zero /rest/v1/ requests from the browser during the flow",
+      "ok": true,
+      "detail": "{\"analyst\":0,\"tech\":0,\"dept\":0,\"qa\":0,\"approver\":0}"
+    }
+  ]
+}

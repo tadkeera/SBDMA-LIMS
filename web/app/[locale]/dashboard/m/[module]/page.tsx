@@ -3,8 +3,9 @@ import { notFound, redirect } from "next/navigation";
 import { getLang, t } from "@/lib/lang";
 import { getSessionUser } from "@/lib/session";
 import { canSee } from "@/lib/nav";
-import { moduleByKey } from "@/lib/modules";
+import { moduleByKey, rowsFromRpc } from "@/lib/modules";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { Forbidden } from "@/lib/w1/ui";
 
 const fmt = (v: unknown) => {
   if (v === null || v === undefined || v === "") return "—";
@@ -20,16 +21,19 @@ export default async function ModulePage({ params }: { params: Promise<{ module:
   if (!mod) notFound();
   const lang = await getLang();
   const d = t(lang);
-  if (!canSee(mod, user)) return <p className="card">{d.common.forbidden}</p>;
+  if (!canSee(mod, user)) return <Forbidden lang={lang} />;
 
   // RLS applies to every row returned; the gate above only controls the screen.
   const supa = await createSupabaseServerClient();
-  const { data, error } = await supa
-    .from(mod.table)
-    .select(mod.select)
-    .order(mod.orderBy, { ascending: false })
-    .limit(200);
-  const rows = (data ?? []) as unknown as Record<string, unknown>[];
+  let data: unknown; let error: unknown;
+  if (mod.rpc) {
+    const r = await supa.rpc(mod.rpc);
+    data = rowsFromRpc(r.data); error = r.error;
+  } else {
+    const r = await supa.from(mod.table).select(mod.select).order(mod.orderBy, { ascending: false }).limit(200);
+    data = r.data; error = r.error;
+  }
+  const rows = (data ?? []) as Record<string, unknown>[];
   const title = lang === "ar" ? mod.ar : mod.en;
 
   return (

@@ -1,0 +1,27 @@
+
+Running 1 test using 1 worker
+
+[1/1] [chromium] › tests/e2e/w4-4c1/role-matrix.spec.ts:26:1 › role matrix: 9 personas x 7 screens x ar/en (SIMULATED-4C1)
+  1) [chromium] › tests/e2e/w4-4c1/role-matrix.spec.ts:26:1 › role matrix: 9 personas x 7 screens x ar/en (SIMULATED-4C1) 
+
+    Error: qa ar /rev/inbox
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "rendered"
+    Received: "rendered_with_alert"
+
+      52 |           if (allowed !== null) {
+      53 |             const expected = allowed ? (pg.route === '/rev/sign' ? 'rendered_invalid_link_error' : 'rendered') : 'forbidden';
+    > 54 |             expect(outcome, `${who} ${locale} ${pg.route}`).toBe(expected);
+         |                                                             ^
+      55 |           }
+      56 |           expect(serverError, `${who} ${locale} ${pg.route} server error`).toBe(false);
+      57 |           expect(dir, `${who} ${locale} ${pg.route} direction`).toBe(locale === 'ar' ? 'rtl' : 'ltr');
+        at /home/user/repo/web/tests/e2e/w4-4c1/role-matrix.spec.ts:54:61
+
+    Error Context: ../tests/evidence/w4-4c1/pw-artifacts/e2e-w4-4c1-role-matrix-rol-2a538-eens-x-ar-en-SIMULATED-4C1--chromium/error-context.md
+
+
+  1 failed
+    [chromium] › tests/e2e/w4-4c1/role-matrix.spec.ts:26:1 › role matrix: 9 personas x 7 screens x ar/en (SIMULATED-4C1) 

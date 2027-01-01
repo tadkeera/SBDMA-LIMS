@@ -7,10 +7,14 @@ export type ModuleCol = { key: string; ar: string; en: string };
 export type ModuleDef = {
   key: string;
   table: string;
+  /** When set, rows come from this RPC instead of a table read (DEC-85: no direct read of certificates, DEC-67). */
+  rpc?: string;
   select: string;
   orderBy: string;
   perm: string | null;
   role: string | null;
+  /** Any of these roles may see the screen (DEC-88 §1). Matches the database list in wf_list_coa_certificates. */
+  roles?: string[];
   ar: string;
   en: string;
   columns: ModuleCol[];
@@ -85,18 +89,27 @@ export const MODULES: ModuleDef[] = [
     ],
   },
   {
-    key: "certificates", table: "certificates", orderBy: "created_at", perm: "view", role: null,
+    key: "certificates", table: "certificates", rpc: "wf_list_coa_certificates", orderBy: "created_at", perm: "view", role: null,
+    roles: ["AUTH_APPROVER", "QA_OFFICER", "LAB_DIRECTOR", "DEPT_MANAGER", "AUDITOR", "RECEPTION_OFFICER"],
     select: "certificate_no, status, current_version, created_at",
     ar: "الشهادات", en: "Certificates",
     columns: [
       { key: "certificate_no", ar: "رقم الشهادة", en: "Certificate no." },
       { key: "status", ar: "الحالة", en: "Status" },
-      { key: "current_version", ar: "الإصدار الحالي", en: "Current version" },
-      { key: "created_at", ar: "التاريخ", en: "Created" },
+      { key: "version_count", ar: "عدد الإصدارات", en: "Versions" },
     ],
   },
 ];
 
 export function moduleByKey(key: string): ModuleDef | undefined {
   return MODULES.find((m) => m.key === key);
+}
+
+/** Maps rows from an RPC (wf_list_coa_certificates returns versions as an array) to the module's columns. */
+export function rowsFromRpc(rows: unknown): Record<string, unknown>[] {
+  if (!Array.isArray(rows)) return [];
+  return rows.map((r) => {
+    const x = r as Record<string, unknown>;
+    return { ...x, version_count: Array.isArray(x.versions) ? x.versions.length : 0 };
+  });
 }

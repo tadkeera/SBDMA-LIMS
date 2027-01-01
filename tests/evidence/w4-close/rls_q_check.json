@@ -1,0 +1,14 @@
+{
+ "positive_control": {
+  "q": "SMP-2026-00510",
+  "status": 200,
+  "cell_shown": true
+ },
+ "negative": {
+  "q": "DEMO-S-0001",
+  "status": 200,
+  "cell_shown": false,
+  "forbidden_text": false
+ },
+ "pass": true
+}

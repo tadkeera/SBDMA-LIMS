@@ -501,7 +501,7 @@
   "name": "QA Review",
   "module": "M06",
   "route": "/[locale]/qlt/qa-review",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-1, UI click-tested, SIMULATED-4C1)"
  },
  {
   "id": "PG-RES-INSTRUMENTS",
@@ -697,56 +697,56 @@
   "name": "Review Inbox",
   "module": "M11",
   "route": "/[locale]/rev/inbox",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-1, UI click-tested, SIMULATED-4C1)"
  },
  {
   "id": "PG-REV-TECH",
   "name": "Technical Review",
   "module": "M11",
   "route": "/[locale]/rev/tech",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-1, UI click-tested, SIMULATED-4C1)"
  },
  {
   "id": "PG-REV-APPROVAL",
   "name": "Approval Queue",
   "module": "M11",
   "route": "/[locale]/rev/approval",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-1, UI click-tested, SIMULATED-4C1)"
  },
  {
   "id": "PG-REV-SIGN",
   "name": "Signature Capture",
   "module": "M11",
   "route": "/[locale]/rev/sign",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-1, UI click-tested, SIMULATED-4C1)"
  },
  {
   "id": "PG-COA-BUILDER",
   "name": "CoA Builder / Preview",
   "module": "M12",
   "route": "/[locale]/coa/builder",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-2, UI click-tested, SIMULATED-4C2)"
  },
  {
   "id": "PG-COA-VERSIONS",
   "name": "CoA Versions",
   "module": "M12",
   "route": "/[locale]/coa/versions",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-2, UI click-tested, SIMULATED-4C2)"
  },
  {
   "id": "PG-COA-VERIFY",
   "name": "QR Verification",
   "module": "M12",
   "route": "/[locale]/coa/verify",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-2, UI click-tested, SIMULATED-4C2)"
  },
  {
   "id": "PG-COA-REVOKE",
   "name": "Revocation History",
   "module": "M12",
   "route": "/[locale]/coa/revoke",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-2, UI click-tested, SIMULATED-4C2)"
  },
  {
   "id": "PG-TRN-MATRIX",
@@ -795,70 +795,70 @@
   "name": "Report: Sample Intake",
   "module": "M14",
   "route": "/[locale]/rpt/intake",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-3, UI click-tested, SIMULATED-4C3)"
  },
  {
   "id": "PG-RPT-STATUS",
   "name": "Report: Sample Status",
   "module": "M14",
   "route": "/[locale]/rpt/status",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-3, UI click-tested, SIMULATED-4C3)"
  },
  {
   "id": "PG-RPT-TAT",
   "name": "Report: TAT",
   "module": "M14",
   "route": "/[locale]/rpt/tat",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-3, UI click-tested, SIMULATED-4C3)"
  },
  {
   "id": "PG-RPT-OOS",
   "name": "Report: OOS/OOT",
   "module": "M14",
   "route": "/[locale]/rpt/oos",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-3, UI click-tested, SIMULATED-4C3)"
  },
  {
   "id": "PG-RPT-QC",
   "name": "Report: QC",
   "module": "M14",
   "route": "/[locale]/rpt/qc",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-3, UI click-tested, SIMULATED-4C3)"
  },
  {
   "id": "PG-RPT-PRODUCTIVITY",
   "name": "Report: Analyst Productivity",
   "module": "M14",
   "route": "/[locale]/rpt/productivity",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-3, UI click-tested, SIMULATED-4C3)"
  },
  {
   "id": "PG-RPT-INSTR",
   "name": "Report: Instrument Utilization",
   "module": "M14",
   "route": "/[locale]/rpt/instr",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-3, UI click-tested, SIMULATED-4C3)"
  },
  {
   "id": "PG-RPT-REAGENT",
   "name": "Report: Reagent Consumption",
   "module": "M14",
   "route": "/[locale]/rpt/reagent",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-3, UI click-tested, SIMULATED-4C3)"
  },
  {
   "id": "PG-RPT-STABILITY",
   "name": "Report: Stability",
   "module": "M14",
   "route": "/[locale]/rpt/stability",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-3, UI click-tested, SIMULATED-4C3)"
  },
  {
   "id": "PG-RPT-COA",
   "name": "Report: CoA",
   "module": "M14",
   "route": "/[locale]/rpt/coa",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 4C-3, UI click-tested, SIMULATED-4C3)"
  },
  {
   "id": "PG-RPT-CUSTODY",

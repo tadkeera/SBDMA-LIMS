@@ -1,5 +1,111 @@
 # Session handoff (SBDMA-LIMS, Wave 2)
 
+## Wave 4 · UNIFIED CLOSE (M11, M12, M14) · CLOSED ON staging/wave-4, PENDING OWNER MERGE APPROVAL · QA_SignOff: (empty, DEC-49)
+
+Owner files (26) and DEC-91 (AT-07 Option B, PASS). Decisions DEC-90, DEC-91. Report: `docs/WAVE4_CLOSE_REPORT.md`. Evidence: `tests/evidence/w4-close/` and `tests/evidence/w4-4c3/`.
+
+- **Scope:** 18 new Wave 4 screens (4C-1: 4, 4C-2: 4, 4C-3: 10) plus the `PG-QLT-QA-REVIEW` activation.
+- **Migrations:** `0040`–`0043` (Wave 4). `0039` is Wave 3. `0001–0038` unchanged against `origin/main`. No new migration in the close.
+- **Acceptance:** AT-07 PASS (DEC-91, browser OOS auto-open proof `SIMULATED-W4CLOSE-AT07-R004854`, `GAP-3C5-AT07-BROWSER` closed). AT-09 PASS (for the directive scope; delegation is not covered, `GAP-W4-DELEGATION-MODEL` open). AT-11 PASS. AT-12 PASS. AT-33 PASS. AT-10 PARTIAL until M15.
+- **Gates on `736f83c`:** smoke 33/33 (re-run, read-only); ANALYST `?q=` RLS check PASS; secret scan 0 hits; DB suites, `oq-api` gated and ungated, and Playwright as recorded in 4C-3 (same code).
+- **Protected trees:** no deletions in the archive folders since the Wave 4 base.
+- **Delivery:** pushed to `origin/staging/wave-4` only. `origin/main` stays `a571026`.
+
+---
+
+## Wave 4 · Station 4C-3 (M14 reports, 10 screens: CSV, PROVISIONAL, role gate) · BUILT AND TESTED, PENDING OWNER REVIEW · stopped before wave 4 unified close · QA_SignOff: (empty, DEC-49)
+
+Directive 23. Decision DEC-89. Report: `docs/WAVE4_4C3_REPORT.md`. Evidence: `tests/evidence/w4-4c3/`. Tag `SIMULATED-4C3`.
+
+- **Built:** ten M14 screens at `/rpt/*` (`PG-RPT-INTAKE`, `STATUS`, `TAT`, `OOS`, `QC`, `PRODUCTIVITY`, `INSTR`, `REAGENT`, `STABILITY`, `COA`); `ar` (RTL) and `en` (LTR). Shared view `components/w4/ReportView.tsx`. PROVISIONAL tag and STD-21 block on each. CSV export only (`?format=csv`); PDF and XLSX deferred (`GAP-W4-RPT-PDF-XLSX`).
+- **Role gate:** ANALYST, SUPER_ADMIN and unlisted roles are Forbidden on all ten. DEPT_MANAGER is Forbidden on productivity (DEC-89; this overrides the approved CSV row). `GAP-W4-REPORT-DEPT-SCOPE` stays OPEN/DEFERRED. `0040` and `0001–0043` unchanged. No migration `0044`.
+- **Smoke T-APP-06 (owner-approved change):** the samples dashboard shows the newest 200 rows and fixture rows pushed `DEMO-S-0001` out. Added an exact-match `?q=sample_no` filter to `/dashboard/samples`; T-APP-06 now searches for it and matches the result cell. No fixture rows deleted (DEC-09).
+- **Gates (final build):** `tsc` 0; `next build` 0; smoke 33/33 (T-APP-17 PASS); `oq-api` ungated 69/34/2/0, gated 89/20/2/0; DB suites 0 failures, AT-33 and derived roles PASS; Playwright flow 20/20 and role matrix 200/200 (0 mismatches, 0 `/rest/v1/`); 4C-2 regression matrix PASS (run before the `?q=` change); secret scan 0 blocking hits; credential files mode 600.
+- **Acceptance:** AT-07 and AT-09..12 stay not PASS until wave 4 closes. AT-10 stays PARTIAL until wave 5.
+- **Open for owner review:** DEC-89 (role deviation on productivity; DEPT_MANAGER scope deferred); the T-APP-06 search change; `GAP-W4-RPT-PDF-XLSX`.
+- **Not verified:** `tokens` file mode (not found under `/home/user` within three levels).
+- **Delivery:** pushed to `origin/staging/wave-4` only. `origin/main` stays `a571026`. Vercel preview status is recorded in the 4C-3 close message, not in this file.
+
+---
+
+## Wave 4 · Station 4C-2 (M12 CoA: builder, versions, revoke, public verify) · BUILT AND TESTED, PENDING OWNER REVIEW · stopped before 4C-3 · QA_SignOff: (empty, DEC-49)
+
+Directive 22. Decision DEC-88. Report: `docs/WAVE4_4C2_REPORT.md`. Evidence: `tests/evidence/w4-4c2/`. Tag `SIMULATED-4C2`.
+
+- **Built:** `PG-COA-BUILDER`, `PG-COA-VERSIONS`, `PG-COA-REVOKE` (role-gated), `PG-COA-VERIFY` (public) at `/coa/*`; `ar` (RTL) and `en` (LTR). Loading, empty, error, blocked and Forbidden states. Registered in `pages.ts`, `nav.ts`, `modules.ts`, `proxy.ts`, `page-manifest.json` (four entries IMPLEMENTED, SIMULATED-4C2).
+- **Database:** no new migration (`0044` not needed). Reuses 0040/0042 CoA functions and 0043 reads. `0001`–`0043` untouched. `tests/db/station4c2_tests.sql` 15/15 PASS, registered in `tools/run_db_suites.py`.
+- **DEC-87 applied:** service role only in `web/lib/server/wf4.ts` (`import "server-only"`, T-APP-17). No password rotation (DEC-80). Verification key returned once; only SHA-256 stored. PDF storage is `GAP-W4-COA-STORAGE` (pre-production blocker). Six pre-production blockers recorded; none blocks 4C.
+- **Browser:** AT-07 M12, AT-11 cycle and AT-12 public verify: flow 20/20 PASS on the final build (`CoA-2026-000015`). Role matrix 100 rows, 0 mismatches, 0 `/rest/v1/` requests. Excluded roles get the standard Forbidden state. Public verify shows only the seven fields.
+- **Gates:** port 3000 killed by pid and confirmed free before the final build; `tsc` 0; `next build` 0; smoke 33/33; DB suites 0 FAIL (AT-33 and derived roles PASS); `oq-api` ungated 69/34/2/0 and gated 89/20/2/0; secret scan 0 hits (777 files); protected trees untouched.
+- **Closed by DEC-88:** `GAP-W4-AMEND-REREVIEW` (intended GxP behaviour), `GAP-W4-EXEC-CERT-ROLE` (six roles confirmed), `GAP-3A-DIRECT-SELECT` (live privilege check). Still open and deferred: `GAP-W4-SHELL-H1`, `GAP-W4-REVIEW-EMPTY-STATE`. Still open: `GAP-W4-PDF-ARABIC`, `GAP-W4-COA-STORAGE`, `GAP-W4-COA-QR-TOKEN`, `GAP-W4-AUTH-FLAKE` (no unproven claim).
+- **AT status:** AT-07, AT-09 to AT-12 stay **not PASS** until 4C-3 and wave 4 close. AT-10 stays PARTIAL until M15 (wave 5).
+- **Live state:** `SIMULATED-4C2` fixtures kept (none deleted); CoA `CoA-2026-000013` and `CoA-2026-000015` issued and revoked. `require_mfa_aal2` = `false` (demo).
+- **Delivery:** commit and push to `origin/staging/wave-4` only (no force). Commit `eccb414`; Vercel `dpl_6EeKEHvw4tetmyT3KzJELR7W1i4t` READY for `eccb414` (preview of `staging/wave-4`, checked 2026-12-27). `origin/main` stays `a571026`.
+- **Next:** stop. 4C-3 (M14 reports, 10 screens) only after owner review of this station.
+
+## Wave 4 · Station 4C-1 (M11 review, approval, e-signature) · BUILT AND TESTED, PENDING OWNER REVIEW · stopped before 4C-2 · QA_SignOff: (empty, DEC-49)
+
+Directive 22. Decision DEC-87. Report: `docs/WAVE4_4C1_REPORT.md`. Evidence: `tests/evidence/w4-4c1/`. Tag `SIMULATED-4C1`.
+
+- **Built:** `PG-REV-INBOX`, `PG-REV-TECH`, `PG-REV-APPROVAL`, `PG-REV-SIGN` at `/rev/*`; `PG-QLT-QA-REVIEW` activated as the QA_OFFICER path. `ar` (RTL) and `en` (LTR). Loading, empty, error and blocked states. Registered in `pages.ts`, `nav.ts`, `page-manifest.json`.
+- **Migration:** `0043_wave4_4c1_review_reads.sql`: read functions only (`wf_list_review_queue`, `wf_get_sample_review`). Dry run and live apply logged. Grants are `execute` on those two functions (role gates inside), no table grants. `0001`–`0042` untouched.
+- **DEC-87 applied:** service role only in `web/lib/server/wf4.ts`, which imports `server-only` (smoke T-APP-17). No demo password rotation (DEC-80). CoA key returned once; only SHA-256 stored; PDF storage is `GAP-W4-COA-STORAGE` (blocker). Six pre-production blockers recorded; none blocks 4C.
+- **Browser:** review flow AT-09 23/23 PASS (includes AT-10 `version_no = 2`, reason ≥15, and AT-07 M11 open-OOS block). Role matrix 126 rows, 0 `/rest/v1/` requests, direction correct. Certificates module error for four personas (`GAP-W4-EXEC-CERT-ROLE`, owner to confirm). `dash/exec` deviation card fixed for AUTH_APPROVER (`GAP-W4-DASH-DEV-ROLE`, closed).
+- **Gates:** smoke 33/33; `tsc` 0; `next build` 0; DB suites 0 FAIL (269 checks passed, AT-33 and derived roles PASS); `oq-api` ungated 69/34/2/0 FAIL, gated 89/20/2/0 FAIL (written to 4C-1 folder, `oq-latest` untouched); secret scan 0 hits; protected trees untouched. Port 3000 was not killed before the gates (see report §3).
+- **AT status:** AT-07, AT-09 to AT-12 stay **not PASS** until 4C-2, 4C-3 and wave 4 close. AT-10 stays PARTIAL until M15 (wave 5).
+- **Open for owner:** `GAP-W4-EXEC-CERT-ROLE` (certificates role list), `GAP-W4-AMEND-REREVIEW` (amendment returns to technical review), `GAP-W4-SHELL-H1` (duplicate h1, low), `GAP-W4-REVIEW-EMPTY-STATE` (low). `GAP-W4-AUTH-FLAKE` stays open with no unproven claim.
+- **Live state:** 24 SIMULATED-4C1 samples kept (none deleted), 3 OOS cases on them; `require_mfa_aal2` = `false` (demo).
+- **Delivery:** commit `e1ac8fc` pushed to `origin/staging/wave-4` (not force). Vercel `dpl_DWKRvTbh3F` READY for `e1ac8fc`. `origin/main` unchanged at `a571026`.
+- **Next:** stop. 4C-2 (CoA) only after owner review of this station.
+
+## Wave 4 · Station 4B (API `/api/v1/wf4/`) · PENDING_WAVE (DEC-87) · stopped before 4C-1 · QA_SignOff: (empty, DEC-49)
+
+Owner file `عمل ممتاز ومنضب (21).txt`. Decision DEC-86. Branch `staging/wave-4`. Report: `docs/WAVE4_4B_REPORT.md`. Commit `2703558`; Vercel `dpl_HPH8Af7xXK9SxTj7rvdjtmHm2BbQ` (for `2703558`). Closed as `PENDING_WAVE` by DEC-87.
+
+- **Scope built:** 10 HTTP handlers in 9 route files under `web/app/api/v1/wf4/` (M11 review, amend, technical review; M12 CoA list, issue, detail, PDF, revoke, public verify; M14 ten report names through one route). Zod validation. Errors 401/403/404/409/422 and `REAUTH_REQUIRED`; no raw DB text returned.
+- **Migration:** `0042_wave4_4b_coa_document.sql` (additive: `wf_get_coa_document`, authenticated EXECUTE only). Dry run in BEGIN/ROLLBACK, then live. `0001`–`0041` untouched. Ledger not updated (`GAP-W4-MIGRATION-LEDGER`).
+- **Tests:** HTTP suite `tests/w4-4b/http_4b.mjs` 72/72 PASS on `SIMULATED-4B-20261231033601`. AT-07, AT-09 to AT-12 proven over HTTP and DB only; not closed as PASS until 4C browser tests. AT-10 stays PARTIAL until M15 (wave 5).
+- **Gates:** `tsc` exit 0; `next build` exit 0; smoke 33/33 (T-APP-17 narrowed to `lib/server/wf4.ts`, owner to ratify, `GAP-W4-SMOKE-SERVICE-ROLE`); all DB suites 0 FAIL; AT-33 PASS; `derived_roles_no_approve_sign` PASS; `oq-api` ungated 69 PASS / 34 SKIPPED / 2 PARTIAL, gated 89 PASS / 20 SKIPPED / 2 PARTIAL, 0 FAIL each; secret scan 0 hits.
+- **Incidents:** (1) A diagnostic printed the first 60 characters of each line of `test_accounts_credentials.txt`, exposing passwords for 11 Wave 1 test accounts. Owner decision on rotation needed (`GAP-W4-CRED-EXPOSURE`; DEC-80 stands). (2) One analyst 401 in one of three HTTP runs; not reproduced (`GAP-W4-AUTH-FLAKE`).
+- **Pre-production blockers:** `GAP-W4-TOKEN-ENTROPY` (about 122 bits, not 256), `GAP-W4-RESULT-FIXTURE-DELETE`, `GAP-W4-MFA-DEMO-ENROLLMENT`.
+- **Live state:** `require_mfa_aal2` = `false` (demo). 35 SIMULATED-4B samples, 34 reviews, 4 CoA certificates, 9 OOS cases kept (DEC-09). Protected files still mode 600.
+- **Next (4C-1):** M11 screens and review inbox (`GAP-W4-REVIEW-INBOX`). Not started. Owner to merge wave 4 to `main` by PR when ready.
+
+## Wave 4 · Station 4A (database) · CLOSED · stopped before 4B · QA_SignOff: (empty, DEC-49)
+
+Owner file `عمل ممتاز ومنضب (20).txt`. Decision DEC-85. Branch `staging/wave-4`. Report: `docs/WAVE4_4A_REPORT.md`.
+
+- **Migrations applied live:** `0040_wave4_4a_m11_m12_m14.sql` and `0041_wave4_4a_verify_grant.sql`. Both dry-run in BEGIN/ROLLBACK first. 0001–0039 untouched. `schema_migrations` not updated (GAP-W4-MIGRATION-LEDGER).
+- **Functions (DB):** review, approval, e-signature, amendment, CoA issue/revoke/verify/list/get, exec counts, and 10 `wf_report_*` reads. Names avoid `wf_list_coa` and `wf_record_coa`.
+- **Tests:** `tests/db/station4a_tests.sql` 40/40 PASS live. Registered as `station4a`. All DB suites 0 FAIL. AT-33 PASS. derived_roles_no_approve_sign PASS. `oq_db_checks` 36 PASS / 9 SKIPPED / 0 FAIL.
+- **Web:** exec dashboard and certificates module moved from direct `certificates` reads to RPCs. `tsc` exit 0. `next build` exit 0. Smoke 33/33.
+- **Secret scan:** 0 hits (tracked and new files).
+- **Protected files:** token file and `test_accounts_credentials.txt` at mode 600, not printed.
+- **Playwright 14/14:** confirmed from `tests/evidence/w3-close/playwright_w3close.log` (not rerun).
+- **Live fixtures:** SIMULATED-4A rows remain (DEC-09). `require_mfa_aal2` = `false`.
+- **Open:** GAP-W4-MFA-DEMO-ENROLLMENT, GAP-W4-COA-PDF (4B), GAP-W4-DELEGATION-MODEL, GAP-W4-REJECTED-QA-SEMANTICS, GAP-W4-REPORT-DEPT-SCOPE, GAP-W4-UI-BROWSER, GAP-3C4-KNOWN-DEFECTS. AT-07, AT-09, AT-10, AT-11, AT-12 are DB-proven only and not yet PASS in the matrix.
+- **Not started:** 4B (API `/api/v1/wf4/`), 4C (UI). Wave 3 stays `PENDING_WAVE`. `main` not touched (`origin/main` = `a571026`, owner PR #2; its production deploy is CANCELED, as with DEC-83).
+- **Next exact step:** owner reviews `WAVE4_4A_REPORT.md` §7 (decisions beyond the file) and answers. Then 4B starts.
+
+---
+
+
+## Wave 4 · Station 4A-0 (planning only) · STOPPED for owner review · QA_SignOff: (empty, DEC-49)
+
+Owner file `عمل ممتاز ومنضب (19).txt`. Decision DEC-84. Branch `staging/wave-4`, created from `fff0a37`. Wave 3 stays `PENDING_WAVE`.
+
+- **DEC-84 recorded.** OQ-W3-ADMIN-VIEW closed as intended compliance behaviour (SUPER_ADMIN blocked from wave-3 screens). SIMULATED leftover rows stay (DEC-09). Owner merges `staging/wave-3` to `main` by PR; the agent does not touch `main`. `origin/main` was at `1726bc6` (DEC-83 PR #1). The owner then merged `staging/wave-3` by PR #2 (`a571026`, contains `fff0a37`). Production deployment `dpl_2JmtCiA2mw5tKSswNjbtREdxTKkn` for `a571026` is CANCELED by the Ignored Build Step (exit 0), the same pattern as DEC-83. Not fixed in this session; owner to decide.
+- **Secret scan on `fff0a37`:** 0 real-secret hits (token-pattern and assignment scans).
+- **Wave 4 scope (DEC-64):** 18 pages: M11 4, M12 4, M14 10. After Wave 4: 119 of 173 pages. Remaining: W5 21, W6 33.
+- **Live read-only checks:** no database write, no migration. Core tables exist and are empty. No review, approval, signature, CoA issue/revoke/verify function exists. No function sets `Under_Technical_Review`, `Under_QA_Review` or `CoA_Issued`. `electronic_signatures` has no `record_hash`. `certificates` has no verification token and keeps baseline SELECT for `authenticated`.
+- **Documents:** `docs/WAVE4_PLAN.md` (plan, 9 owner decisions in §6), `docs/WAVE4_4A0_GAP_NOTE.md` (live evidence and gaps G1–G10).
+- **Not started:** migration `0040`, any database change, any UI code. Wave 4 stops until the owner answers `WAVE4_PLAN.md` §6.
+- **Still open:** GAP-3C4-KNOWN-DEFECTS (items 1–9, list not in repo). AT-04, AT-05, AT-07 PARTIAL. AT-07 browser proof moves to Wave 4 (4C). AT-10 needs M15 pages (Wave 5).
+- **Credentials:** token and test-account files stay mode 600, not printed. No password rotation (DEC-80).
+
+---
+
+
 ## Wave 3 · Unified close (owner directive 18) · PENDING_WAVE · QA_SignOff: (empty, DEC-49)
 
 Report: `docs/OQ_RUN_WAVE3_20261231.md`. Matrix: `docs/AT_COVERAGE_MAP_WAVE3.csv`. Decisions: DEC-83 (directive 18), DEC-82 approved retroactively. Owner directive `عمل ممتاز ومنضب (18).txt`.

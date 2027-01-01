@@ -1,0 +1,1649 @@
+{
+  "count": 126,
+  "rows": [
+    {
+      "persona": "admin",
+      "db_role": "SUPER_ADMIN",
+      "route": "/rev/inbox",
+      "page": "PG-REV-INBOX",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "admin",
+      "db_role": "SUPER_ADMIN",
+      "route": "/rev/inbox",
+      "page": "PG-REV-INBOX",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "admin",
+      "db_role": "SUPER_ADMIN",
+      "route": "/rev/tech",
+      "page": "PG-REV-TECH",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "admin",
+      "db_role": "SUPER_ADMIN",
+      "route": "/rev/tech",
+      "page": "PG-REV-TECH",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "admin",
+      "db_role": "SUPER_ADMIN",
+      "route": "/rev/approval",
+      "page": "PG-REV-APPROVAL",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "admin",
+      "db_role": "SUPER_ADMIN",
+      "route": "/rev/approval",
+      "page": "PG-REV-APPROVAL",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "admin",
+      "db_role": "SUPER_ADMIN",
+      "route": "/rev/sign",
+      "page": "PG-REV-SIGN",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "admin",
+      "db_role": "SUPER_ADMIN",
+      "route": "/rev/sign",
+      "page": "PG-REV-SIGN",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "admin",
+      "db_role": "SUPER_ADMIN",
+      "route": "/qlt/qa-review",
+      "page": "PG-QLT-QA-REVIEW",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "admin",
+      "db_role": "SUPER_ADMIN",
+      "route": "/qlt/qa-review",
+      "page": "PG-QLT-QA-REVIEW",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "admin",
+      "db_role": "SUPER_ADMIN",
+      "route": "/dash/exec",
+      "page": "PG-DASH-EXEC",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "admin",
+      "db_role": "SUPER_ADMIN",
+      "route": "/dash/exec",
+      "page": "PG-DASH-EXEC",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "admin",
+      "db_role": "SUPER_ADMIN",
+      "route": "/dashboard/m/certificates",
+      "page": "MOD-CERTIFICATES",
+      "locale": "ar",
+      "allowed": null,
+      "outcome": "module_error",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "admin",
+      "db_role": "SUPER_ADMIN",
+      "route": "/dashboard/m/certificates",
+      "page": "MOD-CERTIFICATES",
+      "locale": "en",
+      "allowed": null,
+      "outcome": "module_error",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "analyst",
+      "db_role": "ANALYST",
+      "route": "/rev/inbox",
+      "page": "PG-REV-INBOX",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "analyst",
+      "db_role": "ANALYST",
+      "route": "/rev/inbox",
+      "page": "PG-REV-INBOX",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "analyst",
+      "db_role": "ANALYST",
+      "route": "/rev/tech",
+      "page": "PG-REV-TECH",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "analyst",
+      "db_role": "ANALYST",
+      "route": "/rev/tech",
+      "page": "PG-REV-TECH",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "analyst",
+      "db_role": "ANALYST",
+      "route": "/rev/approval",
+      "page": "PG-REV-APPROVAL",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "analyst",
+      "db_role": "ANALYST",
+      "route": "/rev/approval",
+      "page": "PG-REV-APPROVAL",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "analyst",
+      "db_role": "ANALYST",
+      "route": "/rev/sign",
+      "page": "PG-REV-SIGN",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "analyst",
+      "db_role": "ANALYST",
+      "route": "/rev/sign",
+      "page": "PG-REV-SIGN",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "analyst",
+      "db_role": "ANALYST",
+      "route": "/qlt/qa-review",
+      "page": "PG-QLT-QA-REVIEW",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "analyst",
+      "db_role": "ANALYST",
+      "route": "/qlt/qa-review",
+      "page": "PG-QLT-QA-REVIEW",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "analyst",
+      "db_role": "ANALYST",
+      "route": "/dash/exec",
+      "page": "PG-DASH-EXEC",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "analyst",
+      "db_role": "ANALYST",
+      "route": "/dash/exec",
+      "page": "PG-DASH-EXEC",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "analyst",
+      "db_role": "ANALYST",
+      "route": "/dashboard/m/certificates",
+      "page": "MOD-CERTIFICATES",
+      "locale": "ar",
+      "allowed": null,
+      "outcome": "module_error",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "analyst",
+      "db_role": "ANALYST",
+      "route": "/dashboard/m/certificates",
+      "page": "MOD-CERTIFICATES",
+      "locale": "en",
+      "allowed": null,
+      "outcome": "module_error",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "qa",
+      "db_role": "QA_OFFICER",
+      "route": "/rev/inbox",
+      "page": "PG-REV-INBOX",
+      "locale": "ar",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "qa",
+      "db_role": "QA_OFFICER",
+      "route": "/rev/inbox",
+      "page": "PG-REV-INBOX",
+      "locale": "en",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "qa",
+      "db_role": "QA_OFFICER",
+      "route": "/rev/tech",
+      "page": "PG-REV-TECH",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "qa",
+      "db_role": "QA_OFFICER",
+      "route": "/rev/tech",
+      "page": "PG-REV-TECH",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "qa",
+      "db_role": "QA_OFFICER",
+      "route": "/rev/approval",
+      "page": "PG-REV-APPROVAL",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "qa",
+      "db_role": "QA_OFFICER",
+      "route": "/rev/approval",
+      "page": "PG-REV-APPROVAL",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "qa",
+      "db_role": "QA_OFFICER",
+      "route": "/rev/sign",
+      "page": "PG-REV-SIGN",
+      "locale": "ar",
+      "allowed": true,
+      "outcome": "rendered_invalid_link_error",
+      "alerts": [
+        "رابط التوقيع غير صالح."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "qa",
+      "db_role": "QA_OFFICER",
+      "route": "/rev/sign",
+      "page": "PG-REV-SIGN",
+      "locale": "en",
+      "allowed": true,
+      "outcome": "rendered_invalid_link_error",
+      "alerts": [
+        "This signature link is not valid."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "qa",
+      "db_role": "QA_OFFICER",
+      "route": "/qlt/qa-review",
+      "page": "PG-QLT-QA-REVIEW",
+      "locale": "ar",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "qa",
+      "db_role": "QA_OFFICER",
+      "route": "/qlt/qa-review",
+      "page": "PG-QLT-QA-REVIEW",
+      "locale": "en",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "qa",
+      "db_role": "QA_OFFICER",
+      "route": "/dash/exec",
+      "page": "PG-DASH-EXEC",
+      "locale": "ar",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "qa",
+      "db_role": "QA_OFFICER",
+      "route": "/dash/exec",
+      "page": "PG-DASH-EXEC",
+      "locale": "en",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "qa",
+      "db_role": "QA_OFFICER",
+      "route": "/dashboard/m/certificates",
+      "page": "MOD-CERTIFICATES",
+      "locale": "ar",
+      "allowed": null,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "qa",
+      "db_role": "QA_OFFICER",
+      "route": "/dashboard/m/certificates",
+      "page": "MOD-CERTIFICATES",
+      "locale": "en",
+      "allowed": null,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "trainco",
+      "db_role": "TRAINING_COORDINATOR",
+      "route": "/rev/inbox",
+      "page": "PG-REV-INBOX",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "trainco",
+      "db_role": "TRAINING_COORDINATOR",
+      "route": "/rev/inbox",
+      "page": "PG-REV-INBOX",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "trainco",
+      "db_role": "TRAINING_COORDINATOR",
+      "route": "/rev/tech",
+      "page": "PG-REV-TECH",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "trainco",
+      "db_role": "TRAINING_COORDINATOR",
+      "route": "/rev/tech",
+      "page": "PG-REV-TECH",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "trainco",
+      "db_role": "TRAINING_COORDINATOR",
+      "route": "/rev/approval",
+      "page": "PG-REV-APPROVAL",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "trainco",
+      "db_role": "TRAINING_COORDINATOR",
+      "route": "/rev/approval",
+      "page": "PG-REV-APPROVAL",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "trainco",
+      "db_role": "TRAINING_COORDINATOR",
+      "route": "/rev/sign",
+      "page": "PG-REV-SIGN",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "trainco",
+      "db_role": "TRAINING_COORDINATOR",
+      "route": "/rev/sign",
+      "page": "PG-REV-SIGN",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "trainco",
+      "db_role": "TRAINING_COORDINATOR",
+      "route": "/qlt/qa-review",
+      "page": "PG-QLT-QA-REVIEW",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "trainco",
+      "db_role": "TRAINING_COORDINATOR",
+      "route": "/qlt/qa-review",
+      "page": "PG-QLT-QA-REVIEW",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "trainco",
+      "db_role": "TRAINING_COORDINATOR",
+      "route": "/dash/exec",
+      "page": "PG-DASH-EXEC",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "trainco",
+      "db_role": "TRAINING_COORDINATOR",
+      "route": "/dash/exec",
+      "page": "PG-DASH-EXEC",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "trainco",
+      "db_role": "TRAINING_COORDINATOR",
+      "route": "/dashboard/m/certificates",
+      "page": "MOD-CERTIFICATES",
+      "locale": "ar",
+      "allowed": null,
+      "outcome": "module_error",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "trainco",
+      "db_role": "TRAINING_COORDINATOR",
+      "route": "/dashboard/m/certificates",
+      "page": "MOD-CERTIFICATES",
+      "locale": "en",
+      "allowed": null,
+      "outcome": "module_error",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "tech",
+      "db_role": "TECH_REVIEWER",
+      "route": "/rev/inbox",
+      "page": "PG-REV-INBOX",
+      "locale": "ar",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "tech",
+      "db_role": "TECH_REVIEWER",
+      "route": "/rev/inbox",
+      "page": "PG-REV-INBOX",
+      "locale": "en",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "tech",
+      "db_role": "TECH_REVIEWER",
+      "route": "/rev/tech",
+      "page": "PG-REV-TECH",
+      "locale": "ar",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "tech",
+      "db_role": "TECH_REVIEWER",
+      "route": "/rev/tech",
+      "page": "PG-REV-TECH",
+      "locale": "en",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "tech",
+      "db_role": "TECH_REVIEWER",
+      "route": "/rev/approval",
+      "page": "PG-REV-APPROVAL",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "tech",
+      "db_role": "TECH_REVIEWER",
+      "route": "/rev/approval",
+      "page": "PG-REV-APPROVAL",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "tech",
+      "db_role": "TECH_REVIEWER",
+      "route": "/rev/sign",
+      "page": "PG-REV-SIGN",
+      "locale": "ar",
+      "allowed": true,
+      "outcome": "rendered_invalid_link_error",
+      "alerts": [
+        "رابط التوقيع غير صالح."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "tech",
+      "db_role": "TECH_REVIEWER",
+      "route": "/rev/sign",
+      "page": "PG-REV-SIGN",
+      "locale": "en",
+      "allowed": true,
+      "outcome": "rendered_invalid_link_error",
+      "alerts": [
+        "This signature link is not valid."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "tech",
+      "db_role": "TECH_REVIEWER",
+      "route": "/qlt/qa-review",
+      "page": "PG-QLT-QA-REVIEW",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "tech",
+      "db_role": "TECH_REVIEWER",
+      "route": "/qlt/qa-review",
+      "page": "PG-QLT-QA-REVIEW",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "tech",
+      "db_role": "TECH_REVIEWER",
+      "route": "/dash/exec",
+      "page": "PG-DASH-EXEC",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "tech",
+      "db_role": "TECH_REVIEWER",
+      "route": "/dash/exec",
+      "page": "PG-DASH-EXEC",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "tech",
+      "db_role": "TECH_REVIEWER",
+      "route": "/dashboard/m/certificates",
+      "page": "MOD-CERTIFICATES",
+      "locale": "ar",
+      "allowed": null,
+      "outcome": "module_error",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "tech",
+      "db_role": "TECH_REVIEWER",
+      "route": "/dashboard/m/certificates",
+      "page": "MOD-CERTIFICATES",
+      "locale": "en",
+      "allowed": null,
+      "outcome": "module_error",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "approver",
+      "db_role": "AUTH_APPROVER",
+      "route": "/rev/inbox",
+      "page": "PG-REV-INBOX",
+      "locale": "ar",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "approver",
+      "db_role": "AUTH_APPROVER",
+      "route": "/rev/inbox",
+      "page": "PG-REV-INBOX",
+      "locale": "en",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "approver",
+      "db_role": "AUTH_APPROVER",
+      "route": "/rev/tech",
+      "page": "PG-REV-TECH",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "approver",
+      "db_role": "AUTH_APPROVER",
+      "route": "/rev/tech",
+      "page": "PG-REV-TECH",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "approver",
+      "db_role": "AUTH_APPROVER",
+      "route": "/rev/approval",
+      "page": "PG-REV-APPROVAL",
+      "locale": "ar",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "approver",
+      "db_role": "AUTH_APPROVER",
+      "route": "/rev/approval",
+      "page": "PG-REV-APPROVAL",
+      "locale": "en",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "approver",
+      "db_role": "AUTH_APPROVER",
+      "route": "/rev/sign",
+      "page": "PG-REV-SIGN",
+      "locale": "ar",
+      "allowed": true,
+      "outcome": "rendered_invalid_link_error",
+      "alerts": [
+        "رابط التوقيع غير صالح."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "approver",
+      "db_role": "AUTH_APPROVER",
+      "route": "/rev/sign",
+      "page": "PG-REV-SIGN",
+      "locale": "en",
+      "allowed": true,
+      "outcome": "rendered_invalid_link_error",
+      "alerts": [
+        "This signature link is not valid."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "approver",
+      "db_role": "AUTH_APPROVER",
+      "route": "/qlt/qa-review",
+      "page": "PG-QLT-QA-REVIEW",
+      "locale": "ar",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "approver",
+      "db_role": "AUTH_APPROVER",
+      "route": "/qlt/qa-review",
+      "page": "PG-QLT-QA-REVIEW",
+      "locale": "en",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "approver",
+      "db_role": "AUTH_APPROVER",
+      "route": "/dash/exec",
+      "page": "PG-DASH-EXEC",
+      "locale": "ar",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "approver",
+      "db_role": "AUTH_APPROVER",
+      "route": "/dash/exec",
+      "page": "PG-DASH-EXEC",
+      "locale": "en",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "approver",
+      "db_role": "AUTH_APPROVER",
+      "route": "/dashboard/m/certificates",
+      "page": "MOD-CERTIFICATES",
+      "locale": "ar",
+      "allowed": null,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "approver",
+      "db_role": "AUTH_APPROVER",
+      "route": "/dashboard/m/certificates",
+      "page": "MOD-CERTIFICATES",
+      "locale": "en",
+      "allowed": null,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "labdir",
+      "db_role": "LAB_DIRECTOR",
+      "route": "/rev/inbox",
+      "page": "PG-REV-INBOX",
+      "locale": "ar",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "labdir",
+      "db_role": "LAB_DIRECTOR",
+      "route": "/rev/inbox",
+      "page": "PG-REV-INBOX",
+      "locale": "en",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "labdir",
+      "db_role": "LAB_DIRECTOR",
+      "route": "/rev/tech",
+      "page": "PG-REV-TECH",
+      "locale": "ar",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "labdir",
+      "db_role": "LAB_DIRECTOR",
+      "route": "/rev/tech",
+      "page": "PG-REV-TECH",
+      "locale": "en",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "labdir",
+      "db_role": "LAB_DIRECTOR",
+      "route": "/rev/approval",
+      "page": "PG-REV-APPROVAL",
+      "locale": "ar",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "labdir",
+      "db_role": "LAB_DIRECTOR",
+      "route": "/rev/approval",
+      "page": "PG-REV-APPROVAL",
+      "locale": "en",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "labdir",
+      "db_role": "LAB_DIRECTOR",
+      "route": "/rev/sign",
+      "page": "PG-REV-SIGN",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "labdir",
+      "db_role": "LAB_DIRECTOR",
+      "route": "/rev/sign",
+      "page": "PG-REV-SIGN",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "labdir",
+      "db_role": "LAB_DIRECTOR",
+      "route": "/qlt/qa-review",
+      "page": "PG-QLT-QA-REVIEW",
+      "locale": "ar",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "labdir",
+      "db_role": "LAB_DIRECTOR",
+      "route": "/qlt/qa-review",
+      "page": "PG-QLT-QA-REVIEW",
+      "locale": "en",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "labdir",
+      "db_role": "LAB_DIRECTOR",
+      "route": "/dash/exec",
+      "page": "PG-DASH-EXEC",
+      "locale": "ar",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "labdir",
+      "db_role": "LAB_DIRECTOR",
+      "route": "/dash/exec",
+      "page": "PG-DASH-EXEC",
+      "locale": "en",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "labdir",
+      "db_role": "LAB_DIRECTOR",
+      "route": "/dashboard/m/certificates",
+      "page": "MOD-CERTIFICATES",
+      "locale": "ar",
+      "allowed": null,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "labdir",
+      "db_role": "LAB_DIRECTOR",
+      "route": "/dashboard/m/certificates",
+      "page": "MOD-CERTIFICATES",
+      "locale": "en",
+      "allowed": null,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "auditor",
+      "db_role": "AUDITOR",
+      "route": "/rev/inbox",
+      "page": "PG-REV-INBOX",
+      "locale": "ar",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "auditor",
+      "db_role": "AUDITOR",
+      "route": "/rev/inbox",
+      "page": "PG-REV-INBOX",
+      "locale": "en",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "auditor",
+      "db_role": "AUDITOR",
+      "route": "/rev/tech",
+      "page": "PG-REV-TECH",
+      "locale": "ar",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "auditor",
+      "db_role": "AUDITOR",
+      "route": "/rev/tech",
+      "page": "PG-REV-TECH",
+      "locale": "en",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "auditor",
+      "db_role": "AUDITOR",
+      "route": "/rev/approval",
+      "page": "PG-REV-APPROVAL",
+      "locale": "ar",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "auditor",
+      "db_role": "AUDITOR",
+      "route": "/rev/approval",
+      "page": "PG-REV-APPROVAL",
+      "locale": "en",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "auditor",
+      "db_role": "AUDITOR",
+      "route": "/rev/sign",
+      "page": "PG-REV-SIGN",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "auditor",
+      "db_role": "AUDITOR",
+      "route": "/rev/sign",
+      "page": "PG-REV-SIGN",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "auditor",
+      "db_role": "AUDITOR",
+      "route": "/qlt/qa-review",
+      "page": "PG-QLT-QA-REVIEW",
+      "locale": "ar",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "auditor",
+      "db_role": "AUDITOR",
+      "route": "/qlt/qa-review",
+      "page": "PG-QLT-QA-REVIEW",
+      "locale": "en",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "auditor",
+      "db_role": "AUDITOR",
+      "route": "/dash/exec",
+      "page": "PG-DASH-EXEC",
+      "locale": "ar",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "auditor",
+      "db_role": "AUDITOR",
+      "route": "/dash/exec",
+      "page": "PG-DASH-EXEC",
+      "locale": "en",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "auditor",
+      "db_role": "AUDITOR",
+      "route": "/dashboard/m/certificates",
+      "page": "MOD-CERTIFICATES",
+      "locale": "ar",
+      "allowed": null,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "auditor",
+      "db_role": "AUDITOR",
+      "route": "/dashboard/m/certificates",
+      "page": "MOD-CERTIFICATES",
+      "locale": "en",
+      "allowed": null,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "dept",
+      "db_role": "DEPT_MANAGER",
+      "route": "/rev/inbox",
+      "page": "PG-REV-INBOX",
+      "locale": "ar",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "dept",
+      "db_role": "DEPT_MANAGER",
+      "route": "/rev/inbox",
+      "page": "PG-REV-INBOX",
+      "locale": "en",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "dept",
+      "db_role": "DEPT_MANAGER",
+      "route": "/rev/tech",
+      "page": "PG-REV-TECH",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "dept",
+      "db_role": "DEPT_MANAGER",
+      "route": "/rev/tech",
+      "page": "PG-REV-TECH",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "dept",
+      "db_role": "DEPT_MANAGER",
+      "route": "/rev/approval",
+      "page": "PG-REV-APPROVAL",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "dept",
+      "db_role": "DEPT_MANAGER",
+      "route": "/rev/approval",
+      "page": "PG-REV-APPROVAL",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "dept",
+      "db_role": "DEPT_MANAGER",
+      "route": "/rev/sign",
+      "page": "PG-REV-SIGN",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "dept",
+      "db_role": "DEPT_MANAGER",
+      "route": "/rev/sign",
+      "page": "PG-REV-SIGN",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "dept",
+      "db_role": "DEPT_MANAGER",
+      "route": "/qlt/qa-review",
+      "page": "PG-QLT-QA-REVIEW",
+      "locale": "ar",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "لا تملك صلاحية عرض هذه الصفحة. يمكن لمسؤول النظام منح الدور المناسب."
+      ],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "dept",
+      "db_role": "DEPT_MANAGER",
+      "route": "/qlt/qa-review",
+      "page": "PG-QLT-QA-REVIEW",
+      "locale": "en",
+      "allowed": false,
+      "outcome": "forbidden",
+      "alerts": [
+        "You do not have permission to view this page. A system administrator can assign the right role."
+      ],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "dept",
+      "db_role": "DEPT_MANAGER",
+      "route": "/dash/exec",
+      "page": "PG-DASH-EXEC",
+      "locale": "ar",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "dept",
+      "db_role": "DEPT_MANAGER",
+      "route": "/dash/exec",
+      "page": "PG-DASH-EXEC",
+      "locale": "en",
+      "allowed": true,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    },
+    {
+      "persona": "dept",
+      "db_role": "DEPT_MANAGER",
+      "route": "/dashboard/m/certificates",
+      "page": "MOD-CERTIFICATES",
+      "locale": "ar",
+      "allowed": null,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "rtl",
+      "rest_requests": 0
+    },
+    {
+      "persona": "dept",
+      "db_role": "DEPT_MANAGER",
+      "route": "/dashboard/m/certificates",
+      "page": "MOD-CERTIFICATES",
+      "locale": "en",
+      "allowed": null,
+      "outcome": "rendered",
+      "alerts": [],
+      "dir": "ltr",
+      "rest_requests": 0
+    }
+  ]
+}

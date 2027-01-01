@@ -1,0 +1,42 @@
+
+Running 1 test using 1 worker
+
+[1/1] [chromium] › tests/e2e/w4-4c1/review-flow.spec.ts:27:1 › review flow: AT-09 cycle, AT-07 gate, AT-10 amendment (SIMULATED-4C1)
+[chromium] › tests/e2e/w4-4c1/review-flow.spec.ts:27:1 › review flow: AT-09 cycle, AT-07 gate, AT-10 amendment (SIMULATED-4C1)
+login analyst
+
+POST /api/v1/wf3/results 200
+
+POST /api/v1/wf3/results 200
+
+login tech
+
+POST /api/v1/wf3/results 200
+
+login dept
+
+login qa
+
+login approver
+
+  1) [chromium] › tests/e2e/w4-4c1/review-flow.spec.ts:27:1 › review flow: AT-09 cycle, AT-07 gate, AT-10 amendment (SIMULATED-4C1) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 1
+
+      144 |     const latest = Math.max(...(am.results as { version_no: number }[]).map((r) => r.version_no));
+      145 |     log('AT-10: amendment creates version 2 and keeps version 1', latest === 2 && versions.includes(1), `latest ${latest}, history versions ${[...new Set(versions)].join(',')}`);
+    > 146 |     expect(latest).toBe(2);
+          |                    ^
+      147 |     log('AT-10: sample status after amendment (observed)', true, `status ${am.sample.status}`);
+      148 |   } finally {
+      149 |     const counts = Object.fromEntries(Object.entries(sessions).map(([k, v]) => [k, v!.restHits.length]));
+        at /home/user/repo/web/tests/e2e/w4-4c1/review-flow.spec.ts:146:20
+
+    Error Context: ../tests/evidence/w4-4c1/pw-artifacts/e2e-w4-4c1-review-flow-rev-f0e72-10-amendment-SIMULATED-4C1--chromium/error-context.md
+
+
+  1 failed
+    [chromium] › tests/e2e/w4-4c1/review-flow.spec.ts:27:1 › review flow: AT-09 cycle, AT-07 gate, AT-10 amendment (SIMULATED-4C1) 
