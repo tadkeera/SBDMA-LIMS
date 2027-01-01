@@ -1,5 +1,18 @@
 # Session handoff (SBDMA-LIMS, Wave 2)
 
+## Wave 4 · UNIFIED CLOSE (M11, M12, M14) · CLOSED ON staging/wave-4, PENDING OWNER MERGE APPROVAL · QA_SignOff: (empty, DEC-49)
+
+Owner file (26). Decision DEC-90. Report: `docs/WAVE4_CLOSE_REPORT.md`. Evidence: `tests/evidence/w4-close/` and `tests/evidence/w4-4c3/`.
+
+- **Scope:** 18 new Wave 4 screens (4C-1: 4, 4C-2: 4, 4C-3: 10) plus the `PG-QLT-QA-REVIEW` activation.
+- **Migrations:** `0040`–`0043` (Wave 4). `0039` is Wave 3. `0001–0038` unchanged against `origin/main`. No new migration in the close.
+- **Acceptance:** AT-09 PASS (for the directive scope; delegation is not covered, `GAP-W4-DELEGATION-MODEL` open). AT-11 PASS. AT-12 PASS. AT-33 PASS. **AT-07 PARTIAL**, not PASS: the browser auto-open proof (`GAP-3C5-AT07-BROWSER`) is not done. Owner decision needed. AT-10 PARTIAL until M15.
+- **Gates on `736f83c`:** smoke 33/33 (re-run, read-only); ANALYST `?q=` RLS check PASS; secret scan 0 hits; DB suites, `oq-api` gated and ungated, and Playwright as recorded in 4C-3 (same code).
+- **Protected trees:** no deletions in the archive folders since the Wave 4 base.
+- **Delivery:** pushed to `origin/staging/wave-4` only. `origin/main` stays `a571026`.
+
+---
+
 ## Wave 4 · Station 4C-3 (M14 reports, 10 screens: CSV, PROVISIONAL, role gate) · BUILT AND TESTED, PENDING OWNER REVIEW · stopped before wave 4 unified close · QA_SignOff: (empty, DEC-49)
 
 Directive 23. Decision DEC-89. Report: `docs/WAVE4_4C3_REPORT.md`. Evidence: `tests/evidence/w4-4c3/`. Tag `SIMULATED-4C3`.
