@@ -1,10 +1,24 @@
+## Wave 6 · 6C-1 BUILT (M17, M18, M19: 12 screens) · DEC-106 · owner file (38)
+
+- **Report:** `docs/WAVE6_6C1_REPORT.md`. **Stop point:** 6C-1 built and tested; report shared. **6C-2 (M20) and 6C-3 (M21) not started.**
+- **Screens:** PG-REG-SOURCES, PG-REG-EDITIONS, PG-REG-REFS, PG-REG-LICENSE, PG-RES-USAGE, PG-AI-CHAT, PG-AI-SEARCH, PG-AI-SOURCES, PG-AI-PDF, PG-AI-OOS, PG-AI-INSIGHTS, PG-AI-FEEDBACK. Registry `web/lib/w1/pages.ts` and `web/lib/nav.ts`. Manifest **152 IMPLEMENTED / 21 SPECIFIED**, tagged `SIMULATED-6C1`.
+- **Gates:** `tsc` 0; `next build` 0; smoke **33/33**; browser role matrix **288/288** (12 personas × 12 screens × ar/en), 0 `/rest/v1/` calls, 0 HTTP 5xx, AUDITOR writes **403** (3 probes); blocked AI action refused and visible in PG-AI-FEEDBACK; advisory chat flow PASS; `run_db_suites.py` **0 FAIL**; OQ API ungated 69 PASS / 0 FAIL, gated 89 PASS / 0 FAIL (both with `--out` into `tests/evidence/w6-6c1/`); `0049` reconcile PASS; secret scan 0 hits (512 files).
+- **Smoke `T-APP-13`** retargeted from `PG-REG-SOURCES` to `PG-VAL-PROJECT` (disclosed).
+- **Corrections:** DEC-105 endpoint count is **66 handlers in 49 route files** (not 65). Stale `web/app/api/v1/ai/output-requests/route.ts` (outside wf6) removed. 6B verifier and its log (post-`3fb3b16` changes) committed here.
+- **API gaps:** GAP-6C1-01..12 in `docs/REQUIREMENTS_GAP_REGISTER.md` §4. Key ones: no answer text from `wf6_ai_ask` (-06), PDF is JSON only (-09), no references list (-03), no search route (-07). Three API refusals narrower than the CSV (-01, -02, -11).
+- **Not open:** `dpl_Apad7XERszqtoqqkhdxBmt4EBuET` is closed (DEC-93, DEC-101).
+- **Open:** AT-14 and AT-34 PARTIAL until QA runs OQ/PQ (DEC-49). `QA_SignOff` empty. `origin/main` at `51d5a5b`. Token file kept at mode 600 until project end (directive 38).
+- **Pushed SHA and Vercel state:** recorded in the reply after push.
+
+---
+
 ## Wave 6 · 6B CLOSED (API layer M17–M21) · DEC-105 · owner file (37)
 
-- **Report:** `docs/WAVE6_6B_REPORT.md`. **Stop point:** 6B closed on the API scope. **6C-1 not started.**
+- **Report:** `docs/WAVE6_6B_REPORT.md`. **Stop point:** 6B closed on the API scope (6C-1 since built, see top section).
 - **Migrations live:** `0057_wave6_6b_read_functions` (read functions, dry run HTTP 201), `0058_wave6_6b_auditor_readonly_m20` (AUDITOR read-only guard on the 4 M20 write targets, dry run HTTP 201). Found by the HTTP test 6B-B6.
 - **Gates:** HTTP 54/54; full DB suite exit 0, 0 FAIL; route-to-catalog 65/65, 0 problems; smoke 33/33; OQ ungated 69 PASS, 0 FAIL; `tsc` and `next build` exit 0; secret scan 0 hits.
 - **Decisions:** P0002 → 422 (no 404; owner rule). `owner_id` nullable. S6A-47 function baseline 35 → 36 (`wf6_ai_list_models` from 0057), documented.
-- **Open:** DEC-104 conflict (owner memo asked DEC-104 for batch-1 deviations and the dpl closure; the existing DEC-104 is batch 2). AT-14/AT-34 PARTIAL until QA runs OQ/PQ. Delete the upload token file at session end.
+- **Open:** DEC-104 conflict (owner memo asked DEC-104 for batch-1 deviations and the dpl closure; the existing DEC-104 is batch 2). AT-14/AT-34 PARTIAL until QA runs OQ/PQ. Token file: keep at mode 600 until project end; delete and revoke together at final closure (directive 38).
 
 ---
 

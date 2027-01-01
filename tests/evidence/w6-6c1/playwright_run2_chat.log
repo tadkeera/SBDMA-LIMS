@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › tests/e2e/w6c1/w6c1.spec.ts:112:1 › advisory chat session: start, ask, rate, close (QA) (8.5s)
+
+  1 passed (9.9s)

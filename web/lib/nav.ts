@@ -95,6 +95,19 @@ export const NAV: NavItem[] = [
   { key: "docTraining", href: "/doc/training", perm: null, role: null, roles: ["SUPER_ADMIN", "QA_OFFICER", "AUDITOR"], label: { ar: "تكليفات التدريب على الوثائق", en: "Document training" } },
   { key: "admWorkflow", href: "/adm/workflow", perm: null, role: null, roles: ["SUPER_ADMIN", "QA_OFFICER", "AUDITOR"], label: { ar: "تهيئة مسارات العمل", en: "Workflow configuration" } },
   { key: "notifInbox", href: "/notif/inbox", perm: null, role: null, label: { ar: "صندوق الإشعارات", en: "Notifications inbox" } },
+  // Wave 6, Station 6C-1 (M17, M18, M19): the 12 approved screens. Roles match the page registry and the 6B API.
+  { key: "regSources", href: "/reg/sources", perm: null, role: null, roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR", "ANALYST"], label: { ar: "مصادر الدساتير والمراجع التنظيمية", en: "Standard sources" } },
+  { key: "regEditions", href: "/reg/editions", perm: null, role: null, roles: ["QA_OFFICER", "AUTH_APPROVER", "LAB_DIRECTOR", "DEPT_MANAGER", "TECH_REVIEWER", "AUDITOR"], label: { ar: "سجل إصدارات الدساتير", en: "Edition register" } },
+  { key: "regRefs", href: "/reg/refs", perm: null, role: null, roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "AUTH_APPROVER", "AUDITOR", "ANALYST"], label: { ar: "الوثائق والأفرع المرجعية", en: "Reference documents" } },
+  { key: "regLicense", href: "/reg/license", perm: null, role: null, roles: ["QA_OFFICER", "SUPER_ADMIN", "LAB_DIRECTOR", "AUDITOR"], label: { ar: "بيانات الترخيص وضوابط الوصول", en: "License and access metadata" } },
+  { key: "resUsage", href: "/res/usage", perm: null, role: null, roles: ["INSTRUMENT_OFFICER", "DEPT_MANAGER", "LAB_DIRECTOR", "QA_OFFICER", "AUDITOR"], label: { ar: "استغلال الأجهزة والموارد", en: "Instrument usage and resources" } },
+  { key: "aiChat", href: "/ai/chat", perm: null, role: null, roles: ["ANALYST", "AUDITOR", "AUTH_APPROVER", "DEPT_MANAGER", "INSTRUMENT_OFFICER", "INVENTORY_OFFICER", "LAB_DIRECTOR", "QA_OFFICER", "RECEPTION_OFFICER", "SUPER_ADMIN", "TECH_REVIEWER", "TRAINING_COORDINATOR"], label: { ar: "محادثة المساعد المعرفي", en: "AI chat and ask" } },
+  { key: "aiSearch", href: "/ai/search", perm: null, role: null, roles: ["ANALYST", "AUDITOR", "AUTH_APPROVER", "DEPT_MANAGER", "INSTRUMENT_OFFICER", "INVENTORY_OFFICER", "LAB_DIRECTOR", "QA_OFFICER", "RECEPTION_OFFICER", "SUPER_ADMIN", "TECH_REVIEWER", "TRAINING_COORDINATOR"], label: { ar: "نتائج البحث الدلالي", en: "AI search results" } },
+  { key: "aiSources", href: "/ai/sources", perm: null, role: null, roles: ["ANALYST", "AUDITOR", "AUTH_APPROVER", "DEPT_MANAGER", "INSTRUMENT_OFFICER", "INVENTORY_OFFICER", "LAB_DIRECTOR", "QA_OFFICER", "RECEPTION_OFFICER", "SUPER_ADMIN", "TECH_REVIEWER", "TRAINING_COORDINATOR"], label: { ar: "عارض المصادر وفهرسة المعرفة", en: "AI source viewer" } },
+  { key: "aiPdf", href: "/ai/pdf", perm: null, role: null, roles: ["QA_OFFICER", "RECEPTION_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER"], label: { ar: "استخلاص PDF المساعد (مسودة)", en: "AI PDF extraction (draft)" } },
+  { key: "aiOos", href: "/ai/oos", perm: null, role: null, roles: ["QA_OFFICER", "TECH_REVIEWER", "DEPT_MANAGER", "AUTH_APPROVER", "LAB_DIRECTOR"], label: { ar: "ملخص OOS الاسترشادي", en: "AI OOS summary" } },
+  { key: "aiInsights", href: "/ai/insights", perm: null, role: null, roles: ["LAB_DIRECTOR", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], label: { ar: "الرؤى الإدارية الاسترشادية", en: "AI management insights" } },
+  { key: "aiFeedback", href: "/ai/feedback", perm: null, role: null, roles: ["ANALYST", "AUDITOR", "AUTH_APPROVER", "DEPT_MANAGER", "INSTRUMENT_OFFICER", "INVENTORY_OFFICER", "LAB_DIRECTOR", "QA_OFFICER", "RECEPTION_OFFICER", "SUPER_ADMIN", "TECH_REVIEWER", "TRAINING_COORDINATOR"], label: { ar: "التقييم وسجل انتهاكات السياسة", en: "AI feedback and policy events" } },
 ];
 
 /**

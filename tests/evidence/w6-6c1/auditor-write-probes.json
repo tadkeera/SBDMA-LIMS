@@ -1,0 +1,17 @@
+[
+  {
+    "url": "/api/v1/wf6/regulatory/sources",
+    "status": 403,
+    "code": "FORBIDDEN_ROLE"
+  },
+  {
+    "url": "/api/v1/wf6/resources/alerts/{id}/acknowledge",
+    "status": 403,
+    "code": "FORBIDDEN_ROLE"
+  },
+  {
+    "url": "/api/v1/wf6/ai/models",
+    "status": 403,
+    "code": "FORBIDDEN_ROLE"
+  }
+]

@@ -10,7 +10,7 @@ ROOT = '/home/user/repo'
 blocks = []
 for f in glob.glob(os.path.join(ROOT, 'web/app/api/v1/wf6/**/route.ts'), recursive=True):
     for part in re.split(r'(?=export async function )', open(f, encoding='utf-8').read()):
-        fns = set(re.findall(r'"(wf6_[a-z_0-9]+|w6_[a-z_0-9]+)"', part))
+        fns = set(re.findall(r'"(wf_[a-z_0-9]+|wf6_[a-z_0-9]+|w6_[a-z_0-9]+)"', part))
         keys = set(re.findall(r'\b(p_[a-z_0-9]+)\s*:', part))
         for fn in fns:
             blocks.append((os.path.relpath(f, ROOT), fn, keys))

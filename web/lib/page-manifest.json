@@ -326,14 +326,14 @@
   "name": "Standard Sources",
   "module": "M17",
   "route": "/[locale]/reg/sources",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-1, DEC-106, browser-tested SIMULATED-6C1)"
  },
  {
   "id": "PG-REG-EDITIONS",
   "name": "Edition Register",
   "module": "M17",
   "route": "/[locale]/reg/editions",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-1, DEC-106, browser-tested SIMULATED-6C1)"
  },
  {
   "id": "PG-SPEC-EFFECTIVE",
@@ -361,14 +361,14 @@
   "name": "Reference Documents",
   "module": "M17",
   "route": "/[locale]/reg/refs",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-1, DEC-106, browser-tested SIMULATED-6C1)"
  },
  {
   "id": "PG-REG-LICENSE",
   "name": "License / Access Metadata",
   "module": "M17",
   "route": "/[locale]/reg/license",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-1, DEC-106, browser-tested SIMULATED-6C1)"
  },
  {
   "id": "PG-LES-MY-WORK",
@@ -543,7 +543,7 @@
   "name": "Instrument Usage",
   "module": "M19",
   "route": "/[locale]/res/usage",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-1, DEC-106, browser-tested SIMULATED-6C1)"
  },
  {
   "id": "PG-RES-QUAL",
@@ -879,49 +879,49 @@
   "name": "Chat / Ask",
   "module": "M18",
   "route": "/[locale]/ai/chat",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-1, DEC-106, browser-tested SIMULATED-6C1)"
  },
  {
   "id": "PG-AI-SEARCH",
   "name": "Search Results",
   "module": "M18",
   "route": "/[locale]/ai/search",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-1, DEC-106, browser-tested SIMULATED-6C1)"
  },
  {
   "id": "PG-AI-SOURCES",
   "name": "Source Viewer",
   "module": "M18",
   "route": "/[locale]/ai/sources",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-1, DEC-106, browser-tested SIMULATED-6C1)"
  },
  {
   "id": "PG-AI-PDF",
   "name": "PDF Extraction",
   "module": "M18",
   "route": "/[locale]/ai/pdf",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-1, DEC-106, browser-tested SIMULATED-6C1)"
  },
  {
   "id": "PG-AI-OOS",
   "name": "OOS Summary",
   "module": "M18",
   "route": "/[locale]/ai/oos",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-1, DEC-106, browser-tested SIMULATED-6C1)"
  },
  {
   "id": "PG-AI-INSIGHTS",
   "name": "Management Insights",
   "module": "M18",
   "route": "/[locale]/ai/insights",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-1, DEC-106, browser-tested SIMULATED-6C1)"
  },
  {
   "id": "PG-AI-FEEDBACK",
   "name": "Feedback / Confidence",
   "module": "M18",
   "route": "/[locale]/ai/feedback",
-  "status": "SPECIFIED (ID only)"
+  "status": "IMPLEMENTED (Station 6C-1, DEC-106, browser-tested SIMULATED-6C1)"
  },
  {
   "id": "PG-OFF-STATUS",

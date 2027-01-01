@@ -1,0 +1,9 @@
+RECONCILE 0049 (live vs repo) | read-only SELECT | utc 2027-01-01T08:53:24.017209+00:00
+FUNC w6_forbid_self_approval_change     body_match_repo_0049=True
+FUNC w6_forbid_self_approval_test       body_match_repo_0049=True
+FUNC wf6_ai_output_gate                 body_match_repo_0049=True
+FUNC wf6_offline_operation_gate         body_match_repo_0049=True
+FUNC_COUNT_REPO_0049 4 LIVE 4
+TRIGGER trg_w6_sod_change_control on change_controls enabled=O
+TRIGGER trg_w6_sod_validation_test on validation_tests enabled=O
+RESULT PASS

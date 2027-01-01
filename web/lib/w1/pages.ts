@@ -3,7 +3,7 @@
 // and the write RPCs (wf_require_role). An empty roles list means "any signed-in user" (public pages are listed with public: true).
 export type W1Page = {
   id: string;
-  module: "CC" | "M01" | "M02" | "M03" | "M04" | "M05" | "M06" | "M07" | "M08" | "M09" | "M10" | "M11" | "M12" | "M13" | "M14" | "M15" | "M16" | "M22" | "M23" | "M24";
+  module: "CC" | "M01" | "M17" | "M18" | "M19" | "M02" | "M03" | "M04" | "M05" | "M06" | "M07" | "M08" | "M09" | "M10" | "M11" | "M12" | "M13" | "M14" | "M15" | "M16" | "M22" | "M23" | "M24";
   route: string; // path after the locale segment
   ar: string;
   en: string;
@@ -160,6 +160,18 @@ export const W1_PAGES: W1Page[] = [
   { id: "PG-ADM-SITES", module: "M24", route: "/adm/sites", ar: "المواقع والأماكن", en: "Sites and locations", roles: ["SUPER_ADMIN", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], nav: true },
   { id: "PG-ADM-IMPORT", module: "M24", route: "/adm/import", ar: "الاستيراد", en: "Import", roles: ["SUPER_ADMIN", "QA_OFFICER", "AUDITOR"], nav: true },
   { id: "PG-NOTIF-INBOX", module: "M23", route: "/notif/inbox", ar: "صندوق الإشعارات", en: "Notifications inbox", roles: "any", nav: true },
+  { id: "PG-REG-SOURCES", module: "M17", route: "/reg/sources", ar: "مصادر الدساتير والمراجع التنظيمية", en: "Standard sources", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "AUTH_APPROVER", "LAB_DIRECTOR", "AUDITOR", "ANALYST"], nav: true },
+  { id: "PG-REG-EDITIONS", module: "M17", route: "/reg/editions", ar: "سجل إصدارات الدساتير", en: "Edition register", roles: ["QA_OFFICER", "AUTH_APPROVER", "LAB_DIRECTOR", "DEPT_MANAGER", "TECH_REVIEWER", "AUDITOR"], nav: true },
+  { id: "PG-REG-REFS", module: "M17", route: "/reg/refs", ar: "الوثائق والأفرع المرجعية", en: "Reference documents", roles: ["QA_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER", "AUTH_APPROVER", "AUDITOR", "ANALYST"], nav: true },
+  { id: "PG-REG-LICENSE", module: "M17", route: "/reg/license", ar: "بيانات الترخيص وضوابط الوصول", en: "License and access metadata", roles: ["QA_OFFICER", "SUPER_ADMIN", "LAB_DIRECTOR", "AUDITOR"], nav: true },
+  { id: "PG-RES-USAGE", module: "M19", route: "/res/usage", ar: "استغلال الأجهزة والموارد", en: "Instrument usage and resources", roles: ["INSTRUMENT_OFFICER", "DEPT_MANAGER", "LAB_DIRECTOR", "QA_OFFICER", "AUDITOR"], nav: true },
+  { id: "PG-AI-CHAT", module: "M18", route: "/ai/chat", ar: "محادثة المساعد المعرفي", en: "AI chat and ask", roles: ["ANALYST", "AUDITOR", "AUTH_APPROVER", "DEPT_MANAGER", "INSTRUMENT_OFFICER", "INVENTORY_OFFICER", "LAB_DIRECTOR", "QA_OFFICER", "RECEPTION_OFFICER", "SUPER_ADMIN", "TECH_REVIEWER", "TRAINING_COORDINATOR"], nav: true },
+  { id: "PG-AI-SEARCH", module: "M18", route: "/ai/search", ar: "نتائج البحث الدلالي", en: "AI search results", roles: ["ANALYST", "AUDITOR", "AUTH_APPROVER", "DEPT_MANAGER", "INSTRUMENT_OFFICER", "INVENTORY_OFFICER", "LAB_DIRECTOR", "QA_OFFICER", "RECEPTION_OFFICER", "SUPER_ADMIN", "TECH_REVIEWER", "TRAINING_COORDINATOR"], nav: true },
+  { id: "PG-AI-SOURCES", module: "M18", route: "/ai/sources", ar: "عارض المصادر وفهرسة المعرفة", en: "AI source viewer", roles: ["ANALYST", "AUDITOR", "AUTH_APPROVER", "DEPT_MANAGER", "INSTRUMENT_OFFICER", "INVENTORY_OFFICER", "LAB_DIRECTOR", "QA_OFFICER", "RECEPTION_OFFICER", "SUPER_ADMIN", "TECH_REVIEWER", "TRAINING_COORDINATOR"], nav: true },
+  { id: "PG-AI-PDF", module: "M18", route: "/ai/pdf", ar: "استخلاص PDF المساعد (مسودة)", en: "AI PDF extraction (draft)", roles: ["QA_OFFICER", "RECEPTION_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER"], nav: true },
+  { id: "PG-AI-OOS", module: "M18", route: "/ai/oos", ar: "ملخص OOS الاسترشادي", en: "AI OOS summary", roles: ["QA_OFFICER", "TECH_REVIEWER", "DEPT_MANAGER", "AUTH_APPROVER", "LAB_DIRECTOR"], nav: true },
+  { id: "PG-AI-INSIGHTS", module: "M18", route: "/ai/insights", ar: "الرؤى الإدارية الاسترشادية", en: "AI management insights", roles: ["LAB_DIRECTOR", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], nav: true },
+  { id: "PG-AI-FEEDBACK", module: "M18", route: "/ai/feedback", ar: "التقييم وسجل انتهاكات السياسة", en: "AI feedback and policy events", roles: ["ANALYST", "AUDITOR", "AUTH_APPROVER", "DEPT_MANAGER", "INSTRUMENT_OFFICER", "INVENTORY_OFFICER", "LAB_DIRECTOR", "QA_OFFICER", "RECEPTION_OFFICER", "SUPER_ADMIN", "TECH_REVIEWER", "TRAINING_COORDINATOR"], nav: true },
 ];
 
 export const pageByRoute = (route: string) => W1_PAGES.find((p) => p.route === route);

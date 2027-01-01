@@ -148,3 +148,24 @@ Rule (MBS §5, SRS §4): conflicts are recorded with both statements, the source
 | GAP-5C2-MY-ASSIGNMENTS | Low | CSV asks for the employee's own SOP assignments. No route or screen exists. | Add later with the training-record station. | Open. |
 | GAP-5C2-WORKFLOW-WRITE | Low | PG-ADM-WORKFLOW is read only. Creating a workflow version has no route. The DB list is empty (0 definitions), so the screen shows the empty state. | Later station, with change control. | Open. |
 | GAP-5C2-DOC-LABEL-SYNC | Low | Creating a version does not update `documents.version_label` or `documents.status`. The library list shows the document's own label, and the latest version is shown in the version list. | Owner decides whether the create function should sync the document row. | Open. |
+
+## 4. Station 6C-1 gaps (2026-12-27, owner file 38, DEC-106)
+
+Found while building the 12 M17/M18/M19 screens against the live 6B API. Each row is a named limitation shown on the page or in the role matrix (`docs/WAVE6_6C1_REPORT.md` §6–7). No gap is hidden.
+
+| Gap ID | Priority | Gap | Action taken | Status |
+| --- | --- | --- | --- | --- |
+| GAP-6C1-01 | Medium | `/reg/sources`: the 6B API has no update or disable route for a source. Read is refused for AUTH_APPROVER and ANALYST (CSV allows both). The page shows the standard error state for those two roles. Write form shown to QA_OFFICER only (CSV). | Screen built. Add the update/disable route and the read roles in a later DB station (new migration, dry run first). | Open. |
+| GAP-6C1-02 | Medium | `/reg/editions`: the editions read is refused for AUTH_APPROVER (CSV allows it). The page shows the standard error state. | Screen built. Owner decides whether AUTH_APPROVER reads editions (DB change in a later migration). | Open. |
+| GAP-6C1-03 | Medium | `/reg/refs`: 6B has only POST for references. No list read, no link to specifications, no file preview or download. Only QA_OFFICER can record; other CSV roles see only the gap note. | Screen built (write form). Add a list route later. | Open. |
+| GAP-6C1-04 | Low | `/reg/license`: no licence update route and no expiry alerts in 6B. Read-only screen. | Screen built read-only. Add the update route with the licence station. | Open. |
+| GAP-6C1-05 | Low | `/res/usage`: no read for bottleneck observations, no report export, no aggregated utilisation view. | Screen built with snapshots and alerts. Add the reads later. | Open. |
+| GAP-6C1-06 | High | `/ai/chat`: `wf6_ai_ask` returns only status, message id and citation count, not the answer text. The chat cannot show the answer from the API, and there is no list of earlier sessions. | Screen built, shows the gap on the page. Owner decides whether the answer text is returned by a later DB function (new migration with dry run). | Open. |
+| GAP-6C1-07 | Medium | `/ai/search`: no semantic or keyword search route and no snippet results with scores. | Screen built with the visible source list only. | Open. |
+| GAP-6C1-08 | Low | `/ai/sources`: no document picker, no chunk or checksum view. The model registry is not served to ANALYST. | Screen built. Add picker and chunk view later. | Open. |
+| GAP-6C1-09 | High | `/ai/pdf`: no file upload and no automatic extraction in 6B (JSON only via `wf6_ai_save_pdf_draft`). No page or confidence view per value. No SHA-256 path. | Screen built: values entered as JSON, saved as draft only. Add upload and extraction in a later station (no auto-save to structured tables). | Open. |
+| GAP-6C1-10 | Low | `/ai/oos`: the summary is aggregated counts and states only. No per-sentence citation links and no working-note export. No OOS export route. | Screen built, advisory label shown. Add export later. | Open. |
+| GAP-6C1-11 | Low | `/ai/insights`: aggregated only, no period or department filter, no links to source records. DEPT_MANAGER is allowed by the CSV but refused by the API (`wf6_ai_insights`), so that role sees the standard error state. | Screen built. Owner decides whether DEPT_MANAGER reads insights (DB change later). | Open. |
+| GAP-6C1-12 | Low | `/ai/feedback`: no per-user feedback read, no policy-event export, no period filter. Reading the logs is limited to QA_OFFICER, SUPER_ADMIN and AUDITOR. | Screen built. Add later. | Open. |
+
+Also open (not a new gap): the 6B API has no OOS export route (GAP-6C1-10) and no update or disable route for regulatory sources (GAP-6C1-01).
