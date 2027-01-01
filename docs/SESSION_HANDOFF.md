@@ -1,3 +1,13 @@
+## Wave 6 · 6A-0 PLANNING COMPLETE · awaiting DEC-101 · Directive 35
+
+- **Owner file (35):** complete 6A-0 on `staging/wave-6` only. Stop before `0048` and before any app code. Owner approves under DEC-101 after reading `docs/WAVE6_PLAN.md` and `docs/WAVE6_6A0_GAP_NOTE.md`, including §6 of the plan.
+- **PR #4 (`staging/wave-6` → `main`)** was merged by the owner on GitHub as `51d5a5b`. Its tree equals `41ab050`. No app code changed. Recorded in the gap note §1.
+- **Vercel preview of the last pushed SHA:** see the entry below this section for the final SHA, deployment ID and state.
+- **Live DB (read-only):** `require_mfa_aal2 = false` in `public.wave4_controls`; `ck_import_blocks_regulated_records` does not list `samples` (`GAP-5C3-IMPORT-SAMPLES-DB` confirmed); DEC-67 grant conflict on `resource_status_snapshots` and `sync_devices` raised for owner decision.
+- **Stop point:** no `0048`, no Wave 6 app code, no DDL/DML on the live DB.
+
+---
+
 ## Wave 5 · FINAL CLOSE APPROVED (DEC-100) · Directive 34 · merge to main authorised
 
 - **Owner file (34):** Wave 5 close approved. Manifest option 2 chosen (retag of verified W1–W3 screens, executed in 6A-0 on `staging/wave-6`). `GAP-W5-0046-LOG` accepted as historical. Ten pre-production blockers approved.
