@@ -1,5 +1,20 @@
 # Session handoff (SBDMA-LIMS, Wave 2)
 
+## Wave 4 · Station 4C-3 (M14 reports, 10 screens: CSV, PROVISIONAL, role gate) · BUILT AND TESTED, PENDING OWNER REVIEW · stopped before wave 4 unified close · QA_SignOff: (empty, DEC-49)
+
+Directive 23. Decision DEC-89. Report: `docs/WAVE4_4C3_REPORT.md`. Evidence: `tests/evidence/w4-4c3/`. Tag `SIMULATED-4C3`.
+
+- **Built:** ten M14 screens at `/rpt/*` (`PG-RPT-INTAKE`, `STATUS`, `TAT`, `OOS`, `QC`, `PRODUCTIVITY`, `INSTR`, `REAGENT`, `STABILITY`, `COA`); `ar` (RTL) and `en` (LTR). Shared view `components/w4/ReportView.tsx`. PROVISIONAL tag and STD-21 block on each. CSV export only (`?format=csv`); PDF and XLSX deferred (`GAP-W4-RPT-PDF-XLSX`).
+- **Role gate:** ANALYST, SUPER_ADMIN and unlisted roles are Forbidden on all ten. DEPT_MANAGER is Forbidden on productivity (DEC-89; this overrides the approved CSV row). `GAP-W4-REPORT-DEPT-SCOPE` stays OPEN/DEFERRED. `0040` and `0001–0043` unchanged. No migration `0044`.
+- **Smoke T-APP-06 (owner-approved change):** the samples dashboard shows the newest 200 rows and fixture rows pushed `DEMO-S-0001` out. Added an exact-match `?q=sample_no` filter to `/dashboard/samples`; T-APP-06 now searches for it and matches the result cell. No fixture rows deleted (DEC-09).
+- **Gates (final build):** `tsc` 0; `next build` 0; smoke 33/33 (T-APP-17 PASS); `oq-api` ungated 69/34/2/0, gated 89/20/2/0; DB suites 0 failures, AT-33 and derived roles PASS; Playwright flow 20/20 and role matrix 200/200 (0 mismatches, 0 `/rest/v1/`); 4C-2 regression matrix PASS (run before the `?q=` change); secret scan 0 blocking hits; credential files mode 600.
+- **Acceptance:** AT-07 and AT-09..12 stay not PASS until wave 4 closes. AT-10 stays PARTIAL until wave 5.
+- **Open for owner review:** DEC-89 (role deviation on productivity; DEPT_MANAGER scope deferred); the T-APP-06 search change; `GAP-W4-RPT-PDF-XLSX`.
+- **Not verified:** `tokens` file mode (not found under `/home/user` within three levels).
+- **Delivery:** pushed to `origin/staging/wave-4` only. `origin/main` stays `a571026`. Vercel preview status is recorded in the 4C-3 close message, not in this file.
+
+---
+
 ## Wave 4 · Station 4C-2 (M12 CoA: builder, versions, revoke, public verify) · BUILT AND TESTED, PENDING OWNER REVIEW · stopped before 4C-3 · QA_SignOff: (empty, DEC-49)
 
 Directive 22. Decision DEC-88. Report: `docs/WAVE4_4C2_REPORT.md`. Evidence: `tests/evidence/w4-4c2/`. Tag `SIMULATED-4C2`.

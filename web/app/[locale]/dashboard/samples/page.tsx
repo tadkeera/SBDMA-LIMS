@@ -13,9 +13,14 @@ type Row = {
   products: { code: string } | { code: string }[] | null;
 };
 
+const getLang_label = (lang: string) => (lang === "ar" ? "رقم العينة" : "Sample number");
+
 const first = <T,>(v: T | T[] | null): T | null => (Array.isArray(v) ? (v[0] ?? null) : v);
 
-export default async function SamplesPage() {
+// Exact-match search on sample_no (?q=). Filtering happens in the database query, so a sample is found at any list size.
+export default async function SamplesPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+  const { q: rawQ } = await searchParams;
+  const q = (rawQ ?? "").trim().slice(0, 64);
   const user = await getSessionUser();
   if (!user) redirect(await localePath("/auth/login"));
   const lang = await getLang();
@@ -31,6 +36,13 @@ export default async function SamplesPage() {
     .select("sample_no, type, status, created_at, test_requests(request_no), products(code)")
     .order("created_at", { ascending: false })
     .limit(200);
+  const filtered = q ? await supa
+    .from("samples")
+    .select("sample_no, type, status, created_at, test_requests(request_no), products(code)")
+    .eq("sample_no", q)
+    .limit(1) : null;
+  const rows = (filtered ? filtered.data : data) as Row[] | null;
+  const queryError = filtered ? filtered.error : error;
 
   return (
     <>
@@ -38,7 +50,14 @@ export default async function SamplesPage() {
         <h1>{d.samples.title}</h1>
         <p className="muted">{d.samples.intro}</p>
       </div>
-      {error ? (
+      <form method="get" role="search" className="card" style={{ marginBlock: ".5rem" }}>
+        <label>
+          {getLang_label(lang)}{" "}
+          <input name="q" dir="ltr" defaultValue={q} autoComplete="off" />
+        </label>{" "}
+        <button type="submit">{lang === "ar" ? "بحث" : "Search"}</button>
+      </form>
+      {queryError ? (
         <p className="card">{d.common.error}</p>
       ) : (
         <div className="table-wrap">
@@ -54,8 +73,8 @@ export default async function SamplesPage() {
               </tr>
             </thead>
             <tbody>
-              {(data as Row[] | null)?.length ? (
-                (data as Row[]).map((s) => (
+              {rows?.length ? (
+                rows.map((s) => (
                   <tr key={s.sample_no}>
                     <td dir="ltr">{s.sample_no}</td>
                     <td dir="ltr">{first(s.test_requests)?.request_no ?? "—"}</td>

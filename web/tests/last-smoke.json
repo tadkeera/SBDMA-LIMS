@@ -31,7 +31,7 @@
   },
   {
     "id": "T-APP-06",
-    "desc": "samples list shows synthetic sample DEMO-S-0001",
+    "desc": "samples search returns synthetic sample DEMO-S-0001 (result cell)",
     "ok": true,
     "detail": "status 200"
   },

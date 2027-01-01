@@ -1,0 +1,8 @@
+
+Running 1 test using 1 worker
+
+[1/1] [chromium] › tests/e2e/w4-4c3/role-matrix.spec.ts:17:1 › role matrix: 10 personas x 10 M14 screens x ar/en (SIMULATED-4C3)
+  Slow test file: [chromium] › tests/e2e/w4-4c3/role-matrix.spec.ts (13.6m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 passed (13.7m)
+matrix exit 0

@@ -65,8 +65,10 @@ const admin = await signIn("demo.admin@example.com");
 const adminCookie = sessionCookies(admin);
 r = await get("/ar/dashboard", adminCookie);
 record("T-APP-05", "super admin session reaches dashboard with demo banner", r.status === 200 && (r.body.includes("SIMULATED") || r.body.includes("محاكاة")), `status ${r.status}`);
-r = await get("/ar/dashboard/samples", adminCookie);
-record("T-APP-06", "samples list shows synthetic sample DEMO-S-0001", r.status === 200 && r.body.includes("DEMO-S-0001"), `status ${r.status}`);
+// 4C-3: exact search (?q=) so the check does not depend on the newest-200 list cap. The result cell is matched, not the
+// search box value (which echoes q back).
+r = await get("/ar/dashboard/samples?q=DEMO-S-0001", adminCookie);
+record("T-APP-06", "samples search returns synthetic sample DEMO-S-0001 (result cell)", r.status === 200 && r.body.includes('<td dir="ltr">DEMO-S-0001</td>'), `status ${r.status}`);
 r = await get("/ar/dashboard/rbac", adminCookie);
 record("T-APP-07", "RBAC matrix shows 13 roles and approve column for admin", r.status === 200 && r.body.includes("Super Administrator") && r.body.includes("Approve / Sign") && ["AUDITOR", "INSTRUMENT_OFFICER", "INVENTORY_OFFICER", "TRAINING_COORDINATOR", "AI_SERVICE"].every((c) => r.body.includes(c)), `status ${r.status}`);
 
