@@ -8,7 +8,7 @@
 - **API gaps:** GAP-6C1-01..12 in `docs/REQUIREMENTS_GAP_REGISTER.md` §4. Key ones: no answer text from `wf6_ai_ask` (-06), PDF is JSON only (-09), no references list (-03), no search route (-07). Three API refusals narrower than the CSV (-01, -02, -11).
 - **Not open:** `dpl_Apad7XERszqtoqqkhdxBmt4EBuET` is closed (DEC-93, DEC-101).
 - **Open:** AT-14 and AT-34 PARTIAL until QA runs OQ/PQ (DEC-49). `QA_SignOff` empty. `origin/main` at `51d5a5b`. Token file kept at mode 600 until project end (directive 38).
-- **Pushed SHA and Vercel state:** recorded in the reply after push.
+- **Pushed SHA and Vercel state:** `6fd55e6` (full `6fd55e60df15a147608d0d6a77e262124a07114d`) on `origin/staging/wave-6`. Vercel `dpl_BrAFRJ77FyXuQmqp8ttRz28d77Ar` **READY** (project `sbdma-lims`). `origin/main` stays `51d5a5b`. Sandbox `website-9bcdcb01` not checked (no tool reaches it).
 
 ---
 

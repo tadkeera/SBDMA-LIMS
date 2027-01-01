@@ -120,6 +120,12 @@ Also: the 6B API has no update or disable route for regulatory sources, and no O
 - The ANALYST and AUTH_APPROVER reads, the references list, and the other gaps in §6 are open.
 - Role-set review of `PG-VAL-*` (6A report §3 item 5) is still open.
 
-## 10. Next step
+## 10. Delivery
+
+- Pushed: commit `6fd55e6` (full `6fd55e60df15a147608d0d6a77e262124a07114d`) to `origin/staging/wave-6` only. `origin/main` untouched at `51d5a5b`.
+- Vercel (project `sbdma-lims`, `prj_KR8b5HhohDtbtBXmakjKGGJ0HEb9`): deployment `dpl_BrAFRJ77FyXuQmqp8ttRz28d77Ar` for `6fd55e6` is **READY** (build about 33 s). Branch alias `sbdma-lims-git-staging-wave-6-tadkeeras-projects.vercel.app` assigned.
+- Not checked: the sandbox `website-9bcdcb01` state. No tool in this session reaches that sandbox; it must be checked and stopped by the owner or in the next session.
+
+## 11. Next step
 
 The owner reviews this report. After approval, 6C-2 (M20, 8 screens) starts in a new station. The port and server are stopped at the end of this station.
