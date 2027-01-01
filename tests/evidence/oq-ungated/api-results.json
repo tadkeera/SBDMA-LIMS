@@ -242,7 +242,7 @@
     "id": "W2-spec-read",
     "status": "PASS",
     "desc": "specification versions: SIM-W2-v1 approved, SIM-W2-v2-DRAFT not approved",
-    "detail": "status=200 n=2"
+    "detail": "status=200 n=8"
   },
   {
     "at": "AT-03",
@@ -731,7 +731,7 @@
     "at": "AT-03",
     "id": "W3-scope",
     "status": "PARTIAL",
-    "desc": "AT-03/04/05 remain PARTIAL until Wave 3 screens exist (3C)",
+    "desc": "AT-03/04/05 stay PARTIAL: M10 screens exist (3C-3) but browser proof is incomplete, see docs/WAVE3_3C3_REPORT.md",
     "detail": ""
   }
 ]

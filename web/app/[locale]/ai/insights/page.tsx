@@ -24,7 +24,7 @@ export default async function AiInsightsPage() {
           </ul>
         )}
       </Section>
-      <Gap lang={lang} id="GAP-6C1-11" ar="الرؤى في 6B مجمّعة؛ لا توجد فلاتر حسب الفترة أو القسم، ولا روابط إلى السجلات المصدر." en="6B insights are aggregated; there are no filters by period or department and no links to the source records." />
+      <Gap lang={lang} id="GAP-6C1-11" ar="الرؤى مجمّعة ولا توجد فلاتر حسب الفترة أو القسم. تخصيص الرؤى حسب القسم مؤجَّل بعد MVP (DEC-110)، ولذلك لا تظهر هذه الشاشة لدور DEPT_MANAGER، ويطابق ذلك حارس قاعدة البيانات (LAB_DIRECTOR وQA_OFFICER وAUDITOR)." en="Insights are aggregated; there is no filter by period or department. Department-scoped insights are DEFERRED after MVP (DEC-110), so this screen is not shown to DEPT_MANAGER, matching the database guard (LAB_DIRECTOR, QA_OFFICER, AUDITOR)." />
     </Frame>
   );
 }

@@ -1,3 +1,15 @@
+## Wave 6 · 6D-CLOSE · Wave 6 closed on `staging/wave-6` · DEC-110 · owner file (41)
+
+- **Report:** `docs/WAVE6_CLOSE_REPORT.md`. **Stop point:** Wave 6 closed on the branch and the report shared. **`main` promotion NOT started** (DEC-110; waits for owner approval).
+- **Change:** GAP-6C1-11 closed fail-closed. DEPT_MANAGER removed from `/ai/insights` roles (`web/lib/w1/pages.ts`, `web/lib/nav.ts`, 6C-1 spec). DB guard already refused this role. No new feature. Gap register section 7 added (149 rows: OPEN 76, CLOSED 32, DEFERRED 25, PARTLY CLOSED 14, NOT STATED 2).
+- **Gates (final tree):** `tsc` 0; `next build` 0; smoke **33/33** (`T-APP-09` changed to exact-number lookup, disclosed in the report); `/ai/insights` role check **8/8**; OQ API ungated 69 PASS / 0 FAIL; `run_db_suites.py` 0 FAIL. OQ gated not re-run (it writes SIMULATED rows; six `SIMULATED-6DFIX-` rows kept).
+- **Manifest:** 173 / 173 IMPLEMENTED.
+- **Constraints kept:** no migration `0061`; `0001–0060` frozen; `origin/main` stays `51d5a5b`; `Ignored Build Step` unchanged; `QA_SignOff` empty (DEC-49); AT-14, AT-34 and independent acceptance PARTIAL; token file mode 600, not printed; only `staging/wave-6` pushed.
+- **Pushed SHA and Vercel state:** the commit that adds this section is the 6D-CLOSE commit on `origin/staging/wave-6` (see `git log -1`). Its Vercel state is recorded in the chat reply, not here, to avoid a second commit.
+- **6C-3 report:** unedited. Reference `5905065`, Vercel `dpl_6EPqwvZ4jDXxqtJMKzozUJdqGoMW`.
+
+---
+
 ## Wave 6 · 6C-1 BUILT (M17, M18, M19: 12 screens) · DEC-106 · owner file (38)
 
 - **Report:** `docs/WAVE6_6C1_REPORT.md`. **Stop point:** 6C-1 built and tested; report shared. **6C-2 (M20) and 6C-3 (M21) not started.**

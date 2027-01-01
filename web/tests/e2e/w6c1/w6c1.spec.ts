@@ -24,7 +24,7 @@ const SCREENS: { route: string; roles: string[]; advisory: boolean }[] = [
   { route: "/ai/sources", roles: AI12, advisory: true },
   { route: "/ai/pdf", roles: ["QA_OFFICER", "RECEPTION_OFFICER", "DEPT_MANAGER", "TECH_REVIEWER"], advisory: true },
   { route: "/ai/oos", roles: ["QA_OFFICER", "TECH_REVIEWER", "DEPT_MANAGER", "AUTH_APPROVER", "LAB_DIRECTOR"], advisory: true },
-  { route: "/ai/insights", roles: ["LAB_DIRECTOR", "QA_OFFICER", "DEPT_MANAGER", "AUDITOR"], advisory: true },
+  { route: "/ai/insights", roles: ["LAB_DIRECTOR", "QA_OFFICER", "AUDITOR"], advisory: true }, // DEC-110: DEPT_MANAGER removed (GAP-6C1-11 DEFERRED)
   { route: "/ai/feedback", roles: AI12, advisory: true },
 ];
 

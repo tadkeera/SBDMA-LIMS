@@ -51,7 +51,7 @@
     "id": "T-APP-09",
     "desc": "analyst sees assigned sample SMP-2026-00510 and not unassigned DEMO-S-0001 (DEC-68)",
     "ok": true,
-    "detail": "status 200 assigned=true unassigned_visible=false"
+    "detail": "status 200/200 assigned=true unassigned_visible=false"
   },
   {
     "id": "T-APP-11",
