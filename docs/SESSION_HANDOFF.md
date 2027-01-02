@@ -1,3 +1,12 @@
+## Production banner fix · DEC-115
+
+- **Symptom:** after login, `Staging environment: simulated data only` still showed on production (DEC-114 was in place).
+- **Fix:** `EnvBanner` (`web/lib/w1/ui.tsx`) now reads build-time `NEXT_PUBLIC_APP_ENV` first. Production = `production` (no banner). Preview and Development = `staging` (banner shown). `tests/smoke.mjs` T-APP-05 made environment-aware.
+- **Checks:** `tsc --noEmit` exit 0; local `next build` exit 0. Production rebuilt without cache; READY is recorded in the report.
+- **Still open:** owner visual check after SSO login. `ssoProtection` stays `all`. `QA_SignOff` empty (DEC-49). AT-14, AT-34, independent acceptance PARTIAL.
+
+---
+
 ## Production database · DEC-114 (clean project)
 
 - **Production** now uses the clean Supabase project `umlxodmoxfeqewvfcmqy`, with migrations `0001–0060` applied in order. Demo and SIMULATED seed data were removed in one transaction (Annex A, option 2). Preview and Development still use the old project as staging.

@@ -64,7 +64,10 @@ record("T-APP-04", "anonymous /dashboard/rbac redirects to /login", r.status >= 
 const admin = await signIn("demo.admin@example.com");
 const adminCookie = sessionCookies(admin);
 r = await get("/ar/dashboard", adminCookie);
-record("T-APP-05", "super admin session reaches dashboard with demo banner", r.status === 200 && (r.body.includes("SIMULATED") || r.body.includes("محاكاة")), `status ${r.status}`);
+// DEC-115: the simulated banner must be hidden only in production. Production expects no banner; other environments expect it.
+const SMOKE_ENV = process.env.NEXT_PUBLIC_APP_ENV ?? process.env.APP_ENV ?? "development";
+const hasBanner = r.body.includes("simulated data only") || r.body.includes("بيانات محاكاة فقط");
+record("T-APP-05", "super admin session reaches dashboard; simulated banner matches environment (hidden only in production)", r.status === 200 && (SMOKE_ENV === "production" ? !hasBanner : hasBanner), `status ${r.status} env=${SMOKE_ENV}`);
 // 4C-3: exact search (?q=) so the check does not depend on the newest-200 list cap. The result cell is matched, not the
 // search box value (which echoes q back).
 r = await get("/ar/dashboard/samples?q=DEMO-S-0001", adminCookie);
