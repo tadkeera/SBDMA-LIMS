@@ -1,4 +1,5 @@
 import { localePath } from "@/lib/paths";
+import { IS_PRODUCTION } from "@/lib/env-mode";
 import { getLang, t } from "@/lib/lang";
 import { getSessionUser } from "@/lib/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -56,7 +57,7 @@ export default async function RbacPage() {
     <>
       <div>
         <h1>{d.rbac.title}</h1>
-        <p className="muted">{d.rbac.intro}</p>
+        <p className="muted">{IS_PRODUCTION ? d.rbac.introLive : d.rbac.intro}</p>
         <p className="muted">{d.rbac.derivedNote}</p>
       </div>
       <div className="table-wrap">

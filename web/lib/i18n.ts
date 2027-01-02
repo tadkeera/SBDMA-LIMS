@@ -33,6 +33,7 @@ export const dict = {
     dashboard: {
       title: "لوحة التحكم",
       intro: "مؤشرات أولية من قاعدة البيانات. كل السجلات تجريبية.",
+      introLive: "مؤشرات أولية من قاعدة البيانات الفعلية.",
       kpiSamples: "العينات",
       kpiRequests: "طلبات الفحص",
       kpiProducts: "المنتجات",
@@ -55,6 +56,7 @@ export const dict = {
     rbac: {
       title: "مصفوفة الصلاحيات",
       intro: "الحد الأدنى المعتمد للنسخة التجريبية. الخلية تعرض نطاق الصلاحية. الاعتماد يحتاج تفويضاً منفصلاً.",
+      introLive: "الحد الأدنى المعتمد. الخلية تعرض نطاق الصلاحية. الاعتماد يحتاج تفويضاً منفصلاً.",
       role: "الدور",
       derivedNote: "الأدوار الخمسة الأخيرة مشتقة من أوصاف الأدوار وتحتاج تأكيد المختبر.",
       noAccess: "هذه الشاشة لمسؤول النظام (Super Administrator) فقط.",
@@ -81,6 +83,8 @@ export const dict = {
       rows: "سجل",
       settingsTitle: "إعدادات النظام (للقراءة فقط)",
       settingsIntro: "معلومات تشغيل النسخة التجريبية. لا تُعدَّل من هذه الشاشة.",
+      settingsIntroLive: "معلومات تشغيل النظام. لا تُعدَّل من هذه الشاشة.",
+      dataModeLiveValue: "بيانات فعلية (Production)",
       appVersion: "إصدار التطبيق",
       dataMode: "نوع البيانات",
       dataModeValue: "محاكاة فقط (SIMULATED)",
@@ -129,6 +133,7 @@ export const dict = {
     dashboard: {
       title: "Dashboard",
       intro: "Early indicators from the database. All records are synthetic.",
+      introLive: "Early indicators from the live database.",
       kpiSamples: "Samples",
       kpiRequests: "Test requests",
       kpiProducts: "Products",
@@ -151,6 +156,7 @@ export const dict = {
     rbac: {
       title: "Permission matrix",
       intro: "Approved minimum baseline for the Demo. Each cell shows the scope. Approval needs a separate delegation.",
+      introLive: "Approved minimum baseline. Each cell shows the scope. Approval needs a separate delegation.",
       role: "Role",
       derivedNote: "The last five roles are derived from role descriptions and need lab confirmation.",
       noAccess: "This screen is for the Super Administrator role only.",
@@ -177,6 +183,8 @@ export const dict = {
       rows: "records",
       settingsTitle: "System settings (read-only)",
       settingsIntro: "Operating information for the Demo build. Not editable on this screen.",
+      settingsIntroLive: "Operating information for the system. Not editable on this screen.",
+      dataModeLiveValue: "Live (Production)",
       appVersion: "App version",
       dataMode: "Data",
       dataModeValue: "Simulated only (SIMULATED)",

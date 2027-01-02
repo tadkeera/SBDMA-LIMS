@@ -57,6 +57,9 @@ export async function proxy(request: NextRequest) {
     data: { user },
   } = await supa.auth.getUser();
 
+  // DEC-116: /ar and /en have no page of their own. Signed-in users go to the dashboard, others to login (no 404).
+  if (rest === "/") return redirectTo(user ? `/${locale}/dashboard` : `/${locale}/auth/login`);
+
   if (!user && !PUBLIC_PATHS.has(rest)) {
     const r = redirectTo(`/${locale}/auth/login`);
     return r;
