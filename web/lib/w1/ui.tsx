@@ -9,7 +9,9 @@ import { SITE_TZ, nowUtc } from "./format";
 
 /** Environment label. Demo/simulated banners are hidden when APP_ENV=production (DEC-64 item 2). Record markers stay (DEC-07). */
 export function EnvBanner({ lang }: { lang: Lang }) {
-  const env = process.env.APP_ENV ?? "development";
+  // DEC-115: NEXT_PUBLIC_APP_ENV is inlined at build time (server and client), so the banner no longer depends on a
+  // runtime read. APP_ENV stays as a fallback for older environments.
+  const env = process.env.NEXT_PUBLIC_APP_ENV ?? process.env.APP_ENV ?? "development";
   if (env === "production") return null;
   return (
     <div className="banner" role="note">
