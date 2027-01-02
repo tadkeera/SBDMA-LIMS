@@ -1,4 +1,5 @@
 import { localePath } from "@/lib/paths";
+import { IS_PRODUCTION } from "@/lib/env-mode";
 import { redirect } from "next/navigation";
 import { getLang, t } from "@/lib/lang";
 import { getSessionUser } from "@/lib/session";
@@ -13,7 +14,7 @@ export default async function SettingsPage() {
   const m = d.module;
   const items: [string, string][] = [
     [m.appVersion, pkg.version],
-    [m.dataMode, m.dataModeValue],
+    [m.dataMode, IS_PRODUCTION ? m.dataModeLiveValue : m.dataModeValue],
     [m.backend, m.backendValue],
     [m.serviceKey, m.serviceKeyValue],
     [m.rls, m.rlsValue],
@@ -23,7 +24,7 @@ export default async function SettingsPage() {
     <>
       <div>
         <h1>{m.settingsTitle}</h1>
-        <p className="muted">{m.settingsIntro}</p>
+        <p className="muted">{IS_PRODUCTION ? m.settingsIntroLive : m.settingsIntro}</p>
       </div>
       <section className="card">
         <table>

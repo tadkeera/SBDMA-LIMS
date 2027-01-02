@@ -1,3 +1,13 @@
+## Production labels and root 404 · DEC-116
+
+- **Labels:** in production the demo banner, the SIMULATED tags, and "all records are demo" / "demo baseline" / "demo build" wording are hidden (switch `web/lib/env-mode.ts`, `NEXT_PUBLIC_APP_ENV`). Preview and Development keep them. Record markers (DEC-07) stay.
+- **404:** `/` and `/ar` no longer reach a page-less route when signed in. Fixed in `web/proxy.ts`.
+- **Version:** `0.1.0` comes from `web/package.json` (not a build stamp). Owner decides the number.
+- **Residue:** demo strings remain in the client i18n payload (not visible). Refactor if needed.
+- **Open:** owner visual check on the signed-in dashboard. `ssoProtection` stays `all`. `QA_SignOff` empty (DEC-49). AT-14, AT-34, independent acceptance PARTIAL.
+
+---
+
 ## Production banner fix · DEC-115
 
 - **Symptom:** after login, `Staging environment: simulated data only` still showed on production (DEC-114 was in place).

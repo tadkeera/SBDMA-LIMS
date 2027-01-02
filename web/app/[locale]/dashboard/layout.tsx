@@ -6,6 +6,7 @@ import { getLang, t } from "@/lib/lang";
 import { NAV, canSee, localizedHref } from "@/lib/nav";
 import { MODULES } from "@/lib/modules";
 import { SignOutForm } from "@/components/w6/SignOutForm";
+import { IS_PRODUCTION } from "@/lib/env-mode";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const user = await getSessionUser();
@@ -18,12 +19,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   return (
     <>
-      <div className="banner">{d.demoBanner}</div>
+      {!IS_PRODUCTION && <div className="banner">{d.demoBanner}</div>}
       <div className="shell">
         <aside className="sidebar">
           <div className="brand">
             {d.appName}
-            <small>{d.shell.simulated}</small>
+            {!IS_PRODUCTION && <small>{d.shell.simulated}</small>}
           </div>
           <nav className="nav" aria-label="main">
             {items.map((i) => (

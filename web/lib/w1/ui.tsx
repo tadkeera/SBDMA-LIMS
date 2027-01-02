@@ -5,6 +5,7 @@ import { SignOutForm } from "@/components/w6/SignOutForm";
 import type { Lang } from "@/lib/i18n";
 import type { SessionUser } from "@/lib/session";
 import { W1_PAGES, type W1Page } from "./pages";
+import { IS_PRODUCTION } from "@/lib/env-mode";
 import { SITE_TZ, nowUtc } from "./format";
 
 /** Environment label. Demo/simulated banners are hidden when APP_ENV=production (DEC-64 item 2). Record markers stay (DEC-07). */
@@ -50,7 +51,7 @@ export function Shell({ lang, user, active, children }: { lang: Lang; user: Sess
         <aside className="sidebar">
           <div className="brand">
             {lang === "ar" ? "نظام إدارة المختبر" : "SBDMA-LIMS"}
-            <small>SIMULATED</small>
+            {!IS_PRODUCTION && <small>SIMULATED</small>}
           </div>
           <nav className="nav" aria-label="main">
             {groups.map((g) => (

@@ -5,6 +5,7 @@ import { getSessionUser } from "@/lib/session";
 import { canSee } from "@/lib/nav";
 import { MODULES, rowsFromRpc } from "@/lib/modules";
 import Link from "next/link";
+import { IS_PRODUCTION } from "@/lib/env-mode";
 
 async function count(table: string): Promise<number> {
   const supa = await createSupabaseServerClient();
@@ -52,7 +53,7 @@ export default async function DashboardPage() {
     <>
       <div>
         <h1>{d.title}</h1>
-        <p className="muted">{d.intro}</p>
+        <p className="muted">{IS_PRODUCTION ? d.introLive : d.intro}</p>
       </div>
       <div className="kpis">
         {kpis.map(([label, value]) => (
